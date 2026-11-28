@@ -6,6 +6,16 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+## 실물 하드웨어
+
+<img src="figures/hardware/finger-motion.gif" alt="손가락 동작 · 37.4초 영상을 7초로 단축" width="288">
+
+손가락 동작 · 37.4초 영상을 7초로 단축
+
+| 손과 받침대 | 손가락 관절 | 힘줄 경로와 풀리 |
+|---|---|---|
+| ![손과 받침대](figures/hardware/hand-front.png) | ![손가락 관절](figures/hardware/hand-closeup.png) | ![힘줄 경로와 풀리](figures/hardware/tendon-drive.jpg) |
+
 ## 결과 (82 runs)
 
 ### 과제 1 · 자유 자세(5지, 자가충돌 없음)

@@ -6,6 +6,16 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+## 実機ギャラリー
+
+<img src="figures/hardware/finger-motion.gif" alt="指の動作 · 37.4 秒の映像を 7 秒に短縮" width="288">
+
+指の動作 · 37.4 秒の映像を 7 秒に短縮
+
+| 本体と台座 | 指関節 | 腱とプーリー |
+|---|---|---|
+| ![本体と台座](figures/hardware/hand-front.png) | ![指関節](figures/hardware/hand-closeup.png) | ![腱とプーリー](figures/hardware/tendon-drive.jpg) |
+
 ## 結果 (82 runs)
 
 ### タスク1 · 自由姿勢（5指・自己衝突なし）

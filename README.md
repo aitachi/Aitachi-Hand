@@ -8,6 +8,16 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+## Hardware gallery
+
+<img src="figures/hardware/finger-motion.gif" alt="Finger motion · 37.4 seconds in 7 seconds" width="288">
+
+Finger motion · 37.4 seconds in 7 seconds
+
+| Hand and base | Finger joints | Tendon routing and pulleys |
+|---|---|---|
+| ![Hand and base](figures/hardware/hand-front.png) | ![Finger joints](figures/hardware/hand-closeup.png) | ![Tendon routing and pulleys](figures/hardware/tendon-drive.jpg) |
+
 ## Results (82 runs)
 
 ### Task 1 · Collision-free free posing (5 fingers, no self-fighting)

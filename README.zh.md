@@ -8,6 +8,16 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+## 灵巧手实物展示
+
+<img src="figures/hardware/finger-motion.gif" alt="手指运动 · 37.4 秒实拍加速至 7 秒" width="288">
+
+手指运动 · 37.4 秒实拍加速至 7 秒
+
+| 手体与底座 | 指节近景 | 腱绳走线与滑轮 |
+|---|---|---|
+| ![手体与底座](figures/hardware/hand-front.png) | ![指节近景](figures/hardware/hand-closeup.png) | ![腱绳走线与滑轮](figures/hardware/tendon-drive.jpg) |
+
 ## 实验结果 (82 runs)
 
 ### 任务一 · 五指自由活动不打架（自碰撞约束达标）

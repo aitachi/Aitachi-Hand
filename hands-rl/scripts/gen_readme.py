@@ -481,10 +481,27 @@ def render_attr(lang):
                       "![attribution](figures/fig14_attribution.png)", ""])
 
 
+def hardware_gallery(lang):
+    title, motion, front, detail, drive = {
+        "en": ("Hardware gallery", "Finger motion · 37.4 seconds in 7 seconds", "Hand and base", "Finger joints", "Tendon routing and pulleys"),
+        "zh": ("灵巧手实物展示", "手指运动 · 37.4 秒实拍加速至 7 秒", "手体与底座", "指节近景", "腱绳走线与滑轮"),
+        "ja": ("実機ギャラリー", "指の動作 · 37.4 秒の映像を 7 秒に短縮", "本体と台座", "指関節", "腱とプーリー"),
+        "ko": ("실물 하드웨어", "손가락 동작 · 37.4초 영상을 7초로 단축", "손과 받침대", "손가락 관절", "힘줄 경로와 풀리"),
+    }[lang]
+    base = "figures/hardware"
+    return [
+        f"## {title}", "",
+        f'<img src="{base}/finger-motion.gif" alt="{motion}" width="288">', "", motion, "",
+        f"| {front} | {detail} | {drive} |", "|---|---|---|",
+        f"| ![{front}]({base}/hand-front.png) | ![{detail}]({base}/hand-closeup.png) | ![{drive}]({base}/tendon-drive.jpg) |", "",
+    ]
+
+
 def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    out += hardware_gallery(lang)
     out += [L["results_head"] + f" ({n_runs} runs)", ""]
     for task in ("free", "seq"):
         table, best = results_table(summary, task, L)

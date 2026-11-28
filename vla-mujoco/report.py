@@ -68,6 +68,8 @@ def main():
     p.add_argument("--out", default="实验报告.html")
     args = p.parse_args()
     sections = "".join(map(render, args.project))
+    from contact_report import hand_section
+    physical=hand_section()
     ros = ""
     if "bimanual" in args.project:
         result = json.loads(Path("logs/ros2.json").read_text())
@@ -82,7 +84,7 @@ def main():
     h1{{font-size:34px;margin:0;color:#133552}}h2{{font-size:23px;color:#133552}}section{{background:white;border:1px solid #d8e3e7;border-radius:12px;padding:12px 24px 20px;margin:20px 0}}
     table{{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}}th,td{{padding:8px;border-bottom:1px solid #e1e8ed;white-space:nowrap}}td:first-child,th:first-child{{text-align:left}}thead{{background:#eaf2f7}}.scroll{{overflow:auto}}a{{color:#09637d}}meter{{width:64px}}.lead{{border-left:4px solid #117281;padding-left:14px!important}}</style>
     <main><header><h1>具身操作对比实验</h1><p>MuJoCo · 语言条件策略 · 在线强化学习 · 2026-11-28</p></header>
-    <section class="lead"><h2>验证范围</h2><p>两项目通过被动滑块或铰链建立接触控制代理。成功定义为两阶段都达到位置容差并连续稳定 3 个控制周期。
+    {physical}<section class="lead"><h2>缩减夹具实验的验证范围</h2><p>两项目通过被动滑块或铰链建立接触控制代理。成功定义为两阶段都达到位置容差并连续稳定 3 个控制周期。
     滑块容差 0.027 m、铰链容差 0.050 rad。公开 ORCA 模型单独做步进。折页为刚性铰链代理，抽屉为滑块往返代理，
     交接为同一物体的两阶段对位代理。真实杯身抓法、浮空保持、柔性毛巾、厂商 CAN/MoveIt 及真机 Sim-to-Real 均待验收。</p>{orca}{ros}</section>
     {sections}
@@ -96,6 +98,8 @@ def main():
     <a href="https://arxiv.org/abs/2604.23073">RL Token 论文</a> · <a href="https://arxiv.org/abs/2611.19324">MARS 论文</a></li>
     <li>方法间使用配对测试种子。代理任务类别由种子采样，类别试次数可能不同。表中的重复试次跨训练种子共享评测条件。
     默认仅三种子，数值只用于描述本次运行。¹ 各回合策略调用 P95 的均值，排除 ROS、相机采集、物理步进。² MuJoCo 接触距离负值的观测最大值，真实碰撞验收需独立进行。</li></ul></section></main></html>""", encoding="utf-8")
+    report_path=Path(args.out)
+    report_path.write_text("\n".join(line.rstrip() for line in report_path.read_text().splitlines())+"\n")
 
 
 if __name__ == "__main__":

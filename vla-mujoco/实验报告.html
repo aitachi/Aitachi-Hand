@@ -3,7 +3,14 @@
     h1{font-size:34px;margin:0;color:#133552}h2{font-size:23px;color:#133552}section{background:white;border:1px solid #d8e3e7;border-radius:12px;padding:12px 24px 20px;margin:20px 0}
     table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e1e8ed;white-space:nowrap}td:first-child,th:first-child{text-align:left}thead{background:#eaf2f7}.scroll{overflow:auto}a{color:#09637d}meter{width:64px}.lead{border-left:4px solid #117281;padding-left:14px!important}</style>
     <main><header><h1>具身操作对比实验</h1><p>MuJoCo · 语言条件策略 · 在线强化学习 · 2026-11-28</p></header>
-    <section class="lead"><h2>验证范围</h2><p>两项目通过被动滑块或铰链建立接触控制代理。成功定义为两阶段都达到位置容差并连续稳定 3 个控制周期。
+    <section><h2>ORCA Hand · 17 轴接触操作</h2>
+    <p>使用官方 v2 右手碰撞网格与关节限位。在可撤去的托架上放置 45 g 圆柱，指令驱动各指屈曲。撤架后要求物体偏离释放位置不超过 25 mm，随后三秒内至少 90% 的物理步有两根不同手指接触。初始位姿按六个种子扰动。沿圆柱轴向施力 130 ms，记录位移及阈值响应。</p>
+    <div class='scroll'><table><thead><tr><th>控制器</th><th>无扰动</th><th>0.7 N</th><th>2 N</th><th>10 N</th><th>10 N 触发数</th></tr></thead><tbody><tr><td>张手</td><td>0/6</td><td>0/6</td><td>0/6</td><td>0/6</td><td>0</td></tr><tr><td>固定轻握</td><td>6/6</td><td>6/6</td><td>6/6</td><td>6/6</td><td>0</td></tr><tr><td>固定紧握</td><td>6/6</td><td>6/6</td><td>6/6</td><td>6/6</td><td>0</td></tr><tr><td>位移阈值纠偏</td><td>6/6</td><td>6/6</td><td>6/6</td><td>5/6</td><td>1</td></tr></tbody></table></div>
+    <p>固定轻握和固定紧握已经覆盖这批扰动。反馈控制从扰动前的稳定位置估计位移，超过 7 mm 后加大屈曲。强扰动时出现失败，已有数据不足以宣称反馈优于固定握持。这里使用仿真物体位姿，实机还需相机或指尖传感器估计滑移。</p>
+    <h3>被动旋钮的双向定位</h3><p>目标角 ±0.28 rad。终态误差须小于 0.06 rad 并持续至少 0.25 s，过程中须有手部接触。预测控制在独立仿真状态中前滚八种手指命令，各预测 160 ms，仅把选定的关节目标施加于执行中的手。物体转角由手指接触驱动。</p>
+    <div class='scroll'><table><thead><tr><th>控制器</th><th>负角目标</th><th>正角目标</th><th>平均绝对终差 / rad</th></tr></thead><tbody><tr><td>joint_feedback</td><td>0/6</td><td>0/6</td><td>0.395</td></tr><tr><td>shooting_mpc</td><td>6/6</td><td>6/6</td><td>0.010</td></tr></tbody></table></div>
+    <p>预测控制使用铰链角度和仿真动力学，可用作教师。换成纯 RGB 学生、同杯沿与杯身两种抓法、材料变化及真机复测仍待完成。
+    <a href="results/orca_contact.csv">120 条接触评测</a> · <a href="orca_project/contact_eval.py">执行与评分代码</a></p></section><section class="lead"><h2>缩减夹具实验的验证范围</h2><p>两项目通过被动滑块或铰链建立接触控制代理。成功定义为两阶段都达到位置容差并连续稳定 3 个控制周期。
     滑块容差 0.027 m、铰链容差 0.050 rad。公开 ORCA 模型单独做步进。折页为刚性铰链代理，抽屉为滑块往返代理，
     交接为同一物体的两阶段对位代理。真实杯身抓法、浮空保持、柔性毛巾、厂商 CAN/MoveIt 及真机 Sim-to-Real 均待验收。</p><p>官方 ORCA v2 MJCF 已加载并步进 100 次（0.2 s），包含 17 关节及 17 执行器。<a href="logs/orca-model.json">模型日志</a></p></section>
 

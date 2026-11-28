@@ -24,3 +24,14 @@ git clone https://github.com/orcahand/orcahand_description.git /tmp/orca-descrip
 ```
 
 完整输出在 results/hand。每次运行包含 180 条脚本示教，独立评测种子、两个指令方向和常规/外推初始偏置，逐回合记录误差、接触和策略推理延迟。PPO 各方法使用 3 个训练种子、每种子 8192 个环境步。RL Token 实验采用冻结 BC 表征的 PCA 重构瓶颈及 PPO 残差，MARS 实验采用同一瓶颈与按阶段选择的专家头。
+
+## 官方 17 轴右手的接触测试
+
+contact_eval.py 在官方几何上增加 45 g 自由圆柱、可退支架和被动旋钮，测试按关节限位下发的手指目标。圆柱试验在撤去支架后观察三秒，统计异指同时接触比例、释放后漂移、外扰响应及误触发。旋钮对照使用常规关节反馈和基于模型前滚的预测控制。转角只用于教师控制及评分。夹具开发与最终评测使用不同种子。
+
+```bash
+git -C /tmp/orca-description checkout 78580a550c30cf03e3d984380227eeeca4d06b26
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m orca_project.contact_eval /tmp/orca-description/v2/scene_right.xml
+```
+
+结果在 results/orca_contact.csv。默认 6 个测试摆位 ×（4 种握持控制 × 4 档扰动＋2 个旋钮目标 × 2 种控制）共 120 条。手指接触圆柱与旋钮的结果与早期二执行器 PPO 的 results/hand 分别统计。10 N 为短时仿真压力测试。反馈使用仿真物体位姿；真机观察、触觉和标定误差尚待测试。

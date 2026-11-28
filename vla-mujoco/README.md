@@ -26,3 +26,5 @@ git clone https://github.com/orcahand/orcahand_description.git /tmp/orca-descrip
 ```
 
 完整输出在 results/hand。每次运行包含 180 条脚本示教，独立评测种子、两个指令方向和常规/外推初始偏置，逐回合记录误差、接触和策略推理延迟。PPO 各方法使用 3 个训练种子、每种子 8192 个环境步。RL Token 实验采用冻结 BC 表征的 PCA 重构瓶颈及 PPO 残差，MARS 实验采用同一瓶颈与按阶段选择的专家头。
+
+官方 17 轴右手的撤架抓持、扰动与旋钮接触实验见 [运行说明](orca_project/README.md) 和 [逐回合结果](results/orca_contact.csv)。

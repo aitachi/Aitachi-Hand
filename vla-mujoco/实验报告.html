@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>具身操作对比实验报告</title>
+    <style>body{font:15px/1.7 system-ui,sans-serif;color:#1c2737;background:#eef2f5;margin:0}main{max-width:1240px;margin:auto;padding:36px 26px}
+    h1{font-size:34px;margin:0;color:#133552}h2{font-size:23px;color:#133552}section{background:white;border:1px solid #d8e3e7;border-radius:12px;padding:12px 24px 20px;margin:20px 0}
+    table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:8px;border-bottom:1px solid #e1e8ed;white-space:nowrap}td:first-child,th:first-child{text-align:left}thead{background:#eaf2f7}.scroll{overflow:auto}a{color:#09637d}meter{width:64px}.lead{border-left:4px solid #117281;padding-left:14px!important}</style>
+    <main><header><h1>具身操作对比实验</h1><p>MuJoCo · 语言条件策略 · 在线强化学习 · 2026-11-28</p></header>
+    <section class="lead"><h2>验证范围</h2><p>两项目通过被动滑块或铰链建立接触控制代理。成功定义为两阶段都达到位置容差并连续稳定 3 个控制周期。
+    滑块容差 0.027 m、铰链容差 0.050 rad。公开 ORCA 模型单独做步进。折页为刚性铰链代理，抽屉为滑块往返代理，
+    交接为同一物体的两阶段对位代理。真实杯身抓法、浮空保持、柔性毛巾、厂商 CAN/MoveIt 及真机 Sim-to-Real 均待验收。</p><p>官方 ORCA v2 MJCF 已加载并步进 100 次（0.2 s），包含 17 关节及 17 执行器。<a href="logs/orca-model.json">模型日志</a></p></section>
+
+    <section><h2>Aitachi-Hand / ORCA Hand</h2>
+    <p>训练示教 180 条。五种在线方法每个种子 8,192 环境步，训练种子 [17, 29, 43]。
+    每个评估单元 24 个基础场景 × 2 个指令方向 × 2 档初始偏置。
+    基础 VLA 每步重算成功率 89.6%，本次在线对照中最高为 参考动作残差 PPO 的 93.4%。</p>
+    <div class="scroll"><table><thead><tr><th>策略</th><th>成功率</th><th>总计</th><th>成功/试次</th><th>常规</th><th>外推</th><th>种子σ/pp</th><th>grasp</th><th>knob</th><th>slip</th><th>推理 ms¹</th><th>最深接触 mm²</th></tr></thead>
+    <tbody><tr><td>脚本教师</td><td><meter min="0" max="100" value="100.00"></meter></td><td>100.0%</td><td>96/96</td><td>100.0%</td><td>100.0%</td><td>—</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>0.015</td><td>3.26</td></tr><tr><td>行为克隆 · 去除指令</td><td><meter min="0" max="100" value="44.79"></meter></td><td>44.8%</td><td>43/96</td><td>50.0%</td><td>39.6%</td><td>—</td><td>50.0%</td><td>38.9%</td><td>46.4%</td><td>0.042</td><td>4.62</td></tr><tr><td>基础 VLA · 每步重算</td><td><meter min="0" max="100" value="89.58"></meter></td><td>89.6%</td><td>86/96</td><td>100.0%</td><td>79.2%</td><td>—</td><td>100.0%</td><td>72.2%</td><td>100.0%</td><td>0.040</td><td>4.19</td></tr><tr><td>基础 VLA · 执行完整动作块</td><td><meter min="0" max="100" value="91.67"></meter></td><td>91.7%</td><td>88/96</td><td>100.0%</td><td>83.3%</td><td>—</td><td>100.0%</td><td>77.8%</td><td>100.0%</td><td>0.046</td><td>4.23</td></tr><tr><td>PPO</td><td><meter min="0" max="100" value="12.50"></meter></td><td>12.5%</td><td>36/288</td><td>9.7%</td><td>15.3%</td><td>11.6</td><td>8.3%</td><td>13.0%</td><td>16.7%</td><td>0.040</td><td>11.91</td></tr><tr><td>PPO + KL 早停</td><td><meter min="0" max="100" value="8.33"></meter></td><td>8.3%</td><td>24/288</td><td>2.1%</td><td>14.6%</td><td>3.6</td><td>12.5%</td><td>0.9%</td><td>13.1%</td><td>0.039</td><td>10.59</td></tr><tr><td>参考动作残差 PPO</td><td><meter min="0" max="100" value="93.40"></meter></td><td>93.4%</td><td>269/288</td><td>95.8%</td><td>91.0%</td><td>6.8</td><td>94.8%</td><td>87.0%</td><td>100.0%</td><td>0.064</td><td>5.28</td></tr><tr><td>RL Token 风格残差 PPO</td><td><meter min="0" max="100" value="89.58"></meter></td><td>89.6%</td><td>258/288</td><td>97.2%</td><td>81.9%</td><td>3.8</td><td>91.7%</td><td>79.6%</td><td>100.0%</td><td>0.077</td><td>6.78</td></tr><tr><td>MARS 风格阶段路由</td><td><meter min="0" max="100" value="86.46"></meter></td><td>86.5%</td><td>249/288</td><td>93.8%</td><td>79.2%</td><td>3.6</td><td>91.7%</td><td>71.3%</td><td>100.0%</td><td>0.077</td><td>5.44</td></tr></tbody></table></div>
+    <p><a href="results/hand/episodes.csv">逐回合 CSV</a> · <a href="results/hand/run.json">配置</a> · <a href="logs/hand.log">运行日志</a>
+    · <a href="results/hand/ppo_kl-17.json">KL 诊断示例</a> · <a href="results/hand/mini_vla.npz">基础策略权重</a></p>
+    </section>
+    <section><h2>模型与协议</h2><ul>
+    <li>基础视觉语言动作策略以 RGB 标记栅格、方向指令及执行器反馈为输入，经冻结随机特征和岭回归动作头预测三步动作。
+    测试使用方向配对与初始偏置外推。该受控词表策略没有加载 SmolVLA 等预训练权重，阶段与部分 RGB 标记由仿真真值生成。</li>
+    <li>PPO 使用 Gaussian 策略、GAE、比率裁剪与 Adam。改进项在均值解析 KL 超阈值时停止余下更新轮数。
+    残差基线使用同一冻结动作参考。RL Token 风格方法用线性重构瓶颈压缩冻结 BC 表征并训练 PPO 残差。
+    MARS 风格方法在同一瓶颈上，用仿真阶段索引路由不同的 actor/critic 参数。
+    这些方法是小规模机制对照。论文完整系统还涉及预训练基础策略、在线算法及路由条件。
+    <a href="https://arxiv.org/abs/2604.23073">RL Token 论文</a> · <a href="https://arxiv.org/abs/2611.19324">MARS 论文</a></li>
+    <li>方法间使用配对测试种子。代理任务类别由种子采样，类别试次数可能不同。表中的重复试次跨训练种子共享评测条件。
+    默认仅三种子，数值只用于描述本次运行。¹ 各回合策略调用 P95 的均值，排除 ROS、相机采集、物理步进。² MuJoCo 接触距离负值的观测最大值，真实碰撞验收需独立进行。</li></ul></section></main></html>

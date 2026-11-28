@@ -1,0 +1,14 @@
+{
+  "project": "hand",
+  "steps": 8192,
+  "demos": 180,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "eval": 24,
+  "output": "results",
+  "mujoco": "3.3.7",
+  "numpy": "1.21.5"
+}

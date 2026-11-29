@@ -501,6 +501,9 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    if lang in ("en", "zh"):
+        label = "研发状态与工位验收：独立初态、阈值敏感性和企业案例" if zh else "Simulation acceptance audit, tolerance sensitivity and industrial use cases"
+        out += [f"[{label}](vla-mujoco/results/acceptance-audit/README.md)", ""]
     out += hardware_gallery(lang)
     out += [L["results_head"] + f" ({n_runs} runs)", ""]
     for task in ("free", "seq"):

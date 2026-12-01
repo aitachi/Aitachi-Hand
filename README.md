@@ -10,6 +10,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+[Iontronic pressure policy pretraining and full-parameter SFT](vla-mujoco/iontronic/README.md)
+
 ## Hardware gallery
 
 <img src="figures/hardware/finger-motion.gif" alt="Finger motion · 37.4 seconds in 7 seconds" width="288">

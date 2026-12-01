@@ -1,0 +1,4 @@
+# Stable bytes for the synthetic fixture checksums.
+vla-mujoco/iontronic/examples/**/*.json text eol=lf
+vla-mujoco/iontronic/examples/**/*.jsonl text eol=lf
+vla-mujoco/iontronic/examples/**/*.csv text eol=lf

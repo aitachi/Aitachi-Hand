@@ -501,6 +501,13 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    pressure_label = {
+        "en": "Iontronic pressure policy pretraining and full-parameter SFT",
+        "zh": "离电式压力策略预训练与全参数 SFT",
+        "ja": "イオントロニック圧力ポリシーの事前学習と全パラメータ SFT",
+        "ko": "이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT",
+    }[lang]
+    out += [f"[{pressure_label}](vla-mujoco/iontronic/README.md)", ""]
     if lang in ("en", "zh"):
         label = "研发状态与工位验收：独立初态、阈值敏感性和企业案例" if zh else "Simulation acceptance audit, tolerance sensitivity and industrial use cases"
         out += [f"[{label}](vla-mujoco/results/acceptance-audit/README.md)", ""]

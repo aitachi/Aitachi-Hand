@@ -10,6 +10,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+[离电式压力策略预训练与全参数 SFT](vla-mujoco/iontronic/README.md)
+
 ## 灵巧手实物展示
 
 <img src="figures/hardware/finger-motion.gif" alt="手指运动 · 37.4 秒实拍加速至 7 秒" width="288">

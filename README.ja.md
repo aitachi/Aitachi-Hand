@@ -6,6 +6,8 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+[イオントロニック圧力ポリシーの事前学習と全パラメータ SFT](vla-mujoco/iontronic/README.md)
+
 ## 実機ギャラリー
 
 <img src="figures/hardware/finger-motion.gif" alt="指の動作 · 37.4 秒の映像を 7 秒に短縮" width="288">

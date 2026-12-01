@@ -6,6 +6,8 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+[이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT](vla-mujoco/iontronic/README.md)
+
 ## 실물 하드웨어
 
 <img src="figures/hardware/finger-motion.gif" alt="손가락 동작 · 37.4초 영상을 7초로 단축" width="288">

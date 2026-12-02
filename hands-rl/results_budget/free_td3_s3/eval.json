@@ -1,0 +1,9 @@
+{
+  "episodes": 25,
+  "success_rate": 1.0,
+  "mean_finish_time": 0.40800000000000003,
+  "std_finish_time": 0.08217055433669655,
+  "mean_reward": 19.274461962318526,
+  "mean_max_penetration_mm": 0.06129206148330277,
+  "max_penetration_mm": 1.5323015370825692
+}

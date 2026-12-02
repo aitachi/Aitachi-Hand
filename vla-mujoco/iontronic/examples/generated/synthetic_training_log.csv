@@ -1,0 +1,13 @@
+data_kind,training_executed,stage,step,train_loss,validation_loss
+synthetic_example,False,pretrain,100,2.451,2.512
+synthetic_example,False,pretrain,200,1.832,1.905
+synthetic_example,False,pretrain,300,1.415,1.521
+synthetic_example,False,pretrain,400,1.102,1.188
+synthetic_example,False,pretrain,500,0.845,0.962
+synthetic_example,False,pretrain,600,0.612,0.715
+synthetic_example,False,sft,100,0.523,0.581
+synthetic_example,False,sft,200,0.381,0.445
+synthetic_example,False,sft,300,0.295,0.362
+synthetic_example,False,sft,400,0.212,0.288
+synthetic_example,False,sft,500,0.165,0.241
+synthetic_example,False,sft,600,0.121,0.195

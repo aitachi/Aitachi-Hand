@@ -271,8 +271,9 @@ reward fighting the hold-window under the single-value-head simplification)
 rather than a scale problem. A $\lambda{=}0$ control recovers 1.000/1.000 on
 both tasks (0.30\,s / 1.14\,s), and the matched-init rescue replicates across
 three seeds (10k: $\{0.80, 1.00, 0.84\}$ $\to$ 150k: $\{0.04, 0.40, 0.52\}$).
-A seq-SAC entropy ablation ($-16 \to -4$) also stays at 0.000, marking that
-failure structural rather than entropy-scale.
+The sequence SAC entropy ablation ($-16 \to -4$) yields 0.000 in its
+150k-step setting. The longer-budget runs below test the timing of that
+negative result.
 Curves in Fig.~\ref{fig:attr}; data in
 \code{hands-rl/results\_attribution/}.
 
@@ -281,6 +282,18 @@ Curves in Fig.~\ref{fig:attr}; data in
 \caption{Attribution: TRPO drift curves (left) and RND $\lambda$ ablation (right).}
 \label{fig:attr}
 \end{figure}
+
+\subsection{Training Budget Sensitivity}
+We trained three free-posing TD3 and three sequence SAC runs to 500k
+environment steps. Each checkpoint used the archived calibration and the
+same 25 evaluation seeds (7001--7025). TD3 yielded 25/75 successes at
+150k, 300k and 500k steps, all from one training seed. Sequence SAC yielded
+0/75, 50/75 and 22/75 successes at those checkpoints. Two sequence seeds
+reached 25/25 at 300k then fell to zero. The third reached 22/25 at 500k.
+The separately evaluated final SAC models yielded 25/75. These trajectories
+show why a single budget can miss temporary improvements. Checkpoint choice
+for a future evaluation requires a separate validation split. Per-seed counts
+and checkpoints' evaluation summaries are in \code{hands-rl/results\_budget/}.
 
 \subsection{Cross-Study Context}
 As external context, Table~\ref{tab:cross} quotes the companion

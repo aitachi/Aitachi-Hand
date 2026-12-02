@@ -10,6 +10,10 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+[Iontronic pressure policy pretraining and full-parameter SFT](vla-mujoco/iontronic/README.md)
+
+[Gesture training budgets](hands-rl/results_budget/README.md) · [MuJoCo workcell evaluation](vla-mujoco/results/cloud30k/README.md) · [RoboTwin and RoboDojo evaluations](vla-mujoco/results/official-benchmarks/README.md)
+
 ## Hardware gallery
 
 <img src="figures/hardware/finger-motion.gif" alt="Finger motion · 37.4 seconds in 7 seconds" width="288">

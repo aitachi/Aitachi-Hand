@@ -1,0 +1,46 @@
+{
+  "unit_tests_passed": 5,
+  "optimizer_updates": 0,
+  "hardware_connected": false,
+  "command_mode": "offline_dry_run",
+  "dry_runs": [
+    {
+      "calibration_sha256": "14c2eb1e6551e4f6d8bf57f7c01cdca2484e3a60e48ee9d13ca4afec671ad418",
+      "data_kind": "synthetic_example",
+      "data_sha256": "eb4db1b47132ced1f719a8852f5103d49fe99a024e3e39301cd2a794277b1880",
+      "device": "cpu",
+      "init_sha256": null,
+      "seed": 17,
+      "split_windows": {
+        "test": 21,
+        "train": 84,
+        "validation": 21
+      },
+      "stage": "pretrain",
+      "torch_version": "2.7.0+cu128",
+      "trainable_parameters": 70875,
+      "training_executed": false,
+      "width": 96,
+      "window_samples": 12
+    },
+    {
+      "calibration_sha256": "14c2eb1e6551e4f6d8bf57f7c01cdca2484e3a60e48ee9d13ca4afec671ad418",
+      "data_kind": "synthetic_example",
+      "data_sha256": "eb4db1b47132ced1f719a8852f5103d49fe99a024e3e39301cd2a794277b1880",
+      "device": "cpu",
+      "init_sha256": null,
+      "seed": 17,
+      "split_windows": {
+        "test": 21,
+        "train": 84,
+        "validation": 21
+      },
+      "stage": "sft",
+      "torch_version": "2.7.0+cu128",
+      "trainable_parameters": 70875,
+      "training_executed": false,
+      "width": 96,
+      "window_samples": 12
+    }
+  ]
+}

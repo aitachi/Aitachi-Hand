@@ -6,6 +6,10 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+[이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT](vla-mujoco/iontronic/README.md)
+
+[제스처 학습 스텝 비교](hands-rl/results_budget/README.md) · [MuJoCo 작업 셀 평가](vla-mujoco/results/cloud30k/README.md) · [RoboTwin 및 RoboDojo 평가](vla-mujoco/results/official-benchmarks/README.md)
+
 ## 실물 하드웨어
 
 <img src="figures/hardware/finger-motion.gif" alt="손가락 동작 · 37.4초 영상을 7초로 단축" width="288">

@@ -1,0 +1,45 @@
+{
+  "data_kind": "synthetic_example",
+  "channels": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "little"
+  ],
+  "joint_names": [
+    "synthetic_axis_01",
+    "synthetic_axis_02",
+    "synthetic_axis_03",
+    "synthetic_axis_04",
+    "synthetic_axis_05",
+    "synthetic_axis_06",
+    "synthetic_axis_07",
+    "synthetic_axis_08",
+    "synthetic_axis_09",
+    "synthetic_axis_10",
+    "synthetic_axis_11",
+    "synthetic_axis_12",
+    "synthetic_axis_13",
+    "synthetic_axis_14",
+    "synthetic_axis_15",
+    "synthetic_axis_16",
+    "synthetic_axis_17"
+  ],
+  "zero_adc": [
+    420,
+    405,
+    391,
+    407,
+    410
+  ],
+  "kpa_per_adc": [
+    0.035,
+    0.033,
+    0.037,
+    0.034,
+    0.036
+  ],
+  "adc_max": 4095,
+  "period_ms": 20
+}

@@ -1,0 +1,7 @@
+task,algorithm,training_seed,successes_at_150000,successes_at_300000,successes_at_500000,final_model_successes,evaluation_episodes,device,torch
+free,td3,1,0,0,0,0,25,CUDA local,2.11.0+cu130
+free,td3,2,0,0,0,0,25,CUDA local,2.11.0+cu130
+free,td3,3,25,25,25,25,25,CUDA local,2.11.0+cu130
+seq,sac,1,0,0,22,25,25,CPU AutoDL,2.8.0+cu128
+seq,sac,2,0,25,0,0,25,CPU AutoDL,2.8.0+cu128
+seq,sac,3,0,25,0,0,25,CPU AutoDL,2.8.0+cu128

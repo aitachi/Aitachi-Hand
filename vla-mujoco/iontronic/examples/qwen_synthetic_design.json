@@ -1,0 +1,182 @@
+{
+  "scenarios": [
+    {
+      "id": "syn_scn_001",
+      "split": "train",
+      "object_id": "syn_obj_cube_A",
+      "intent": 0,
+      "end_kpa": [
+        8.2,
+        12.5,
+        7.1,
+        9.4,
+        11.3
+      ],
+      "slip_tick": 14,
+      "drop_fraction": 0.12,
+      "sensor_issue": "none"
+    },
+    {
+      "id": "syn_scn_002",
+      "split": "train",
+      "object_id": "syn_obj_cyl_B",
+      "intent": 1,
+      "end_kpa": [
+        45.1,
+        52.3,
+        48.7,
+        55.2,
+        61.4
+      ],
+      "slip_tick": 22,
+      "drop_fraction": 0.08,
+      "sensor_issue": "dropout"
+    },
+    {
+      "id": "syn_scn_003",
+      "split": "train",
+      "object_id": "syn_obj_sph_C",
+      "intent": 0,
+      "end_kpa": [
+        5.5,
+        6.2,
+        7.8,
+        5.9,
+        8.1
+      ],
+      "slip_tick": 18,
+      "drop_fraction": 0.35,
+      "sensor_issue": "drift"
+    },
+    {
+      "id": "syn_scn_004",
+      "split": "train",
+      "object_id": "syn_obj_prism_D",
+      "intent": 1,
+      "end_kpa": [
+        38.4,
+        41.2,
+        39.9,
+        44.5,
+        42.1
+      ],
+      "slip_tick": 28,
+      "drop_fraction": 0.15,
+      "sensor_issue": "saturation"
+    },
+    {
+      "id": "syn_scn_005",
+      "split": "validation",
+      "object_id": "syn_obj_cone_E",
+      "intent": 0,
+      "end_kpa": [
+        10.4,
+        11.8,
+        9.7,
+        12.1,
+        10.9
+      ],
+      "slip_tick": 15,
+      "drop_fraction": 0.22,
+      "sensor_issue": "none"
+    },
+    {
+      "id": "syn_scn_006",
+      "split": "test",
+      "object_id": "syn_obj_torus_F",
+      "intent": 1,
+      "end_kpa": [
+        58.3,
+        62.1,
+        55.7,
+        64.8,
+        59.2
+      ],
+      "slip_tick": 25,
+      "drop_fraction": 0.45,
+      "sensor_issue": "dropout"
+    }
+  ],
+  "history": [
+    {
+      "stage": "pretrain",
+      "step": 100,
+      "train_loss": 2.451,
+      "validation_loss": 2.512
+    },
+    {
+      "stage": "pretrain",
+      "step": 200,
+      "train_loss": 1.832,
+      "validation_loss": 1.905
+    },
+    {
+      "stage": "pretrain",
+      "step": 300,
+      "train_loss": 1.415,
+      "validation_loss": 1.521
+    },
+    {
+      "stage": "pretrain",
+      "step": 400,
+      "train_loss": 1.102,
+      "validation_loss": 1.188
+    },
+    {
+      "stage": "pretrain",
+      "step": 500,
+      "train_loss": 0.845,
+      "validation_loss": 0.962
+    },
+    {
+      "stage": "pretrain",
+      "step": 600,
+      "train_loss": 0.612,
+      "validation_loss": 0.715
+    },
+    {
+      "stage": "sft",
+      "step": 100,
+      "train_loss": 0.523,
+      "validation_loss": 0.581
+    },
+    {
+      "stage": "sft",
+      "step": 200,
+      "train_loss": 0.381,
+      "validation_loss": 0.445
+    },
+    {
+      "stage": "sft",
+      "step": 300,
+      "train_loss": 0.295,
+      "validation_loss": 0.362
+    },
+    {
+      "stage": "sft",
+      "step": 400,
+      "train_loss": 0.212,
+      "validation_loss": 0.288
+    },
+    {
+      "stage": "sft",
+      "step": 500,
+      "train_loss": 0.165,
+      "validation_loss": 0.241
+    },
+    {
+      "stage": "sft",
+      "step": 600,
+      "train_loss": 0.121,
+      "validation_loss": 0.195
+    }
+  ],
+  "design_note_zh": "本设计夹具为完全合成的虚构数据，仅用于解析器测试与图表展示演示，未进行任何真实物理实验。五通道离子电子压力传感机器人手策略的预训练阶段损失定义为基于大规模无标注传感器流数据的掩码重建误差，而SFT（监督微调）阶段损失则定义为针对特定抓取意图与防滑控制指令的动作预测交叉熵误差，两者量纲与物理意义不同。合成数据无法替代真实硬件在非线性迟滞、温度漂移及流体动力学耦合方面的复杂表现，实际部署前必须在真实离子电子传感器硬件上进行严格的闭环验证与安全评估。",
+  "provenance": {
+    "data_kind": "synthetic_example",
+    "requested_model": "qwen3.8-max",
+    "returned_model": "qwen3.8-max",
+    "training_executed": false,
+    "hardware_measurement": false
+  }
+}

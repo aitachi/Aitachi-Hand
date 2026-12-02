@@ -6,6 +6,10 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+[イオントロニック圧力ポリシーの事前学習と全パラメータ SFT](vla-mujoco/iontronic/README.md)
+
+[ジェスチャー学習ステップ数の比較](hands-rl/results_budget/README.md) · [MuJoCo 作業セル評価](vla-mujoco/results/cloud30k/README.md) · [RoboTwin と RoboDojo の評価](vla-mujoco/results/official-benchmarks/README.md)
+
 ## 実機ギャラリー
 
 <img src="figures/hardware/finger-motion.gif" alt="指の動作 · 37.4 秒の映像を 7 秒に短縮" width="288">

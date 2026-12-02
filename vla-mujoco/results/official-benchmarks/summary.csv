@@ -1,0 +1,12 @@
+benchmark,task,condition,seed,episodes,successes,success_rate,score
+RoboTwin,pick_dual_bottles,demo_clean,0,100,31,0.31,
+RoboTwin,pick_dual_bottles,demo_randomized,0,100,1,0.01,
+RoboDojo,push_T,official_layouts,0,25,0,0.0,0.0
+RoboDojo,push_T,official_layouts,1,25,0,0.0,0.0
+RoboDojo,push_T,official_layouts,2,25,0,0.0,0.0
+RoboDojo,insert_tubes,official_layouts,0,50,0,0.0,0.8
+RoboDojo,insert_tubes,official_layouts,1,50,0,0.0,0.8
+RoboDojo,insert_tubes,official_layouts,2,50,0,0.0,0.8
+RoboDojo,plug_in_charger,official_layouts,0,50,0,0.0,0.0
+RoboDojo,plug_in_charger,official_layouts,1,50,0,0.0,0.0
+RoboDojo,plug_in_charger,official_layouts,2,50,0,0.0,0.0

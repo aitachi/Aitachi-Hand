@@ -1,0 +1,10 @@
+# Keep the bytes recorded by the experiment checksums.
+hands-rl/results_budget/gesture_targets.json -text
+vla-mujoco/results/cloud30k/episodes.csv -text
+vla-mujoco/results/cloud30k/summary.csv -text
+vla-mujoco/results/official-benchmarks/robotwin/**/*.log -text -diff
+vla-mujoco/results/official-benchmarks/robotwin/**/*.txt -text
+vla-mujoco/results/official-benchmarks/robodojo/**/*.json -text
+vla-mujoco/iontronic/examples/**/*.json text eol=lf
+vla-mujoco/iontronic/examples/**/*.jsonl text eol=lf
+vla-mujoco/iontronic/examples/**/*.csv text eol=lf

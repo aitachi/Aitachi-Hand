@@ -1,0 +1,57 @@
+{
+  "RoboTwin": {
+    "repository": "https://github.com/RoboTwin-Platform/RoboTwin",
+    "revision": "13c3c47ff4312dd62484bcd51be034af55c062d1",
+    "dataset": "https://huggingface.co/datasets/TianxingChen/RoboTwin2.0",
+    "checkpoint_revision": "0dae5b9ece13c36c919c0d7ef8552f3b0d9d531a",
+    "asset_revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+    "sha256": {
+      "policy_last.ckpt": "e5580231b5ada5e23e8439b978d6c31d7f50f9f572fdb0539ac3273a5de7b0a9",
+      "dataset_stats.pkl": "b64f63afc507987bd9f277a170211a225d86058bd630aa991d88221b584ee25b",
+      "embodiments.zip": "85ffeff55a5066def5931224a85cfa3f8abaa1fbf779bd17789a7fb3f85bc789",
+      "objects.zip": "6aa56b3cf1e1064f7c809308144da36b00815f8b137fef2d7e4de856f8becf27",
+      "background_texture.zip": "54ede0fb5b783e0faa2bc98720d3affd6ca3bb9280b225b48c1aafaf31473070"
+    },
+    "task": "pick_dual_bottles",
+    "robot": "aloha-agilex",
+    "conditions": [
+      "demo_clean",
+      "demo_randomized"
+    ],
+    "evaluation_episodes_per_condition": 100,
+    "launcher_seed": 0,
+    "policy": "ACT",
+    "training_condition": "demo_clean",
+    "expert_episodes": 50,
+    "simulator": "SAPIEN 3.0.0b1"
+  },
+  "RoboDojo": {
+    "repository": "https://github.com/RoboDojo-Benchmark/RoboDojo",
+    "revision": "c3af1ac6ad7302c0c09d17f4b050fd3a5c68c921",
+    "policy_repository": "https://github.com/XPolicyLab/XPolicyLab",
+    "policy_revision": "5d0be1499634d3176258c8f2e31f5fe816497b0a",
+    "dataset": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+    "dataset_revision": "1127bda94f172d757386945af3eb3a6754d1a4e6",
+    "episodes_per_seed": {
+      "push_T": 25,
+      "insert_tubes": 50,
+      "plug_in_charger": 50
+    },
+    "evaluation_seeds": [
+      0,
+      1,
+      2
+    ],
+    "checkpoint_seeds": [
+      0,
+      1,
+      2
+    ],
+    "policy": "ACT",
+    "robot": "arx_x5",
+    "action_type": "joint",
+    "simulator": "Isaac Sim 5.1.0",
+    "simultaneous_environments_per_group": 1,
+    "sha256_manifest": "robodojo-act-sha256.json"
+  }
+}

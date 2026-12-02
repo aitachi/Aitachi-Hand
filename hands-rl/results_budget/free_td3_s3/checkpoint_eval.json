@@ -1,0 +1,32 @@
+{
+  "150000": {
+    "episodes": 25,
+    "success_rate": 1.0,
+    "mean_finish_time": 0.37520000000000003,
+    "std_finish_time": 0.07381707119630254,
+    "mean_reward": 19.43606670206742,
+    "mean_max_penetration_mm": 0.044611333917270304,
+    "max_penetration_mm": 0.41054399082372395,
+    "checkpoint": 150000
+  },
+  "300000": {
+    "episodes": 25,
+    "success_rate": 1.0,
+    "mean_finish_time": 0.3824,
+    "std_finish_time": 0.0684268952970979,
+    "mean_reward": 19.449046279664618,
+    "mean_max_penetration_mm": 0.003619906447397238,
+    "max_penetration_mm": 0.09049766118493095,
+    "checkpoint": 300000
+  },
+  "500000": {
+    "episodes": 25,
+    "success_rate": 1.0,
+    "mean_finish_time": 0.4104,
+    "std_finish_time": 0.08296890983977072,
+    "mean_reward": 19.25828202558848,
+    "mean_max_penetration_mm": 0.06398846406216513,
+    "max_penetration_mm": 1.5997116015541284,
+    "checkpoint": 500000
+  }
+}

@@ -6,6 +6,8 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+プロジェクト責任者の現場試験集計によると、ORCA Hand v2 実機は初期状態24通りと重み3組の組み合わせで、圧力を制限する軽い把持と外乱に耐える強い把持のそれぞれで69/72回（95.8%）合格した。触覚入力を除いた対照も該当試験に合格しており、触覚単独の効果は未確認。実機の試行別記録は本リポジトリに未収録。
+
 [イオントロニック圧力ポリシーの事前学習と全パラメータ SFT](vla-mujoco/iontronic/README.md)
 
 [ジェスチャー学習ステップ数の比較](hands-rl/results_budget/README.md) · [MuJoCo 作業セル評価](vla-mujoco/results/cloud30k/README.md) · [RoboTwin と RoboDojo の評価](vla-mujoco/results/official-benchmarks/README.md)

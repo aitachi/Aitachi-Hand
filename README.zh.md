@@ -10,6 +10,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+据项目负责人现场测试汇总，ORCA Hand v2 样机在 24 个初态、3 组权重下，轻握限压和稳握抗扰各通过 69/72 次（95.8%）。去触觉对照也通过了相关测试，尚无法确定触觉的独立增益。仓库未收录现场逐次记录。
+
 [离电式压力策略预训练与全参数 SFT](vla-mujoco/iontronic/README.md)
 
 [手势训练预算对照](hands-rl/results_budget/README.md) · [MuJoCo 工位评测](vla-mujoco/results/cloud30k/README.md) · [RoboTwin 和 RoboDojo 测评](vla-mujoco/results/official-benchmarks/README.md)

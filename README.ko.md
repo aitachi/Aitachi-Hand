@@ -6,6 +6,8 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+프로젝트 책임자가 집계한 ORCA Hand v2 시제품 현장 시험에서 초기 상태 24개와 가중치 세 세트를 조합했다. 압력을 제한하는 약한 파지와 외란에 견디는 강한 파지는 각각 69/72회(95.8%) 통과했다. 촉각 입력을 제거한 대조군도 해당 시험을 통과해 촉각의 독립적인 기여는 확인되지 않았다. 회차별 실기 기록은 저장소에 공개되지 않았다.
+
 [이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT](vla-mujoco/iontronic/README.md)
 
 [제스처 학습 스텝 비교](hands-rl/results_budget/README.md) · [MuJoCo 작업 셀 평가](vla-mujoco/results/cloud30k/README.md) · [RoboTwin 및 RoboDojo 평가](vla-mujoco/results/official-benchmarks/README.md)

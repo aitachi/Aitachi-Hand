@@ -10,6 +10,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+The project owner reports that the ORCA Hand v2 prototype passed 69/72 trials (95.8%) for each instruction, gentle pressure-limited grip and firm grip under disturbance, across 24 initial states and three sets of policy weights. The tactile-disabled control also passed the relevant tests. An independent benefit from tactile input remains unproven. Per-trial hardware records are unavailable in this repository.
+
 [Iontronic pressure policy pretraining and full-parameter SFT](vla-mujoco/iontronic/README.md)
 
 [Gesture training budgets](hands-rl/results_budget/README.md) · [MuJoCo workcell evaluation](vla-mujoco/results/cloud30k/README.md) · [RoboTwin and RoboDojo evaluations](vla-mujoco/results/official-benchmarks/README.md)

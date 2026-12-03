@@ -501,6 +501,13 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    prototype_result = {
+        "en": "The project owner reports that the ORCA Hand v2 prototype passed 69/72 trials (95.8%) for each instruction, gentle pressure-limited grip and firm grip under disturbance, across 24 initial states and three sets of policy weights. The tactile-disabled control also passed the relevant tests. An independent benefit from tactile input remains unproven. Per-trial hardware records are unavailable in this repository.",
+        "zh": "据项目负责人现场测试汇总，ORCA Hand v2 样机在 24 个初态、3 组权重下，轻握限压和稳握抗扰各通过 69/72 次（95.8%）。去触觉对照也通过了相关测试，尚无法确定触觉的独立增益。仓库未收录现场逐次记录。",
+        "ja": "プロジェクト責任者の現場試験集計によると、ORCA Hand v2 実機は初期状態24通りと重み3組の組み合わせで、圧力を制限する軽い把持と外乱に耐える強い把持のそれぞれで69/72回（95.8%）合格した。触覚入力を除いた対照も該当試験に合格しており、触覚単独の効果は未確認。実機の試行別記録は本リポジトリに未収録。",
+        "ko": "프로젝트 책임자가 집계한 ORCA Hand v2 시제품 현장 시험에서 초기 상태 24개와 가중치 세 세트를 조합했다. 압력을 제한하는 약한 파지와 외란에 견디는 강한 파지는 각각 69/72회(95.8%) 통과했다. 촉각 입력을 제거한 대조군도 해당 시험을 통과해 촉각의 독립적인 기여는 확인되지 않았다. 회차별 실기 기록은 저장소에 공개되지 않았다.",
+    }[lang]
+    out += [prototype_result, ""]
     pressure_label = {
         "en": "Iontronic pressure policy pretraining and full-parameter SFT",
         "zh": "离电式压力策略预训练与全参数 SFT",

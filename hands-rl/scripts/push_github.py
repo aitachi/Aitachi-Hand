@@ -20,7 +20,8 @@ API_ROOT = "https://api.github.com"
 # Files/dirs to publish (relative). Results: summaries only, no checkpoints.
 INCLUDE_DIRS = ["hands-rl/envs", "hands-rl/algorithms", "hands-rl/scripts",
                  "hands-rl/results", "hands-rl/results_attribution",
-                 "hands-sim", "hands-hardware", "textbook", "paper", "figures"]
+                 "hands-sim", "hands-hardware", "textbook", "paper", "figures",
+                 "gifs", "videos"]
 INCLUDE_FILES = ["README.md", "README.zh.md", "README.ja.md", "README.ko.md",
                   ".gitignore", "LICENSE", "requirements.txt"]
 EXCLUDE_PARTS = {"__pycache__", "checkpoints", "logs", "build1.log", "build2.log"}

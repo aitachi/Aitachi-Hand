@@ -22,13 +22,14 @@ _MODEL_CANDIDATES = [
     Path(os.environ.get("AHAND_MODEL_ROOT", "")) / "scene_right.xml",
     Path("C:/Users/ASUS/Desktop/AHand/mujoco/models/orca_v2/scene_right.xml"),
     Path("/mnt/c/Users/ASUS/Desktop/AHand/mujoco/models/orca_v2/scene_right.xml"),
+    Path(__file__).resolve().parents[1] / "assets/orca_v2/scene_right.xml",
     Path(__file__).resolve().parents[2] / "assets/orca_v2/scene_right.xml",
 ]
 _TARGETS_CANDIDATES = [
     Path(os.environ.get("AHAND_MODEL_ROOT", "")) / "../../output/gesture_targets.json",
     Path("C:/Users/ASUS/Desktop/AHand/mujoco/output/gesture_targets.json"),
     Path("/mnt/c/Users/ASUS/Desktop/AHand/mujoco/output/gesture_targets.json"),
-    Path(__file__).resolve().parents[2] / "assets/gesture_targets.json",
+    Path(__file__).resolve().parents[1] / "assets/gesture_targets.json",
 ]
 
 

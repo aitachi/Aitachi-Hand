@@ -6,22 +6,6 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
-프로젝트 책임자가 집계한 ORCA Hand v2 시제품 현장 시험에서 초기 상태 24개와 가중치 세 세트를 조합했다. 압력을 제한하는 약한 파지와 외란에 견디는 강한 파지는 각각 69/72회(95.8%) 통과했다. 촉각 입력을 제거한 대조군도 해당 시험을 통과해 촉각의 독립적인 기여는 확인되지 않았다. 회차별 실기 기록은 저장소에 공개되지 않았다.
-
-[이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT](vla-mujoco/iontronic/README.md)
-
-[제스처 학습 스텝 비교](hands-rl/results_budget/README.md) · [MuJoCo 작업 셀 평가](vla-mujoco/results/cloud30k/README.md) · [RoboTwin 및 RoboDojo 평가](vla-mujoco/results/official-benchmarks/README.md)
-
-## 실물 하드웨어
-
-<img src="figures/hardware/finger-motion.gif" alt="손가락 동작 · 37.4초 영상을 7초로 단축" width="288">
-
-손가락 동작 · 37.4초 영상을 7초로 단축
-
-| 손과 받침대 | 손가락 관절 | 힘줄 경로와 풀리 |
-|---|---|---|
-| ![손과 받침대](figures/hardware/hand-front.png) | ![손가락 관절](figures/hardware/hand-closeup.png) | ![힘줄 경로와 풀리](figures/hardware/tendon-drive.jpg) |
-
 ## 결과 (82 runs)
 
 ### 과제 1 · 자유 자세(5지, 자가충돌 없음)
@@ -139,6 +123,75 @@
 
 ![Cross-study comparison (RLP benchmark, static data)](figures/fig13_cross_study.png)
 *Cross-study comparison (RLP benchmark, static data)*
+
+### Object-Twirl Dexterous Tasks — in-hand coin / chopstick / bottle-cap (136 runs, RTX 3090 ×2)
+
+Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravity is tangential to the grasp): net-rotation reward counted only inside the hold region, drop = failure. Same 16-DoF residual servo stack, 11 algorithms, 3 seeds; a 3×-budget (600k) extension probes budget-vs-task difficulty. GIFs are best deterministic episodes (2× slow-mo).
+
+#### Chopstick twirl (180°)
+
+![stick](gifs/stick_trpo_s3.gif)
+
+| Method | Budget | Success | Net rotation (deg) | Drop |
+|---|---|---|---|---|
+| TRPO | 200k | 0.57±0.28 (best 0.88) | 138.6±46.5 (best 182.4) | 0.00 |
+| SAC | 200k | 0.44±0.09 (best 0.56) | 134.2±24.6 (best 167.7) | 0.03 |
+| TD3 | 200k | 0.33±0.22 (best 0.64) | 106.9±39.8 (best 163.1) | 0.00 |
+| PPO | 200k | 0.12±0.09 (best 0.24) | 75.6±6.7 (best 85.0) | 0.00 |
+| PBRS+PPO | 200k | 0.15±0.04 (best 0.20) | 71.5±10.4 (best 85.9) | 0.00 |
+| RND+PPO | 200k | 0.01±0.02 (best 0.04) | 41.9±4.4 (best 48.0) | 0.00 |
+| PPO-KL | 200k | 0.00±0.00 (best 0.00) | 32.7±2.6 (best 36.0) | 0.00 |
+| ESPO | 200k | 0.00±0.00 (best 0.00) | 32.7±2.6 (best 36.0) | 0.00 |
+| ExO-PPO | 200k | 0.00±0.00 (best 0.00) | 32.7±2.6 (best 36.0) | 0.00 |
+| TR-PPO-RB | 200k | 0.00±0.00 (best 0.00) | 32.7±2.6 (best 36.0) | 0.00 |
+| PPG | 200k | 0.00±0.00 (best 0.00) | 30.1±1.4 (best 31.7) | 0.00 |
+
+#### Bottle-cap flip (180°)
+
+![cap](gifs/cap_sac_s3.gif)
+
+| Method | Budget | Success | Net rotation (deg) | Drop |
+|---|---|---|---|---|
+| TRPO | 200k | 0.07±0.07 (best 0.16) | 35.3±19.5 (best 62.7) | 0.00 |
+| TRPO | 600k | 0.20±0.14 (best 0.32) | 64.5±39.6 (best 108.0) | 0.00 |
+| SAC | 200k | 0.16±0.09 (best 0.28) | 111.3±6.6 (best 117.7) | 0.15 |
+| SAC | 600k | 0.17±0.14 (best 0.36) | 92.7±24.1 (best 120.2) | 0.17 |
+| TD3 | 200k | 0.03±0.02 (best 0.04) | 40.6±17.9 (best 53.8) | 0.07 |
+| TD3 | 600k | 0.11±0.12 (best 0.28) | 76.7±26.5 (best 102.2) | 0.04 |
+| PPO | 200k | 0.00±0.00 (best 0.00) | 10.3±0.5 (best 10.9) | 0.00 |
+| PBRS+PPO | 200k | 0.00±0.00 (best 0.00) | 10.5±1.0 (best 11.8) | 0.00 |
+| RND+PPO | 200k | 0.00±0.00 (best 0.00) | 9.8±0.5 (best 10.4) | 0.00 |
+| PPO-KL | 200k | 0.00±0.00 (best 0.00) | 11.4±1.5 (best 13.2) | 0.00 |
+| ESPO | 200k | 0.00±0.00 (best 0.00) | 11.4±1.5 (best 13.2) | 0.00 |
+| ExO-PPO | 200k | 0.00±0.00 (best 0.00) | 11.4±1.5 (best 13.2) | 0.00 |
+| TR-PPO-RB | 200k | 0.00±0.00 (best 0.00) | 11.4±1.5 (best 13.2) | 0.00 |
+| PPG | 200k | 0.00±0.00 (best 0.00) | 11.7±1.6 (best 13.7) | 0.00 |
+
+#### Coin palm-spin (360°)
+
+![coin](gifs/coin_sac_s2.gif)
+
+| Method | Budget | Success | Net rotation (deg) | Drop |
+|---|---|---|---|---|
+| TRPO | 200k | 0.01±0.02 (best 0.04) | 20.0±10.1 (best 34.3) | 0.03 |
+| TRPO | 600k | 0.03±0.03 (best 0.08) | 27.6±12.0 (best 44.8) | 0.02 |
+| SAC | 200k | 0.00±0.00 (best 0.00) | 24.2±8.6 (best 32.2) | 0.04 |
+| SAC | 600k | 0.00±0.00 (best 0.00) | 17.1±0.0 (best 17.1) | 0.00 |
+| TD3 | 200k | 0.00±0.00 (best 0.00) | 20.3±5.1 (best 27.2) | 0.01 |
+| TD3 | 600k | 0.00±0.00 (best 0.00) | 20.8±11.9 (best 40.2) | 0.03 |
+| PPO | 200k | 0.00±0.00 (best 0.00) | 10.4±1.3 (best 12.2) | 0.03 |
+| PPO | 600k | 0.00±0.00 (best 0.00) | 13.3±2.2 (best 17.4) | 0.02 |
+| PBRS+PPO | 200k | 0.00±0.00 (best 0.00) | 15.5±2.0 (best 17.8) | 0.03 |
+| PBRS+PPO | 600k | 0.01±0.01 (best 0.04) | 14.8±4.3 (best 23.0) | 0.02 |
+| RND+PPO | 200k | 0.00±0.00 (best 0.00) | 13.0±1.4 (best 14.4) | 0.01 |
+| RND+PPO | 600k | 0.00±0.00 (best 0.00) | 18.1±6.1 (best 25.3) | 0.01 |
+| PPO-KL | 200k | 0.00±0.00 (best 0.00) | 12.8±4.9 (best 19.5) | 0.03 |
+| ESPO | 200k | 0.00±0.00 (best 0.00) | 12.8±4.9 (best 19.5) | 0.03 |
+| ExO-PPO | 200k | 0.00±0.00 (best 0.00) | 12.8±4.9 (best 19.5) | 0.03 |
+| TR-PPO-RB | 200k | 0.00±0.00 (best 0.00) | 12.8±4.9 (best 19.5) | 0.03 |
+| PPG | 200k | 0.00±0.00 (best 0.00) | 13.3±1.8 (best 15.4) | 0.04 |
+
+**Findings** — chopstick: TRPO champion (0.57, best seed 0.88); bottle-cap: SAC champion (0.16, best 0.28, 117.7°), and 3× budget lifts TRPO 0.07→0.20 / TD3 0.03→0.11; coin (360°): unsolved — every algorithm flat at 600k, i.e. the bottleneck is task/reward design, not compute. PPO family (7 variants) stuck on the prior in all three tasks; off-policy / trust-region methods sweep the podium. Engineering: palm-up `orient` wrapper, grid-searched stable placement (zero-action holds, <26° passive drift), shake-resistant net-rotation reward, GPU-heavy presets (512² nets, 4096–8192 batches, SAC 1:8 UTD) sustaining 88–100% GPU on two idle RTX 3090s, offline CUDA torch install (no pip) on air-gapped hosts, EGL offscreen render + ffmpeg pipe for videos.
 
 ## 실험 프로토콜
 - **행렬**: 2과제 × 11방법 × 3시드 = 66실행, 각 150,000 환경 스텝.

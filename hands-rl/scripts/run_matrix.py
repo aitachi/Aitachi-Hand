@@ -30,6 +30,18 @@ from envs import TASKS  # noqa: E402
 N_ENVS_ONPOLICY = 8
 EVAL_SEEDS = [7001 + i for i in range(25)]
 
+# GPU-heavy presets for the idle-GPU object-twirl campaign: larger nets,
+# larger batches and higher update ratios push sustained CUDA utilization
+# (pure-rollout CPU phases stay unchanged).
+HEAVY_HP = {
+    "ppo": dict(n_steps=1024, batch_size=4096, policy_net=[512, 512]),
+    "trpo": dict(n_steps=1024, batch_size=8192, policy_net=[512, 512]),
+    "td3": dict(batch_size=2048, policy_net=[512, 512], train_freq=(1, "step"),
+                gradient_steps=4, buffer_size=300_000),
+    "sac": dict(batch_size=2048, policy_net=[512, 512], train_freq=(1, "step"),
+                gradient_steps=8, buffer_size=300_000),
+}
+
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -56,6 +68,8 @@ class EpisodeLogger(BaseCallback):
                 "phase_times": info.get("phase_times"),
                 "collision_failure": bool(info.get("collision_failure", False)),
                 "max_penetration_mm": info.get("max_penetration_mm"),
+                "spin_deg": info.get("spin_deg"),
+                "drop": bool(info.get("drop", False)),
             })
         return True
 
@@ -69,7 +83,8 @@ class EpisodeLogger(BaseCallback):
         with self.out_path.open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=["timesteps", "reward", "length", "is_success",
                                                   "arrival_time", "sequence_time", "phase_times",
-                                                  "collision_failure", "max_penetration_mm"])
+                                                  "collision_failure", "max_penetration_mm",
+                                                  "spin_deg", "drop"])
             writer.writeheader()
             for row in self.rows:
                 out = dict(row)
@@ -126,11 +141,14 @@ def evaluate(model, task_id, episodes=25, deterministic=True):
             "sequence_time": info.get("sequence_time"),
             "phase_times": info.get("phase_times"),
             "max_penetration_mm": max_pen,
+            "spin_deg": info.get("spin_deg"),
+            "drop": bool(info.get("drop", False)),
         })
         env.close()
     successes = [r for r in rows if r["is_success"]]
     finish_times = [r["arrival_time"] if r["arrival_time"] is not None
                     else r["sequence_time"] for r in successes]
+    spins = [abs(r["spin_deg"]) for r in rows if r.get("spin_deg") is not None]
     summary = {
         "episodes": len(rows),
         "success_rate": len(successes) / len(rows),
@@ -139,6 +157,8 @@ def evaluate(model, task_id, episodes=25, deterministic=True):
         "mean_reward": float(np.mean([r["reward"] for r in rows])),
         "mean_max_penetration_mm": float(np.mean([r["max_penetration_mm"] for r in rows])),
         "max_penetration_mm": float(np.max([r["max_penetration_mm"] for r in rows])),
+        "mean_abs_spin_deg": float(np.mean(spins)) if spins else None,
+        "drop_rate": float(np.mean([r["drop"] for r in rows])),
     }
     if task_id == "seq" and successes:
         phase = np.array([r["phase_times"] for r in successes if r["phase_times"]], dtype=object)
@@ -173,12 +193,16 @@ def main():
                         help="override TRPO log_std_init (attribution ablation)")
     parser.add_argument("--tag", default="",
                         help="suffix appended to the run dir name")
+    parser.add_argument("--heavy", action="store_true",
+                        help="GPU-heavy presets (big nets/batches, high update ratio)")
+    parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     args = parser.parse_args()
 
     run_name = f"{args.task}_{args.algo}_s{args.seed}" + (f"_{args.tag}" if args.tag else "")
     out_dir = Path(args.out) / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
-    device = "auto"
+    device = args.device
+    heavy = HEAVY_HP if args.heavy else {}
 
     rnd_module = None
     if args.algo == "ppo_rnd":
@@ -195,18 +219,24 @@ def main():
     env = build_envs(args.task, n_envs, args.seed, reward_addon, rnd_module)
 
     if args.algo in ("ppo", "ppo_pbrs", "ppo_rnd"):
-        model = make_ppo(env, args.seed, device=device)
+        model = make_ppo(env, args.seed, device=device, hparams=heavy.get("ppo") or None)
     elif args.algo == "trpo":
-        hp = {"log_std_init": args.trpo_log_std} if args.trpo_log_std is not None else None
-        model = make_trpo(env, args.seed, device=device, hparams=hp)
+        hp = dict(heavy.get("trpo", {})) if heavy else {}
+        if args.trpo_log_std is not None:
+            hp["log_std_init"] = args.trpo_log_std
+        model = make_trpo(env, args.seed, device=device, hparams=hp or None)
     elif args.algo == "td3":
-        model = make_td3(env, args.seed, device=device)
+        model = make_td3(env, args.seed, device=device,
+                         hparams=heavy.get("td3") or None)
     elif args.algo == "sac":
-        hp = {"target_entropy": args.sac_target_entropy} if args.sac_target_entropy is not None else None
-        model = make_sac(env, args.seed, device=device, hparams=hp)
+        hp = dict(heavy.get("sac", {})) if heavy else {}
+        if args.sac_target_entropy is not None:
+            hp["target_entropy"] = args.sac_target_entropy
+        model = make_sac(env, args.seed, device=device, hparams=hp or None)
     else:
         variant = args.algo.replace("ppo_", "")
-        model = make_ppox(env, args.seed, variant, device=device)
+        model = make_ppox(env, args.seed, variant, device=device,
+                          hparams=heavy.get("ppo") or None)
 
     t0 = time.time()
     logger = EpisodeLogger(out_dir / "episodes.csv", rnd=rnd_module)

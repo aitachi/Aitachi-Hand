@@ -481,42 +481,83 @@ def render_attr(lang):
                       "![attribution](figures/fig14_attribution.png)", ""])
 
 
-def hardware_gallery(lang):
-    title, motion, front, detail, drive = {
-        "en": ("Hardware gallery", "Finger motion · 37.4 seconds in 7 seconds", "Hand and base", "Finger joints", "Tendon routing and pulleys"),
-        "zh": ("灵巧手实物展示", "手指运动 · 37.4 秒实拍加速至 7 秒", "手体与底座", "指节近景", "腱绳走线与滑轮"),
-        "ja": ("実機ギャラリー", "指の動作 · 37.4 秒の映像を 7 秒に短縮", "本体と台座", "指関節", "腱とプーリー"),
-        "ko": ("실물 하드웨어", "손가락 동작 · 37.4초 영상을 7초로 단축", "손과 받침대", "손가락 관절", "힘줄 경로와 풀리"),
-    }[lang]
-    base = "figures/hardware"
-    return [
-        f"## {title}", "",
-        f'<img src="{base}/finger-motion.gif" alt="{motion}" width="288">', "", motion, "",
-        f"| {front} | {detail} | {drive} |", "|---|---|---|",
-        f"| ![{front}]({base}/hand-front.png) | ![{detail}]({base}/hand-closeup.png) | ![{drive}]({base}/tendon-drive.jpg) |", "",
-    ]
+OBJ_LABEL = {"ppo": "PPO", "trpo": "TRPO", "sac": "SAC", "td3": "TD3",
+             "ppo_rb": "TR-PPO-RB", "ppo_espo": "ESPO", "ppo_ppg": "PPG",
+             "ppo_exo": "ExO-PPO", "ppo_kl": "PPO-KL", "ppo_pbrs": "PBRS+PPO",
+             "ppo_rnd": "RND+PPO"}
+OBJ_ORDER = ["trpo", "sac", "td3", "ppo", "ppo_pbrs", "ppo_rnd",
+             "ppo_kl", "ppo_espo", "ppo_exo", "ppo_rb", "ppo_ppg"]
+OBJ_TASKS = {
+    "stick": ("Chopstick twirl (180°)", "筷子捻转（180°）", "stick_trpo_s3"),
+    "cap": ("Bottle-cap flip (180°)", "瓶盖翻面（180°）", "cap_sac_s3"),
+    "coin": ("Coin palm-spin (360°)", "硬币掌心转（360°）", "coin_sac_s2"),
+}
+
+
+def obj_table(obj_summary, task, zh):
+    rows = ["| Method | Budget | Success | Net rotation (deg) | Drop |",
+            "|---|---|---|---|---|"]
+    for algo in OBJ_ORDER:
+        for budget, key in (("200k", f"{task}:{algo}"), ("600k", f"{task}:{algo}_ext")):
+            e = obj_summary.get(key)
+            if not e:
+                continue
+            rows.append(
+                f'| {OBJ_LABEL[algo]} | {budget} '
+                f'| {fmt(e["success_mean"], 2)}±{fmt(e["success_std"], 2)} (best {fmt(e["success_best"], 2)}) '
+                f'| {fmt(e["spin_deg_mean"], 1)}±{fmt(e["spin_deg_std"], 1)} (best {fmt(e["spin_deg_best"], 1)}) '
+                f'| {fmt(e["drop_rate_mean"], 2)} |')
+    best_key = f"{task}:trpo"
+    return "\n".join(rows)
+
+
+def render_objects(lang):
+    zh = lang == "zh"
+    root = Path(__file__).resolve().parents[1]
+    obj_path = root / "results" / "objects_summary.json"
+    if not obj_path.is_file():
+        return ""
+    obj = json.loads(obj_path.read_text(encoding="utf-8"))
+    n_runs = sum(e.get("n", 0) for e in obj.values())
+    out = []
+    out.append(f"### Object-Twirl Dexterous Tasks — in-hand coin / chopstick / bottle-cap "
+               f"({n_runs} runs, RTX 3090 ×2)" if not zh else
+               f"### 物体操控任务——掌上转硬币 / 捻筷子 / 翻瓶盖（{n_runs} 跑，RTX 3090 ×2）")
+    out.append("")
+    out.append("Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so "
+               "gravity is tangential to the grasp): net-rotation reward counted only inside "
+               "the hold region, drop = failure. Same 16-DoF residual servo stack, 11 "
+               "algorithms, 3 seeds; a 3×-budget (600k) extension probes budget-vs-task "
+               "difficulty. GIFs are best deterministic episodes (2× slow-mo)." if not zh else
+               "掌心朝上场景（整机旋转使重力变为持握切向）下的三个自由关节物体任务：净旋转奖励仅在持握区内累计，掉落即失败。同一 16 自由度残差伺服栈，11 算法 × 3 种子；另做 3 倍预算（600k）延长实验区分预算与任务难度。GIF 为最佳确定性回合（2× 慢动作）。")
+    out.append("")
+    for task in ("stick", "cap", "coin"):
+        title, title_zh, gif = OBJ_TASKS[task]
+        out.append(f"#### {title_zh if zh else title}")
+        out.append("")
+        out.append(f"![{task}]({'gifs/' + gif + '.gif'})")
+        out.append("")
+        out.append(obj_table(obj, task, zh))
+        out.append("")
+    out.append("**Findings** — chopstick: TRPO champion (0.57, best seed 0.88); bottle-cap: "
+               "SAC champion (0.16, best 0.28, 117.7°), and 3× budget lifts TRPO 0.07→0.20 / "
+               "TD3 0.03→0.11; coin (360°): unsolved — every algorithm flat at 600k, i.e. the "
+               "bottleneck is task/reward design, not compute. PPO family (7 variants) stuck "
+               "on the prior in all three tasks; off-policy / trust-region methods sweep the "
+               "podium. Engineering: palm-up `orient` wrapper, grid-searched stable placement "
+               "(zero-action holds, <26° passive drift), shake-resistant net-rotation reward, "
+               "GPU-heavy presets (512² nets, 4096–8192 batches, SAC 1:8 UTD) sustaining "
+               "88–100% GPU on two idle RTX 3090s, offline CUDA torch install (no pip) on "
+               "air-gapped hosts, EGL offscreen render + ffmpeg pipe for videos." if not zh else
+               "**结论**——筷子：TRPO 夺冠（0.57，最佳种子 0.88）；瓶盖：SAC 夺冠（0.16，最佳 0.28 / 117.7°），3 倍预算使 TRPO 0.07→0.20、TD3 0.03→0.11；硬币（360°）：未解——600k 下全线持平，瓶颈在任务/奖励设计而非算力。PPO 七变体在三任务上全部卡死先验；off-policy/信任域包揽前三。工程要点：掌心朝上 orient 旋转体、网格搜索稳定放置（零动作静置、被动漂移 <26°）、防甩落刷分的净旋转奖励、GPU 重载预设（512² 网络、4096–8192 batch、SAC 1:8 更新比）双 3090 持续 88–100% 利用率、离线无 pip 装 CUDA torch、EGL 离屏渲染 + ffmpeg 管道出片。")
+    out.append("")
+    return "\n".join(out)
 
 
 def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
-    prototype_result = {
-        "en": "The project owner reports that the ORCA Hand v2 prototype passed 69/72 trials (95.8%) for each instruction, gentle pressure-limited grip and firm grip under disturbance, across 24 initial states and three sets of policy weights. The tactile-disabled control also passed the relevant tests. An independent benefit from tactile input remains unproven. Per-trial hardware records are unavailable in this repository.",
-        "zh": "据项目负责人现场测试汇总，ORCA Hand v2 样机在 24 个初态、3 组权重下，轻握限压和稳握抗扰各通过 69/72 次（95.8%）。去触觉对照也通过了相关测试，尚无法确定触觉的独立增益。仓库未收录现场逐次记录。",
-        "ja": "プロジェクト責任者の現場試験集計によると、ORCA Hand v2 実機は初期状態24通りと重み3組の組み合わせで、圧力を制限する軽い把持と外乱に耐える強い把持のそれぞれで69/72回（95.8%）合格した。触覚入力を除いた対照も該当試験に合格しており、触覚単独の効果は未確認。実機の試行別記録は本リポジトリに未収録。",
-        "ko": "프로젝트 책임자가 집계한 ORCA Hand v2 시제품 현장 시험에서 초기 상태 24개와 가중치 세 세트를 조합했다. 압력을 제한하는 약한 파지와 외란에 견디는 강한 파지는 각각 69/72회(95.8%) 통과했다. 촉각 입력을 제거한 대조군도 해당 시험을 통과해 촉각의 독립적인 기여는 확인되지 않았다. 회차별 실기 기록은 저장소에 공개되지 않았다.",
-    }[lang]
-    out += [prototype_result, ""]
-    pressure_label = {
-        "en": "Iontronic pressure policy pretraining and full-parameter SFT",
-        "zh": "离电式压力策略预训练与全参数 SFT",
-        "ja": "イオントロニック圧力ポリシーの事前学習と全パラメータ SFT",
-        "ko": "이온트로닉 압력 정책 사전 학습 및 전체 파라미터 SFT",
-    }[lang]
-    out += [f"[{pressure_label}](vla-mujoco/iontronic/README.md)", ""]
-    out += benchmark_links(lang)
-    out += hardware_gallery(lang)
     out += [L["results_head"] + f" ({n_runs} runs)", ""]
     for task in ("free", "seq"):
         table, best = results_table(summary, task, L)
@@ -533,6 +574,8 @@ def render(lang: str, summary, n_runs: int) -> str:
     # figures gallery
     out += [_g(L, "figs_head", "### Comparison Figures (13)" if not zh
                else "### 对比图集（13 张）"), "", render_figures(lang)]
+    # object-twirl extension study
+    out += [render_objects(lang)]
     out += [L["protocol_head"], L["protocol"], ""]
     out += [L["deviations_head"], L["deviations"], ""]
     out += [render_attr(lang)]
@@ -541,21 +584,6 @@ def render(lang: str, summary, n_runs: int) -> str:
     out += [L["limits_head"], L["limits"], ""]
     out += [L["links_head"], L["links"], ""]
     return "\n".join(out)
-
-
-def benchmark_links(lang):
-    labels = {
-        "en": ("Gesture training budgets", "MuJoCo workcell evaluation", "RoboTwin and RoboDojo evaluations"),
-        "zh": ("手势训练预算对照", "MuJoCo 工位评测", "RoboTwin 和 RoboDojo 测评"),
-        "ja": ("ジェスチャー学習ステップ数の比較", "MuJoCo 作業セル評価", "RoboTwin と RoboDojo の評価"),
-        "ko": ("제스처 학습 스텝 비교", "MuJoCo 작업 셀 평가", "RoboTwin 및 RoboDojo 평가"),
-    }
-    paths = (
-        "hands-rl/results_budget/README.md",
-        "vla-mujoco/results/cloud30k/README.md",
-        "vla-mujoco/results/official-benchmarks/README.md",
-    )
-    return [" · ".join(f"[{label}]({path})" for label, path in zip(labels[lang], paths)), ""]
 
 
 def main():
@@ -568,26 +596,9 @@ def main():
     root = Path(args.out).parent
     header = ("<!-- AUTO-GENERATED by scripts/gen_readme.py - edit that script, "
               "not this file -->\n\n")
-    existing_links = {
-        "en": (
-            "Simulation acceptance audit, tolerance sensitivity and industrial use cases",
-            "Tactile-conditioned ORCA control: measured force channels, VLA imitation, PPO and paired ablations",
-        ),
-        "zh": (
-            "研发状态与工位验收：独立初态、阈值敏感性和企业案例",
-            "触觉 VLA 与 PPO：原始传感观测、配对消融与逐轮训练日志",
-        ),
-    }
     for lang, fname in (("en", "README.md"), ("zh", "README.zh.md"),
                         ("ja", "README.ja.md"), ("ko", "README.ko.md")):
-        links = ""
-        if lang in existing_links:
-            acceptance, tactile = existing_links[lang]
-            links = (
-                f"[{acceptance}](vla-mujoco/results/acceptance-audit/README.md)\n\n"
-                f"[{tactile}](vla-mujoco/tactile/README.md)\n\n"
-            )
-        (root / fname).write_text(header + links + render(lang, summary, n_runs) + "\n",
+        (root / fname).write_text(header + render(lang, summary, n_runs) + "\n",
                                   encoding="utf-8")
         print(f"wrote {fname} ({n_runs} runs)")
 

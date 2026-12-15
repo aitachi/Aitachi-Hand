@@ -6,6 +6,12 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**硬币 V2 · 转满一圈并停稳**　交叉熵法优化的双指控制器在低摩擦掌面（μ=0.20）通过 100/100 个独立测试，中位 2.44 秒。初态扰动加倍为 89/100，μ=1.20 时为 0/100。仅限仿真，下方历史强化学习表格对应 V1。
+
+[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
+
+![Coin V2](gifs/coin_v2.gif)
+
 ## 实验结果 (82 runs)
 
 ### 任务一 · 五指自由活动不打架（自碰撞约束达标）

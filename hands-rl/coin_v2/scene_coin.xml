@@ -1,0 +1,25 @@
+<?xml version="1.0" ?>
+<mujoco model="ORCA hand right scene + coin twirl">
+
+  <include file="models/assets/scene.xml"/>
+
+  <include file="models/assets/options.xml"/>
+
+  <include file="models/mjcf/orcahand_right.mjcf"/>
+
+  <worldbody>
+    <body name="orient" pos="0 0 0" euler="0 -1.5708 0">
+      <body name="right_mount" pos="0.09363 0.00332 0.058" euler="1.5708 0 0">
+        <include file="models/mjcf/orcahand_right_body.xml"/>
+      </body>
+    </body>
+
+    <body name="coin" pos="0.07 0.072 0.249">
+      <freejoint name="coin_joint"/>
+      <geom name="coin_geom" type="cylinder" size="0.011 0.0012" density="1200"
+            friction="1.2 0.002 0.0002" solref="0.004 1" solimp="0.9 0.99 0.001"
+            condim="4" rgba="0.85 0.68 0.15 1"/>
+    </body>
+  </worldbody>
+
+</mujoco>

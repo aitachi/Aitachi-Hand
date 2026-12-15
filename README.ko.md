@@ -6,6 +6,12 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+**동전 V2**　저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.
+
+[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
+
+![Coin V2](gifs/coin_v2.gif)
+
 ## 결과 (82 runs)
 
 ### 과제 1 · 자유 자세(5지, 자가충돌 없음)

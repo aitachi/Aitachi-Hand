@@ -6,6 +6,12 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.
+
+[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
+
+![Coin V2](gifs/coin_v2.gif)
+
 ## Results (82 runs)
 
 ### Task 1 · Collision-free free posing (5 fingers, no self-fighting)

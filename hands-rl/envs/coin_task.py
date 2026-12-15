@@ -1,9 +1,4 @@
-"""Task 3: ahand_coin — twirl a coin between the thumb and index fingertips.
-
-The coin (22 mm diameter, 2.4 mm thick) starts lightly pinched with its
-symmetry axis along the thumb->index pinch normal; the agent must accumulate
-net rotation about that axis (finger-spun coin twirl) without dropping it.
-"""
+"""Historical V1 palm experiment, retained for cross-version evaluation."""
 from __future__ import annotations
 
 import numpy as np

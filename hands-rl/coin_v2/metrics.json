@@ -1,0 +1,77 @@
+{
+ "mujoco": "3.17.0",
+ "results": {
+  "v1_static": {
+   "n": 100,
+   "success": 0,
+   "drop": 0,
+   "median_abs_deg": 9.1,
+   "median_s": null,
+   "peak_penetration_mm": 14.7452,
+   "peak_drift_mm": null
+  },
+  "static": {
+   "n": 100,
+   "success": 0,
+   "drop": 0,
+   "median_abs_deg": 0.0,
+   "median_s": null,
+   "peak_penetration_mm": 0.0,
+   "peak_drift_mm": 0.019
+  },
+  "random": {
+   "n": 100,
+   "success": 0,
+   "drop": 3,
+   "median_abs_deg": 5.73,
+   "median_s": null,
+   "peak_penetration_mm": 3.4495,
+   "peak_drift_mm": 15.113
+  },
+  "stroke": {
+   "n": 100,
+   "success": 100,
+   "drop": 0,
+   "median_abs_deg": 370.94,
+   "median_s": 2.44,
+   "peak_penetration_mm": 0.2402,
+   "peak_drift_mm": 9.074
+  },
+  "double_jitter": {
+   "n": 100,
+   "success": 89,
+   "drop": 1,
+   "median_abs_deg": 369.65,
+   "median_s": 2.46,
+   "peak_penetration_mm": 0.3892,
+   "peak_drift_mm": 22.736
+  },
+  "mu035": {
+   "n": 100,
+   "success": 98,
+   "drop": 0,
+   "median_abs_deg": 369.86,
+   "median_s": 2.68,
+   "peak_penetration_mm": 0.2727,
+   "peak_drift_mm": 12.445
+  },
+  "mu050": {
+   "n": 100,
+   "success": 79,
+   "drop": 0,
+   "median_abs_deg": 367.06,
+   "median_s": 2.9,
+   "peak_penetration_mm": 0.3109,
+   "peak_drift_mm": 15.773
+  },
+  "mu120": {
+   "n": 100,
+   "success": 0,
+   "drop": 0,
+   "median_abs_deg": 118.26,
+   "median_s": null,
+   "peak_penetration_mm": 0.1037,
+   "peak_drift_mm": 7.963
+  }
+ }
+}

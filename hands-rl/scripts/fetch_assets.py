@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
-import tarfile
+import shutil
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -33,9 +33,20 @@ def download(url: str, dest: Path):
             f.write(chunk)
 
 
+def stage_coin(target):
+    source = ROOT / "coin_v2"
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("scene_coin.xml", "scene_coin_v2.xml"):
+        if name.endswith("_v2.xml") or not (target / name).exists():
+            shutil.copyfile(source / name, target / name)
+    if not (ASSETS / "gesture_targets.json").exists():
+        shutil.copyfile(source / "gesture_targets.json", ASSETS / "gesture_targets.json")
+
+
 def main():
     target = ASSETS / "orca_v2"
     if (target / "scene_right.xml").is_file():
+        stage_coin(target)
         print("assets already present:", target)
         return 0
     ASSETS.mkdir(parents=True, exist_ok=True)
@@ -54,7 +65,7 @@ def main():
     with zipfile.ZipFile(archive) as zf:
         names = zf.namelist()
         prefix = names[0].split("/")[0]
-        wanted = [n for n in names if "/v2/" in n and n.endswith((".xml", ".stl", ".obj", ".png"))]
+        wanted = [n for n in names if "/v2/" in n and n.endswith((".xml", ".mjcf", ".stl", ".obj", ".png"))]
         print(f"extracting {len(wanted)} files from {prefix}")
         for n in wanted:
             rel = Path(n).relative_to(prefix)
@@ -65,7 +76,9 @@ def main():
     if not scene.is_file():
         print("scene_right.xml missing after extraction; inspect assets/")
         return 1
-    print("done. set AHAND_MODEL_ROOT=", (ASSETS / "v2").resolve())
+    shutil.copytree(scene.parent, target, dirs_exist_ok=True)
+    stage_coin(target)
+    print("done:", target.resolve())
     return 0
 
 

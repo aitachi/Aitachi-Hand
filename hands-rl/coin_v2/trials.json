@@ -1,0 +1,7221 @@
+{
+ "mujoco": "3.17.0",
+ "results": {
+  "v1_static": [
+   {
+    "seed": 10000,
+    "success": false,
+    "drop": false,
+    "deg": 13.049,
+    "seconds": null,
+    "max_penetration": 9.6802,
+    "max_drift": null
+   },
+   {
+    "seed": 10001,
+    "success": false,
+    "drop": false,
+    "deg": -9.595,
+    "seconds": null,
+    "max_penetration": 10.1383,
+    "max_drift": null
+   },
+   {
+    "seed": 10002,
+    "success": false,
+    "drop": false,
+    "deg": -4.37,
+    "seconds": null,
+    "max_penetration": 9.6355,
+    "max_drift": null
+   },
+   {
+    "seed": 10003,
+    "success": false,
+    "drop": false,
+    "deg": -32.955,
+    "seconds": null,
+    "max_penetration": 10.7927,
+    "max_drift": null
+   },
+   {
+    "seed": 10004,
+    "success": false,
+    "drop": false,
+    "deg": -10.542,
+    "seconds": null,
+    "max_penetration": 9.7012,
+    "max_drift": null
+   },
+   {
+    "seed": 10005,
+    "success": false,
+    "drop": false,
+    "deg": -1.608,
+    "seconds": null,
+    "max_penetration": 10.1015,
+    "max_drift": null
+   },
+   {
+    "seed": 10006,
+    "success": false,
+    "drop": false,
+    "deg": -2.232,
+    "seconds": null,
+    "max_penetration": 12.245,
+    "max_drift": null
+   },
+   {
+    "seed": 10007,
+    "success": false,
+    "drop": false,
+    "deg": 1.553,
+    "seconds": null,
+    "max_penetration": 10.2743,
+    "max_drift": null
+   },
+   {
+    "seed": 10008,
+    "success": false,
+    "drop": false,
+    "deg": -8.914,
+    "seconds": null,
+    "max_penetration": 11.0679,
+    "max_drift": null
+   },
+   {
+    "seed": 10009,
+    "success": false,
+    "drop": false,
+    "deg": -3.073,
+    "seconds": null,
+    "max_penetration": 10.2371,
+    "max_drift": null
+   },
+   {
+    "seed": 10010,
+    "success": false,
+    "drop": false,
+    "deg": -8.396,
+    "seconds": null,
+    "max_penetration": 8.9296,
+    "max_drift": null
+   },
+   {
+    "seed": 10011,
+    "success": false,
+    "drop": false,
+    "deg": -9.625,
+    "seconds": null,
+    "max_penetration": 9.8635,
+    "max_drift": null
+   },
+   {
+    "seed": 10012,
+    "success": false,
+    "drop": false,
+    "deg": -3.697,
+    "seconds": null,
+    "max_penetration": 11.927,
+    "max_drift": null
+   },
+   {
+    "seed": 10013,
+    "success": false,
+    "drop": false,
+    "deg": -15.17,
+    "seconds": null,
+    "max_penetration": 11.8372,
+    "max_drift": null
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -1.572,
+    "seconds": null,
+    "max_penetration": 9.3229,
+    "max_drift": null
+   },
+   {
+    "seed": 10015,
+    "success": false,
+    "drop": false,
+    "deg": -20.714,
+    "seconds": null,
+    "max_penetration": 10.442,
+    "max_drift": null
+   },
+   {
+    "seed": 10016,
+    "success": false,
+    "drop": false,
+    "deg": -0.649,
+    "seconds": null,
+    "max_penetration": 9.7482,
+    "max_drift": null
+   },
+   {
+    "seed": 10017,
+    "success": false,
+    "drop": false,
+    "deg": 0.768,
+    "seconds": null,
+    "max_penetration": 11.4899,
+    "max_drift": null
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": 3.687,
+    "seconds": null,
+    "max_penetration": 10.4127,
+    "max_drift": null
+   },
+   {
+    "seed": 10019,
+    "success": false,
+    "drop": false,
+    "deg": 10.058,
+    "seconds": null,
+    "max_penetration": 9.252,
+    "max_drift": null
+   },
+   {
+    "seed": 10020,
+    "success": false,
+    "drop": false,
+    "deg": 2.174,
+    "seconds": null,
+    "max_penetration": 9.0243,
+    "max_drift": null
+   },
+   {
+    "seed": 10021,
+    "success": false,
+    "drop": false,
+    "deg": -0.108,
+    "seconds": null,
+    "max_penetration": 9.1454,
+    "max_drift": null
+   },
+   {
+    "seed": 10022,
+    "success": false,
+    "drop": false,
+    "deg": -24.218,
+    "seconds": null,
+    "max_penetration": 11.2073,
+    "max_drift": null
+   },
+   {
+    "seed": 10023,
+    "success": false,
+    "drop": false,
+    "deg": -20.084,
+    "seconds": null,
+    "max_penetration": 9.1432,
+    "max_drift": null
+   },
+   {
+    "seed": 10024,
+    "success": false,
+    "drop": false,
+    "deg": 5.379,
+    "seconds": null,
+    "max_penetration": 9.8442,
+    "max_drift": null
+   },
+   {
+    "seed": 10025,
+    "success": false,
+    "drop": false,
+    "deg": -19.074,
+    "seconds": null,
+    "max_penetration": 10.4047,
+    "max_drift": null
+   },
+   {
+    "seed": 10026,
+    "success": false,
+    "drop": false,
+    "deg": -12.754,
+    "seconds": null,
+    "max_penetration": 8.4448,
+    "max_drift": null
+   },
+   {
+    "seed": 10027,
+    "success": false,
+    "drop": false,
+    "deg": 0.974,
+    "seconds": null,
+    "max_penetration": 10.9193,
+    "max_drift": null
+   },
+   {
+    "seed": 10028,
+    "success": false,
+    "drop": false,
+    "deg": 1.277,
+    "seconds": null,
+    "max_penetration": 9.7504,
+    "max_drift": null
+   },
+   {
+    "seed": 10029,
+    "success": false,
+    "drop": false,
+    "deg": 4.678,
+    "seconds": null,
+    "max_penetration": 10.2839,
+    "max_drift": null
+   },
+   {
+    "seed": 10030,
+    "success": false,
+    "drop": false,
+    "deg": -2.205,
+    "seconds": null,
+    "max_penetration": 9.1821,
+    "max_drift": null
+   },
+   {
+    "seed": 10031,
+    "success": false,
+    "drop": false,
+    "deg": -4.679,
+    "seconds": null,
+    "max_penetration": 9.7823,
+    "max_drift": null
+   },
+   {
+    "seed": 10032,
+    "success": false,
+    "drop": false,
+    "deg": 1.874,
+    "seconds": null,
+    "max_penetration": 8.4223,
+    "max_drift": null
+   },
+   {
+    "seed": 10033,
+    "success": false,
+    "drop": false,
+    "deg": 43.609,
+    "seconds": null,
+    "max_penetration": 14.7452,
+    "max_drift": null
+   },
+   {
+    "seed": 10034,
+    "success": false,
+    "drop": false,
+    "deg": 9.134,
+    "seconds": null,
+    "max_penetration": 9.662,
+    "max_drift": null
+   },
+   {
+    "seed": 10035,
+    "success": false,
+    "drop": false,
+    "deg": -12.299,
+    "seconds": null,
+    "max_penetration": 9.3515,
+    "max_drift": null
+   },
+   {
+    "seed": 10036,
+    "success": false,
+    "drop": false,
+    "deg": -20.971,
+    "seconds": null,
+    "max_penetration": 10.2807,
+    "max_drift": null
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": false,
+    "deg": 0.405,
+    "seconds": null,
+    "max_penetration": 9.7518,
+    "max_drift": null
+   },
+   {
+    "seed": 10038,
+    "success": false,
+    "drop": false,
+    "deg": 10.595,
+    "seconds": null,
+    "max_penetration": 8.6591,
+    "max_drift": null
+   },
+   {
+    "seed": 10039,
+    "success": false,
+    "drop": false,
+    "deg": -66.975,
+    "seconds": null,
+    "max_penetration": 12.7195,
+    "max_drift": null
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": 1.585,
+    "seconds": null,
+    "max_penetration": 10.4373,
+    "max_drift": null
+   },
+   {
+    "seed": 10041,
+    "success": false,
+    "drop": false,
+    "deg": -17.502,
+    "seconds": null,
+    "max_penetration": 10.9242,
+    "max_drift": null
+   },
+   {
+    "seed": 10042,
+    "success": false,
+    "drop": false,
+    "deg": -25.616,
+    "seconds": null,
+    "max_penetration": 8.9379,
+    "max_drift": null
+   },
+   {
+    "seed": 10043,
+    "success": false,
+    "drop": false,
+    "deg": 5.766,
+    "seconds": null,
+    "max_penetration": 8.8615,
+    "max_drift": null
+   },
+   {
+    "seed": 10044,
+    "success": false,
+    "drop": false,
+    "deg": -3.433,
+    "seconds": null,
+    "max_penetration": 9.8132,
+    "max_drift": null
+   },
+   {
+    "seed": 10045,
+    "success": false,
+    "drop": false,
+    "deg": -2.54,
+    "seconds": null,
+    "max_penetration": 10.0711,
+    "max_drift": null
+   },
+   {
+    "seed": 10046,
+    "success": false,
+    "drop": false,
+    "deg": -18.525,
+    "seconds": null,
+    "max_penetration": 10.5119,
+    "max_drift": null
+   },
+   {
+    "seed": 10047,
+    "success": false,
+    "drop": false,
+    "deg": -4.817,
+    "seconds": null,
+    "max_penetration": 10.2014,
+    "max_drift": null
+   },
+   {
+    "seed": 10048,
+    "success": false,
+    "drop": false,
+    "deg": -17.846,
+    "seconds": null,
+    "max_penetration": 10.4248,
+    "max_drift": null
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -12.5,
+    "seconds": null,
+    "max_penetration": 11.178,
+    "max_drift": null
+   },
+   {
+    "seed": 10050,
+    "success": false,
+    "drop": false,
+    "deg": -21.756,
+    "seconds": null,
+    "max_penetration": 10.2163,
+    "max_drift": null
+   },
+   {
+    "seed": 10051,
+    "success": false,
+    "drop": false,
+    "deg": -20.753,
+    "seconds": null,
+    "max_penetration": 9.2704,
+    "max_drift": null
+   },
+   {
+    "seed": 10052,
+    "success": false,
+    "drop": false,
+    "deg": -17.254,
+    "seconds": null,
+    "max_penetration": 10.5928,
+    "max_drift": null
+   },
+   {
+    "seed": 10053,
+    "success": false,
+    "drop": false,
+    "deg": 31.943,
+    "seconds": null,
+    "max_penetration": 9.928,
+    "max_drift": null
+   },
+   {
+    "seed": 10054,
+    "success": false,
+    "drop": false,
+    "deg": 1.186,
+    "seconds": null,
+    "max_penetration": 8.3263,
+    "max_drift": null
+   },
+   {
+    "seed": 10055,
+    "success": false,
+    "drop": false,
+    "deg": -15.467,
+    "seconds": null,
+    "max_penetration": 10.4728,
+    "max_drift": null
+   },
+   {
+    "seed": 10056,
+    "success": false,
+    "drop": false,
+    "deg": -24.457,
+    "seconds": null,
+    "max_penetration": 10.0675,
+    "max_drift": null
+   },
+   {
+    "seed": 10057,
+    "success": false,
+    "drop": false,
+    "deg": 4.889,
+    "seconds": null,
+    "max_penetration": 10.9182,
+    "max_drift": null
+   },
+   {
+    "seed": 10058,
+    "success": false,
+    "drop": false,
+    "deg": 3.685,
+    "seconds": null,
+    "max_penetration": 9.6788,
+    "max_drift": null
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": 0.101,
+    "seconds": null,
+    "max_penetration": 10.1327,
+    "max_drift": null
+   },
+   {
+    "seed": 10060,
+    "success": false,
+    "drop": false,
+    "deg": -17.218,
+    "seconds": null,
+    "max_penetration": 9.3971,
+    "max_drift": null
+   },
+   {
+    "seed": 10061,
+    "success": false,
+    "drop": false,
+    "deg": -11.41,
+    "seconds": null,
+    "max_penetration": 7.8015,
+    "max_drift": null
+   },
+   {
+    "seed": 10062,
+    "success": false,
+    "drop": false,
+    "deg": -1.431,
+    "seconds": null,
+    "max_penetration": 11.9896,
+    "max_drift": null
+   },
+   {
+    "seed": 10063,
+    "success": false,
+    "drop": false,
+    "deg": -12.723,
+    "seconds": null,
+    "max_penetration": 8.8432,
+    "max_drift": null
+   },
+   {
+    "seed": 10064,
+    "success": false,
+    "drop": false,
+    "deg": 7.554,
+    "seconds": null,
+    "max_penetration": 12.6124,
+    "max_drift": null
+   },
+   {
+    "seed": 10065,
+    "success": false,
+    "drop": false,
+    "deg": 2.441,
+    "seconds": null,
+    "max_penetration": 10.2701,
+    "max_drift": null
+   },
+   {
+    "seed": 10066,
+    "success": false,
+    "drop": false,
+    "deg": 4.018,
+    "seconds": null,
+    "max_penetration": 11.3134,
+    "max_drift": null
+   },
+   {
+    "seed": 10067,
+    "success": false,
+    "drop": false,
+    "deg": -6.433,
+    "seconds": null,
+    "max_penetration": 9.3441,
+    "max_drift": null
+   },
+   {
+    "seed": 10068,
+    "success": false,
+    "drop": false,
+    "deg": -2.126,
+    "seconds": null,
+    "max_penetration": 9.0987,
+    "max_drift": null
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": 4.428,
+    "seconds": null,
+    "max_penetration": 10.2157,
+    "max_drift": null
+   },
+   {
+    "seed": 10070,
+    "success": false,
+    "drop": false,
+    "deg": -19.023,
+    "seconds": null,
+    "max_penetration": 9.3418,
+    "max_drift": null
+   },
+   {
+    "seed": 10071,
+    "success": false,
+    "drop": false,
+    "deg": -19.275,
+    "seconds": null,
+    "max_penetration": 10.3754,
+    "max_drift": null
+   },
+   {
+    "seed": 10072,
+    "success": false,
+    "drop": false,
+    "deg": -2.044,
+    "seconds": null,
+    "max_penetration": 8.4028,
+    "max_drift": null
+   },
+   {
+    "seed": 10073,
+    "success": false,
+    "drop": false,
+    "deg": -9.977,
+    "seconds": null,
+    "max_penetration": 10.2392,
+    "max_drift": null
+   },
+   {
+    "seed": 10074,
+    "success": false,
+    "drop": false,
+    "deg": -17.167,
+    "seconds": null,
+    "max_penetration": 9.304,
+    "max_drift": null
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": -30.423,
+    "seconds": null,
+    "max_penetration": 7.8746,
+    "max_drift": null
+   },
+   {
+    "seed": 10076,
+    "success": false,
+    "drop": false,
+    "deg": 1.031,
+    "seconds": null,
+    "max_penetration": 9.6336,
+    "max_drift": null
+   },
+   {
+    "seed": 10077,
+    "success": false,
+    "drop": false,
+    "deg": -15.86,
+    "seconds": null,
+    "max_penetration": 9.4095,
+    "max_drift": null
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": 11.652,
+    "seconds": null,
+    "max_penetration": 8.6362,
+    "max_drift": null
+   },
+   {
+    "seed": 10079,
+    "success": false,
+    "drop": false,
+    "deg": -4.784,
+    "seconds": null,
+    "max_penetration": 7.7942,
+    "max_drift": null
+   },
+   {
+    "seed": 10080,
+    "success": false,
+    "drop": false,
+    "deg": -37.75,
+    "seconds": null,
+    "max_penetration": 9.591,
+    "max_drift": null
+   },
+   {
+    "seed": 10081,
+    "success": false,
+    "drop": false,
+    "deg": -4.247,
+    "seconds": null,
+    "max_penetration": 10.324,
+    "max_drift": null
+   },
+   {
+    "seed": 10082,
+    "success": false,
+    "drop": false,
+    "deg": 5.87,
+    "seconds": null,
+    "max_penetration": 9.0926,
+    "max_drift": null
+   },
+   {
+    "seed": 10083,
+    "success": false,
+    "drop": false,
+    "deg": -9.893,
+    "seconds": null,
+    "max_penetration": 10.4618,
+    "max_drift": null
+   },
+   {
+    "seed": 10084,
+    "success": false,
+    "drop": false,
+    "deg": -15.97,
+    "seconds": null,
+    "max_penetration": 10.2481,
+    "max_drift": null
+   },
+   {
+    "seed": 10085,
+    "success": false,
+    "drop": false,
+    "deg": -4.452,
+    "seconds": null,
+    "max_penetration": 9.7817,
+    "max_drift": null
+   },
+   {
+    "seed": 10086,
+    "success": false,
+    "drop": false,
+    "deg": -9.615,
+    "seconds": null,
+    "max_penetration": 8.8312,
+    "max_drift": null
+   },
+   {
+    "seed": 10087,
+    "success": false,
+    "drop": false,
+    "deg": 0.45,
+    "seconds": null,
+    "max_penetration": 10.0895,
+    "max_drift": null
+   },
+   {
+    "seed": 10088,
+    "success": false,
+    "drop": false,
+    "deg": -14.739,
+    "seconds": null,
+    "max_penetration": 10.5174,
+    "max_drift": null
+   },
+   {
+    "seed": 10089,
+    "success": false,
+    "drop": false,
+    "deg": 3.977,
+    "seconds": null,
+    "max_penetration": 11.412,
+    "max_drift": null
+   },
+   {
+    "seed": 10090,
+    "success": false,
+    "drop": false,
+    "deg": -2.593,
+    "seconds": null,
+    "max_penetration": 11.1418,
+    "max_drift": null
+   },
+   {
+    "seed": 10091,
+    "success": false,
+    "drop": false,
+    "deg": 16.599,
+    "seconds": null,
+    "max_penetration": 8.4724,
+    "max_drift": null
+   },
+   {
+    "seed": 10092,
+    "success": false,
+    "drop": false,
+    "deg": -15.028,
+    "seconds": null,
+    "max_penetration": 10.5722,
+    "max_drift": null
+   },
+   {
+    "seed": 10093,
+    "success": false,
+    "drop": false,
+    "deg": 5.767,
+    "seconds": null,
+    "max_penetration": 8.4943,
+    "max_drift": null
+   },
+   {
+    "seed": 10094,
+    "success": false,
+    "drop": false,
+    "deg": 10.36,
+    "seconds": null,
+    "max_penetration": 10.2467,
+    "max_drift": null
+   },
+   {
+    "seed": 10095,
+    "success": false,
+    "drop": false,
+    "deg": -4.016,
+    "seconds": null,
+    "max_penetration": 8.4407,
+    "max_drift": null
+   },
+   {
+    "seed": 10096,
+    "success": false,
+    "drop": false,
+    "deg": 11.873,
+    "seconds": null,
+    "max_penetration": 11.1063,
+    "max_drift": null
+   },
+   {
+    "seed": 10097,
+    "success": false,
+    "drop": false,
+    "deg": -31.202,
+    "seconds": null,
+    "max_penetration": 10.4854,
+    "max_drift": null
+   },
+   {
+    "seed": 10098,
+    "success": false,
+    "drop": false,
+    "deg": 9.597,
+    "seconds": null,
+    "max_penetration": 9.0067,
+    "max_drift": null
+   },
+   {
+    "seed": 10099,
+    "success": false,
+    "drop": false,
+    "deg": -9.067,
+    "seconds": null,
+    "max_penetration": 9.9452,
+    "max_drift": null
+   }
+  ],
+  "static": [
+   {
+    "seed": 10000,
+    "success": false,
+    "drop": false,
+    "deg": -0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10001,
+    "success": false,
+    "drop": false,
+    "deg": 0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10002,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10003,
+    "success": false,
+    "drop": false,
+    "deg": -0.008,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10004,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10005,
+    "success": false,
+    "drop": false,
+    "deg": -0.02,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10006,
+    "success": false,
+    "drop": false,
+    "deg": -0.016,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10007,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10008,
+    "success": false,
+    "drop": false,
+    "deg": -0.013,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10009,
+    "success": false,
+    "drop": false,
+    "deg": -0.008,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10010,
+    "success": false,
+    "drop": false,
+    "deg": -0.016,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10011,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10012,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10013,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10015,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10016,
+    "success": false,
+    "drop": false,
+    "deg": -0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10017,
+    "success": false,
+    "drop": false,
+    "deg": 0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10019,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10020,
+    "success": false,
+    "drop": false,
+    "deg": 0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10021,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10022,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10023,
+    "success": false,
+    "drop": false,
+    "deg": -0.015,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10024,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10025,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10026,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10027,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10028,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10029,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10030,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10031,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10032,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10033,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10034,
+    "success": false,
+    "drop": false,
+    "deg": -0.007,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10035,
+    "success": false,
+    "drop": false,
+    "deg": -0.006,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.018
+   },
+   {
+    "seed": 10036,
+    "success": false,
+    "drop": false,
+    "deg": 0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": false,
+    "deg": -0.012,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10038,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10039,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": -0.017,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10041,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10042,
+    "success": false,
+    "drop": false,
+    "deg": -0.012,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10043,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10044,
+    "success": false,
+    "drop": false,
+    "deg": -0.008,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10045,
+    "success": false,
+    "drop": false,
+    "deg": -0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10046,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10047,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10048,
+    "success": false,
+    "drop": false,
+    "deg": -0.007,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -0.018,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10050,
+    "success": false,
+    "drop": false,
+    "deg": -0.011,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10051,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10052,
+    "success": false,
+    "drop": false,
+    "deg": 0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10053,
+    "success": false,
+    "drop": false,
+    "deg": -0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10054,
+    "success": false,
+    "drop": false,
+    "deg": -0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10055,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10056,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10057,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10058,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": -0.008,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10060,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10061,
+    "success": false,
+    "drop": false,
+    "deg": -0.007,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10062,
+    "success": false,
+    "drop": false,
+    "deg": -0.011,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10063,
+    "success": false,
+    "drop": false,
+    "deg": -0.014,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10064,
+    "success": false,
+    "drop": false,
+    "deg": -0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10065,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10066,
+    "success": false,
+    "drop": false,
+    "deg": -0.018,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10067,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10068,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": -0.017,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10070,
+    "success": false,
+    "drop": false,
+    "deg": 0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10071,
+    "success": false,
+    "drop": false,
+    "deg": -0.006,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10072,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10073,
+    "success": false,
+    "drop": false,
+    "deg": 0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10074,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": -0.017,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10076,
+    "success": false,
+    "drop": false,
+    "deg": -0.013,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.019
+   },
+   {
+    "seed": 10077,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": -0.009,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10079,
+    "success": false,
+    "drop": false,
+    "deg": -0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10080,
+    "success": false,
+    "drop": false,
+    "deg": 0.005,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10081,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.016
+   },
+   {
+    "seed": 10082,
+    "success": false,
+    "drop": false,
+    "deg": 0.002,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10083,
+    "success": false,
+    "drop": false,
+    "deg": -0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10084,
+    "success": false,
+    "drop": false,
+    "deg": 0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10085,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10086,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10087,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10088,
+    "success": false,
+    "drop": false,
+    "deg": -0.01,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10089,
+    "success": false,
+    "drop": false,
+    "deg": -0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10090,
+    "success": false,
+    "drop": false,
+    "deg": -0.007,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10091,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10092,
+    "success": false,
+    "drop": false,
+    "deg": -0.008,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10093,
+    "success": false,
+    "drop": false,
+    "deg": 0.003,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10094,
+    "success": false,
+    "drop": false,
+    "deg": 0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10095,
+    "success": false,
+    "drop": false,
+    "deg": -0.011,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10096,
+    "success": false,
+    "drop": false,
+    "deg": -0.0,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10097,
+    "success": false,
+    "drop": false,
+    "deg": -0.006,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10098,
+    "success": false,
+    "drop": false,
+    "deg": 0.001,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   },
+   {
+    "seed": 10099,
+    "success": false,
+    "drop": false,
+    "deg": -0.004,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 0.015
+   }
+  ],
+  "random": [
+   {
+    "seed": 10000,
+    "success": false,
+    "drop": true,
+    "deg": 3.316,
+    "seconds": null,
+    "max_penetration": 1.3319,
+    "max_drift": 7.104
+   },
+   {
+    "seed": 10001,
+    "success": false,
+    "drop": false,
+    "deg": -0.449,
+    "seconds": null,
+    "max_penetration": 3.2687,
+    "max_drift": 8.176
+   },
+   {
+    "seed": 10002,
+    "success": false,
+    "drop": false,
+    "deg": 17.977,
+    "seconds": null,
+    "max_penetration": 1.9483,
+    "max_drift": 9.949
+   },
+   {
+    "seed": 10003,
+    "success": false,
+    "drop": false,
+    "deg": 3.406,
+    "seconds": null,
+    "max_penetration": 0.5562,
+    "max_drift": 11.838
+   },
+   {
+    "seed": 10004,
+    "success": false,
+    "drop": false,
+    "deg": 8.679,
+    "seconds": null,
+    "max_penetration": 1.6692,
+    "max_drift": 5.338
+   },
+   {
+    "seed": 10005,
+    "success": false,
+    "drop": false,
+    "deg": 0.864,
+    "seconds": null,
+    "max_penetration": 0.7401,
+    "max_drift": 9.279
+   },
+   {
+    "seed": 10006,
+    "success": false,
+    "drop": false,
+    "deg": -5.143,
+    "seconds": null,
+    "max_penetration": 2.2433,
+    "max_drift": 4.178
+   },
+   {
+    "seed": 10007,
+    "success": false,
+    "drop": false,
+    "deg": 11.609,
+    "seconds": null,
+    "max_penetration": 2.067,
+    "max_drift": 5.045
+   },
+   {
+    "seed": 10008,
+    "success": false,
+    "drop": false,
+    "deg": 2.273,
+    "seconds": null,
+    "max_penetration": 1.2859,
+    "max_drift": 7.436
+   },
+   {
+    "seed": 10009,
+    "success": false,
+    "drop": false,
+    "deg": 2.891,
+    "seconds": null,
+    "max_penetration": 3.1028,
+    "max_drift": 6.236
+   },
+   {
+    "seed": 10010,
+    "success": false,
+    "drop": false,
+    "deg": -5.436,
+    "seconds": null,
+    "max_penetration": 0.1969,
+    "max_drift": 8.091
+   },
+   {
+    "seed": 10011,
+    "success": false,
+    "drop": false,
+    "deg": -15.965,
+    "seconds": null,
+    "max_penetration": 1.1087,
+    "max_drift": 11.532
+   },
+   {
+    "seed": 10012,
+    "success": false,
+    "drop": false,
+    "deg": 8.912,
+    "seconds": null,
+    "max_penetration": 0.8912,
+    "max_drift": 15.113
+   },
+   {
+    "seed": 10013,
+    "success": false,
+    "drop": false,
+    "deg": 2.914,
+    "seconds": null,
+    "max_penetration": 1.3093,
+    "max_drift": 8.194
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -7.563,
+    "seconds": null,
+    "max_penetration": 1.5376,
+    "max_drift": 5.248
+   },
+   {
+    "seed": 10015,
+    "success": false,
+    "drop": false,
+    "deg": -6.429,
+    "seconds": null,
+    "max_penetration": 0.6383,
+    "max_drift": 4.73
+   },
+   {
+    "seed": 10016,
+    "success": false,
+    "drop": false,
+    "deg": 1.658,
+    "seconds": null,
+    "max_penetration": 3.093,
+    "max_drift": 6.384
+   },
+   {
+    "seed": 10017,
+    "success": false,
+    "drop": false,
+    "deg": -9.753,
+    "seconds": null,
+    "max_penetration": 0.8393,
+    "max_drift": 5.847
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": -13.776,
+    "seconds": null,
+    "max_penetration": 2.1344,
+    "max_drift": 9.403
+   },
+   {
+    "seed": 10019,
+    "success": false,
+    "drop": true,
+    "deg": 12.569,
+    "seconds": null,
+    "max_penetration": 1.5561,
+    "max_drift": 6.653
+   },
+   {
+    "seed": 10020,
+    "success": false,
+    "drop": false,
+    "deg": 1.314,
+    "seconds": null,
+    "max_penetration": 2.4708,
+    "max_drift": 7.599
+   },
+   {
+    "seed": 10021,
+    "success": false,
+    "drop": false,
+    "deg": 11.724,
+    "seconds": null,
+    "max_penetration": 0.7956,
+    "max_drift": 8.818
+   },
+   {
+    "seed": 10022,
+    "success": false,
+    "drop": false,
+    "deg": -4.569,
+    "seconds": null,
+    "max_penetration": 1.8015,
+    "max_drift": 9.843
+   },
+   {
+    "seed": 10023,
+    "success": false,
+    "drop": false,
+    "deg": -2.825,
+    "seconds": null,
+    "max_penetration": 2.3026,
+    "max_drift": 4.934
+   },
+   {
+    "seed": 10024,
+    "success": false,
+    "drop": false,
+    "deg": 0.575,
+    "seconds": null,
+    "max_penetration": 2.8532,
+    "max_drift": 2.254
+   },
+   {
+    "seed": 10025,
+    "success": false,
+    "drop": false,
+    "deg": -13.743,
+    "seconds": null,
+    "max_penetration": 2.5248,
+    "max_drift": 6.443
+   },
+   {
+    "seed": 10026,
+    "success": false,
+    "drop": false,
+    "deg": 5.211,
+    "seconds": null,
+    "max_penetration": 1.1107,
+    "max_drift": 9.231
+   },
+   {
+    "seed": 10027,
+    "success": false,
+    "drop": false,
+    "deg": -24.19,
+    "seconds": null,
+    "max_penetration": 1.4127,
+    "max_drift": 11.252
+   },
+   {
+    "seed": 10028,
+    "success": false,
+    "drop": false,
+    "deg": 4.459,
+    "seconds": null,
+    "max_penetration": 1.2408,
+    "max_drift": 8.11
+   },
+   {
+    "seed": 10029,
+    "success": false,
+    "drop": false,
+    "deg": 9.318,
+    "seconds": null,
+    "max_penetration": 1.3536,
+    "max_drift": 8.525
+   },
+   {
+    "seed": 10030,
+    "success": false,
+    "drop": false,
+    "deg": -1.918,
+    "seconds": null,
+    "max_penetration": 0.5114,
+    "max_drift": 3.368
+   },
+   {
+    "seed": 10031,
+    "success": false,
+    "drop": false,
+    "deg": 12.154,
+    "seconds": null,
+    "max_penetration": 0.5821,
+    "max_drift": 6.831
+   },
+   {
+    "seed": 10032,
+    "success": false,
+    "drop": false,
+    "deg": 8.948,
+    "seconds": null,
+    "max_penetration": 2.3068,
+    "max_drift": 4.583
+   },
+   {
+    "seed": 10033,
+    "success": false,
+    "drop": false,
+    "deg": -1.942,
+    "seconds": null,
+    "max_penetration": 0.6294,
+    "max_drift": 11.64
+   },
+   {
+    "seed": 10034,
+    "success": false,
+    "drop": false,
+    "deg": -0.115,
+    "seconds": null,
+    "max_penetration": 3.3434,
+    "max_drift": 9.367
+   },
+   {
+    "seed": 10035,
+    "success": false,
+    "drop": false,
+    "deg": -19.212,
+    "seconds": null,
+    "max_penetration": 1.2857,
+    "max_drift": 8.215
+   },
+   {
+    "seed": 10036,
+    "success": false,
+    "drop": false,
+    "deg": 7.928,
+    "seconds": null,
+    "max_penetration": 0.8357,
+    "max_drift": 7.891
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": false,
+    "deg": 10.76,
+    "seconds": null,
+    "max_penetration": 1.2842,
+    "max_drift": 8.738
+   },
+   {
+    "seed": 10038,
+    "success": false,
+    "drop": false,
+    "deg": -0.088,
+    "seconds": null,
+    "max_penetration": 0.5535,
+    "max_drift": 7.495
+   },
+   {
+    "seed": 10039,
+    "success": false,
+    "drop": false,
+    "deg": 7.368,
+    "seconds": null,
+    "max_penetration": 1.3678,
+    "max_drift": 9.033
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": 2.7,
+    "seconds": null,
+    "max_penetration": 3.1596,
+    "max_drift": 4.124
+   },
+   {
+    "seed": 10041,
+    "success": false,
+    "drop": false,
+    "deg": -6.819,
+    "seconds": null,
+    "max_penetration": 2.1484,
+    "max_drift": 4.068
+   },
+   {
+    "seed": 10042,
+    "success": false,
+    "drop": false,
+    "deg": 8.175,
+    "seconds": null,
+    "max_penetration": 2.8167,
+    "max_drift": 6.402
+   },
+   {
+    "seed": 10043,
+    "success": false,
+    "drop": false,
+    "deg": -5.836,
+    "seconds": null,
+    "max_penetration": 0.8364,
+    "max_drift": 3.422
+   },
+   {
+    "seed": 10044,
+    "success": false,
+    "drop": false,
+    "deg": -7.519,
+    "seconds": null,
+    "max_penetration": 1.9591,
+    "max_drift": 4.12
+   },
+   {
+    "seed": 10045,
+    "success": false,
+    "drop": false,
+    "deg": 8.604,
+    "seconds": null,
+    "max_penetration": 1.4391,
+    "max_drift": 8.436
+   },
+   {
+    "seed": 10046,
+    "success": false,
+    "drop": false,
+    "deg": -2.992,
+    "seconds": null,
+    "max_penetration": 1.9675,
+    "max_drift": 10.251
+   },
+   {
+    "seed": 10047,
+    "success": false,
+    "drop": false,
+    "deg": -4.466,
+    "seconds": null,
+    "max_penetration": 1.4656,
+    "max_drift": 1.798
+   },
+   {
+    "seed": 10048,
+    "success": false,
+    "drop": false,
+    "deg": 3.545,
+    "seconds": null,
+    "max_penetration": 3.0994,
+    "max_drift": 3.847
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -2.376,
+    "seconds": null,
+    "max_penetration": 1.5383,
+    "max_drift": 8.203
+   },
+   {
+    "seed": 10050,
+    "success": false,
+    "drop": false,
+    "deg": 6.534,
+    "seconds": null,
+    "max_penetration": 3.4495,
+    "max_drift": 7.101
+   },
+   {
+    "seed": 10051,
+    "success": false,
+    "drop": false,
+    "deg": 5.255,
+    "seconds": null,
+    "max_penetration": 1.026,
+    "max_drift": 7.782
+   },
+   {
+    "seed": 10052,
+    "success": false,
+    "drop": false,
+    "deg": 14.565,
+    "seconds": null,
+    "max_penetration": 1.019,
+    "max_drift": 7.048
+   },
+   {
+    "seed": 10053,
+    "success": false,
+    "drop": false,
+    "deg": -5.801,
+    "seconds": null,
+    "max_penetration": 2.3332,
+    "max_drift": 6.981
+   },
+   {
+    "seed": 10054,
+    "success": false,
+    "drop": false,
+    "deg": -1.798,
+    "seconds": null,
+    "max_penetration": 2.4583,
+    "max_drift": 2.24
+   },
+   {
+    "seed": 10055,
+    "success": false,
+    "drop": false,
+    "deg": 17.363,
+    "seconds": null,
+    "max_penetration": 2.1021,
+    "max_drift": 3.248
+   },
+   {
+    "seed": 10056,
+    "success": false,
+    "drop": false,
+    "deg": -1.031,
+    "seconds": null,
+    "max_penetration": 1.5053,
+    "max_drift": 10.399
+   },
+   {
+    "seed": 10057,
+    "success": false,
+    "drop": false,
+    "deg": -17.618,
+    "seconds": null,
+    "max_penetration": 0.7173,
+    "max_drift": 13.406
+   },
+   {
+    "seed": 10058,
+    "success": false,
+    "drop": false,
+    "deg": -6.933,
+    "seconds": null,
+    "max_penetration": 2.6013,
+    "max_drift": 6.214
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": -0.387,
+    "seconds": null,
+    "max_penetration": 3.2572,
+    "max_drift": 4.306
+   },
+   {
+    "seed": 10060,
+    "success": false,
+    "drop": false,
+    "deg": 5.013,
+    "seconds": null,
+    "max_penetration": 0.4014,
+    "max_drift": 10.721
+   },
+   {
+    "seed": 10061,
+    "success": false,
+    "drop": false,
+    "deg": -5.827,
+    "seconds": null,
+    "max_penetration": 1.2187,
+    "max_drift": 5.462
+   },
+   {
+    "seed": 10062,
+    "success": false,
+    "drop": false,
+    "deg": 16.769,
+    "seconds": null,
+    "max_penetration": 2.0251,
+    "max_drift": 6.845
+   },
+   {
+    "seed": 10063,
+    "success": false,
+    "drop": false,
+    "deg": -15.152,
+    "seconds": null,
+    "max_penetration": 3.2462,
+    "max_drift": 4.323
+   },
+   {
+    "seed": 10064,
+    "success": false,
+    "drop": false,
+    "deg": -0.105,
+    "seconds": null,
+    "max_penetration": 0.6334,
+    "max_drift": 6.693
+   },
+   {
+    "seed": 10065,
+    "success": false,
+    "drop": false,
+    "deg": 3.77,
+    "seconds": null,
+    "max_penetration": 2.0037,
+    "max_drift": 3.734
+   },
+   {
+    "seed": 10066,
+    "success": false,
+    "drop": false,
+    "deg": 10.404,
+    "seconds": null,
+    "max_penetration": 0.5897,
+    "max_drift": 13.658
+   },
+   {
+    "seed": 10067,
+    "success": false,
+    "drop": false,
+    "deg": 3.479,
+    "seconds": null,
+    "max_penetration": 2.1956,
+    "max_drift": 3.583
+   },
+   {
+    "seed": 10068,
+    "success": false,
+    "drop": false,
+    "deg": 7.262,
+    "seconds": null,
+    "max_penetration": 1.0507,
+    "max_drift": 11.243
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": 10.617,
+    "seconds": null,
+    "max_penetration": 0.8135,
+    "max_drift": 8.034
+   },
+   {
+    "seed": 10070,
+    "success": false,
+    "drop": false,
+    "deg": -3.341,
+    "seconds": null,
+    "max_penetration": 1.2169,
+    "max_drift": 11.596
+   },
+   {
+    "seed": 10071,
+    "success": false,
+    "drop": false,
+    "deg": -0.346,
+    "seconds": null,
+    "max_penetration": 2.0497,
+    "max_drift": 3.716
+   },
+   {
+    "seed": 10072,
+    "success": false,
+    "drop": false,
+    "deg": -9.047,
+    "seconds": null,
+    "max_penetration": 1.6893,
+    "max_drift": 3.389
+   },
+   {
+    "seed": 10073,
+    "success": false,
+    "drop": false,
+    "deg": 4.949,
+    "seconds": null,
+    "max_penetration": 0.6728,
+    "max_drift": 13.17
+   },
+   {
+    "seed": 10074,
+    "success": false,
+    "drop": false,
+    "deg": 3.297,
+    "seconds": null,
+    "max_penetration": 2.1502,
+    "max_drift": 5.113
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": 1.842,
+    "seconds": null,
+    "max_penetration": 0.641,
+    "max_drift": 4.665
+   },
+   {
+    "seed": 10076,
+    "success": false,
+    "drop": false,
+    "deg": 7.443,
+    "seconds": null,
+    "max_penetration": 1.51,
+    "max_drift": 7.861
+   },
+   {
+    "seed": 10077,
+    "success": false,
+    "drop": false,
+    "deg": -7.373,
+    "seconds": null,
+    "max_penetration": 2.7678,
+    "max_drift": 4.12
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": 0.928,
+    "seconds": null,
+    "max_penetration": 2.7375,
+    "max_drift": 5.502
+   },
+   {
+    "seed": 10079,
+    "success": false,
+    "drop": false,
+    "deg": -0.644,
+    "seconds": null,
+    "max_penetration": 2.7369,
+    "max_drift": 6.093
+   },
+   {
+    "seed": 10080,
+    "success": false,
+    "drop": false,
+    "deg": -4.488,
+    "seconds": null,
+    "max_penetration": 1.3919,
+    "max_drift": 1.924
+   },
+   {
+    "seed": 10081,
+    "success": false,
+    "drop": false,
+    "deg": -5.662,
+    "seconds": null,
+    "max_penetration": 1.8928,
+    "max_drift": 2.35
+   },
+   {
+    "seed": 10082,
+    "success": false,
+    "drop": false,
+    "deg": -12.96,
+    "seconds": null,
+    "max_penetration": 2.0744,
+    "max_drift": 5.909
+   },
+   {
+    "seed": 10083,
+    "success": false,
+    "drop": false,
+    "deg": -5.287,
+    "seconds": null,
+    "max_penetration": 1.2432,
+    "max_drift": 9.634
+   },
+   {
+    "seed": 10084,
+    "success": false,
+    "drop": false,
+    "deg": -5.337,
+    "seconds": null,
+    "max_penetration": 2.099,
+    "max_drift": 4.947
+   },
+   {
+    "seed": 10085,
+    "success": false,
+    "drop": false,
+    "deg": -0.522,
+    "seconds": null,
+    "max_penetration": 2.2284,
+    "max_drift": 2.096
+   },
+   {
+    "seed": 10086,
+    "success": false,
+    "drop": false,
+    "deg": -14.266,
+    "seconds": null,
+    "max_penetration": 1.8049,
+    "max_drift": 14.547
+   },
+   {
+    "seed": 10087,
+    "success": false,
+    "drop": false,
+    "deg": 6.316,
+    "seconds": null,
+    "max_penetration": 1.2411,
+    "max_drift": 7.276
+   },
+   {
+    "seed": 10088,
+    "success": false,
+    "drop": false,
+    "deg": -1.099,
+    "seconds": null,
+    "max_penetration": 3.0289,
+    "max_drift": 3.743
+   },
+   {
+    "seed": 10089,
+    "success": false,
+    "drop": false,
+    "deg": -5.409,
+    "seconds": null,
+    "max_penetration": 2.2881,
+    "max_drift": 7.359
+   },
+   {
+    "seed": 10090,
+    "success": false,
+    "drop": false,
+    "deg": 2.444,
+    "seconds": null,
+    "max_penetration": 1.3015,
+    "max_drift": 7.402
+   },
+   {
+    "seed": 10091,
+    "success": false,
+    "drop": false,
+    "deg": 7.497,
+    "seconds": null,
+    "max_penetration": 2.7203,
+    "max_drift": 3.677
+   },
+   {
+    "seed": 10092,
+    "success": false,
+    "drop": false,
+    "deg": -13.687,
+    "seconds": null,
+    "max_penetration": 2.0585,
+    "max_drift": 4.208
+   },
+   {
+    "seed": 10093,
+    "success": false,
+    "drop": false,
+    "deg": 3.033,
+    "seconds": null,
+    "max_penetration": 2.3641,
+    "max_drift": 2.377
+   },
+   {
+    "seed": 10094,
+    "success": false,
+    "drop": false,
+    "deg": -10.643,
+    "seconds": null,
+    "max_penetration": 2.6264,
+    "max_drift": 3.887
+   },
+   {
+    "seed": 10095,
+    "success": false,
+    "drop": true,
+    "deg": 0.522,
+    "seconds": null,
+    "max_penetration": 1.6954,
+    "max_drift": 6.725
+   },
+   {
+    "seed": 10096,
+    "success": false,
+    "drop": false,
+    "deg": -13.852,
+    "seconds": null,
+    "max_penetration": 0.7302,
+    "max_drift": 9.134
+   },
+   {
+    "seed": 10097,
+    "success": false,
+    "drop": false,
+    "deg": -18.137,
+    "seconds": null,
+    "max_penetration": 0.1891,
+    "max_drift": 7.074
+   },
+   {
+    "seed": 10098,
+    "success": false,
+    "drop": false,
+    "deg": -9.687,
+    "seconds": null,
+    "max_penetration": 2.6185,
+    "max_drift": 5.442
+   },
+   {
+    "seed": 10099,
+    "success": false,
+    "drop": false,
+    "deg": -25.072,
+    "seconds": null,
+    "max_penetration": 1.0369,
+    "max_drift": 7.477
+   }
+  ],
+  "stroke": [
+   {
+    "seed": 10000,
+    "success": true,
+    "drop": false,
+    "deg": -367.983,
+    "seconds": 2.44,
+    "max_penetration": 0.0044,
+    "max_drift": 2.345
+   },
+   {
+    "seed": 10001,
+    "success": true,
+    "drop": false,
+    "deg": -375.086,
+    "seconds": 2.46,
+    "max_penetration": 0.0047,
+    "max_drift": 2.949
+   },
+   {
+    "seed": 10002,
+    "success": true,
+    "drop": false,
+    "deg": -375.021,
+    "seconds": 2.46,
+    "max_penetration": 0.0022,
+    "max_drift": 1.542
+   },
+   {
+    "seed": 10003,
+    "success": true,
+    "drop": false,
+    "deg": -367.875,
+    "seconds": 2.44,
+    "max_penetration": 0.0039,
+    "max_drift": 2.815
+   },
+   {
+    "seed": 10004,
+    "success": true,
+    "drop": false,
+    "deg": -367.518,
+    "seconds": 2.42,
+    "max_penetration": 0.0043,
+    "max_drift": 2.16
+   },
+   {
+    "seed": 10005,
+    "success": true,
+    "drop": false,
+    "deg": -364.858,
+    "seconds": 2.46,
+    "max_penetration": 0.007,
+    "max_drift": 4.944
+   },
+   {
+    "seed": 10006,
+    "success": true,
+    "drop": false,
+    "deg": -367.801,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.749
+   },
+   {
+    "seed": 10007,
+    "success": true,
+    "drop": false,
+    "deg": -374.382,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 1.884
+   },
+   {
+    "seed": 10008,
+    "success": true,
+    "drop": false,
+    "deg": -372.05,
+    "seconds": 2.46,
+    "max_penetration": 0.0597,
+    "max_drift": 3.99
+   },
+   {
+    "seed": 10009,
+    "success": true,
+    "drop": false,
+    "deg": -366.863,
+    "seconds": 2.48,
+    "max_penetration": 0.0032,
+    "max_drift": 4.225
+   },
+   {
+    "seed": 10010,
+    "success": true,
+    "drop": false,
+    "deg": -369.513,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.849
+   },
+   {
+    "seed": 10011,
+    "success": true,
+    "drop": false,
+    "deg": -375.276,
+    "seconds": 2.44,
+    "max_penetration": 0.0008,
+    "max_drift": 2.225
+   },
+   {
+    "seed": 10012,
+    "success": true,
+    "drop": false,
+    "deg": -375.597,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 2.888
+   },
+   {
+    "seed": 10013,
+    "success": true,
+    "drop": false,
+    "deg": -373.94,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.879
+   },
+   {
+    "seed": 10014,
+    "success": true,
+    "drop": false,
+    "deg": -376.317,
+    "seconds": 2.7,
+    "max_penetration": 0.2287,
+    "max_drift": 9.074
+   },
+   {
+    "seed": 10015,
+    "success": true,
+    "drop": false,
+    "deg": -375.863,
+    "seconds": 2.46,
+    "max_penetration": 0.0106,
+    "max_drift": 3.306
+   },
+   {
+    "seed": 10016,
+    "success": true,
+    "drop": false,
+    "deg": -370.66,
+    "seconds": 2.46,
+    "max_penetration": 0.0037,
+    "max_drift": 2.068
+   },
+   {
+    "seed": 10017,
+    "success": true,
+    "drop": false,
+    "deg": -368.989,
+    "seconds": 2.46,
+    "max_penetration": 0.0043,
+    "max_drift": 2.27
+   },
+   {
+    "seed": 10018,
+    "success": true,
+    "drop": false,
+    "deg": -370.93,
+    "seconds": 2.46,
+    "max_penetration": 0.041,
+    "max_drift": 4.069
+   },
+   {
+    "seed": 10019,
+    "success": true,
+    "drop": false,
+    "deg": -371.632,
+    "seconds": 2.44,
+    "max_penetration": 0.0128,
+    "max_drift": 2.045
+   },
+   {
+    "seed": 10020,
+    "success": true,
+    "drop": false,
+    "deg": -361.301,
+    "seconds": 2.46,
+    "max_penetration": 0.0035,
+    "max_drift": 4.587
+   },
+   {
+    "seed": 10021,
+    "success": true,
+    "drop": false,
+    "deg": -372.669,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 1.612
+   },
+   {
+    "seed": 10022,
+    "success": true,
+    "drop": false,
+    "deg": -366.355,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 3.497
+   },
+   {
+    "seed": 10023,
+    "success": true,
+    "drop": false,
+    "deg": -368.155,
+    "seconds": 2.44,
+    "max_penetration": 0.004,
+    "max_drift": 3.921
+   },
+   {
+    "seed": 10024,
+    "success": true,
+    "drop": false,
+    "deg": -374.217,
+    "seconds": 2.44,
+    "max_penetration": 0.0001,
+    "max_drift": 2.154
+   },
+   {
+    "seed": 10025,
+    "success": true,
+    "drop": false,
+    "deg": -372.049,
+    "seconds": 2.48,
+    "max_penetration": 0.0006,
+    "max_drift": 4.298
+   },
+   {
+    "seed": 10026,
+    "success": true,
+    "drop": false,
+    "deg": -373.216,
+    "seconds": 2.44,
+    "max_penetration": 0.0077,
+    "max_drift": 1.883
+   },
+   {
+    "seed": 10027,
+    "success": true,
+    "drop": false,
+    "deg": -372.472,
+    "seconds": 2.44,
+    "max_penetration": 0.0113,
+    "max_drift": 2.184
+   },
+   {
+    "seed": 10028,
+    "success": true,
+    "drop": false,
+    "deg": -369.53,
+    "seconds": 2.44,
+    "max_penetration": 0.0032,
+    "max_drift": 2.868
+   },
+   {
+    "seed": 10029,
+    "success": true,
+    "drop": false,
+    "deg": -376.484,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 2.836
+   },
+   {
+    "seed": 10030,
+    "success": true,
+    "drop": false,
+    "deg": -373.823,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.69
+   },
+   {
+    "seed": 10031,
+    "success": true,
+    "drop": false,
+    "deg": -363.642,
+    "seconds": 2.42,
+    "max_penetration": 0.0088,
+    "max_drift": 1.937
+   },
+   {
+    "seed": 10032,
+    "success": true,
+    "drop": false,
+    "deg": -363.038,
+    "seconds": 2.42,
+    "max_penetration": 0.0033,
+    "max_drift": 2.552
+   },
+   {
+    "seed": 10033,
+    "success": true,
+    "drop": false,
+    "deg": -361.356,
+    "seconds": 2.38,
+    "max_penetration": 0.0029,
+    "max_drift": 2.019
+   },
+   {
+    "seed": 10034,
+    "success": true,
+    "drop": false,
+    "deg": -375.598,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.742
+   },
+   {
+    "seed": 10035,
+    "success": true,
+    "drop": false,
+    "deg": -375.649,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 4.039
+   },
+   {
+    "seed": 10036,
+    "success": true,
+    "drop": false,
+    "deg": -371.2,
+    "seconds": 2.44,
+    "max_penetration": 0.002,
+    "max_drift": 2.78
+   },
+   {
+    "seed": 10037,
+    "success": true,
+    "drop": false,
+    "deg": -364.882,
+    "seconds": 2.48,
+    "max_penetration": 0.0764,
+    "max_drift": 5.656
+   },
+   {
+    "seed": 10038,
+    "success": true,
+    "drop": false,
+    "deg": -363.662,
+    "seconds": 2.42,
+    "max_penetration": 0.0072,
+    "max_drift": 1.679
+   },
+   {
+    "seed": 10039,
+    "success": true,
+    "drop": false,
+    "deg": -375.803,
+    "seconds": 2.46,
+    "max_penetration": 0.0009,
+    "max_drift": 2.806
+   },
+   {
+    "seed": 10040,
+    "success": true,
+    "drop": false,
+    "deg": -371.388,
+    "seconds": 2.48,
+    "max_penetration": 0.2269,
+    "max_drift": 8.753
+   },
+   {
+    "seed": 10041,
+    "success": true,
+    "drop": false,
+    "deg": -365.93,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 4.714
+   },
+   {
+    "seed": 10042,
+    "success": true,
+    "drop": false,
+    "deg": -367.577,
+    "seconds": 2.44,
+    "max_penetration": 0.0026,
+    "max_drift": 2.918
+   },
+   {
+    "seed": 10043,
+    "success": true,
+    "drop": false,
+    "deg": -367.459,
+    "seconds": 2.44,
+    "max_penetration": 0.0049,
+    "max_drift": 2.495
+   },
+   {
+    "seed": 10044,
+    "success": true,
+    "drop": false,
+    "deg": -372.364,
+    "seconds": 2.46,
+    "max_penetration": 0.004,
+    "max_drift": 2.344
+   },
+   {
+    "seed": 10045,
+    "success": true,
+    "drop": false,
+    "deg": -372.276,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.873
+   },
+   {
+    "seed": 10046,
+    "success": true,
+    "drop": false,
+    "deg": -373.227,
+    "seconds": 2.44,
+    "max_penetration": 0.0164,
+    "max_drift": 2.573
+   },
+   {
+    "seed": 10047,
+    "success": true,
+    "drop": false,
+    "deg": -367.622,
+    "seconds": 2.42,
+    "max_penetration": 0.0016,
+    "max_drift": 2.024
+   },
+   {
+    "seed": 10048,
+    "success": true,
+    "drop": false,
+    "deg": -364.156,
+    "seconds": 2.42,
+    "max_penetration": 0.0013,
+    "max_drift": 1.727
+   },
+   {
+    "seed": 10049,
+    "success": true,
+    "drop": false,
+    "deg": -369.24,
+    "seconds": 2.46,
+    "max_penetration": 0.0403,
+    "max_drift": 4.789
+   },
+   {
+    "seed": 10050,
+    "success": true,
+    "drop": false,
+    "deg": -374.378,
+    "seconds": 2.44,
+    "max_penetration": 0.0034,
+    "max_drift": 1.805
+   },
+   {
+    "seed": 10051,
+    "success": true,
+    "drop": false,
+    "deg": -369.388,
+    "seconds": 2.42,
+    "max_penetration": 0.0082,
+    "max_drift": 1.963
+   },
+   {
+    "seed": 10052,
+    "success": true,
+    "drop": false,
+    "deg": -368.298,
+    "seconds": 2.44,
+    "max_penetration": 0.01,
+    "max_drift": 2.874
+   },
+   {
+    "seed": 10053,
+    "success": true,
+    "drop": false,
+    "deg": -372.258,
+    "seconds": 2.48,
+    "max_penetration": 0.0346,
+    "max_drift": 5.029
+   },
+   {
+    "seed": 10054,
+    "success": true,
+    "drop": false,
+    "deg": -374.485,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 1.595
+   },
+   {
+    "seed": 10055,
+    "success": true,
+    "drop": false,
+    "deg": -369.29,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.705
+   },
+   {
+    "seed": 10056,
+    "success": true,
+    "drop": false,
+    "deg": -368.115,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.221
+   },
+   {
+    "seed": 10057,
+    "success": true,
+    "drop": false,
+    "deg": -377.929,
+    "seconds": 2.48,
+    "max_penetration": 0.0136,
+    "max_drift": 2.597
+   },
+   {
+    "seed": 10058,
+    "success": true,
+    "drop": false,
+    "deg": -373.428,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.366
+   },
+   {
+    "seed": 10059,
+    "success": true,
+    "drop": false,
+    "deg": -370.161,
+    "seconds": 2.48,
+    "max_penetration": 0.1853,
+    "max_drift": 7.256
+   },
+   {
+    "seed": 10060,
+    "success": true,
+    "drop": false,
+    "deg": -363.497,
+    "seconds": 2.42,
+    "max_penetration": 0.0,
+    "max_drift": 2.188
+   },
+   {
+    "seed": 10061,
+    "success": true,
+    "drop": false,
+    "deg": -367.72,
+    "seconds": 2.44,
+    "max_penetration": 0.0636,
+    "max_drift": 3.366
+   },
+   {
+    "seed": 10062,
+    "success": true,
+    "drop": false,
+    "deg": -374.019,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 1.896
+   },
+   {
+    "seed": 10063,
+    "success": true,
+    "drop": false,
+    "deg": -366.799,
+    "seconds": 2.48,
+    "max_penetration": 0.0056,
+    "max_drift": 4.442
+   },
+   {
+    "seed": 10064,
+    "success": true,
+    "drop": false,
+    "deg": -363.284,
+    "seconds": 2.64,
+    "max_penetration": 0.1894,
+    "max_drift": 7.508
+   },
+   {
+    "seed": 10065,
+    "success": true,
+    "drop": false,
+    "deg": -370.894,
+    "seconds": 2.44,
+    "max_penetration": 0.0005,
+    "max_drift": 1.568
+   },
+   {
+    "seed": 10066,
+    "success": true,
+    "drop": false,
+    "deg": -375.211,
+    "seconds": 2.48,
+    "max_penetration": 0.0042,
+    "max_drift": 4.275
+   },
+   {
+    "seed": 10067,
+    "success": true,
+    "drop": false,
+    "deg": -366.204,
+    "seconds": 2.42,
+    "max_penetration": 0.0047,
+    "max_drift": 2.411
+   },
+   {
+    "seed": 10068,
+    "success": true,
+    "drop": false,
+    "deg": -367.128,
+    "seconds": 2.42,
+    "max_penetration": 0.0007,
+    "max_drift": 1.924
+   },
+   {
+    "seed": 10069,
+    "success": true,
+    "drop": false,
+    "deg": -367.73,
+    "seconds": 2.48,
+    "max_penetration": 0.2402,
+    "max_drift": 7.851
+   },
+   {
+    "seed": 10070,
+    "success": true,
+    "drop": false,
+    "deg": -368.969,
+    "seconds": 2.42,
+    "max_penetration": 0.0006,
+    "max_drift": 2.274
+   },
+   {
+    "seed": 10071,
+    "success": true,
+    "drop": false,
+    "deg": -373.559,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.138
+   },
+   {
+    "seed": 10072,
+    "success": true,
+    "drop": false,
+    "deg": -363.387,
+    "seconds": 2.42,
+    "max_penetration": 0.0051,
+    "max_drift": 1.64
+   },
+   {
+    "seed": 10073,
+    "success": true,
+    "drop": false,
+    "deg": -374.601,
+    "seconds": 2.44,
+    "max_penetration": 0.0017,
+    "max_drift": 1.703
+   },
+   {
+    "seed": 10074,
+    "success": true,
+    "drop": false,
+    "deg": -363.249,
+    "seconds": 2.42,
+    "max_penetration": 0.0,
+    "max_drift": 1.889
+   },
+   {
+    "seed": 10075,
+    "success": true,
+    "drop": false,
+    "deg": -374.023,
+    "seconds": 2.48,
+    "max_penetration": 0.1731,
+    "max_drift": 6.925
+   },
+   {
+    "seed": 10076,
+    "success": true,
+    "drop": false,
+    "deg": -370.944,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.441
+   },
+   {
+    "seed": 10077,
+    "success": true,
+    "drop": false,
+    "deg": -375.258,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.039
+   },
+   {
+    "seed": 10078,
+    "success": true,
+    "drop": false,
+    "deg": -372.11,
+    "seconds": 2.46,
+    "max_penetration": 0.0559,
+    "max_drift": 4.327
+   },
+   {
+    "seed": 10079,
+    "success": true,
+    "drop": false,
+    "deg": -371.749,
+    "seconds": 2.44,
+    "max_penetration": 0.0031,
+    "max_drift": 2.084
+   },
+   {
+    "seed": 10080,
+    "success": true,
+    "drop": false,
+    "deg": -369.64,
+    "seconds": 2.44,
+    "max_penetration": 0.001,
+    "max_drift": 3.377
+   },
+   {
+    "seed": 10081,
+    "success": true,
+    "drop": false,
+    "deg": -376.592,
+    "seconds": 2.48,
+    "max_penetration": 0.0026,
+    "max_drift": 2.988
+   },
+   {
+    "seed": 10082,
+    "success": true,
+    "drop": false,
+    "deg": -370.204,
+    "seconds": 2.44,
+    "max_penetration": 0.001,
+    "max_drift": 2.452
+   },
+   {
+    "seed": 10083,
+    "success": true,
+    "drop": false,
+    "deg": -375.491,
+    "seconds": 2.44,
+    "max_penetration": 0.0012,
+    "max_drift": 1.628
+   },
+   {
+    "seed": 10084,
+    "success": true,
+    "drop": false,
+    "deg": -368.915,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.25
+   },
+   {
+    "seed": 10085,
+    "success": true,
+    "drop": false,
+    "deg": -363.08,
+    "seconds": 2.42,
+    "max_penetration": 0.0014,
+    "max_drift": 2.7
+   },
+   {
+    "seed": 10086,
+    "success": true,
+    "drop": false,
+    "deg": -374.011,
+    "seconds": 2.44,
+    "max_penetration": 0.0016,
+    "max_drift": 1.999
+   },
+   {
+    "seed": 10087,
+    "success": true,
+    "drop": false,
+    "deg": -372.394,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.605
+   },
+   {
+    "seed": 10088,
+    "success": true,
+    "drop": false,
+    "deg": -372.574,
+    "seconds": 2.46,
+    "max_penetration": 0.007,
+    "max_drift": 2.051
+   },
+   {
+    "seed": 10089,
+    "success": true,
+    "drop": false,
+    "deg": -377.632,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 2.715
+   },
+   {
+    "seed": 10090,
+    "success": true,
+    "drop": false,
+    "deg": -372.117,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.669
+   },
+   {
+    "seed": 10091,
+    "success": true,
+    "drop": false,
+    "deg": -375.757,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.714
+   },
+   {
+    "seed": 10092,
+    "success": true,
+    "drop": false,
+    "deg": -369.429,
+    "seconds": 2.44,
+    "max_penetration": 0.0009,
+    "max_drift": 2.576
+   },
+   {
+    "seed": 10093,
+    "success": true,
+    "drop": false,
+    "deg": -363.815,
+    "seconds": 2.42,
+    "max_penetration": 0.0076,
+    "max_drift": 1.825
+   },
+   {
+    "seed": 10094,
+    "success": true,
+    "drop": false,
+    "deg": -365.725,
+    "seconds": 2.42,
+    "max_penetration": 0.0,
+    "max_drift": 2.087
+   },
+   {
+    "seed": 10095,
+    "success": true,
+    "drop": false,
+    "deg": -372.514,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 3.61
+   },
+   {
+    "seed": 10096,
+    "success": true,
+    "drop": false,
+    "deg": -369.128,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.492
+   },
+   {
+    "seed": 10097,
+    "success": true,
+    "drop": false,
+    "deg": -368.444,
+    "seconds": 2.44,
+    "max_penetration": 0.0106,
+    "max_drift": 2.988
+   },
+   {
+    "seed": 10098,
+    "success": true,
+    "drop": false,
+    "deg": -374.977,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 1.828
+   },
+   {
+    "seed": 10099,
+    "success": true,
+    "drop": false,
+    "deg": -372.728,
+    "seconds": 2.44,
+    "max_penetration": 0.0007,
+    "max_drift": 2.024
+   }
+  ],
+  "double_jitter": [
+   {
+    "seed": 10000,
+    "success": true,
+    "drop": false,
+    "deg": -369.411,
+    "seconds": 2.46,
+    "max_penetration": 0.0049,
+    "max_drift": 3.67
+   },
+   {
+    "seed": 10001,
+    "success": true,
+    "drop": false,
+    "deg": -364.277,
+    "seconds": 2.46,
+    "max_penetration": 0.0113,
+    "max_drift": 4.333
+   },
+   {
+    "seed": 10002,
+    "success": true,
+    "drop": false,
+    "deg": -364.295,
+    "seconds": 2.42,
+    "max_penetration": 0.0034,
+    "max_drift": 1.511
+   },
+   {
+    "seed": 10003,
+    "success": true,
+    "drop": false,
+    "deg": -366.727,
+    "seconds": 2.64,
+    "max_penetration": 0.244,
+    "max_drift": 9.21
+   },
+   {
+    "seed": 10004,
+    "success": true,
+    "drop": false,
+    "deg": -361.062,
+    "seconds": 2.24,
+    "max_penetration": 0.0076,
+    "max_drift": 3.72
+   },
+   {
+    "seed": 10005,
+    "success": true,
+    "drop": false,
+    "deg": -372.066,
+    "seconds": 2.66,
+    "max_penetration": 0.0,
+    "max_drift": 7.977
+   },
+   {
+    "seed": 10006,
+    "success": true,
+    "drop": false,
+    "deg": -374.959,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 4.427
+   },
+   {
+    "seed": 10007,
+    "success": true,
+    "drop": false,
+    "deg": -373.631,
+    "seconds": 2.46,
+    "max_penetration": 0.0006,
+    "max_drift": 2.455
+   },
+   {
+    "seed": 10008,
+    "success": true,
+    "drop": false,
+    "deg": -367.64,
+    "seconds": 2.7,
+    "max_penetration": 0.2405,
+    "max_drift": 10.43
+   },
+   {
+    "seed": 10009,
+    "success": true,
+    "drop": false,
+    "deg": -374.338,
+    "seconds": 2.66,
+    "max_penetration": 0.0,
+    "max_drift": 7.208
+   },
+   {
+    "seed": 10010,
+    "success": true,
+    "drop": false,
+    "deg": -375.702,
+    "seconds": 2.48,
+    "max_penetration": 0.1143,
+    "max_drift": 5.645
+   },
+   {
+    "seed": 10011,
+    "success": true,
+    "drop": false,
+    "deg": -371.388,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.544
+   },
+   {
+    "seed": 10012,
+    "success": true,
+    "drop": false,
+    "deg": -374.411,
+    "seconds": 2.68,
+    "max_penetration": 0.2557,
+    "max_drift": 10.034
+   },
+   {
+    "seed": 10013,
+    "success": true,
+    "drop": false,
+    "deg": -373.749,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.152
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -155.827,
+    "seconds": null,
+    "max_penetration": 0.2792,
+    "max_drift": 17.228
+   },
+   {
+    "seed": 10015,
+    "success": true,
+    "drop": false,
+    "deg": -367.276,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 5.242
+   },
+   {
+    "seed": 10016,
+    "success": true,
+    "drop": false,
+    "deg": -371.262,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.672
+   },
+   {
+    "seed": 10017,
+    "success": true,
+    "drop": false,
+    "deg": -367.337,
+    "seconds": 2.44,
+    "max_penetration": 0.0055,
+    "max_drift": 3.012
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": -264.263,
+    "seconds": null,
+    "max_penetration": 0.2776,
+    "max_drift": 13.514
+   },
+   {
+    "seed": 10019,
+    "success": true,
+    "drop": false,
+    "deg": -369.783,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.375
+   },
+   {
+    "seed": 10020,
+    "success": true,
+    "drop": false,
+    "deg": -369.539,
+    "seconds": 2.68,
+    "max_penetration": 0.1577,
+    "max_drift": 9.771
+   },
+   {
+    "seed": 10021,
+    "success": true,
+    "drop": false,
+    "deg": -374.027,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.621
+   },
+   {
+    "seed": 10022,
+    "success": true,
+    "drop": false,
+    "deg": -369.448,
+    "seconds": 2.64,
+    "max_penetration": 0.0041,
+    "max_drift": 5.105
+   },
+   {
+    "seed": 10023,
+    "success": false,
+    "drop": false,
+    "deg": -327.115,
+    "seconds": null,
+    "max_penetration": 0.2799,
+    "max_drift": 11.519
+   },
+   {
+    "seed": 10024,
+    "success": true,
+    "drop": false,
+    "deg": -373.178,
+    "seconds": 2.46,
+    "max_penetration": 0.0066,
+    "max_drift": 2.814
+   },
+   {
+    "seed": 10025,
+    "success": true,
+    "drop": false,
+    "deg": -376.157,
+    "seconds": 2.92,
+    "max_penetration": 0.002,
+    "max_drift": 7.416
+   },
+   {
+    "seed": 10026,
+    "success": true,
+    "drop": false,
+    "deg": -372.742,
+    "seconds": 2.44,
+    "max_penetration": 0.0037,
+    "max_drift": 2.615
+   },
+   {
+    "seed": 10027,
+    "success": true,
+    "drop": false,
+    "deg": -370.936,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.17
+   },
+   {
+    "seed": 10028,
+    "success": true,
+    "drop": false,
+    "deg": -372.634,
+    "seconds": 2.48,
+    "max_penetration": 0.0062,
+    "max_drift": 4.509
+   },
+   {
+    "seed": 10029,
+    "success": true,
+    "drop": false,
+    "deg": -367.203,
+    "seconds": 2.48,
+    "max_penetration": 0.0896,
+    "max_drift": 5.516
+   },
+   {
+    "seed": 10030,
+    "success": true,
+    "drop": false,
+    "deg": -364.553,
+    "seconds": 2.42,
+    "max_penetration": 0.0027,
+    "max_drift": 2.004
+   },
+   {
+    "seed": 10031,
+    "success": true,
+    "drop": false,
+    "deg": -373.981,
+    "seconds": 2.44,
+    "max_penetration": 0.0013,
+    "max_drift": 2.848
+   },
+   {
+    "seed": 10032,
+    "success": true,
+    "drop": false,
+    "deg": -369.439,
+    "seconds": 2.44,
+    "max_penetration": 0.2405,
+    "max_drift": 8.349
+   },
+   {
+    "seed": 10033,
+    "success": true,
+    "drop": false,
+    "deg": -360.903,
+    "seconds": 2.24,
+    "max_penetration": 0.0075,
+    "max_drift": 3.19
+   },
+   {
+    "seed": 10034,
+    "success": true,
+    "drop": false,
+    "deg": -364.013,
+    "seconds": 2.42,
+    "max_penetration": 0.0,
+    "max_drift": 2.375
+   },
+   {
+    "seed": 10035,
+    "success": true,
+    "drop": false,
+    "deg": -376.345,
+    "seconds": 2.7,
+    "max_penetration": 0.2305,
+    "max_drift": 9.152
+   },
+   {
+    "seed": 10036,
+    "success": true,
+    "drop": false,
+    "deg": -366.684,
+    "seconds": 2.9,
+    "max_penetration": 0.0,
+    "max_drift": 5.269
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": true,
+    "deg": -71.105,
+    "seconds": null,
+    "max_penetration": 0.3058,
+    "max_drift": 22.736
+   },
+   {
+    "seed": 10038,
+    "success": true,
+    "drop": false,
+    "deg": -364.797,
+    "seconds": 2.42,
+    "max_penetration": 0.007,
+    "max_drift": 1.804
+   },
+   {
+    "seed": 10039,
+    "success": true,
+    "drop": false,
+    "deg": -364.137,
+    "seconds": 2.48,
+    "max_penetration": 0.0066,
+    "max_drift": 4.252
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": -126.119,
+    "seconds": null,
+    "max_penetration": 0.3155,
+    "max_drift": 21.783
+   },
+   {
+    "seed": 10041,
+    "success": true,
+    "drop": false,
+    "deg": -374.956,
+    "seconds": 2.66,
+    "max_penetration": 0.1181,
+    "max_drift": 7.793
+   },
+   {
+    "seed": 10042,
+    "success": true,
+    "drop": false,
+    "deg": -364.275,
+    "seconds": 2.46,
+    "max_penetration": 0.2559,
+    "max_drift": 9.008
+   },
+   {
+    "seed": 10043,
+    "success": true,
+    "drop": false,
+    "deg": -371.554,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 3.933
+   },
+   {
+    "seed": 10044,
+    "success": true,
+    "drop": false,
+    "deg": -370.577,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.67
+   },
+   {
+    "seed": 10045,
+    "success": true,
+    "drop": false,
+    "deg": -373.811,
+    "seconds": 2.46,
+    "max_penetration": 0.0078,
+    "max_drift": 2.932
+   },
+   {
+    "seed": 10046,
+    "success": true,
+    "drop": false,
+    "deg": -378.417,
+    "seconds": 2.48,
+    "max_penetration": 0.0176,
+    "max_drift": 3.881
+   },
+   {
+    "seed": 10047,
+    "success": true,
+    "drop": false,
+    "deg": -361.35,
+    "seconds": 2.24,
+    "max_penetration": 0.0025,
+    "max_drift": 2.903
+   },
+   {
+    "seed": 10048,
+    "success": true,
+    "drop": false,
+    "deg": -363.974,
+    "seconds": 2.42,
+    "max_penetration": 0.0,
+    "max_drift": 1.83
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -162.649,
+    "seconds": null,
+    "max_penetration": 0.3065,
+    "max_drift": 15.244
+   },
+   {
+    "seed": 10050,
+    "success": true,
+    "drop": false,
+    "deg": -372.46,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.83
+   },
+   {
+    "seed": 10051,
+    "success": true,
+    "drop": false,
+    "deg": -361.614,
+    "seconds": 2.38,
+    "max_penetration": 0.011,
+    "max_drift": 3.324
+   },
+   {
+    "seed": 10052,
+    "success": true,
+    "drop": false,
+    "deg": -366.223,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 3.643
+   },
+   {
+    "seed": 10053,
+    "success": true,
+    "drop": false,
+    "deg": -370.945,
+    "seconds": 2.92,
+    "max_penetration": 0.2462,
+    "max_drift": 11.286
+   },
+   {
+    "seed": 10054,
+    "success": true,
+    "drop": false,
+    "deg": -372.952,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.1
+   },
+   {
+    "seed": 10055,
+    "success": true,
+    "drop": false,
+    "deg": -374.568,
+    "seconds": 2.48,
+    "max_penetration": 0.002,
+    "max_drift": 3.839
+   },
+   {
+    "seed": 10056,
+    "success": true,
+    "drop": false,
+    "deg": -376.145,
+    "seconds": 2.68,
+    "max_penetration": 0.2037,
+    "max_drift": 9.382
+   },
+   {
+    "seed": 10057,
+    "success": true,
+    "drop": false,
+    "deg": -370.407,
+    "seconds": 2.48,
+    "max_penetration": 0.0107,
+    "max_drift": 3.891
+   },
+   {
+    "seed": 10058,
+    "success": true,
+    "drop": false,
+    "deg": -369.735,
+    "seconds": 2.48,
+    "max_penetration": 0.1726,
+    "max_drift": 7.683
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": -253.714,
+    "seconds": null,
+    "max_penetration": 0.2533,
+    "max_drift": 13.105
+   },
+   {
+    "seed": 10060,
+    "success": true,
+    "drop": false,
+    "deg": -374.792,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 3.496
+   },
+   {
+    "seed": 10061,
+    "success": false,
+    "drop": false,
+    "deg": -202.146,
+    "seconds": null,
+    "max_penetration": 0.2658,
+    "max_drift": 13.463
+   },
+   {
+    "seed": 10062,
+    "success": true,
+    "drop": false,
+    "deg": -373.329,
+    "seconds": 2.44,
+    "max_penetration": 0.0031,
+    "max_drift": 3.192
+   },
+   {
+    "seed": 10063,
+    "success": true,
+    "drop": false,
+    "deg": -364.034,
+    "seconds": 2.64,
+    "max_penetration": 0.0045,
+    "max_drift": 6.203
+   },
+   {
+    "seed": 10064,
+    "success": true,
+    "drop": false,
+    "deg": -364.103,
+    "seconds": 2.86,
+    "max_penetration": 0.2839,
+    "max_drift": 12.071
+   },
+   {
+    "seed": 10065,
+    "success": true,
+    "drop": false,
+    "deg": -372.895,
+    "seconds": 2.44,
+    "max_penetration": 0.0035,
+    "max_drift": 1.74
+   },
+   {
+    "seed": 10066,
+    "success": true,
+    "drop": false,
+    "deg": -376.291,
+    "seconds": 2.9,
+    "max_penetration": 0.2652,
+    "max_drift": 10.25
+   },
+   {
+    "seed": 10067,
+    "success": true,
+    "drop": false,
+    "deg": -364.613,
+    "seconds": 2.42,
+    "max_penetration": 0.3892,
+    "max_drift": 4.762
+   },
+   {
+    "seed": 10068,
+    "success": true,
+    "drop": false,
+    "deg": -369.469,
+    "seconds": 2.42,
+    "max_penetration": 0.0076,
+    "max_drift": 3.077
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": -152.739,
+    "seconds": null,
+    "max_penetration": 0.2862,
+    "max_drift": 18.849
+   },
+   {
+    "seed": 10070,
+    "success": true,
+    "drop": false,
+    "deg": -362.575,
+    "seconds": 2.4,
+    "max_penetration": 0.0061,
+    "max_drift": 3.739
+   },
+   {
+    "seed": 10071,
+    "success": true,
+    "drop": false,
+    "deg": -370.849,
+    "seconds": 2.44,
+    "max_penetration": 0.034,
+    "max_drift": 3.938
+   },
+   {
+    "seed": 10072,
+    "success": true,
+    "drop": false,
+    "deg": -365.447,
+    "seconds": 2.42,
+    "max_penetration": 0.0022,
+    "max_drift": 2.228
+   },
+   {
+    "seed": 10073,
+    "success": true,
+    "drop": false,
+    "deg": -363.318,
+    "seconds": 2.42,
+    "max_penetration": 0.0035,
+    "max_drift": 1.947
+   },
+   {
+    "seed": 10074,
+    "success": true,
+    "drop": false,
+    "deg": -370.081,
+    "seconds": 2.44,
+    "max_penetration": 0.0149,
+    "max_drift": 3.011
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": -169.218,
+    "seconds": null,
+    "max_penetration": 0.2929,
+    "max_drift": 16.045
+   },
+   {
+    "seed": 10076,
+    "success": true,
+    "drop": false,
+    "deg": -369.557,
+    "seconds": 2.44,
+    "max_penetration": 0.081,
+    "max_drift": 4.898
+   },
+   {
+    "seed": 10077,
+    "success": true,
+    "drop": false,
+    "deg": -370.205,
+    "seconds": 2.44,
+    "max_penetration": 0.002,
+    "max_drift": 3.803
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": -301.335,
+    "seconds": null,
+    "max_penetration": 0.2649,
+    "max_drift": 12.557
+   },
+   {
+    "seed": 10079,
+    "success": true,
+    "drop": false,
+    "deg": -372.026,
+    "seconds": 2.46,
+    "max_penetration": 0.1735,
+    "max_drift": 4.2
+   },
+   {
+    "seed": 10080,
+    "success": true,
+    "drop": false,
+    "deg": -366.865,
+    "seconds": 2.64,
+    "max_penetration": 0.0049,
+    "max_drift": 5.939
+   },
+   {
+    "seed": 10081,
+    "success": true,
+    "drop": false,
+    "deg": -370.839,
+    "seconds": 2.48,
+    "max_penetration": 0.0001,
+    "max_drift": 4.864
+   },
+   {
+    "seed": 10082,
+    "success": true,
+    "drop": false,
+    "deg": -377.312,
+    "seconds": 2.48,
+    "max_penetration": 0.0014,
+    "max_drift": 3.111
+   },
+   {
+    "seed": 10083,
+    "success": true,
+    "drop": false,
+    "deg": -375.97,
+    "seconds": 2.46,
+    "max_penetration": 0.001,
+    "max_drift": 1.708
+   },
+   {
+    "seed": 10084,
+    "success": true,
+    "drop": false,
+    "deg": -367.115,
+    "seconds": 2.44,
+    "max_penetration": 0.0059,
+    "max_drift": 2.937
+   },
+   {
+    "seed": 10085,
+    "success": true,
+    "drop": false,
+    "deg": -369.018,
+    "seconds": 2.44,
+    "max_penetration": 0.1999,
+    "max_drift": 7.942
+   },
+   {
+    "seed": 10086,
+    "success": true,
+    "drop": false,
+    "deg": -373.88,
+    "seconds": 2.46,
+    "max_penetration": 0.0,
+    "max_drift": 3.383
+   },
+   {
+    "seed": 10087,
+    "success": true,
+    "drop": false,
+    "deg": -376.937,
+    "seconds": 2.48,
+    "max_penetration": 0.0121,
+    "max_drift": 3.493
+   },
+   {
+    "seed": 10088,
+    "success": true,
+    "drop": false,
+    "deg": -374.074,
+    "seconds": 2.44,
+    "max_penetration": 0.0027,
+    "max_drift": 3.424
+   },
+   {
+    "seed": 10089,
+    "success": true,
+    "drop": false,
+    "deg": -371.095,
+    "seconds": 2.48,
+    "max_penetration": 0.0079,
+    "max_drift": 4.72
+   },
+   {
+    "seed": 10090,
+    "success": true,
+    "drop": false,
+    "deg": -372.508,
+    "seconds": 2.44,
+    "max_penetration": 0.0035,
+    "max_drift": 1.759
+   },
+   {
+    "seed": 10091,
+    "success": true,
+    "drop": false,
+    "deg": -364.751,
+    "seconds": 2.42,
+    "max_penetration": 0.0069,
+    "max_drift": 2.021
+   },
+   {
+    "seed": 10092,
+    "success": true,
+    "drop": false,
+    "deg": -368.053,
+    "seconds": 2.46,
+    "max_penetration": 0.1046,
+    "max_drift": 4.235
+   },
+   {
+    "seed": 10093,
+    "success": true,
+    "drop": false,
+    "deg": -368.376,
+    "seconds": 2.42,
+    "max_penetration": 0.0126,
+    "max_drift": 2.454
+   },
+   {
+    "seed": 10094,
+    "success": true,
+    "drop": false,
+    "deg": -375.099,
+    "seconds": 2.46,
+    "max_penetration": 0.0074,
+    "max_drift": 3.286
+   },
+   {
+    "seed": 10095,
+    "success": true,
+    "drop": false,
+    "deg": -362.561,
+    "seconds": 2.6,
+    "max_penetration": 0.0017,
+    "max_drift": 5.307
+   },
+   {
+    "seed": 10096,
+    "success": true,
+    "drop": false,
+    "deg": -377.131,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 3.084
+   },
+   {
+    "seed": 10097,
+    "success": true,
+    "drop": false,
+    "deg": -361.526,
+    "seconds": 2.48,
+    "max_penetration": 0.0,
+    "max_drift": 4.027
+   },
+   {
+    "seed": 10098,
+    "success": true,
+    "drop": false,
+    "deg": -374.418,
+    "seconds": 2.44,
+    "max_penetration": 0.0058,
+    "max_drift": 2.682
+   },
+   {
+    "seed": 10099,
+    "success": true,
+    "drop": false,
+    "deg": -371.193,
+    "seconds": 2.44,
+    "max_penetration": 0.0,
+    "max_drift": 2.711
+   }
+  ],
+  "mu035": [
+   {
+    "seed": 10000,
+    "success": true,
+    "drop": false,
+    "deg": -372.388,
+    "seconds": 2.68,
+    "max_penetration": 0.0521,
+    "max_drift": 2.665
+   },
+   {
+    "seed": 10001,
+    "success": true,
+    "drop": false,
+    "deg": -367.666,
+    "seconds": 2.68,
+    "max_penetration": 0.055,
+    "max_drift": 2.739
+   },
+   {
+    "seed": 10002,
+    "success": true,
+    "drop": false,
+    "deg": -375.523,
+    "seconds": 2.7,
+    "max_penetration": 0.0477,
+    "max_drift": 1.751
+   },
+   {
+    "seed": 10003,
+    "success": true,
+    "drop": false,
+    "deg": -369.879,
+    "seconds": 2.68,
+    "max_penetration": 0.0585,
+    "max_drift": 3.281
+   },
+   {
+    "seed": 10004,
+    "success": true,
+    "drop": false,
+    "deg": -369.8,
+    "seconds": 2.66,
+    "max_penetration": 0.0562,
+    "max_drift": 2.091
+   },
+   {
+    "seed": 10005,
+    "success": true,
+    "drop": false,
+    "deg": -362.933,
+    "seconds": 2.86,
+    "max_penetration": 0.048,
+    "max_drift": 4.701
+   },
+   {
+    "seed": 10006,
+    "success": true,
+    "drop": false,
+    "deg": -370.706,
+    "seconds": 2.68,
+    "max_penetration": 0.0538,
+    "max_drift": 2.599
+   },
+   {
+    "seed": 10007,
+    "success": true,
+    "drop": false,
+    "deg": -372.369,
+    "seconds": 2.68,
+    "max_penetration": 0.0502,
+    "max_drift": 2.311
+   },
+   {
+    "seed": 10008,
+    "success": true,
+    "drop": false,
+    "deg": -369.804,
+    "seconds": 2.68,
+    "max_penetration": 0.0582,
+    "max_drift": 4.246
+   },
+   {
+    "seed": 10009,
+    "success": true,
+    "drop": false,
+    "deg": -367.857,
+    "seconds": 2.86,
+    "max_penetration": 0.0404,
+    "max_drift": 4.377
+   },
+   {
+    "seed": 10010,
+    "success": true,
+    "drop": false,
+    "deg": -372.753,
+    "seconds": 2.68,
+    "max_penetration": 0.0476,
+    "max_drift": 2.82
+   },
+   {
+    "seed": 10011,
+    "success": true,
+    "drop": false,
+    "deg": -372.25,
+    "seconds": 2.68,
+    "max_penetration": 0.0467,
+    "max_drift": 1.67
+   },
+   {
+    "seed": 10012,
+    "success": true,
+    "drop": false,
+    "deg": -367.184,
+    "seconds": 2.66,
+    "max_penetration": 0.0408,
+    "max_drift": 3.526
+   },
+   {
+    "seed": 10013,
+    "success": true,
+    "drop": false,
+    "deg": -367.776,
+    "seconds": 2.66,
+    "max_penetration": 0.0437,
+    "max_drift": 2.441
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -358.871,
+    "seconds": null,
+    "max_penetration": 0.2656,
+    "max_drift": 9.656
+   },
+   {
+    "seed": 10015,
+    "success": true,
+    "drop": false,
+    "deg": -367.082,
+    "seconds": 2.7,
+    "max_penetration": 0.0478,
+    "max_drift": 2.761
+   },
+   {
+    "seed": 10016,
+    "success": true,
+    "drop": false,
+    "deg": -374.329,
+    "seconds": 2.68,
+    "max_penetration": 0.0485,
+    "max_drift": 2.513
+   },
+   {
+    "seed": 10017,
+    "success": true,
+    "drop": false,
+    "deg": -371.24,
+    "seconds": 2.7,
+    "max_penetration": 0.0472,
+    "max_drift": 1.936
+   },
+   {
+    "seed": 10018,
+    "success": true,
+    "drop": false,
+    "deg": -366.891,
+    "seconds": 2.86,
+    "max_penetration": 0.2329,
+    "max_drift": 7.009
+   },
+   {
+    "seed": 10019,
+    "success": true,
+    "drop": false,
+    "deg": -372.045,
+    "seconds": 2.68,
+    "max_penetration": 0.0517,
+    "max_drift": 1.67
+   },
+   {
+    "seed": 10020,
+    "success": true,
+    "drop": false,
+    "deg": -363.996,
+    "seconds": 2.86,
+    "max_penetration": 0.0713,
+    "max_drift": 5.517
+   },
+   {
+    "seed": 10021,
+    "success": true,
+    "drop": false,
+    "deg": -375.606,
+    "seconds": 2.68,
+    "max_penetration": 0.0488,
+    "max_drift": 2.255
+   },
+   {
+    "seed": 10022,
+    "success": true,
+    "drop": false,
+    "deg": -361.776,
+    "seconds": 2.68,
+    "max_penetration": 0.053,
+    "max_drift": 4.001
+   },
+   {
+    "seed": 10023,
+    "success": true,
+    "drop": false,
+    "deg": -367.683,
+    "seconds": 2.68,
+    "max_penetration": 0.0493,
+    "max_drift": 3.703
+   },
+   {
+    "seed": 10024,
+    "success": true,
+    "drop": false,
+    "deg": -376.201,
+    "seconds": 2.7,
+    "max_penetration": 0.0361,
+    "max_drift": 1.642
+   },
+   {
+    "seed": 10025,
+    "success": true,
+    "drop": false,
+    "deg": -361.831,
+    "seconds": 2.82,
+    "max_penetration": 0.0522,
+    "max_drift": 3.635
+   },
+   {
+    "seed": 10026,
+    "success": true,
+    "drop": false,
+    "deg": -374.313,
+    "seconds": 2.7,
+    "max_penetration": 0.0532,
+    "max_drift": 1.556
+   },
+   {
+    "seed": 10027,
+    "success": true,
+    "drop": false,
+    "deg": -373.367,
+    "seconds": 2.68,
+    "max_penetration": 0.0452,
+    "max_drift": 1.553
+   },
+   {
+    "seed": 10028,
+    "success": true,
+    "drop": false,
+    "deg": -370.076,
+    "seconds": 2.68,
+    "max_penetration": 0.0468,
+    "max_drift": 2.264
+   },
+   {
+    "seed": 10029,
+    "success": true,
+    "drop": false,
+    "deg": -369.788,
+    "seconds": 2.68,
+    "max_penetration": 0.0441,
+    "max_drift": 3.064
+   },
+   {
+    "seed": 10030,
+    "success": true,
+    "drop": false,
+    "deg": -372.844,
+    "seconds": 2.68,
+    "max_penetration": 0.0633,
+    "max_drift": 1.663
+   },
+   {
+    "seed": 10031,
+    "success": true,
+    "drop": false,
+    "deg": -374.611,
+    "seconds": 2.7,
+    "max_penetration": 0.0505,
+    "max_drift": 1.951
+   },
+   {
+    "seed": 10032,
+    "success": true,
+    "drop": false,
+    "deg": -368.087,
+    "seconds": 2.66,
+    "max_penetration": 0.0522,
+    "max_drift": 3.203
+   },
+   {
+    "seed": 10033,
+    "success": true,
+    "drop": false,
+    "deg": -370.25,
+    "seconds": 2.66,
+    "max_penetration": 0.0467,
+    "max_drift": 2.016
+   },
+   {
+    "seed": 10034,
+    "success": true,
+    "drop": false,
+    "deg": -375.375,
+    "seconds": 2.68,
+    "max_penetration": 0.0517,
+    "max_drift": 2.311
+   },
+   {
+    "seed": 10035,
+    "success": true,
+    "drop": false,
+    "deg": -364.819,
+    "seconds": 2.68,
+    "max_penetration": 0.0438,
+    "max_drift": 3.84
+   },
+   {
+    "seed": 10036,
+    "success": true,
+    "drop": false,
+    "deg": -367.441,
+    "seconds": 2.68,
+    "max_penetration": 0.0565,
+    "max_drift": 1.858
+   },
+   {
+    "seed": 10037,
+    "success": true,
+    "drop": false,
+    "deg": -373.526,
+    "seconds": 2.88,
+    "max_penetration": 0.0594,
+    "max_drift": 5.513
+   },
+   {
+    "seed": 10038,
+    "success": true,
+    "drop": false,
+    "deg": -366.979,
+    "seconds": 2.66,
+    "max_penetration": 0.0399,
+    "max_drift": 1.937
+   },
+   {
+    "seed": 10039,
+    "success": true,
+    "drop": false,
+    "deg": -368.914,
+    "seconds": 2.68,
+    "max_penetration": 0.0503,
+    "max_drift": 2.702
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": -256.8,
+    "seconds": null,
+    "max_penetration": 0.2727,
+    "max_drift": 12.445
+   },
+   {
+    "seed": 10041,
+    "success": true,
+    "drop": false,
+    "deg": -364.789,
+    "seconds": 2.86,
+    "max_penetration": 0.0556,
+    "max_drift": 4.42
+   },
+   {
+    "seed": 10042,
+    "success": true,
+    "drop": false,
+    "deg": -368.87,
+    "seconds": 2.68,
+    "max_penetration": 0.0492,
+    "max_drift": 3.327
+   },
+   {
+    "seed": 10043,
+    "success": true,
+    "drop": false,
+    "deg": -371.217,
+    "seconds": 2.68,
+    "max_penetration": 0.0549,
+    "max_drift": 2.327
+   },
+   {
+    "seed": 10044,
+    "success": true,
+    "drop": false,
+    "deg": -372.307,
+    "seconds": 2.68,
+    "max_penetration": 0.0537,
+    "max_drift": 2.687
+   },
+   {
+    "seed": 10045,
+    "success": true,
+    "drop": false,
+    "deg": -374.419,
+    "seconds": 2.68,
+    "max_penetration": 0.0451,
+    "max_drift": 2.523
+   },
+   {
+    "seed": 10046,
+    "success": true,
+    "drop": false,
+    "deg": -372.698,
+    "seconds": 2.68,
+    "max_penetration": 0.0444,
+    "max_drift": 2.59
+   },
+   {
+    "seed": 10047,
+    "success": true,
+    "drop": false,
+    "deg": -369.683,
+    "seconds": 2.66,
+    "max_penetration": 0.0534,
+    "max_drift": 2.018
+   },
+   {
+    "seed": 10048,
+    "success": true,
+    "drop": false,
+    "deg": -366.72,
+    "seconds": 2.66,
+    "max_penetration": 0.043,
+    "max_drift": 1.813
+   },
+   {
+    "seed": 10049,
+    "success": true,
+    "drop": false,
+    "deg": -362.819,
+    "seconds": 2.7,
+    "max_penetration": 0.1201,
+    "max_drift": 5.517
+   },
+   {
+    "seed": 10050,
+    "success": true,
+    "drop": false,
+    "deg": -375.323,
+    "seconds": 2.68,
+    "max_penetration": 0.0525,
+    "max_drift": 2.223
+   },
+   {
+    "seed": 10051,
+    "success": true,
+    "drop": false,
+    "deg": -369.739,
+    "seconds": 2.66,
+    "max_penetration": 0.0529,
+    "max_drift": 1.989
+   },
+   {
+    "seed": 10052,
+    "success": true,
+    "drop": false,
+    "deg": -367.539,
+    "seconds": 2.68,
+    "max_penetration": 0.0496,
+    "max_drift": 2.621
+   },
+   {
+    "seed": 10053,
+    "success": true,
+    "drop": false,
+    "deg": -366.696,
+    "seconds": 2.86,
+    "max_penetration": 0.0895,
+    "max_drift": 5.776
+   },
+   {
+    "seed": 10054,
+    "success": true,
+    "drop": false,
+    "deg": -375.112,
+    "seconds": 2.68,
+    "max_penetration": 0.0475,
+    "max_drift": 2.041
+   },
+   {
+    "seed": 10055,
+    "success": true,
+    "drop": false,
+    "deg": -369.17,
+    "seconds": 2.68,
+    "max_penetration": 0.0484,
+    "max_drift": 2.03
+   },
+   {
+    "seed": 10056,
+    "success": true,
+    "drop": false,
+    "deg": -364.871,
+    "seconds": 2.68,
+    "max_penetration": 0.0491,
+    "max_drift": 3.285
+   },
+   {
+    "seed": 10057,
+    "success": true,
+    "drop": false,
+    "deg": -369.778,
+    "seconds": 2.68,
+    "max_penetration": 0.0543,
+    "max_drift": 2.576
+   },
+   {
+    "seed": 10058,
+    "success": true,
+    "drop": false,
+    "deg": -373.947,
+    "seconds": 2.7,
+    "max_penetration": 0.0465,
+    "max_drift": 2.809
+   },
+   {
+    "seed": 10059,
+    "success": true,
+    "drop": false,
+    "deg": -366.984,
+    "seconds": 2.86,
+    "max_penetration": 0.1844,
+    "max_drift": 6.332
+   },
+   {
+    "seed": 10060,
+    "success": true,
+    "drop": false,
+    "deg": -368.718,
+    "seconds": 2.68,
+    "max_penetration": 0.0484,
+    "max_drift": 2.825
+   },
+   {
+    "seed": 10061,
+    "success": true,
+    "drop": false,
+    "deg": -368.975,
+    "seconds": 2.68,
+    "max_penetration": 0.0498,
+    "max_drift": 4.132
+   },
+   {
+    "seed": 10062,
+    "success": true,
+    "drop": false,
+    "deg": -374.388,
+    "seconds": 2.68,
+    "max_penetration": 0.053,
+    "max_drift": 2.582
+   },
+   {
+    "seed": 10063,
+    "success": true,
+    "drop": false,
+    "deg": -360.297,
+    "seconds": 2.82,
+    "max_penetration": 0.0485,
+    "max_drift": 4.308
+   },
+   {
+    "seed": 10064,
+    "success": true,
+    "drop": false,
+    "deg": -373.452,
+    "seconds": 2.92,
+    "max_penetration": 0.1834,
+    "max_drift": 7.013
+   },
+   {
+    "seed": 10065,
+    "success": true,
+    "drop": false,
+    "deg": -375.876,
+    "seconds": 2.68,
+    "max_penetration": 0.0484,
+    "max_drift": 1.626
+   },
+   {
+    "seed": 10066,
+    "success": true,
+    "drop": false,
+    "deg": -365.378,
+    "seconds": 2.68,
+    "max_penetration": 0.0524,
+    "max_drift": 3.841
+   },
+   {
+    "seed": 10067,
+    "success": true,
+    "drop": false,
+    "deg": -369.845,
+    "seconds": 2.66,
+    "max_penetration": 0.0484,
+    "max_drift": 2.843
+   },
+   {
+    "seed": 10068,
+    "success": true,
+    "drop": false,
+    "deg": -368.618,
+    "seconds": 2.66,
+    "max_penetration": 0.0584,
+    "max_drift": 1.957
+   },
+   {
+    "seed": 10069,
+    "success": true,
+    "drop": false,
+    "deg": -371.89,
+    "seconds": 2.88,
+    "max_penetration": 0.2586,
+    "max_drift": 8.407
+   },
+   {
+    "seed": 10070,
+    "success": true,
+    "drop": false,
+    "deg": -367.633,
+    "seconds": 2.66,
+    "max_penetration": 0.048,
+    "max_drift": 2.296
+   },
+   {
+    "seed": 10071,
+    "success": true,
+    "drop": false,
+    "deg": -375.553,
+    "seconds": 2.7,
+    "max_penetration": 0.0476,
+    "max_drift": 2.611
+   },
+   {
+    "seed": 10072,
+    "success": true,
+    "drop": false,
+    "deg": -368.137,
+    "seconds": 2.68,
+    "max_penetration": 0.0494,
+    "max_drift": 2.192
+   },
+   {
+    "seed": 10073,
+    "success": true,
+    "drop": false,
+    "deg": -373.762,
+    "seconds": 2.68,
+    "max_penetration": 0.0473,
+    "max_drift": 1.798
+   },
+   {
+    "seed": 10074,
+    "success": true,
+    "drop": false,
+    "deg": -374.014,
+    "seconds": 2.7,
+    "max_penetration": 0.0594,
+    "max_drift": 1.699
+   },
+   {
+    "seed": 10075,
+    "success": true,
+    "drop": false,
+    "deg": -372.562,
+    "seconds": 2.88,
+    "max_penetration": 0.2323,
+    "max_drift": 7.829
+   },
+   {
+    "seed": 10076,
+    "success": true,
+    "drop": false,
+    "deg": -372.864,
+    "seconds": 2.68,
+    "max_penetration": 0.0534,
+    "max_drift": 2.801
+   },
+   {
+    "seed": 10077,
+    "success": true,
+    "drop": false,
+    "deg": -372.574,
+    "seconds": 2.68,
+    "max_penetration": 0.0574,
+    "max_drift": 1.822
+   },
+   {
+    "seed": 10078,
+    "success": true,
+    "drop": false,
+    "deg": -368.16,
+    "seconds": 2.68,
+    "max_penetration": 0.1092,
+    "max_drift": 4.959
+   },
+   {
+    "seed": 10079,
+    "success": true,
+    "drop": false,
+    "deg": -373.174,
+    "seconds": 2.68,
+    "max_penetration": 0.0555,
+    "max_drift": 2.759
+   },
+   {
+    "seed": 10080,
+    "success": true,
+    "drop": false,
+    "deg": -367.125,
+    "seconds": 2.68,
+    "max_penetration": 0.0572,
+    "max_drift": 2.441
+   },
+   {
+    "seed": 10081,
+    "success": true,
+    "drop": false,
+    "deg": -367.715,
+    "seconds": 2.68,
+    "max_penetration": 0.0541,
+    "max_drift": 2.383
+   },
+   {
+    "seed": 10082,
+    "success": true,
+    "drop": false,
+    "deg": -371.481,
+    "seconds": 2.68,
+    "max_penetration": 0.0527,
+    "max_drift": 2.082
+   },
+   {
+    "seed": 10083,
+    "success": true,
+    "drop": false,
+    "deg": -374.042,
+    "seconds": 2.68,
+    "max_penetration": 0.0471,
+    "max_drift": 1.74
+   },
+   {
+    "seed": 10084,
+    "success": true,
+    "drop": false,
+    "deg": -372.41,
+    "seconds": 2.68,
+    "max_penetration": 0.0539,
+    "max_drift": 2.202
+   },
+   {
+    "seed": 10085,
+    "success": true,
+    "drop": false,
+    "deg": -367.096,
+    "seconds": 2.66,
+    "max_penetration": 0.0583,
+    "max_drift": 3.453
+   },
+   {
+    "seed": 10086,
+    "success": true,
+    "drop": false,
+    "deg": -372.659,
+    "seconds": 2.68,
+    "max_penetration": 0.0504,
+    "max_drift": 1.704
+   },
+   {
+    "seed": 10087,
+    "success": true,
+    "drop": false,
+    "deg": -373.393,
+    "seconds": 2.7,
+    "max_penetration": 0.0537,
+    "max_drift": 2.006
+   },
+   {
+    "seed": 10088,
+    "success": true,
+    "drop": false,
+    "deg": -374.268,
+    "seconds": 2.68,
+    "max_penetration": 0.0545,
+    "max_drift": 2.65
+   },
+   {
+    "seed": 10089,
+    "success": true,
+    "drop": false,
+    "deg": -368.715,
+    "seconds": 2.68,
+    "max_penetration": 0.0546,
+    "max_drift": 3.002
+   },
+   {
+    "seed": 10090,
+    "success": true,
+    "drop": false,
+    "deg": -375.438,
+    "seconds": 2.68,
+    "max_penetration": 0.0488,
+    "max_drift": 1.548
+   },
+   {
+    "seed": 10091,
+    "success": true,
+    "drop": false,
+    "deg": -374.843,
+    "seconds": 2.68,
+    "max_penetration": 0.0527,
+    "max_drift": 1.841
+   },
+   {
+    "seed": 10092,
+    "success": true,
+    "drop": false,
+    "deg": -373.603,
+    "seconds": 2.68,
+    "max_penetration": 0.0466,
+    "max_drift": 2.587
+   },
+   {
+    "seed": 10093,
+    "success": true,
+    "drop": false,
+    "deg": -368.983,
+    "seconds": 2.68,
+    "max_penetration": 0.0441,
+    "max_drift": 1.908
+   },
+   {
+    "seed": 10094,
+    "success": true,
+    "drop": false,
+    "deg": -372.323,
+    "seconds": 2.68,
+    "max_penetration": 0.0506,
+    "max_drift": 2.101
+   },
+   {
+    "seed": 10095,
+    "success": true,
+    "drop": false,
+    "deg": -365.12,
+    "seconds": 2.68,
+    "max_penetration": 0.0476,
+    "max_drift": 3.343
+   },
+   {
+    "seed": 10096,
+    "success": true,
+    "drop": false,
+    "deg": -368.523,
+    "seconds": 2.68,
+    "max_penetration": 0.0545,
+    "max_drift": 2.323
+   },
+   {
+    "seed": 10097,
+    "success": true,
+    "drop": false,
+    "deg": -368.032,
+    "seconds": 2.68,
+    "max_penetration": 0.0452,
+    "max_drift": 2.84
+   },
+   {
+    "seed": 10098,
+    "success": true,
+    "drop": false,
+    "deg": -374.393,
+    "seconds": 2.68,
+    "max_penetration": 0.0502,
+    "max_drift": 1.559
+   },
+   {
+    "seed": 10099,
+    "success": true,
+    "drop": false,
+    "deg": -375.636,
+    "seconds": 2.68,
+    "max_penetration": 0.0476,
+    "max_drift": 2.193
+   }
+  ],
+  "mu050": [
+   {
+    "seed": 10000,
+    "success": true,
+    "drop": false,
+    "deg": -366.024,
+    "seconds": 2.9,
+    "max_penetration": 0.0544,
+    "max_drift": 3.188
+   },
+   {
+    "seed": 10001,
+    "success": true,
+    "drop": false,
+    "deg": -360.059,
+    "seconds": 2.9,
+    "max_penetration": 0.0561,
+    "max_drift": 2.633
+   },
+   {
+    "seed": 10002,
+    "success": true,
+    "drop": false,
+    "deg": -369.621,
+    "seconds": 2.9,
+    "max_penetration": 0.0633,
+    "max_drift": 2.419
+   },
+   {
+    "seed": 10003,
+    "success": true,
+    "drop": false,
+    "deg": -363.598,
+    "seconds": 2.92,
+    "max_penetration": 0.0467,
+    "max_drift": 3.768
+   },
+   {
+    "seed": 10004,
+    "success": true,
+    "drop": false,
+    "deg": -373.104,
+    "seconds": 2.9,
+    "max_penetration": 0.0565,
+    "max_drift": 2.595
+   },
+   {
+    "seed": 10005,
+    "success": false,
+    "drop": false,
+    "deg": -368.302,
+    "seconds": null,
+    "max_penetration": 0.0462,
+    "max_drift": 5.275
+   },
+   {
+    "seed": 10006,
+    "success": true,
+    "drop": false,
+    "deg": -364.145,
+    "seconds": 2.9,
+    "max_penetration": 0.047,
+    "max_drift": 3.021
+   },
+   {
+    "seed": 10007,
+    "success": true,
+    "drop": false,
+    "deg": -367.257,
+    "seconds": 2.9,
+    "max_penetration": 0.0557,
+    "max_drift": 3.032
+   },
+   {
+    "seed": 10008,
+    "success": true,
+    "drop": false,
+    "deg": -363.389,
+    "seconds": 2.9,
+    "max_penetration": 0.054,
+    "max_drift": 4.379
+   },
+   {
+    "seed": 10009,
+    "success": false,
+    "drop": false,
+    "deg": -372.813,
+    "seconds": null,
+    "max_penetration": 0.0508,
+    "max_drift": 4.049
+   },
+   {
+    "seed": 10010,
+    "success": true,
+    "drop": false,
+    "deg": -365.114,
+    "seconds": 2.9,
+    "max_penetration": 0.0537,
+    "max_drift": 3.429
+   },
+   {
+    "seed": 10011,
+    "success": true,
+    "drop": false,
+    "deg": -368.499,
+    "seconds": 2.9,
+    "max_penetration": 0.0585,
+    "max_drift": 1.718
+   },
+   {
+    "seed": 10012,
+    "success": true,
+    "drop": false,
+    "deg": -369.007,
+    "seconds": 2.9,
+    "max_penetration": 0.051,
+    "max_drift": 4.344
+   },
+   {
+    "seed": 10013,
+    "success": true,
+    "drop": false,
+    "deg": -367.949,
+    "seconds": 2.9,
+    "max_penetration": 0.0537,
+    "max_drift": 3.229
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -188.446,
+    "seconds": null,
+    "max_penetration": 0.2812,
+    "max_drift": 11.689
+   },
+   {
+    "seed": 10015,
+    "success": true,
+    "drop": false,
+    "deg": -361.056,
+    "seconds": 2.9,
+    "max_penetration": 0.0541,
+    "max_drift": 2.623
+   },
+   {
+    "seed": 10016,
+    "success": true,
+    "drop": false,
+    "deg": -366.676,
+    "seconds": 2.9,
+    "max_penetration": 0.0541,
+    "max_drift": 3.156
+   },
+   {
+    "seed": 10017,
+    "success": true,
+    "drop": false,
+    "deg": -364.245,
+    "seconds": 2.9,
+    "max_penetration": 0.0552,
+    "max_drift": 2.007
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": -371.998,
+    "seconds": null,
+    "max_penetration": 0.2328,
+    "max_drift": 7.258
+   },
+   {
+    "seed": 10019,
+    "success": true,
+    "drop": false,
+    "deg": -366.725,
+    "seconds": 2.9,
+    "max_penetration": 0.0537,
+    "max_drift": 1.848
+   },
+   {
+    "seed": 10020,
+    "success": false,
+    "drop": false,
+    "deg": -348.521,
+    "seconds": null,
+    "max_penetration": 0.2178,
+    "max_drift": 8.227
+   },
+   {
+    "seed": 10021,
+    "success": true,
+    "drop": false,
+    "deg": -367.796,
+    "seconds": 2.9,
+    "max_penetration": 0.06,
+    "max_drift": 3.1
+   },
+   {
+    "seed": 10022,
+    "success": false,
+    "drop": false,
+    "deg": -364.732,
+    "seconds": null,
+    "max_penetration": 0.0588,
+    "max_drift": 4.203
+   },
+   {
+    "seed": 10023,
+    "success": true,
+    "drop": false,
+    "deg": -360.661,
+    "seconds": 2.9,
+    "max_penetration": 0.0588,
+    "max_drift": 4.445
+   },
+   {
+    "seed": 10024,
+    "success": true,
+    "drop": false,
+    "deg": -367.698,
+    "seconds": 2.9,
+    "max_penetration": 0.055,
+    "max_drift": 1.477
+   },
+   {
+    "seed": 10025,
+    "success": false,
+    "drop": false,
+    "deg": -365.982,
+    "seconds": null,
+    "max_penetration": 0.0505,
+    "max_drift": 3.143
+   },
+   {
+    "seed": 10026,
+    "success": true,
+    "drop": false,
+    "deg": -368.555,
+    "seconds": 2.9,
+    "max_penetration": 0.052,
+    "max_drift": 1.604
+   },
+   {
+    "seed": 10027,
+    "success": true,
+    "drop": false,
+    "deg": -366.853,
+    "seconds": 2.9,
+    "max_penetration": 0.0561,
+    "max_drift": 1.417
+   },
+   {
+    "seed": 10028,
+    "success": true,
+    "drop": false,
+    "deg": -363.611,
+    "seconds": 2.9,
+    "max_penetration": 0.0548,
+    "max_drift": 1.793
+   },
+   {
+    "seed": 10029,
+    "success": true,
+    "drop": false,
+    "deg": -362.563,
+    "seconds": 2.9,
+    "max_penetration": 0.0451,
+    "max_drift": 3.173
+   },
+   {
+    "seed": 10030,
+    "success": true,
+    "drop": false,
+    "deg": -369.193,
+    "seconds": 2.9,
+    "max_penetration": 0.0501,
+    "max_drift": 1.659
+   },
+   {
+    "seed": 10031,
+    "success": true,
+    "drop": false,
+    "deg": -370.991,
+    "seconds": 2.9,
+    "max_penetration": 0.0523,
+    "max_drift": 1.912
+   },
+   {
+    "seed": 10032,
+    "success": true,
+    "drop": false,
+    "deg": -369.844,
+    "seconds": 2.9,
+    "max_penetration": 0.057,
+    "max_drift": 4.029
+   },
+   {
+    "seed": 10033,
+    "success": true,
+    "drop": false,
+    "deg": -372.134,
+    "seconds": 2.9,
+    "max_penetration": 0.059,
+    "max_drift": 2.203
+   },
+   {
+    "seed": 10034,
+    "success": true,
+    "drop": false,
+    "deg": -369.062,
+    "seconds": 2.9,
+    "max_penetration": 0.0488,
+    "max_drift": 2.971
+   },
+   {
+    "seed": 10035,
+    "success": false,
+    "drop": false,
+    "deg": -360.921,
+    "seconds": null,
+    "max_penetration": 0.0504,
+    "max_drift": 4.07
+   },
+   {
+    "seed": 10036,
+    "success": true,
+    "drop": false,
+    "deg": -365.222,
+    "seconds": 2.92,
+    "max_penetration": 0.059,
+    "max_drift": 1.823
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": false,
+    "deg": -360.09,
+    "seconds": null,
+    "max_penetration": 0.1498,
+    "max_drift": 6.459
+   },
+   {
+    "seed": 10038,
+    "success": true,
+    "drop": false,
+    "deg": -369.187,
+    "seconds": 2.9,
+    "max_penetration": 0.0547,
+    "max_drift": 2.628
+   },
+   {
+    "seed": 10039,
+    "success": true,
+    "drop": false,
+    "deg": -363.798,
+    "seconds": 2.9,
+    "max_penetration": 0.0589,
+    "max_drift": 2.822
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": -154.568,
+    "seconds": null,
+    "max_penetration": 0.3109,
+    "max_drift": 15.773
+   },
+   {
+    "seed": 10041,
+    "success": false,
+    "drop": false,
+    "deg": -368.03,
+    "seconds": null,
+    "max_penetration": 0.0459,
+    "max_drift": 4.68
+   },
+   {
+    "seed": 10042,
+    "success": true,
+    "drop": false,
+    "deg": -363.309,
+    "seconds": 2.9,
+    "max_penetration": 0.0497,
+    "max_drift": 3.982
+   },
+   {
+    "seed": 10043,
+    "success": true,
+    "drop": false,
+    "deg": -362.633,
+    "seconds": 2.9,
+    "max_penetration": 0.0545,
+    "max_drift": 2.17
+   },
+   {
+    "seed": 10044,
+    "success": true,
+    "drop": false,
+    "deg": -367.892,
+    "seconds": 2.9,
+    "max_penetration": 0.0599,
+    "max_drift": 3.359
+   },
+   {
+    "seed": 10045,
+    "success": true,
+    "drop": false,
+    "deg": -367.67,
+    "seconds": 2.9,
+    "max_penetration": 0.0522,
+    "max_drift": 3.123
+   },
+   {
+    "seed": 10046,
+    "success": true,
+    "drop": false,
+    "deg": -367.562,
+    "seconds": 2.9,
+    "max_penetration": 0.0559,
+    "max_drift": 3.082
+   },
+   {
+    "seed": 10047,
+    "success": true,
+    "drop": false,
+    "deg": -372.33,
+    "seconds": 2.9,
+    "max_penetration": 0.0512,
+    "max_drift": 2.067
+   },
+   {
+    "seed": 10048,
+    "success": true,
+    "drop": false,
+    "deg": -368.44,
+    "seconds": 2.9,
+    "max_penetration": 0.0546,
+    "max_drift": 2.652
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -348.262,
+    "seconds": null,
+    "max_penetration": 0.2281,
+    "max_drift": 8.793
+   },
+   {
+    "seed": 10050,
+    "success": true,
+    "drop": false,
+    "deg": -368.712,
+    "seconds": 2.9,
+    "max_penetration": 0.0582,
+    "max_drift": 3.053
+   },
+   {
+    "seed": 10051,
+    "success": true,
+    "drop": false,
+    "deg": -371.664,
+    "seconds": 2.9,
+    "max_penetration": 0.0542,
+    "max_drift": 2.226
+   },
+   {
+    "seed": 10052,
+    "success": true,
+    "drop": false,
+    "deg": -361.776,
+    "seconds": 2.9,
+    "max_penetration": 0.0545,
+    "max_drift": 2.72
+   },
+   {
+    "seed": 10053,
+    "success": false,
+    "drop": false,
+    "deg": -357.427,
+    "seconds": null,
+    "max_penetration": 0.2561,
+    "max_drift": 8.842
+   },
+   {
+    "seed": 10054,
+    "success": true,
+    "drop": false,
+    "deg": -370.263,
+    "seconds": 2.9,
+    "max_penetration": 0.0659,
+    "max_drift": 2.878
+   },
+   {
+    "seed": 10055,
+    "success": true,
+    "drop": false,
+    "deg": -362.848,
+    "seconds": 2.9,
+    "max_penetration": 0.0593,
+    "max_drift": 2.03
+   },
+   {
+    "seed": 10056,
+    "success": false,
+    "drop": false,
+    "deg": -361.379,
+    "seconds": null,
+    "max_penetration": 0.0568,
+    "max_drift": 4.031
+   },
+   {
+    "seed": 10057,
+    "success": true,
+    "drop": false,
+    "deg": -363.567,
+    "seconds": 2.9,
+    "max_penetration": 0.0483,
+    "max_drift": 2.562
+   },
+   {
+    "seed": 10058,
+    "success": true,
+    "drop": false,
+    "deg": -367.323,
+    "seconds": 2.9,
+    "max_penetration": 0.0553,
+    "max_drift": 3.543
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": -345.608,
+    "seconds": null,
+    "max_penetration": 0.2753,
+    "max_drift": 8.754
+   },
+   {
+    "seed": 10060,
+    "success": true,
+    "drop": false,
+    "deg": -370.489,
+    "seconds": 2.9,
+    "max_penetration": 0.053,
+    "max_drift": 3.421
+   },
+   {
+    "seed": 10061,
+    "success": true,
+    "drop": false,
+    "deg": -361.845,
+    "seconds": 2.9,
+    "max_penetration": 0.049,
+    "max_drift": 4.33
+   },
+   {
+    "seed": 10062,
+    "success": true,
+    "drop": false,
+    "deg": -368.266,
+    "seconds": 2.9,
+    "max_penetration": 0.0604,
+    "max_drift": 3.369
+   },
+   {
+    "seed": 10063,
+    "success": false,
+    "drop": false,
+    "deg": -369.664,
+    "seconds": null,
+    "max_penetration": 0.0559,
+    "max_drift": 4.158
+   },
+   {
+    "seed": 10064,
+    "success": false,
+    "drop": false,
+    "deg": -271.317,
+    "seconds": null,
+    "max_penetration": 0.2865,
+    "max_drift": 9.883
+   },
+   {
+    "seed": 10065,
+    "success": true,
+    "drop": false,
+    "deg": -369.44,
+    "seconds": 2.9,
+    "max_penetration": 0.052,
+    "max_drift": 2.448
+   },
+   {
+    "seed": 10066,
+    "success": false,
+    "drop": false,
+    "deg": -361.993,
+    "seconds": null,
+    "max_penetration": 0.0551,
+    "max_drift": 3.877
+   },
+   {
+    "seed": 10067,
+    "success": true,
+    "drop": false,
+    "deg": -372.108,
+    "seconds": 2.92,
+    "max_penetration": 0.0541,
+    "max_drift": 3.57
+   },
+   {
+    "seed": 10068,
+    "success": true,
+    "drop": false,
+    "deg": -371.948,
+    "seconds": 2.9,
+    "max_penetration": 0.0527,
+    "max_drift": 2.424
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": -261.242,
+    "seconds": null,
+    "max_penetration": 0.281,
+    "max_drift": 10.98
+   },
+   {
+    "seed": 10070,
+    "success": true,
+    "drop": false,
+    "deg": -368.916,
+    "seconds": 2.9,
+    "max_penetration": 0.0515,
+    "max_drift": 2.372
+   },
+   {
+    "seed": 10071,
+    "success": true,
+    "drop": false,
+    "deg": -365.612,
+    "seconds": 2.92,
+    "max_penetration": 0.0539,
+    "max_drift": 3.451
+   },
+   {
+    "seed": 10072,
+    "success": true,
+    "drop": false,
+    "deg": -370.961,
+    "seconds": 2.9,
+    "max_penetration": 0.0473,
+    "max_drift": 2.818
+   },
+   {
+    "seed": 10073,
+    "success": true,
+    "drop": false,
+    "deg": -367.476,
+    "seconds": 2.9,
+    "max_penetration": 0.0555,
+    "max_drift": 2.039
+   },
+   {
+    "seed": 10074,
+    "success": true,
+    "drop": false,
+    "deg": -368.694,
+    "seconds": 2.9,
+    "max_penetration": 0.0601,
+    "max_drift": 1.626
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": -289.861,
+    "seconds": null,
+    "max_penetration": 0.2484,
+    "max_drift": 9.811
+   },
+   {
+    "seed": 10076,
+    "success": true,
+    "drop": false,
+    "deg": -364.03,
+    "seconds": 2.9,
+    "max_penetration": 0.0453,
+    "max_drift": 3.364
+   },
+   {
+    "seed": 10077,
+    "success": true,
+    "drop": false,
+    "deg": -368.956,
+    "seconds": 2.9,
+    "max_penetration": 0.0558,
+    "max_drift": 1.758
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": -369.72,
+    "seconds": null,
+    "max_penetration": 0.2043,
+    "max_drift": 7.251
+   },
+   {
+    "seed": 10079,
+    "success": true,
+    "drop": false,
+    "deg": -366.857,
+    "seconds": 2.9,
+    "max_penetration": 0.0468,
+    "max_drift": 3.379
+   },
+   {
+    "seed": 10080,
+    "success": true,
+    "drop": false,
+    "deg": -362.077,
+    "seconds": 2.9,
+    "max_penetration": 0.055,
+    "max_drift": 1.708
+   },
+   {
+    "seed": 10081,
+    "success": true,
+    "drop": false,
+    "deg": -363.181,
+    "seconds": 2.9,
+    "max_penetration": 0.0565,
+    "max_drift": 2.201
+   },
+   {
+    "seed": 10082,
+    "success": true,
+    "drop": false,
+    "deg": -364.177,
+    "seconds": 2.9,
+    "max_penetration": 0.0573,
+    "max_drift": 2.081
+   },
+   {
+    "seed": 10083,
+    "success": true,
+    "drop": false,
+    "deg": -368.176,
+    "seconds": 2.9,
+    "max_penetration": 0.0531,
+    "max_drift": 2.183
+   },
+   {
+    "seed": 10084,
+    "success": true,
+    "drop": false,
+    "deg": -364.084,
+    "seconds": 2.9,
+    "max_penetration": 0.0641,
+    "max_drift": 1.997
+   },
+   {
+    "seed": 10085,
+    "success": true,
+    "drop": false,
+    "deg": -368.611,
+    "seconds": 2.9,
+    "max_penetration": 0.0592,
+    "max_drift": 4.136
+   },
+   {
+    "seed": 10086,
+    "success": true,
+    "drop": false,
+    "deg": -367.546,
+    "seconds": 2.9,
+    "max_penetration": 0.0544,
+    "max_drift": 1.716
+   },
+   {
+    "seed": 10087,
+    "success": true,
+    "drop": false,
+    "deg": -364.462,
+    "seconds": 2.9,
+    "max_penetration": 0.0631,
+    "max_drift": 1.68
+   },
+   {
+    "seed": 10088,
+    "success": true,
+    "drop": false,
+    "deg": -367.944,
+    "seconds": 2.9,
+    "max_penetration": 0.0636,
+    "max_drift": 3.371
+   },
+   {
+    "seed": 10089,
+    "success": true,
+    "drop": false,
+    "deg": -363.583,
+    "seconds": 2.9,
+    "max_penetration": 0.0503,
+    "max_drift": 3.083
+   },
+   {
+    "seed": 10090,
+    "success": true,
+    "drop": false,
+    "deg": -368.815,
+    "seconds": 2.92,
+    "max_penetration": 0.0565,
+    "max_drift": 2.097
+   },
+   {
+    "seed": 10091,
+    "success": true,
+    "drop": false,
+    "deg": -369.961,
+    "seconds": 2.9,
+    "max_penetration": 0.0515,
+    "max_drift": 1.99
+   },
+   {
+    "seed": 10092,
+    "success": true,
+    "drop": false,
+    "deg": -365.444,
+    "seconds": 2.9,
+    "max_penetration": 0.0538,
+    "max_drift": 3.017
+   },
+   {
+    "seed": 10093,
+    "success": true,
+    "drop": false,
+    "deg": -370.018,
+    "seconds": 2.9,
+    "max_penetration": 0.0621,
+    "max_drift": 2.469
+   },
+   {
+    "seed": 10094,
+    "success": true,
+    "drop": false,
+    "deg": -369.129,
+    "seconds": 2.92,
+    "max_penetration": 0.0593,
+    "max_drift": 2.088
+   },
+   {
+    "seed": 10095,
+    "success": true,
+    "drop": false,
+    "deg": -360.76,
+    "seconds": 2.9,
+    "max_penetration": 0.0448,
+    "max_drift": 3.514
+   },
+   {
+    "seed": 10096,
+    "success": true,
+    "drop": false,
+    "deg": -364.861,
+    "seconds": 2.9,
+    "max_penetration": 0.05,
+    "max_drift": 2.216
+   },
+   {
+    "seed": 10097,
+    "success": true,
+    "drop": false,
+    "deg": -361.098,
+    "seconds": 2.9,
+    "max_penetration": 0.0567,
+    "max_drift": 2.947
+   },
+   {
+    "seed": 10098,
+    "success": true,
+    "drop": false,
+    "deg": -368.55,
+    "seconds": 2.9,
+    "max_penetration": 0.0542,
+    "max_drift": 1.567
+   },
+   {
+    "seed": 10099,
+    "success": true,
+    "drop": false,
+    "deg": -367.703,
+    "seconds": 2.9,
+    "max_penetration": 0.0598,
+    "max_drift": 2.964
+   }
+  ],
+  "mu120": [
+   {
+    "seed": 10000,
+    "success": false,
+    "drop": false,
+    "deg": -117.838,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.456
+   },
+   {
+    "seed": 10001,
+    "success": false,
+    "drop": false,
+    "deg": -110.579,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.887
+   },
+   {
+    "seed": 10002,
+    "success": false,
+    "drop": false,
+    "deg": -118.154,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.598
+   },
+   {
+    "seed": 10003,
+    "success": false,
+    "drop": false,
+    "deg": -118.032,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.957
+   },
+   {
+    "seed": 10004,
+    "success": false,
+    "drop": false,
+    "deg": -128.983,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.615
+   },
+   {
+    "seed": 10005,
+    "success": false,
+    "drop": false,
+    "deg": -102.165,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.444
+   },
+   {
+    "seed": 10006,
+    "success": false,
+    "drop": false,
+    "deg": -115.881,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.15
+   },
+   {
+    "seed": 10007,
+    "success": false,
+    "drop": false,
+    "deg": -120.972,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.368
+   },
+   {
+    "seed": 10008,
+    "success": false,
+    "drop": false,
+    "deg": -125.19,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.531
+   },
+   {
+    "seed": 10009,
+    "success": false,
+    "drop": false,
+    "deg": -108.674,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.08
+   },
+   {
+    "seed": 10010,
+    "success": false,
+    "drop": false,
+    "deg": -118.797,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.605
+   },
+   {
+    "seed": 10011,
+    "success": false,
+    "drop": false,
+    "deg": -119.051,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 2.904
+   },
+   {
+    "seed": 10012,
+    "success": false,
+    "drop": false,
+    "deg": -130.878,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.581
+   },
+   {
+    "seed": 10013,
+    "success": false,
+    "drop": false,
+    "deg": -122.019,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.559
+   },
+   {
+    "seed": 10014,
+    "success": false,
+    "drop": false,
+    "deg": -110.363,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.726
+   },
+   {
+    "seed": 10015,
+    "success": false,
+    "drop": false,
+    "deg": -108.374,
+    "seconds": null,
+    "max_penetration": 0.0111,
+    "max_drift": 3.094
+   },
+   {
+    "seed": 10016,
+    "success": false,
+    "drop": false,
+    "deg": -120.031,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.325
+   },
+   {
+    "seed": 10017,
+    "success": false,
+    "drop": false,
+    "deg": -115.32,
+    "seconds": null,
+    "max_penetration": 0.0779,
+    "max_drift": 3.875
+   },
+   {
+    "seed": 10018,
+    "success": false,
+    "drop": false,
+    "deg": -125.325,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.867
+   },
+   {
+    "seed": 10019,
+    "success": false,
+    "drop": false,
+    "deg": -117.039,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.033
+   },
+   {
+    "seed": 10020,
+    "success": false,
+    "drop": false,
+    "deg": -105.918,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.817
+   },
+   {
+    "seed": 10021,
+    "success": false,
+    "drop": false,
+    "deg": -124.069,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.393
+   },
+   {
+    "seed": 10022,
+    "success": false,
+    "drop": false,
+    "deg": -108.931,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.715
+   },
+   {
+    "seed": 10023,
+    "success": false,
+    "drop": false,
+    "deg": -119.999,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.43
+   },
+   {
+    "seed": 10024,
+    "success": false,
+    "drop": false,
+    "deg": -119.42,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.488
+   },
+   {
+    "seed": 10025,
+    "success": false,
+    "drop": false,
+    "deg": -104.595,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 2.262
+   },
+   {
+    "seed": 10026,
+    "success": false,
+    "drop": false,
+    "deg": -118.25,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.6
+   },
+   {
+    "seed": 10027,
+    "success": false,
+    "drop": false,
+    "deg": -115.556,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.485
+   },
+   {
+    "seed": 10028,
+    "success": false,
+    "drop": false,
+    "deg": -111.59,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 2.857
+   },
+   {
+    "seed": 10029,
+    "success": false,
+    "drop": false,
+    "deg": -113.168,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.149
+   },
+   {
+    "seed": 10030,
+    "success": false,
+    "drop": false,
+    "deg": -118.122,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.771
+   },
+   {
+    "seed": 10031,
+    "success": false,
+    "drop": false,
+    "deg": -120.965,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.232
+   },
+   {
+    "seed": 10032,
+    "success": false,
+    "drop": false,
+    "deg": -127.557,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.162
+   },
+   {
+    "seed": 10033,
+    "success": false,
+    "drop": false,
+    "deg": -126.207,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.19
+   },
+   {
+    "seed": 10034,
+    "success": false,
+    "drop": false,
+    "deg": -124.497,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.237
+   },
+   {
+    "seed": 10035,
+    "success": false,
+    "drop": false,
+    "deg": -111.724,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.688
+   },
+   {
+    "seed": 10036,
+    "success": false,
+    "drop": false,
+    "deg": -119.543,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 2.03
+   },
+   {
+    "seed": 10037,
+    "success": false,
+    "drop": false,
+    "deg": -106.842,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.822
+   },
+   {
+    "seed": 10038,
+    "success": false,
+    "drop": false,
+    "deg": -122.728,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.922
+   },
+   {
+    "seed": 10039,
+    "success": false,
+    "drop": false,
+    "deg": -111.951,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.302
+   },
+   {
+    "seed": 10040,
+    "success": false,
+    "drop": false,
+    "deg": -127.271,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 7.963
+   },
+   {
+    "seed": 10041,
+    "success": false,
+    "drop": false,
+    "deg": -106.105,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.44
+   },
+   {
+    "seed": 10042,
+    "success": false,
+    "drop": false,
+    "deg": -119.649,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.06
+   },
+   {
+    "seed": 10043,
+    "success": false,
+    "drop": false,
+    "deg": -114.332,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.558
+   },
+   {
+    "seed": 10044,
+    "success": false,
+    "drop": false,
+    "deg": -121.872,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.646
+   },
+   {
+    "seed": 10045,
+    "success": false,
+    "drop": false,
+    "deg": -121.669,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.45
+   },
+   {
+    "seed": 10046,
+    "success": false,
+    "drop": false,
+    "deg": -115.981,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.296
+   },
+   {
+    "seed": 10047,
+    "success": false,
+    "drop": false,
+    "deg": -127.657,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.296
+   },
+   {
+    "seed": 10048,
+    "success": false,
+    "drop": false,
+    "deg": -125.726,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.97
+   },
+   {
+    "seed": 10049,
+    "success": false,
+    "drop": false,
+    "deg": -115.644,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.576
+   },
+   {
+    "seed": 10050,
+    "success": false,
+    "drop": false,
+    "deg": -122.837,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.429
+   },
+   {
+    "seed": 10051,
+    "success": false,
+    "drop": false,
+    "deg": -126.994,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.301
+   },
+   {
+    "seed": 10052,
+    "success": false,
+    "drop": false,
+    "deg": -114.231,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.483
+   },
+   {
+    "seed": 10053,
+    "success": false,
+    "drop": false,
+    "deg": -108.509,
+    "seconds": null,
+    "max_penetration": 0.023,
+    "max_drift": 6.251
+   },
+   {
+    "seed": 10054,
+    "success": false,
+    "drop": false,
+    "deg": -121.38,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.009
+   },
+   {
+    "seed": 10055,
+    "success": false,
+    "drop": false,
+    "deg": -114.311,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.489
+   },
+   {
+    "seed": 10056,
+    "success": false,
+    "drop": false,
+    "deg": -114.715,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.876
+   },
+   {
+    "seed": 10057,
+    "success": false,
+    "drop": false,
+    "deg": -115.951,
+    "seconds": null,
+    "max_penetration": 0.0318,
+    "max_drift": 4.266
+   },
+   {
+    "seed": 10058,
+    "success": false,
+    "drop": false,
+    "deg": -123.167,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.848
+   },
+   {
+    "seed": 10059,
+    "success": false,
+    "drop": false,
+    "deg": -113.212,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.437
+   },
+   {
+    "seed": 10060,
+    "success": false,
+    "drop": false,
+    "deg": -127.207,
+    "seconds": null,
+    "max_penetration": 0.0847,
+    "max_drift": 5.706
+   },
+   {
+    "seed": 10061,
+    "success": false,
+    "drop": false,
+    "deg": -118.757,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.292
+   },
+   {
+    "seed": 10062,
+    "success": false,
+    "drop": false,
+    "deg": -123.379,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.573
+   },
+   {
+    "seed": 10063,
+    "success": false,
+    "drop": false,
+    "deg": -104.218,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.626
+   },
+   {
+    "seed": 10064,
+    "success": false,
+    "drop": false,
+    "deg": -104.583,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.367
+   },
+   {
+    "seed": 10065,
+    "success": false,
+    "drop": false,
+    "deg": -119.922,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.742
+   },
+   {
+    "seed": 10066,
+    "success": false,
+    "drop": false,
+    "deg": -113.542,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.874
+   },
+   {
+    "seed": 10067,
+    "success": false,
+    "drop": false,
+    "deg": -130.289,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.853
+   },
+   {
+    "seed": 10068,
+    "success": false,
+    "drop": false,
+    "deg": -127.749,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.584
+   },
+   {
+    "seed": 10069,
+    "success": false,
+    "drop": false,
+    "deg": -117.607,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 7.262
+   },
+   {
+    "seed": 10070,
+    "success": false,
+    "drop": false,
+    "deg": -127.33,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.707
+   },
+   {
+    "seed": 10071,
+    "success": false,
+    "drop": false,
+    "deg": -121.24,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.615
+   },
+   {
+    "seed": 10072,
+    "success": false,
+    "drop": false,
+    "deg": -127.376,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.122
+   },
+   {
+    "seed": 10073,
+    "success": false,
+    "drop": false,
+    "deg": -121.735,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.336
+   },
+   {
+    "seed": 10074,
+    "success": false,
+    "drop": false,
+    "deg": -118.045,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.026
+   },
+   {
+    "seed": 10075,
+    "success": false,
+    "drop": false,
+    "deg": -121.195,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 7.148
+   },
+   {
+    "seed": 10076,
+    "success": false,
+    "drop": false,
+    "deg": -117.121,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.584
+   },
+   {
+    "seed": 10077,
+    "success": false,
+    "drop": false,
+    "deg": -118.261,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 2.923
+   },
+   {
+    "seed": 10078,
+    "success": false,
+    "drop": false,
+    "deg": -122.842,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 6.678
+   },
+   {
+    "seed": 10079,
+    "success": false,
+    "drop": false,
+    "deg": -124.945,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.523
+   },
+   {
+    "seed": 10080,
+    "success": false,
+    "drop": false,
+    "deg": -114.991,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 1.616
+   },
+   {
+    "seed": 10081,
+    "success": false,
+    "drop": false,
+    "deg": -112.566,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.137
+   },
+   {
+    "seed": 10082,
+    "success": false,
+    "drop": false,
+    "deg": -115.111,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.892
+   },
+   {
+    "seed": 10083,
+    "success": false,
+    "drop": false,
+    "deg": -121.07,
+    "seconds": null,
+    "max_penetration": 0.0331,
+    "max_drift": 4.431
+   },
+   {
+    "seed": 10084,
+    "success": false,
+    "drop": false,
+    "deg": -115.529,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.793
+   },
+   {
+    "seed": 10085,
+    "success": false,
+    "drop": false,
+    "deg": -129.479,
+    "seconds": null,
+    "max_penetration": 0.0189,
+    "max_drift": 6.326
+   },
+   {
+    "seed": 10086,
+    "success": false,
+    "drop": false,
+    "deg": -118.125,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.171
+   },
+   {
+    "seed": 10087,
+    "success": false,
+    "drop": false,
+    "deg": -118.074,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.421
+   },
+   {
+    "seed": 10088,
+    "success": false,
+    "drop": false,
+    "deg": -125.045,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.632
+   },
+   {
+    "seed": 10089,
+    "success": false,
+    "drop": false,
+    "deg": -116.674,
+    "seconds": null,
+    "max_penetration": 0.1037,
+    "max_drift": 5.206
+   },
+   {
+    "seed": 10090,
+    "success": false,
+    "drop": false,
+    "deg": -119.943,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.407
+   },
+   {
+    "seed": 10091,
+    "success": false,
+    "drop": false,
+    "deg": -119.362,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.219
+   },
+   {
+    "seed": 10092,
+    "success": false,
+    "drop": false,
+    "deg": -115.927,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.123
+   },
+   {
+    "seed": 10093,
+    "success": false,
+    "drop": false,
+    "deg": -123.972,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.582
+   },
+   {
+    "seed": 10094,
+    "success": false,
+    "drop": false,
+    "deg": -121.028,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.05
+   },
+   {
+    "seed": 10095,
+    "success": false,
+    "drop": false,
+    "deg": -110.605,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.015
+   },
+   {
+    "seed": 10096,
+    "success": false,
+    "drop": false,
+    "deg": -116.05,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.019
+   },
+   {
+    "seed": 10097,
+    "success": false,
+    "drop": false,
+    "deg": -113.653,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 4.935
+   },
+   {
+    "seed": 10098,
+    "success": false,
+    "drop": false,
+    "deg": -117.586,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 3.544
+   },
+   {
+    "seed": 10099,
+    "success": false,
+    "drop": false,
+    "deg": -119.433,
+    "seconds": null,
+    "max_penetration": 0.0,
+    "max_drift": 5.222
+   }
+  ]
+ }
+}

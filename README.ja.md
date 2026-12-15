@@ -6,6 +6,12 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+**コイン V2**　低摩擦の手のひら（μ=0.20）で 360° 回転後に静止。CEM で最適化した制御器は 100/100 回成功、中央値 2.44 秒。初期変動が 2 倍で 89/100、μ=1.20 で 0/100。シミュレーションのみ。従来の学習結果は V1。
+
+[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
+
+![Coin V2](gifs/coin_v2.gif)
+
 ## 結果 (82 runs)
 
 ### タスク1 · 自由姿勢（5指・自己衝突なし）

@@ -6,8 +6,22 @@ from PIL import Image, ImageDraw, ImageFont
 from envs.coin_v2 import AitachiCoinV2, controller
 
 
-def render(seed=10000):
-    env = AitachiCoinV2()
+def render(seed=10000, high=False):
+    if high:
+        import os
+
+        os.environ["GRIP_FAST"] = "1"
+        from grip_train import Grip, policy
+        from high_grip import action
+
+        grip = Grip(horizon=150)
+        env = grip.env
+        grip.reset(seed=seed)
+        grip.set_cycle(policy("cem", 11)(grip.obs()))
+        act = lambda e: action(e, grip.cycle)
+    else:
+        env = AitachiCoinV2()
+        act = controller
     env.reset(seed=seed)
     core = env.core
     cam = mujoco.MjvCamera()
@@ -23,7 +37,7 @@ def render(seed=10000):
     with mujoco.Renderer(core.model, height=324, width=384) as renderer:
         for step in range(151):
             if step:
-                _, _, done, truncated, info = env.step(controller(env))
+                _, _, done, truncated, info = env.step(act(env))
             else:
                 done = truncated = False
             if step % 2 and not (done or truncated):
@@ -45,7 +59,12 @@ def render(seed=10000):
                             g.rgba[3] = 0.0
                 panel.paste(Image.fromarray(renderer.render()), (4 + 392 * j, 44))
             pen = ImageDraw.Draw(panel)
-            pen.text((16, 11), "ORCA   /   PALM ROLL", font=font(18), fill="white")
+            pen.text(
+                (16, 11),
+                "CEM  /  FRICTION 1.20  /  3 s" if high else "ORCA   /   PALM ROLL",
+                font=font(18),
+                fill="white",
+            )
             pen.text(
                 (404, 11), "CUTAWAY   /   FINGERS HIDDEN", font=font(16), fill="#8CDED3"
             )
@@ -75,9 +94,10 @@ def render(seed=10000):
                 panel.save("preview.png")
             if done or truncated:
                 break
+    print(seed, info)
     assert info["is_success"]
     frames[0].save(
-        "coin_v2.gif",
+        "coin_grip.gif" if high else "coin_v2.gif",
         save_all=True,
         append_images=frames[1:],
         duration=[80] * (len(frames) - 1) + [900],
@@ -87,4 +107,7 @@ def render(seed=10000):
 
 
 if __name__ == "__main__":
-    render(int(sys.argv[1]) if len(sys.argv) > 1 else 10000)
+    if "--high" in sys.argv:
+        render(30000, high=True)
+    else:
+        render(int(sys.argv[1]) if len(sys.argv) > 1 else 10000)

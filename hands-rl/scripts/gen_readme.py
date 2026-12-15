@@ -558,6 +558,8 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    grip_update = {'en': '**High friction μ=1.20** · 360° and stable within 3 s. CEM 155/300, PPO 125/300, SAC 11/300. Shared motion prior, simulation only.', 'zh': '**高摩擦 μ=1.20 · 3 秒转满一圈并停稳**\u3000CEM 155/300，PPO 125/300，SAC 11/300。三组共享动作先验。要求全程接触时 PPO 领先。下方旧版数据保留作历史对照。', 'ja': '**高摩擦 μ=1.20** · 3 秒以内に 360° 回転して静止。CEM 155/300、PPO 125/300、SAC 11/300。シミュレーションのみ。', 'ko': '**고마찰 μ=1.20** · 3초 안에 360° 회전 후 정지. CEM 155/300, PPO 125/300, SAC 11/300. 시뮬레이션 결과입니다.'}
+    out += [grip_update[lang], "", '[PDF](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md)\n\n![High friction](gifs/coin_grip.gif)', ""]
     coin_update = {'en': '**Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.', 'zh': '**硬币 V2 · 转满一圈并停稳**\u3000交叉熵法优化的双指控制器在低摩擦掌面（μ=0.20）通过 100/100 个独立测试，中位 2.44 秒。初态扰动加倍为 89/100，μ=1.20 时为 0/100。仅限仿真，下方历史强化学习表格对应 V1。', 'ja': '**コイン V2**\u3000低摩擦の手のひら（μ=0.20）で 360° 回転後に静止。CEM で最適化した制御器は 100/100 回成功、中央値 2.44 秒。初期変動が 2 倍で 89/100、μ=1.20 で 0/100。シミュレーションのみ。従来の学習結果は V1。', 'ko': '**동전 V2**\u3000저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.'}
     out += [coin_update[lang], '', '[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)\n\n![Coin V2](gifs/coin_v2.gif)', '']
     out += [L["results_head"] + f" ({n_runs} runs)", ""]

@@ -6,6 +6,12 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+**고마찰 μ=1.20** · 3초 안에 360° 회전 후 정지. CEM 155/300, PPO 125/300, SAC 11/300. 시뮬레이션 결과입니다.
+
+[PDF](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md)
+
+![High friction](gifs/coin_grip.gif)
+
 **동전 V2**　저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.
 
 [800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)

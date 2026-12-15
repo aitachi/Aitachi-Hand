@@ -6,6 +6,12 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**High friction μ=1.20** · 360° and stable within 3 s. CEM 155/300, PPO 125/300, SAC 11/300. Shared motion prior, simulation only.
+
+[PDF](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md)
+
+![High friction](gifs/coin_grip.gif)
+
 **Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.
 
 [800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)

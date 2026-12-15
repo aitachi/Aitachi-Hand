@@ -186,4 +186,7 @@ text(
     "记录    four_eval.json     /     four_trace.json     /     gifs/coin_four.gif",
     color=green,
 )
+from contact_pages import pages
+
+pages(c, D, heading, section, text, bar, green)
 c.save()

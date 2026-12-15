@@ -6,13 +6,13 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**四指转硬币 · μ=1.20**　食指、中指、无名指、小指交替推进。示例 2.84 秒净转 364.70° 并停稳。100 个新初态中，48 个在 3 秒内达标，43 个同时全程保持掌面接触。下方三算法为旧双指基线。
+**四指转币 · μ=1.20**　食指、中指、无名指、小指均须有效推动。每 2 ms 检查掌面承载力，3 秒内转满 360° 并停稳。严格通过率为 PPO 67.0%、SAC 69.3%、CEM 69.3%，仅用共享动作和分指卸力为 70/100。动画为 PPO 的一次成功回放。
 
-![Four-finger CEM](gifs/coin_four.gif)
+![Four-finger contact](gifs/coin_contact.gif)
 
-[PDF · p. 3](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md) · [Frame data](hands-rl/grip/four_trace.json)
+[PDF · pp. 4–5](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/contact/README.md) · [Frame data](hands-rl/grip/contact/final/demo.json)
 
-**高摩擦 μ=1.20 · 3 秒转满一圈并停稳**　CEM 155/300，PPO 125/300，SAC 11/300。三组共享动作先验。要求全程接触时 PPO 领先。下方旧版数据保留作历史对照。
+[Historical benchmarks / 历史实验](hands-rl/grip/README.md)
 
 **硬币 V2 · 转满一圈并停稳**　交叉熵法优化的双指控制器在低摩擦掌面（μ=0.20）通过 100/100 个独立测试，中位 2.44 秒。初态扰动加倍为 89/100，μ=1.20 时为 0/100。仅限仿真，下方历史强化学习表格对应 V1。
 

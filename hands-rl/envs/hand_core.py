@@ -166,7 +166,13 @@ class HandCore:
         self.commanded_target = np.clip(self.commanded_target + delta, self.joint_lower, self.joint_upper)
         self.data.ctrl[self.actuator_ids] = self.commanded_target
         self.data.ctrl[self.wrist_actuator_id] = 0.0
-        mujoco.mj_step(self.model, self.data, nstep=self.frame_skip)
+        observer = getattr(self, "substep_observer", None)
+        if observer is None:
+            mujoco.mj_step(self.model, self.data, nstep=self.frame_skip)
+        else:
+            for _ in range(self.frame_skip):
+                mujoco.mj_step(self.model, self.data)
+                observer(self.model, self.data)
         self.previous_action = action.copy()
         return action
 

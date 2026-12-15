@@ -7,13 +7,32 @@ import mujoco
 from PIL import Image, ImageDraw, ImageFont
 
 
-def render():
-    rows = json.loads((ROOT / "four_eval.json").read_text())
-    selected = next(
-        r for r in rows if r["success"] and r["steps"] <= 150 and not r["air"]
-    )
-    x = np.array(json.loads((ROOT / "four_policy.json").read_text()))
-    e = make()
+def render(contact=False):
+    if contact:
+        import torch
+        from train_contact import OUT, build, policy, rollout
+
+        torch.set_num_threads(1)
+
+        def rank(path):
+            train = json.loads(path.read_text())
+            h = train["history"][train["stage"] - 1]
+            return h["dev"], h["progress"]
+
+        chosen = max(sorted(OUT.glob("*.train")), key=rank)
+        method, seed = chosen.stem.split("_")
+        rows = json.loads(chosen.with_suffix(".eval").read_text())
+        selected = next(r for r in rows if r["ok"])
+        task = build(record=True)
+        act = policy(method, int(seed))
+        e = task.e
+    else:
+        rows = json.loads((ROOT / "four_eval.json").read_text())
+        selected = next(
+            r for r in rows if r["success"] and r["steps"] <= 150 and not r["air"]
+        )
+        x = np.array(json.loads((ROOT / "four_policy.json").read_text()))
+        e = make()
     c = e.core
     cam = mujoco.MjvCamera()
     colors = ["#FFB955", "#52E8D8", "#9CADFF", "#FD849E"]
@@ -59,7 +78,12 @@ def render():
                         g.rgba[:3] = np.array(list(bytes.fromhex(rgb[1:]))) / 255
                 panel.paste(Image.fromarray(renderer.render()), (5 + 426 * j, 41))
             pen.text(
-                (12, 9), "FOUR FINGERS   /   FRICTION 1.20", font=font(18), fill="white"
+                (12, 9),
+                f"{method.upper()}  /  FOUR FINGERS  /  1.20"
+                if contact
+                else "FOUR FINGERS   /   FRICTION 1.20",
+                font=font(18),
+                fill="white",
             )
             pen.text(
                 (442, 9), "CUTAWAY   /   FINGERS HIDDEN", font=font(17), fill="#8CDED3"
@@ -86,7 +110,14 @@ def render():
                 font=font(20),
                 fill="white",
             )
-            pen.text((315, 452), "CLOCKWISE PUSH FRAMES", font=font(16), fill="#AEC4D8")
+            pen.text(
+                (315, 452),
+                f"PALM MIN   {task.low * 1000:.2f} mN"
+                if contact
+                else "CLOCKWISE PUSH FRAMES",
+                font=font(16),
+                fill="#AEC4D8",
+            )
             pen.text(
                 (724, 449),
                 "STABLE"
@@ -99,11 +130,23 @@ def render():
             )
             frames.append(panel)
 
-        r = run(e, x, selected["seed"], 300, frame)
+        if contact:
+            task.callback = frame
+            r = rollout(task, selected["seed"], act)
+        else:
+            r = run(e, x, selected["seed"], 300, frame)
     assert r == selected
-    (ROOT / "four_trace.json").write_text(json.dumps(log, indent=1))
+    if contact:
+        (OUT / "demo.json").write_text(
+            json.dumps(
+                dict(policy=chosen.stem, result=r, loads=task.loads, frames=task.logs)
+            )
+        )
+    else:
+        (ROOT / "four_trace.json").write_text(json.dumps(log, indent=1))
     frames[0].save(
-        ROOT.parents[1] / "gifs/coin_four.gif",
+        ROOT.parents[1]
+        / ("gifs/coin_contact.gif" if contact else "gifs/coin_four.gif"),
         save_all=True,
         append_images=frames[1:],
         duration=[40] * (len(frames) - 1) + [1200],
@@ -113,4 +156,6 @@ def render():
 
 
 if __name__ == "__main__":
-    render()
+    import sys
+
+    render("--final" in sys.argv)

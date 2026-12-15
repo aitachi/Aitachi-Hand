@@ -1,0 +1,41 @@
+{
+ "stage": 1,
+ "history": [
+  {
+   "decisions": 1024,
+   "frames": 7982,
+   "episodes": 61,
+   "wins": 27,
+   "seconds": 10.63,
+   "dev": 9,
+   "progress": 5607.5431
+  },
+  {
+   "decisions": 2048,
+   "frames": 15962,
+   "episodes": 122,
+   "wins": 52,
+   "seconds": 20.03,
+   "dev": 7,
+   "progress": 5592.6104
+  },
+  {
+   "decisions": 3072,
+   "frames": 23938,
+   "episodes": 184,
+   "wins": 66,
+   "seconds": 28.99,
+   "dev": 4,
+   "progress": 5657.2516
+  },
+  {
+   "decisions": 4096,
+   "frames": 31945,
+   "episodes": 247,
+   "wins": 81,
+   "seconds": 38.05,
+   "dev": 7,
+   "progress": 5588.4524
+  }
+ ]
+}

@@ -6,13 +6,13 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
-**4 指での硬貨回転 · μ=1.20**　人差し指・中指・薬指・小指を使用。例は 2.84 秒で 364.70° 回転して静止。3 秒以内に 48/100 が成功し、43/100 は掌との接触を維持。以下の旧実験は 2 指。
+**4 指での硬貨回転 · μ=1.20**　4 指すべての駆動と 2 ms ごとの掌の支持を確認し、3 秒以内に 360° 回転して静止。PPO 67.0%、SAC 69.3%、CEM 69.3%。共通動作と段階的な解放のみでは 70/100。動画は PPO の成功例。
 
-![Four-finger CEM](gifs/coin_four.gif)
+![Four-finger contact](gifs/coin_contact.gif)
 
-[PDF · p. 3](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md) · [Frame data](hands-rl/grip/four_trace.json)
+[PDF · pp. 4–5](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/contact/README.md) · [Frame data](hands-rl/grip/contact/final/demo.json)
 
-**高摩擦 μ=1.20** · 3 秒以内に 360° 回転して静止。CEM 155/300、PPO 125/300、SAC 11/300。シミュレーションのみ。
+[Historical benchmarks / 历史实验](hands-rl/grip/README.md)
 
 **コイン V2**　低摩擦の手のひら（μ=0.20）で 360° 回転後に静止。CEM で最適化した制御器は 100/100 回成功、中央値 2.44 秒。初期変動が 2 倍で 89/100、μ=1.20 で 0/100。シミュレーションのみ。従来の学習結果は V1。
 

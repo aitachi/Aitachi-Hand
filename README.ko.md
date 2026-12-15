@@ -6,13 +6,13 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
-**네 손가락 동전 회전 · μ=1.20**　검지, 중지, 약지, 소지를 사용합니다. 예시는 2.84초에 364.70° 회전 후 정지했습니다. 3초 내 48/100 성공, 43/100은 손바닥 접촉 유지. 아래 실험은 두 손가락 기준입니다.
+**네 손가락 회전 · μ=1.20**　네 손가락의 구동과 2 ms마다 손바닥 지지를 확인하고 3초 안에 360° 회전 후 정지합니다. PPO 67.0%, SAC 69.3%, CEM 69.3%. 공통 동작과 단계적 이완만 사용한 경우 70/100. GIF는 PPO 성공 예시입니다.
 
-![Four-finger CEM](gifs/coin_four.gif)
+![Four-finger contact](gifs/coin_contact.gif)
 
-[PDF · p. 3](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md) · [Frame data](hands-rl/grip/four_trace.json)
+[PDF · pp. 4–5](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/contact/README.md) · [Frame data](hands-rl/grip/contact/final/demo.json)
 
-**고마찰 μ=1.20** · 3초 안에 360° 회전 후 정지. CEM 155/300, PPO 125/300, SAC 11/300. 시뮬레이션 결과입니다.
+[Historical benchmarks / 历史实验](hands-rl/grip/README.md)
 
 **동전 V2**　저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.
 

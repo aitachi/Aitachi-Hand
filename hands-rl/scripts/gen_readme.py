@@ -590,14 +590,13 @@ def render(lang: str, summary, n_runs: int) -> str:
 
 
 def coin_section(lang):
-    grip_update = {'en': '**High friction μ=1.20** · 360° and stable within 3 s. CEM 155/300, PPO 125/300, SAC 11/300. Shared motion prior, simulation only.', 'zh': '**高摩擦 μ=1.20 · 3 秒转满一圈并停稳**\u3000CEM 155/300，PPO 125/300，SAC 11/300。三组共享动作先验。要求全程接触时 PPO 领先。下方旧版数据保留作历史对照。', 'ja': '**高摩擦 μ=1.20** · 3 秒以内に 360° 回転して静止。CEM 155/300、PPO 125/300、SAC 11/300。シミュレーションのみ。', 'ko': '**고마찰 μ=1.20** · 3초 안에 360° 회전 후 정지. CEM 155/300, PPO 125/300, SAC 11/300. 시뮬레이션 결과입니다.'}
-    four = {
-        "zh":"**四指转硬币 · μ=1.20**　食指、中指、无名指、小指交替推进。示例 2.84 秒净转 364.70° 并停稳。100 个新初态中，48 个在 3 秒内达标，43 个同时全程保持掌面接触。下方三算法为旧双指基线。",
-        "en":"**Four-finger roll · μ=1.20** · Index, middle, ring and little fingers drive the coin. Demo 364.70° in 2.84 s. 48/100 settled in 3 s, 43/100 with continuous palm support. The older three-method results below used two fingers.",
-        "ja":"**4 指での硬貨回転 · μ=1.20**　人差し指・中指・薬指・小指を使用。例は 2.84 秒で 364.70° 回転して静止。3 秒以内に 48/100 が成功し、43/100 は掌との接触を維持。以下の旧実験は 2 指。",
-        "ko":"**네 손가락 동전 회전 · μ=1.20**　검지, 중지, 약지, 소지를 사용합니다. 예시는 2.84초에 364.70° 회전 후 정지했습니다. 3초 내 48/100 성공, 43/100은 손바닥 접촉 유지. 아래 실험은 두 손가락 기준입니다.",
+    contact = {
+        "zh":"**四指转币 · μ=1.20**　食指、中指、无名指、小指均须有效推动。每 2 ms 检查掌面承载力，3 秒内转满 360° 并停稳。严格通过率为 PPO 67.0%、SAC 69.3%、CEM 69.3%，仅用共享动作和分指卸力为 70/100。动画为 PPO 的一次成功回放。",
+        "en":"**Four-finger roll · μ=1.20** · All four fingers must drive the coin, with palm support checked every 2 ms and a settled 360° turn within 3 s. PPO 67.0%, SAC 69.3%, CEM 69.3%. Shared cycle with phased release alone reached 70/100. The GIF shows a successful PPO simulation.",
+        "ja":"**4 指での硬貨回転 · μ=1.20**　4 指すべての駆動と 2 ms ごとの掌の支持を確認し、3 秒以内に 360° 回転して静止。PPO 67.0%、SAC 69.3%、CEM 69.3%。共通動作と段階的な解放のみでは 70/100。動画は PPO の成功例。",
+        "ko":"**네 손가락 회전 · μ=1.20**　네 손가락의 구동과 2 ms마다 손바닥 지지를 확인하고 3초 안에 360° 회전 후 정지합니다. PPO 67.0%, SAC 69.3%, CEM 69.3%. 공통 동작과 단계적 이완만 사용한 경우 70/100. GIF는 PPO 성공 예시입니다.",
     }
-    return [four[lang], "", "![Four-finger CEM](gifs/coin_four.gif)", "", "[PDF · p. 3](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md) · [Frame data](hands-rl/grip/four_trace.json)", "", grip_update[lang], ""]
+    return [contact[lang], "", "![Four-finger contact](gifs/coin_contact.gif)", "", "[PDF · pp. 4–5](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/contact/README.md) · [Frame data](hands-rl/grip/contact/final/demo.json)", "", "[Historical benchmarks / 历史实验](hands-rl/grip/README.md)", ""]
 
 
 def main():
@@ -611,7 +610,7 @@ def main():
             path = Path(args.out).parent / ("README"+suffix+".md")
             original = path.read_text(encoding="utf-8")
             blocks = original.split("\n\n")
-            marker = next(i for i, block in enumerate(blocks) if block.startswith("![Four-finger CEM]"))
+            marker = next(i for i, block in enumerate(blocks) if block.startswith(("![Four-finger CEM]", "![Four-finger contact]")))
             assert "hands-rl/grip/report.pdf" in blocks[marker + 1]
             blocks[marker-1:marker+3] = coin_section(lang)[::2]
             path.write_text("\n\n".join(blocks), encoding="utf-8")

@@ -1,0 +1,648 @@
+{
+  "first": {
+    "old": {
+      "n": 100,
+      "success": 16,
+      "by_seed": [
+        16
+      ],
+      "pct": 16.0,
+      "ci": [
+        9.0,
+        23.0
+      ],
+      "gain_vs_old_ci": [
+        0.0,
+        0.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 89,
+      "settled": 53,
+      "continuous": 31,
+      "missed_by_20ms": 42,
+      "penetration_fail": 24,
+      "p50_p95_s": [
+        2.66,
+        2.82
+      ],
+      "mean_push": [
+        25.0,
+        47.56,
+        27.94,
+        42.12
+      ],
+      "median_min_mN": 2.715,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "prior": {
+      "n": 100,
+      "success": 31,
+      "by_seed": [
+        31
+      ],
+      "pct": 31.0,
+      "ci": [
+        22.0,
+        40.0
+      ],
+      "gain_vs_old_ci": [
+        3.0,
+        26.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 92,
+      "settled": 61,
+      "continuous": 59,
+      "missed_by_20ms": 25,
+      "penetration_fail": 12,
+      "p50_p95_s": [
+        2.82,
+        2.96
+      ],
+      "mean_push": [
+        25.1,
+        62.45,
+        35.03,
+        47.77
+      ],
+      "median_min_mN": 3.749,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "ppo": {
+      "n": 300,
+      "success": 92,
+      "by_seed": [
+        31,
+        32,
+        29
+      ],
+      "pct": 30.67,
+      "ci": [
+        25.0,
+        36.33
+      ],
+      "gain_vs_old_ci": [
+        6.67,
+        22.33
+      ],
+      "gain_vs_prior_ci": [
+        -10.33,
+        9.67
+      ],
+      "fingers": 265,
+      "settled": 170,
+      "continuous": 190,
+      "missed_by_20ms": 75,
+      "penetration_fail": 62,
+      "p50_p95_s": [
+        2.8,
+        2.98
+      ],
+      "mean_push": [
+        24.97,
+        61.58,
+        34.45,
+        47.36
+      ],
+      "median_min_mN": 3.546,
+      "training_frames": 95833,
+      "train_seconds": 116.65
+    },
+    "sac": {
+      "n": 300,
+      "success": 96,
+      "by_seed": [
+        28,
+        36,
+        32
+      ],
+      "pct": 32.0,
+      "ci": [
+        26.0,
+        38.0
+      ],
+      "gain_vs_old_ci": [
+        7.0,
+        24.67
+      ],
+      "gain_vs_prior_ci": [
+        -8.67,
+        11.0
+      ],
+      "fingers": 263,
+      "settled": 174,
+      "continuous": 186,
+      "missed_by_20ms": 74,
+      "penetration_fail": 52,
+      "p50_p95_s": [
+        2.86,
+        2.98
+      ],
+      "mean_push": [
+        25.7,
+        62.22,
+        33.24,
+        47.2
+      ],
+      "median_min_mN": 3.325,
+      "training_frames": 95918,
+      "train_seconds": 162.56
+    },
+    "cem": {
+      "n": 300,
+      "success": 97,
+      "by_seed": [
+        36,
+        30,
+        31
+      ],
+      "pct": 32.33,
+      "ci": [
+        26.67,
+        38.33
+      ],
+      "gain_vs_old_ci": [
+        7.67,
+        24.67
+      ],
+      "gain_vs_prior_ci": [
+        -7.67,
+        10.33
+      ],
+      "fingers": 268,
+      "settled": 180,
+      "continuous": 189,
+      "missed_by_20ms": 77,
+      "penetration_fail": 43,
+      "p50_p95_s": [
+        2.82,
+        2.98
+      ],
+      "mean_push": [
+        25.3,
+        62.59,
+        33.84,
+        47.69
+      ],
+      "median_min_mN": 3.465,
+      "training_frames": 95880,
+      "train_seconds": 103.27
+    }
+  },
+  "final": {
+    "old": {
+      "n": 100,
+      "success": 8,
+      "by_seed": [
+        8
+      ],
+      "pct": 8.0,
+      "ci": [
+        3.0,
+        14.0
+      ],
+      "gain_vs_old_ci": [
+        0.0,
+        0.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 92,
+      "settled": 46,
+      "continuous": 25,
+      "missed_by_20ms": 48,
+      "penetration_fail": 22,
+      "p50_p95_s": [
+        2.82,
+        2.98
+      ],
+      "mean_push": [
+        24.0,
+        47.0,
+        32.25,
+        46.12
+      ],
+      "median_min_mN": 4.591,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "unbraked": {
+      "n": 100,
+      "success": 33,
+      "by_seed": [
+        33
+      ],
+      "pct": 33.0,
+      "ci": [
+        24.0,
+        42.0
+      ],
+      "gain_vs_old_ci": [
+        15.0,
+        36.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 90,
+      "settled": 56,
+      "continuous": 63,
+      "missed_by_20ms": 27,
+      "penetration_fail": 14,
+      "p50_p95_s": [
+        2.82,
+        2.98
+      ],
+      "mean_push": [
+        24.55,
+        61.73,
+        34.06,
+        47.73
+      ],
+      "median_min_mN": 3.132,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "prior": {
+      "n": 100,
+      "success": 70,
+      "by_seed": [
+        70
+      ],
+      "pct": 70.0,
+      "ci": [
+        61.0,
+        79.0
+      ],
+      "gain_vs_old_ci": [
+        51.0,
+        72.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 90,
+      "settled": 72,
+      "continuous": 85,
+      "missed_by_20ms": 10,
+      "penetration_fail": 6,
+      "p50_p95_s": [
+        2.86,
+        2.96
+      ],
+      "mean_push": [
+        24.4,
+        61.4,
+        33.84,
+        47.87
+      ],
+      "median_min_mN": 3.574,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "ppo": {
+      "n": 300,
+      "success": 201,
+      "by_seed": [
+        67,
+        68,
+        66
+      ],
+      "pct": 67.0,
+      "ci": [
+        59.67,
+        74.0
+      ],
+      "gain_vs_old_ci": [
+        50.0,
+        67.67
+      ],
+      "gain_vs_prior_ci": [
+        -11.33,
+        5.67
+      ],
+      "fingers": 265,
+      "settled": 215,
+      "continuous": 261,
+      "missed_by_20ms": 23,
+      "penetration_fail": 35,
+      "p50_p95_s": [
+        2.84,
+        2.96
+      ],
+      "mean_push": [
+        25.2,
+        61.56,
+        32.56,
+        48.1
+      ],
+      "median_min_mN": 3.611,
+      "training_frames": 95811,
+      "train_seconds": 130.82
+    },
+    "sac": {
+      "n": 300,
+      "success": 208,
+      "by_seed": [
+        70,
+        67,
+        71
+      ],
+      "pct": 69.33,
+      "ci": [
+        62.33,
+        76.0
+      ],
+      "gain_vs_old_ci": [
+        52.67,
+        69.67
+      ],
+      "gain_vs_prior_ci": [
+        -8.67,
+        8.0
+      ],
+      "fingers": 269,
+      "settled": 233,
+      "continuous": 245,
+      "missed_by_20ms": 31,
+      "penetration_fail": 32,
+      "p50_p95_s": [
+        2.8,
+        2.96
+      ],
+      "mean_push": [
+        26.06,
+        62.45,
+        29.07,
+        47.28
+      ],
+      "median_min_mN": 4.098,
+      "training_frames": 95869,
+      "train_seconds": 147.55
+    },
+    "cem": {
+      "n": 300,
+      "success": 208,
+      "by_seed": [
+        70,
+        67,
+        71
+      ],
+      "pct": 69.33,
+      "ci": [
+        62.0,
+        76.33
+      ],
+      "gain_vs_old_ci": [
+        52.67,
+        69.33
+      ],
+      "gain_vs_prior_ci": [
+        -8.67,
+        7.67
+      ],
+      "fingers": 268,
+      "settled": 220,
+      "continuous": 262,
+      "missed_by_20ms": 23,
+      "penetration_fail": 30,
+      "p50_p95_s": [
+        2.82,
+        2.96
+      ],
+      "mean_push": [
+        25.59,
+        61.79,
+        33.69,
+        47.97
+      ],
+      "median_min_mN": 3.942,
+      "training_frames": 95854,
+      "train_seconds": 105.35
+    }
+  },
+  "stress": {
+    "old": {
+      "n": 100,
+      "success": 7,
+      "by_seed": [
+        7
+      ],
+      "pct": 7.0,
+      "ci": [
+        2.0,
+        12.0
+      ],
+      "gain_vs_old_ci": [
+        0.0,
+        0.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 51,
+      "settled": 27,
+      "continuous": 31,
+      "missed_by_20ms": 27,
+      "penetration_fail": 42,
+      "p50_p95_s": [
+        2.8,
+        2.96
+      ],
+      "mean_push": [
+        25.29,
+        46.29,
+        32.57,
+        45.57
+      ],
+      "median_min_mN": 4.591,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "unbraked": {
+      "n": 100,
+      "success": 10,
+      "by_seed": [
+        10
+      ],
+      "pct": 10.0,
+      "ci": [
+        5.0,
+        16.0
+      ],
+      "gain_vs_old_ci": [
+        -4.0,
+        11.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 53,
+      "settled": 19,
+      "continuous": 61,
+      "missed_by_20ms": 26,
+      "penetration_fail": 50,
+      "p50_p95_s": [
+        2.86,
+        2.96
+      ],
+      "mean_push": [
+        24.8,
+        63.1,
+        36.1,
+        46.6
+      ],
+      "median_min_mN": 4.72,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "prior": {
+      "n": 100,
+      "success": 29,
+      "by_seed": [
+        29
+      ],
+      "pct": 29.0,
+      "ci": [
+        20.0,
+        38.0
+      ],
+      "gain_vs_old_ci": [
+        13.0,
+        31.0
+      ],
+      "gain_vs_prior_ci": null,
+      "fingers": 53,
+      "settled": 33,
+      "continuous": 70,
+      "missed_by_20ms": 21,
+      "penetration_fail": 43,
+      "p50_p95_s": [
+        2.86,
+        2.96
+      ],
+      "mean_push": [
+        24.93,
+        61.03,
+        35.41,
+        47.62
+      ],
+      "median_min_mN": 3.904,
+      "training_frames": 0,
+      "train_seconds": 0
+    },
+    "ppo": {
+      "n": 300,
+      "success": 91,
+      "by_seed": [
+        35,
+        26,
+        30
+      ],
+      "pct": 30.33,
+      "ci": [
+        22.67,
+        38.33
+      ],
+      "gain_vs_old_ci": [
+        15.0,
+        31.67
+      ],
+      "gain_vs_prior_ci": [
+        -4.67,
+        7.67
+      ],
+      "fingers": 152,
+      "settled": 104,
+      "continuous": 221,
+      "missed_by_20ms": 46,
+      "penetration_fail": 137,
+      "p50_p95_s": [
+        2.86,
+        2.98
+      ],
+      "mean_push": [
+        25.26,
+        61.41,
+        32.98,
+        47.9
+      ],
+      "median_min_mN": 4.076,
+      "training_frames": 95811,
+      "train_seconds": 130.82
+    },
+    "sac": {
+      "n": 300,
+      "success": 99,
+      "by_seed": [
+        33,
+        30,
+        36
+      ],
+      "pct": 33.0,
+      "ci": [
+        25.67,
+        40.67
+      ],
+      "gain_vs_old_ci": [
+        18.0,
+        34.0
+      ],
+      "gain_vs_prior_ci": [
+        -2.67,
+        11.0
+      ],
+      "fingers": 154,
+      "settled": 117,
+      "continuous": 212,
+      "missed_by_20ms": 54,
+      "penetration_fail": 132,
+      "p50_p95_s": [
+        2.86,
+        2.98
+      ],
+      "mean_push": [
+        25.76,
+        63.22,
+        30.08,
+        47.18
+      ],
+      "median_min_mN": 3.891,
+      "training_frames": 95869,
+      "train_seconds": 147.55
+    },
+    "cem": {
+      "n": 300,
+      "success": 88,
+      "by_seed": [
+        29,
+        30,
+        29
+      ],
+      "pct": 29.33,
+      "ci": [
+        22.0,
+        37.0
+      ],
+      "gain_vs_old_ci": [
+        15.0,
+        29.67
+      ],
+      "gain_vs_prior_ci": [
+        -5.33,
+        6.0
+      ],
+      "fingers": 153,
+      "settled": 100,
+      "continuous": 213,
+      "missed_by_20ms": 50,
+      "penetration_fail": 129,
+      "p50_p95_s": [
+        2.84,
+        2.96
+      ],
+      "mean_push": [
+        25.61,
+        61.75,
+        32.92,
+        47.78
+      ],
+      "median_min_mN": 3.734,
+      "training_frames": 95854,
+      "train_seconds": 105.35
+    }
+  }
+}

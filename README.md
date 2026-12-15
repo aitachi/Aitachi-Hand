@@ -6,11 +6,13 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**Four-finger roll · μ=1.20** · Index, middle, ring and little fingers drive the coin. Demo 364.70° in 2.84 s. 48/100 settled in 3 s, 43/100 with continuous palm support. The older three-method results below used two fingers.
+
+![Four-finger CEM](gifs/coin_four.gif)
+
+[PDF · p. 3](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md) · [Frame data](hands-rl/grip/four_trace.json)
+
 **High friction μ=1.20** · 360° and stable within 3 s. CEM 155/300, PPO 125/300, SAC 11/300. Shared motion prior, simulation only.
-
-[PDF](hands-rl/grip/report.pdf) · [Trials](hands-rl/grip/README.md)
-
-![High friction](gifs/coin_grip.gif)
 
 **Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.
 

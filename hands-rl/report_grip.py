@@ -44,7 +44,7 @@ def section(y, s):
     text(y, s, size=15, color=green)
 
 
-heading("01", "摩擦系数 1.20 下，能在 3 秒内转稳吗？")
+heading("01", "双指基线    /    摩擦系数 1.20")
 text(
     713,
     "掌面与硬币的滑动摩擦系数均为 1.20，指尖为 1.25。每种方法使用相同的 100 个测试初态。",
@@ -96,7 +96,7 @@ text(
     color=green,
 )
 c.showPage()
-heading("02", "训练、复验与失败边界")
+heading("02", "双指基线    /    训练、复验与失败边界")
 section(692, "01   共享控制器与奖励")
 for j, s in enumerate(
     [
@@ -132,6 +132,58 @@ text(
     97,
     "主评测种子 30000–30099   /   反馈试验 40000–40199   /   非实物测试",
     size=10,
+    color=green,
+)
+c.showPage()
+heading("03", "四指协作    /    转满一圈并停稳")
+import json
+
+trials = json.loads((D / "four_eval.json").read_text())
+short = [r for r in trials if r["success"] and r["steps"] <= 150]
+demo = next(r for r in short if not r["air"])
+text(
+    706,
+    "食指、中指、无名指和小指分别控制三个关节。拇指不参与。每八帧重复一次推进与释放。",
+)
+text(682, "直径 22 mm 的硬币保持自由关节。掌面和硬币摩擦系数 1.20，四个指尖为 1.25。")
+section(629, "01   四指 CEM 控制器    /    100 个独立初态")
+for j, (label, num) in enumerate(
+    [
+        ("3 秒内", len(short)),
+        ("3 秒全程有支撑", sum(not r["air"] for r in short)),
+        ("延长至 6 秒", sum(r["success"] for r in trials)),
+    ]
+):
+    y = 586 - 34 * j
+    text(y, label)
+    bar(y, 174, 300, "#DCE8EE")
+    bar(y, 174, num * 3, green)
+    text(y, f"{num}/100", 490)
+section(462, "02   动画回放    /    初态 41001，2.84 秒，364.70°")
+text(
+    426,
+    "指尖                  接触帧数             有效推动帧数            参与周期数",
+    color=green,
+)
+for j, label in enumerate(["食指", "中指", "无名指", "小指"]):
+    y = 393 - 28 * j
+    text(y, label)
+    for x, key in zip([174, 308, 461], ["hit", "push", "cycles"]):
+        text(y, str(demo[key][j]), x)
+for j, line in enumerate(
+    [
+        "每 20 ms 采样一次。要求单点法向力至少 1 mN、该指顺时针力矩超过 1 微牛米，",
+        "且该帧净顺转超过 0.0001 rad 才算有效推动。每指至少推动 5 帧、跨 3 个周期，",
+        "正向力矩与顺转增量乘积之和超过 1 微焦耳。该估计只用于筛查，不等同于精确做功。",
+        "沿用转满 360° 和连续 5 帧停稳等要求。四指可以交替推动，不要求同时接触。",
+        "初始摆位相对掌心调整为 (1.11, -8.25) mm，种子为 41000–41099。前两页为旧双指试验。",
+        "四指版仅训练 CEM，尚无四指 PPO 或 SAC 对照。结果仅限 MuJoCo 仿真。",
+    ]
+):
+    text(254 - j * 25, line)
+text(
+    69,
+    "记录    four_eval.json     /     four_trace.json     /     gifs/coin_four.gif",
     color=green,
 )
 c.save()

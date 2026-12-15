@@ -6,6 +6,14 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**三指捏起、翻盖旋转与拧螺丝**　拇指、食指、中指负责夹持，仿真腕台抬升、翻面并旋转。第二项任务将已对牙的手拧螺丝旋入一圈。
+
+![Cap flip](gifs/cap_tuned.gif)
+
+![Thumb screw](gifs/thumb_screw.gif)
+
+[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)
+
 **四指转币 · μ=1.20**　食指、中指、无名指、小指均须有效推动。每 2 ms 检查掌面承载力，3 秒内转满 360° 并停稳。严格通过率为 PPO 67.0%、SAC 69.3%、CEM 69.3%，仅用共享动作和分指卸力为 70/100。动画为 PPO 的一次成功回放。
 
 ![Four-finger contact](gifs/coin_contact.gif)

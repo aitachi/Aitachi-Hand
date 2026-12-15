@@ -6,6 +6,14 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**Three-finger manipulation** · Thumb, index and middle finger pinch the cap. A simulated wrist stage lifts, flips and rotates it. The second task drives an already engaged thumb screw through one turn.
+
+![Cap flip](gifs/cap_tuned.gif)
+
+![Thumb screw](gifs/thumb_screw.gif)
+
+[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)
+
 **Four-finger roll · μ=1.20** · All four fingers must drive the coin, with palm support checked every 2 ms and a settled 360° turn within 3 s. PPO 67.0%, SAC 69.3%, CEM 69.3%. Shared cycle with phased release alone reached 70/100. The GIF shows a successful PPO simulation.
 
 ![Four-finger contact](gifs/coin_contact.gif)

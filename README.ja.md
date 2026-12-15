@@ -6,6 +6,14 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
+**3 指での操作**　親指、人差し指、中指でキャップをつかみ、手首のステージで持ち上げ、反転して回転。かみ合ったつまみねじも一回転させます。
+
+![Cap flip](gifs/cap_tuned.gif)
+
+![Thumb screw](gifs/thumb_screw.gif)
+
+[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)
+
 **4 指での硬貨回転 · μ=1.20**　4 指すべての駆動と 2 ms ごとの掌の支持を確認し、3 秒以内に 360° 回転して静止。PPO 67.0%、SAC 69.3%、CEM 69.3%。共通動作と段階的な解放のみでは 70/100。動画は PPO の成功例。
 
 ![Four-finger contact](gifs/coin_contact.gif)

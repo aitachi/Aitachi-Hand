@@ -558,7 +558,7 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
-    out += coin_section(lang)
+    out += tripod_section(lang) + coin_section(lang)
     coin_update = {'en': '**Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.', 'zh': '**硬币 V2 · 转满一圈并停稳**\u3000交叉熵法优化的双指控制器在低摩擦掌面（μ=0.20）通过 100/100 个独立测试，中位 2.44 秒。初态扰动加倍为 89/100，μ=1.20 时为 0/100。仅限仿真，下方历史强化学习表格对应 V1。', 'ja': '**コイン V2**\u3000低摩擦の手のひら（μ=0.20）で 360° 回転後に静止。CEM で最適化した制御器は 100/100 回成功、中央値 2.44 秒。初期変動が 2 倍で 89/100、μ=1.20 で 0/100。シミュレーションのみ。従来の学習結果は V1。', 'ko': '**동전 V2**\u3000저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.'}
     out += [coin_update[lang], '', '[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)\n\n![Coin V2](gifs/coin_v2.gif)', '']
     out += [L["results_head"] + f" ({n_runs} runs)", ""]
@@ -589,6 +589,16 @@ def render(lang: str, summary, n_runs: int) -> str:
     return "\n".join(out)
 
 
+def tripod_section(lang):
+    text={
+        "en":"**Three-finger manipulation** · Thumb, index and middle finger pinch the cap. A simulated wrist stage lifts, flips and rotates it. The second task drives an already engaged thumb screw through one turn.",
+        "zh":"**三指捏起、翻盖旋转与拧螺丝**　拇指、食指、中指负责夹持，仿真腕台抬升、翻面并旋转。第二项任务将已对牙的手拧螺丝旋入一圈。",
+        "ja":"**3 指での操作**　親指、人差し指、中指でキャップをつかみ、手首のステージで持ち上げ、反転して回転。かみ合ったつまみねじも一回転させます。",
+        "ko":"**세 손가락 조작**　엄지, 검지, 중지로 뚜껑을 잡고 손목 장치로 들어 뒤집은 뒤 회전합니다. 이미 맞물린 손나사도 한 바퀴 돌립니다.",
+    }
+    return [text[lang],"","![Cap flip](gifs/cap_tuned.gif)","","![Thumb screw](gifs/thumb_screw.gif)","","[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)",""]
+
+
 def coin_section(lang):
     contact = {
         "zh":"**四指转币 · μ=1.20**　食指、中指、无名指、小指均须有效推动。每 2 ms 检查掌面承载力，3 秒内转满 360° 并停稳。严格通过率为 PPO 67.0%、SAC 69.3%、CEM 69.3%，仅用共享动作和分指卸力为 70/100。动画为 PPO 的一次成功回放。",
@@ -612,7 +622,8 @@ def main():
             blocks = original.split("\n\n")
             marker = next(i for i, block in enumerate(blocks) if block.startswith(("![Four-finger CEM]", "![Four-finger contact]")))
             assert "hands-rl/grip/report.pdf" in blocks[marker + 1]
-            blocks[marker-1:marker+3] = coin_section(lang)[::2]
+            start = marker-5 if "![Cap flip]" in original else marker-1
+            blocks[start:marker+3] = tripod_section(lang)[::2] + coin_section(lang)[::2]
             path.write_text("\n\n".join(blocks), encoding="utf-8")
         return
     data = json.loads((Path(args.results) / "summary.json").read_text(encoding="utf-8"))

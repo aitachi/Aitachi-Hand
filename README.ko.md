@@ -6,6 +6,14 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
+**세 손가락 조작**　엄지, 검지, 중지로 뚜껑을 잡고 손목 장치로 들어 뒤집은 뒤 회전합니다. 이미 맞물린 손나사도 한 바퀴 돌립니다.
+
+![Cap flip](gifs/cap_tuned.gif)
+
+![Thumb screw](gifs/thumb_screw.gif)
+
+[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)
+
 **네 손가락 회전 · μ=1.20**　네 손가락의 구동과 2 ms마다 손바닥 지지를 확인하고 3초 안에 360° 회전 후 정지합니다. PPO 67.0%, SAC 69.3%, CEM 69.3%. 공통 동작과 단계적 이완만 사용한 경우 70/100. GIF는 PPO 성공 예시입니다.
 
 ![Four-finger contact](gifs/coin_contact.gif)

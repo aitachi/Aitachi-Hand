@@ -26,7 +26,7 @@
 
 [800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
 
-![Coin V2](gifs/coin_v2.gif)
+[V2 archive](gifs/coin_v2.gif)
 
 ## 結果 (82 runs)
 
@@ -170,7 +170,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-![cap](gifs/cap_sac_s3.gif)
+[最新の成功例を見る。下表は旧実験の結果です。](gifs/cap_tuned.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Coin palm-spin (360°)
 
-![coin](gifs/coin_sac_s2.gif)
+[最新の成功例を見る。下表は旧実験の結果です。](gifs/coin_contact.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

@@ -26,7 +26,7 @@
 
 [800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)
 
-![Coin V2](gifs/coin_v2.gif)
+[V2 archive](gifs/coin_v2.gif)
 
 ## 实验结果 (82 runs)
 
@@ -170,7 +170,7 @@
 
 #### 瓶盖翻面（180°）
 
-![cap](gifs/cap_sac_s3.gif)
+[查看最新成功回放。下表保留旧任务数据。](gifs/cap_tuned.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|
@@ -191,7 +191,7 @@
 
 #### 硬币掌心转（360°）
 
-![coin](gifs/coin_sac_s2.gif)
+[查看最新成功回放。下表保留旧任务数据。](gifs/coin_contact.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

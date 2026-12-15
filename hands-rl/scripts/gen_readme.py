@@ -589,6 +589,19 @@ def render(lang: str, summary, n_runs: int) -> str:
     return "\n".join(out)
 
 
+def current_previews(body,lang):
+    for src, target in (("cap_sac_s3", "cap_tuned"), ("coin_sac_s2", "coin_contact")):
+        task = src.split("_")[0]
+        note = {
+            "zh": "查看最新成功回放。下表保留旧任务数据。",
+            "en": "Watch the latest successful rollout. The table covers the historical task.",
+            "ja": "最新の成功例を見る。下表は旧実験の結果です。",
+            "ko": "최신 성공 영상 보기. 표는 이전 실험 결과입니다.",
+        }[lang]
+        body=body.replace(f"![{task}](gifs/{src}.gif)",f"[{note}](gifs/{target}.gif)")
+    return body.replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
+
+
 def tripod_section(lang):
     text={
         "en":"**Three-finger manipulation** · Thumb, index and middle finger pinch the cap. A simulated wrist stage lifts, flips and rotates it. The second task drives an already engaged thumb screw through one turn.",
@@ -624,7 +637,7 @@ def main():
             assert "hands-rl/grip/report.pdf" in blocks[marker + 1]
             start = marker-5 if "![Cap flip]" in original else marker-1
             blocks[start:marker+3] = tripod_section(lang)[::2] + coin_section(lang)[::2]
-            path.write_text("\n\n".join(blocks), encoding="utf-8")
+            path.write_text(current_previews("\n\n".join(blocks),lang), encoding="utf-8")
         return
     data = json.loads((Path(args.results) / "summary.json").read_text(encoding="utf-8"))
     summary, n_runs = data["summary"], data["runs"]
@@ -633,7 +646,7 @@ def main():
               "not this file -->\n\n")
     for lang, fname in (("en", "README.md"), ("zh", "README.zh.md"),
                         ("ja", "README.ja.md"), ("ko", "README.ko.md")):
-        (root / fname).write_text(header + render(lang, summary, n_runs) + "\n",
+        (root / fname).write_text(current_previews(header + render(lang, summary, n_runs) + "\n",lang),
                                   encoding="utf-8")
         print(f"wrote {fname} ({n_runs} runs)")
 

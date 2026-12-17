@@ -6,9 +6,18 @@
 
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
-**3 指での操作**　親指、人差し指、中指でキャップをつかみ、手首のステージで持ち上げ、反転して回転。かみ合ったつまみねじも一回転させます。
+<!-- finger-turn -->
+**手首固定でキャップを回す**　親指（青緑）、人差し指（青）、中指（紫）で持ち上げ、空中で回し、台に戻して持ち替えます。前腕と手首を固定したまま、8 回で 365.1° 回転しました（5.92 秒）。
 
-![Cap flip](gifs/cap_tuned.gif)
+![Three-finger lift and twist](gifs/finger_lift.gif)
+
+次の例は受動回転軸付きのキャップです。3 本とも正の正味仕事をしました。両方とも関節軌道制御のシミュレーションです。手首を使う旧版の強化学習結果は別に掲載しています。
+
+![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
+
+[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+
+**Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)
 
@@ -170,7 +179,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[最新の成功例を見る。下表は旧実験の結果です。](gifs/cap_tuned.gif)
+[最新の成功例を見る。下表は旧実験の結果です。](gifs/finger_lift.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

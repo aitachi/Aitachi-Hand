@@ -16,9 +16,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
+# The hand tasks use the original ORCA v2 names, mesh contacts and inertias.
+REVISION = "a6385cc3b94f2af247c050df551d3bc2ba9aef61"
 URL_CANDIDATES = [
-    "https://codeload.github.com/orcahand/orcahand_description/zip/refs/heads/main",
-    "https://github.com/orcahand/orcahand_description/archive/refs/heads/main.zip",
+    f"https://codeload.github.com/orcahand/orcahand_description/zip/{REVISION}",
+    f"https://github.com/orcahand/orcahand_description/archive/{REVISION}.zip",
 ]
 
 
@@ -46,6 +48,9 @@ def stage_coin(target):
 def main():
     target = ASSETS / "orca_v2"
     if (target / "scene_right.xml").is_file():
+        body = target / "models/mjcf/orcahand_right_body.xml"
+        if "right_T-DP_b7429e50" not in body.read_text():
+            raise RuntimeError("Different ORCA revision. Move assets/orca_v2 aside and rerun this script.")
         stage_coin(target)
         print("assets already present:", target)
         return 0

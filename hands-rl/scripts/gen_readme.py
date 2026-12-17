@@ -590,7 +590,7 @@ def render(lang: str, summary, n_runs: int) -> str:
 
 
 def current_previews(body,lang):
-    for src, target in (("cap_sac_s3", "cap_tuned"), ("coin_sac_s2", "coin_contact")):
+    for src, target in (("cap_sac_s3", "finger_lift"), ("coin_sac_s2", "coin_contact")):
         task = src.split("_")[0]
         note = {
             "zh": "查看最新成功回放。下表保留旧任务数据。",
@@ -599,17 +599,27 @@ def current_previews(body,lang):
             "ko": "최신 성공 영상 보기. 표는 이전 실험 결과입니다.",
         }[lang]
         body=body.replace(f"![{task}](gifs/{src}.gif)",f"[{note}](gifs/{target}.gif)")
-    return body.replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
+    return body.replace("](gifs/cap_tuned.gif)", "](gifs/finger_lift.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
 
 
 def tripod_section(lang):
-    text={
-        "en":"**Three-finger manipulation** · Thumb, index and middle finger pinch the cap. A simulated wrist stage lifts, flips and rotates it. The second task drives an already engaged thumb screw through one turn.",
-        "zh":"**三指捏起、翻盖旋转与拧螺丝**　拇指、食指、中指负责夹持，仿真腕台抬升、翻面并旋转。第二项任务将已对牙的手拧螺丝旋入一圈。",
-        "ja":"**3 指での操作**　親指、人差し指、中指でキャップをつかみ、手首のステージで持ち上げ、反転して回転。かみ合ったつまみねじも一回転させます。",
-        "ko":"**세 손가락 조작**　엄지, 검지, 중지로 뚜껑을 잡고 손목 장치로 들어 뒤집은 뒤 회전합니다. 이미 맞물린 손나사도 한 바퀴 돌립니다.",
+    intro = {
+        "en": "**Fixed wrist · three-finger cap rotation**  The thumb (teal), index (blue) and middle finger (purple) lift the loose cap, twist it in the air and set it down to regrip. Eight strokes turn it 365.1° in 5.92 s. The wrist and arm remain fixed.",
+        "zh": "**固定手腕 · 三指捻转瓶盖**　拇指（青绿）、食指（蓝）、中指（紫）捏起自由瓶盖，在空中捻转，再放回台面换位。8 次捻转共转过 365.1°，用时 5.92 秒。手腕和前臂全程固定。",
+        "ja": "**手首固定でキャップを回す**　親指（青緑）、人差し指（青）、中指（紫）で持ち上げ、空中で回し、台に戻して持ち替えます。前腕と手首を固定したまま、8 回で 365.1° 回転しました（5.92 秒）。",
+        "ko": "**손목을 고정한 세 손가락 회전**　엄지(청록), 검지(파랑), 중지(보라)로 뚜껑을 들어 공중에서 돌린 뒤 받침대에 내려놓고 다시 잡습니다. 팔과 손목을 고정한 채 5.92초 동안 8번에 걸쳐 365.1° 돌렸습니다.",
     }
-    return [text[lang],"","![Cap flip](gifs/cap_tuned.gif)","","![Thumb screw](gifs/thumb_screw.gif)","","[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)",""]
+    note = {
+        "en": "The second clip shows a cap on a passive spindle. All three fingers supply positive net work. Both simulations use joint trajectories. The previous wrist-assisted RL results are archived separately.",
+        "zh": "第二段展示瓶口被动转轴上的捻转，三指分别对瓶盖做正的净功。两段均为关节轨迹控制仿真。旧版腕台辅助强化学习结果单独归档。",
+        "ja": "次の例は受動回転軸付きのキャップです。3 本とも正の正味仕事をしました。両方とも関節軌道制御のシミュレーションです。手首を使う旧版の強化学習結果は別に掲載しています。",
+        "ko": "두 번째 영상은 수동 회전축에 놓인 뚜껑입니다. 세 손가락의 순일이 각각 양수입니다. 두 영상 모두 관절 궤적 제어 시뮬레이션이며 기존 손목 보조 강화학습 결과는 따로 보관했습니다.",
+    }
+    return ["<!-- finger-turn -->\n" + intro[lang], "", "![Three-finger lift and twist](gifs/finger_lift.gif)", "",
+            note[lang], "", "![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)", "",
+            "[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)", "",
+            "**Thumb screw**", "", "![Thumb screw](gifs/thumb_screw.gif)", "",
+            "[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)", ""]
 
 
 def coin_section(lang):
@@ -635,7 +645,7 @@ def main():
             blocks = original.split("\n\n")
             marker = next(i for i, block in enumerate(blocks) if block.startswith(("![Four-finger CEM]", "![Four-finger contact]")))
             assert "hands-rl/grip/report.pdf" in blocks[marker + 1]
-            start = marker-5 if "![Cap flip]" in original else marker-1
+            start = next((i for i,b in enumerate(blocks) if b.startswith("<!-- finger-turn -->")), marker-5 if "![Cap flip]" in original else marker-1)
             blocks[start:marker+3] = tripod_section(lang)[::2] + coin_section(lang)[::2]
             path.write_text(current_previews("\n\n".join(blocks),lang), encoding="utf-8")
         return

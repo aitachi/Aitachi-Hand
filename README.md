@@ -6,9 +6,18 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**Three-finger manipulation** · Thumb, index and middle finger pinch the cap. A simulated wrist stage lifts, flips and rotates it. The second task drives an already engaged thumb screw through one turn.
+<!-- finger-turn -->
+**Fixed wrist · three-finger cap rotation**  The thumb (teal), index (blue) and middle finger (purple) lift the loose cap, twist it in the air and set it down to regrip. Eight strokes turn it 365.1° in 5.92 s. The wrist and arm remain fixed.
 
-![Cap flip](gifs/cap_tuned.gif)
+![Three-finger lift and twist](gifs/finger_lift.gif)
+
+The second clip shows a cap on a passive spindle. All three fingers supply positive net work. Both simulations use joint trajectories. The previous wrist-assisted RL results are archived separately.
+
+![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
+
+[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+
+**Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)
 
@@ -170,7 +179,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[Watch the latest successful rollout. The table covers the historical task.](gifs/cap_tuned.gif)
+[Watch the latest successful rollout. The table covers the historical task.](gifs/finger_lift.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

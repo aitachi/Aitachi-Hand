@@ -6,9 +6,18 @@
 
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
-**세 손가락 조작**　엄지, 검지, 중지로 뚜껑을 잡고 손목 장치로 들어 뒤집은 뒤 회전합니다. 이미 맞물린 손나사도 한 바퀴 돌립니다.
+<!-- finger-turn -->
+**손목을 고정한 세 손가락 회전**　엄지(청록), 검지(파랑), 중지(보라)로 뚜껑을 들어 공중에서 돌린 뒤 받침대에 내려놓고 다시 잡습니다. 팔과 손목을 고정한 채 5.92초 동안 8번에 걸쳐 365.1° 돌렸습니다.
 
-![Cap flip](gifs/cap_tuned.gif)
+![Three-finger lift and twist](gifs/finger_lift.gif)
+
+두 번째 영상은 수동 회전축에 놓인 뚜껑입니다. 세 손가락의 순일이 각각 양수입니다. 두 영상 모두 관절 궤적 제어 시뮬레이션이며 기존 손목 보조 강화학습 결과는 따로 보관했습니다.
+
+![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
+
+[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+
+**Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)
 
@@ -170,7 +179,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[최신 성공 영상 보기. 표는 이전 실험 결과입니다.](gifs/cap_tuned.gif)
+[최신 성공 영상 보기. 표는 이전 실험 결과입니다.](gifs/finger_lift.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

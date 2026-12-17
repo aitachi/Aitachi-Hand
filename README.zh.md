@@ -6,9 +6,18 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**三指捏起、翻盖旋转与拧螺丝**　拇指、食指、中指负责夹持，仿真腕台抬升、翻面并旋转。第二项任务将已对牙的手拧螺丝旋入一圈。
+<!-- finger-turn -->
+**固定手腕 · 三指捻转瓶盖**　拇指（青绿）、食指（蓝）、中指（紫）捏起自由瓶盖，在空中捻转，再放回台面换位。8 次捻转共转过 365.1°，用时 5.92 秒。手腕和前臂全程固定。
 
-![Cap flip](gifs/cap_tuned.gif)
+![Three-finger lift and twist](gifs/finger_lift.gif)
+
+第二段展示瓶口被动转轴上的捻转，三指分别对瓶盖做正的净功。两段均为关节轨迹控制仿真。旧版腕台辅助强化学习结果单独归档。
+
+![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
+
+[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+
+**Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)
 
@@ -170,7 +179,7 @@
 
 #### 瓶盖翻面（180°）
 
-[查看最新成功回放。下表保留旧任务数据。](gifs/cap_tuned.gif)
+[查看最新成功回放。下表保留旧任务数据。](gifs/finger_lift.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

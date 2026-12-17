@@ -1,4 +1,6 @@
-# 三指捏起瓶盖、翻面与旋转
+# 历史实验 · 腕台辅助翻面与旋转
+
+[查看固定手腕的三指捻转与新回放](../finger_turn/README.md)
 
 [两页报告](report.pdf) · [全部统计和按初态重采样的区间](stats.json) · [示例受力](flat/tuned/demo.json) · [螺丝数据](../thumb_screw/)
 

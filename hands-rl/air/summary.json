@@ -1,0 +1,184 @@
+{
+  "base": {
+    "main": {
+      "success": 100,
+      "n": 100,
+      "by_seed": [
+        100
+      ]
+    },
+    "wide": {
+      "success": 31,
+      "n": 32,
+      "by_seed": [
+        31
+      ]
+    },
+    "sensor": {
+      "success": 35,
+      "n": 48,
+      "by_seed": [
+        35
+      ]
+    },
+    "heavy": {
+      "success": 48,
+      "n": 48,
+      "by_seed": [
+        48
+      ]
+    }
+  },
+  "ppo": {
+    "main": {
+      "success": 300,
+      "n": 300,
+      "by_seed": [
+        100,
+        100,
+        100
+      ]
+    },
+    "wide": {
+      "success": 93,
+      "n": 96,
+      "by_seed": [
+        31,
+        31,
+        31
+      ]
+    },
+    "sensor": {
+      "success": 105,
+      "n": 144,
+      "by_seed": [
+        35,
+        35,
+        35
+      ]
+    },
+    "heavy": {
+      "success": 144,
+      "n": 144,
+      "by_seed": [
+        48,
+        48,
+        48
+      ]
+    }
+  },
+  "sac": {
+    "main": {
+      "success": 37,
+      "n": 300,
+      "by_seed": [
+        13,
+        24,
+        0
+      ]
+    },
+    "wide": {
+      "success": 22,
+      "n": 96,
+      "by_seed": [
+        5,
+        17,
+        0
+      ]
+    },
+    "sensor": {
+      "success": 22,
+      "n": 144,
+      "by_seed": [
+        8,
+        14,
+        0
+      ]
+    },
+    "heavy": {
+      "success": 114,
+      "n": 144,
+      "by_seed": [
+        48,
+        42,
+        24
+      ]
+    }
+  },
+  "cem": {
+    "main": {
+      "success": 300,
+      "n": 300,
+      "by_seed": [
+        100,
+        100,
+        100
+      ]
+    },
+    "wide": {
+      "success": 93,
+      "n": 96,
+      "by_seed": [
+        31,
+        31,
+        31
+      ]
+    },
+    "sensor": {
+      "success": 105,
+      "n": 144,
+      "by_seed": [
+        35,
+        35,
+        35
+      ]
+    },
+    "heavy": {
+      "success": 144,
+      "n": 144,
+      "by_seed": [
+        48,
+        48,
+        48
+      ]
+    }
+  },
+  "sacsmall": {
+    "main": {
+      "success": 300,
+      "n": 300,
+      "by_seed": [
+        100,
+        100,
+        100
+      ]
+    },
+    "wide": {
+      "success": 93,
+      "n": 96,
+      "by_seed": [
+        31,
+        31,
+        31
+      ]
+    },
+    "sensor": {
+      "success": 105,
+      "n": 144,
+      "by_seed": [
+        35,
+        35,
+        35
+      ]
+    },
+    "heavy": {
+      "success": 144,
+      "n": 144,
+      "by_seed": [
+        48,
+        48,
+        48
+      ]
+    }
+  }
+}

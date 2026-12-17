@@ -7,15 +7,13 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
-**손목을 고정한 세 손가락 회전**　엄지(청록), 검지(파랑), 중지(보라)로 뚜껑을 들어 공중에서 돌린 뒤 받침대에 내려놓고 다시 잡습니다. 팔과 손목을 고정한 채 5.92초 동안 8번에 걸쳐 365.1° 돌렸습니다.
+**한 번 들어 공중에서 한 바퀴 회전**　팔과 손목을 고정하고 엄지(청록), 검지(파랑), 중지(보라)에 수동 원형 패드를 달았습니다. 두 손가락으로 지탱하며 47번 번갈아 다시 잡습니다. PPO 시연은 6.68초에 365.0° 회전한 후 공중에서 멈춥니다.
 
-![Three-finger lift and twist](gifs/finger_lift.gif)
+![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
 
-두 번째 영상은 수동 회전축에 놓인 뚜껑입니다. 세 손가락의 순일이 각각 양수입니다. 두 영상 모두 관절 궤적 제어 시뮬레이션이며 기존 손목 보조 강화학습 결과는 따로 보관했습니다.
+MuJoCo에서 공통 파지 제어를 사용했습니다. 초기 상태 100개와 학습 시드 3개로 평가했습니다. PPO와 CEM은 각각 300/300, SAC는 37/300, 출력 범위를 35%로 줄여 재학습한 SAC는 300/300입니다. 고정 궤적은 100/100이며 ±0.18 mm 위치 오차에서 PPO는 105/144입니다.
 
-![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
-
-[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
 
 **Thumb screw**
 
@@ -179,7 +177,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[최신 성공 영상 보기. 표는 이전 실험 결과입니다.](gifs/finger_lift.gif)
+[최신 성공 영상 보기. 표는 이전 실험 결과입니다.](gifs/air_ppo_11.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

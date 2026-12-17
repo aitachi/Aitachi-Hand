@@ -9,7 +9,7 @@ import numpy as np
 from cap import CLOSE, DIGITS, HERE, Q, scene
 
 
-def build(free=False):
+def fixed_xml(free=True):
     folder = HERE / "assets/orca_v2"
     xml = scene(True)
     xml = re.sub(
@@ -32,7 +32,11 @@ def build(free=False):
         )
         xml = xml.replace(".024 .087", ".012 .087").replace('.087"', '.086"')
     xml = xml.replace('file="models/', 'file="' + folder.as_posix() + "/models/")
-    m = mj.MjModel.from_xml_string(xml)
+    return xml
+
+
+def build(free=False):
+    m = mj.MjModel.from_xml_string(fixed_xml(free))
     m.opt.timestep = 0.002
     m.opt.impratio = 30
     m.opt.integrator = mj.mjtIntegrator.mjINT_IMPLICITFAST

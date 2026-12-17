@@ -590,7 +590,7 @@ def render(lang: str, summary, n_runs: int) -> str:
 
 
 def current_previews(body,lang):
-    for src, target in (("cap_sac_s3", "finger_lift"), ("coin_sac_s2", "coin_contact")):
+    for src, target in (("cap_sac_s3", "air_ppo_11"), ("coin_sac_s2", "coin_contact")):
         task = src.split("_")[0]
         note = {
             "zh": "查看最新成功回放。下表保留旧任务数据。",
@@ -599,25 +599,25 @@ def current_previews(body,lang):
             "ko": "최신 성공 영상 보기. 표는 이전 실험 결과입니다.",
         }[lang]
         body=body.replace(f"![{task}](gifs/{src}.gif)",f"[{note}](gifs/{target}.gif)")
-    return body.replace("](gifs/cap_tuned.gif)", "](gifs/finger_lift.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
+    return body.replace("](gifs/cap_tuned.gif)", "](gifs/air_ppo_11.gif)").replace("](gifs/finger_lift.gif)", "](gifs/air_ppo_11.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
 
 
 def tripod_section(lang):
     intro = {
-        "en": "**Fixed wrist · three-finger cap rotation**  The thumb (teal), index (blue) and middle finger (purple) lift the loose cap, twist it in the air and set it down to regrip. Eight strokes turn it 365.1° in 5.92 s. The wrist and arm remain fixed.",
-        "zh": "**固定手腕 · 三指捻转瓶盖**　拇指（青绿）、食指（蓝）、中指（紫）捏起自由瓶盖，在空中捻转，再放回台面换位。8 次捻转共转过 365.1°，用时 5.92 秒。手腕和前臂全程固定。",
-        "ja": "**手首固定でキャップを回す**　親指（青緑）、人差し指（青）、中指（紫）で持ち上げ、空中で回し、台に戻して持ち替えます。前腕と手首を固定したまま、8 回で 365.1° 回転しました（5.92 秒）。",
-        "ko": "**손목을 고정한 세 손가락 회전**　엄지(청록), 검지(파랑), 중지(보라)로 뚜껑을 들어 공중에서 돌린 뒤 받침대에 내려놓고 다시 잡습니다. 팔과 손목을 고정한 채 5.92초 동안 8번에 걸쳐 365.1° 돌렸습니다.",
+        "en": "**One lift, one full turn in the air** · The arm and wrist stay fixed. Two fingers carry the cap while the third repositions. The thumb (teal), index (blue) and middle finger (purple) complete 47 regrips on passive round pads. This PPO replay reaches 365.0° in 6.68 s and ends stationary above the table.",
+        "zh": "**一次捏起，空中连续转满一圈**　手臂和手腕固定。拇指（青绿）、食指（蓝）和中指（紫）使用无电机圆形指垫，轮流换位，另外两指持续承力。PPO 回放共 47 次换位，6.68 秒转过 365.0° 并悬空停稳。离台后未再接触台面。",
+        "ja": "**一度持ち上げて空中で一回転**　腕と手首を固定し、親指（青緑）、人差し指（青）、中指（紫）に受動式の丸いパッドを付けました。2 本で支えながら順に 47 回持ち替えます。PPO の例では 6.68 秒で 365.0° 回転し、台に戻さず静止しました。",
+        "ko": "**한 번 들어 공중에서 한 바퀴 회전**　팔과 손목을 고정하고 엄지(청록), 검지(파랑), 중지(보라)에 수동 원형 패드를 달았습니다. 두 손가락으로 지탱하며 47번 번갈아 다시 잡습니다. PPO 시연은 6.68초에 365.0° 회전한 후 공중에서 멈춥니다.",
     }
     note = {
-        "en": "The second clip shows a cap on a passive spindle. All three fingers supply positive net work. Both simulations use joint trajectories. The previous wrist-assisted RL results are archived separately.",
-        "zh": "第二段展示瓶口被动转轴上的捻转，三指分别对瓶盖做正的净功。两段均为关节轨迹控制仿真。旧版腕台辅助强化学习结果单独归档。",
-        "ja": "次の例は受動回転軸付きのキャップです。3 本とも正の正味仕事をしました。両方とも関節軌道制御のシミュレーションです。手首を使う旧版の強化学習結果は別に掲載しています。",
-        "ko": "두 번째 영상은 수동 회전축에 놓인 뚜껑입니다. 세 손가락의 순일이 각각 양수입니다. 두 영상 모두 관절 궤적 제어 시뮬레이션이며 기존 손목 보조 강화학습 결과는 따로 보관했습니다.",
+        "en": "MuJoCo benchmark with shared grasp control. Each trained method uses three seeds on the same 100 initial states. PPO and CEM passed 300/300 each. SAC passed 37/300 and a separate retraining with 35% action range passed 300/300. The fixed trajectory passed 100/100. With ±0.18 mm localization error PPO passed 105/144.",
+        "zh": "MuJoCo 仿真，所有方法共用抓取控制器。每种学习方法用 3 个训练种子复测同一批 100 个初态。PPO、CEM 各通过 300/300，原始 SAC 为 37/300，另行限幅至 35% 重训的 SAC 为 300/300。固定轨迹对照为 100/100。加入 ±0.18 mm 定位误差后，PPO 为 105/144。",
+        "ja": "MuJoCo で共通の把持制御を使用。100 初期状態を学習シード 3 種で評価。PPO と CEM は各 300/300、SAC は 37/300、出力範囲を 35% に制限して再学習した SAC は 300/300。固定軌道は 100/100。±0.18 mm の位置誤差で PPO は 105/144。",
+        "ko": "MuJoCo에서 공통 파지 제어를 사용했습니다. 초기 상태 100개와 학습 시드 3개로 평가했습니다. PPO와 CEM은 각각 300/300, SAC는 37/300, 출력 범위를 35%로 줄여 재학습한 SAC는 300/300입니다. 고정 궤적은 100/100이며 ±0.18 mm 위치 오차에서 PPO는 105/144입니다.",
     }
-    return ["<!-- finger-turn -->\n" + intro[lang], "", "![Three-finger lift and twist](gifs/finger_lift.gif)", "",
-            note[lang], "", "![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)", "",
-            "[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)", "",
+    return ["<!-- finger-turn -->\n" + intro[lang], "", "![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)", "",
+            note[lang], "",
+            "[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)", "",
             "**Thumb screw**", "", "![Thumb screw](gifs/thumb_screw.gif)", "",
             "[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)", ""]
 

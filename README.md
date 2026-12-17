@@ -7,15 +7,13 @@
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**Fixed wrist · three-finger cap rotation**  The thumb (teal), index (blue) and middle finger (purple) lift the loose cap, twist it in the air and set it down to regrip. Eight strokes turn it 365.1° in 5.92 s. The wrist and arm remain fixed.
+**One lift, one full turn in the air** · The arm and wrist stay fixed. Two fingers carry the cap while the third repositions. The thumb (teal), index (blue) and middle finger (purple) complete 47 regrips on passive round pads. This PPO replay reaches 365.0° in 6.68 s and ends stationary above the table.
 
-![Three-finger lift and twist](gifs/finger_lift.gif)
+![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
 
-The second clip shows a cap on a passive spindle. All three fingers supply positive net work. Both simulations use joint trajectories. The previous wrist-assisted RL results are archived separately.
+MuJoCo benchmark with shared grasp control. Each trained method uses three seeds on the same 100 initial states. PPO and CEM passed 300/300 each. SAC passed 37/300 and a separate retraining with 35% action range passed 300/300. The fixed trajectory passed 100/100. With ±0.18 mm localization error PPO passed 105/144.
 
-![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
-
-[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
 
 **Thumb screw**
 
@@ -179,7 +177,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[Watch the latest successful rollout. The table covers the historical task.](gifs/finger_lift.gif)
+[Watch the latest successful rollout. The table covers the historical task.](gifs/air_ppo_11.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

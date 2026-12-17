@@ -7,15 +7,13 @@
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**固定手腕 · 三指捻转瓶盖**　拇指（青绿）、食指（蓝）、中指（紫）捏起自由瓶盖，在空中捻转，再放回台面换位。8 次捻转共转过 365.1°，用时 5.92 秒。手腕和前臂全程固定。
+**一次捏起，空中连续转满一圈**　手臂和手腕固定。拇指（青绿）、食指（蓝）和中指（紫）使用无电机圆形指垫，轮流换位，另外两指持续承力。PPO 回放共 47 次换位，6.68 秒转过 365.0° 并悬空停稳。离台后未再接触台面。
 
-![Three-finger lift and twist](gifs/finger_lift.gif)
+![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
 
-第二段展示瓶口被动转轴上的捻转，三指分别对瓶盖做正的净功。两段均为关节轨迹控制仿真。旧版腕台辅助强化学习结果单独归档。
+MuJoCo 仿真，所有方法共用抓取控制器。每种学习方法用 3 个训练种子复测同一批 100 个初态。PPO、CEM 各通过 300/300，原始 SAC 为 37/300，另行限幅至 35% 重训的 SAC 为 300/300。固定轨迹对照为 100/100。加入 ±0.18 mm 定位误差后，PPO 为 105/144。
 
-![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
-
-[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
 
 **Thumb screw**
 
@@ -179,7 +177,7 @@
 
 #### 瓶盖翻面（180°）
 
-[查看最新成功回放。下表保留旧任务数据。](gifs/finger_lift.gif)
+[查看最新成功回放。下表保留旧任务数据。](gifs/air_ppo_11.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

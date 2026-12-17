@@ -7,15 +7,13 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**手首固定でキャップを回す**　親指（青緑）、人差し指（青）、中指（紫）で持ち上げ、空中で回し、台に戻して持ち替えます。前腕と手首を固定したまま、8 回で 365.1° 回転しました（5.92 秒）。
+**一度持ち上げて空中で一回転**　腕と手首を固定し、親指（青緑）、人差し指（青）、中指（紫）に受動式の丸いパッドを付けました。2 本で支えながら順に 47 回持ち替えます。PPO の例では 6.68 秒で 365.0° 回転し、台に戻さず静止しました。
 
-![Three-finger lift and twist](gifs/finger_lift.gif)
+![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
 
-次の例は受動回転軸付きのキャップです。3 本とも正の正味仕事をしました。両方とも関節軌道制御のシミュレーションです。手首を使う旧版の強化学習結果は別に掲載しています。
+MuJoCo で共通の把持制御を使用。100 初期状態を学習シード 3 種で評価。PPO と CEM は各 300/300、SAC は 37/300、出力範囲を 35% に制限して再学習した SAC は 300/300。固定軌道は 100/100。±0.18 mm の位置誤差で PPO は 105/144。
 
-![Three-finger rotation on a passive spindle](gifs/finger_neck.gif)
-
-[Tests · 200 trials](hands-rl/finger_turn/README.md) · [Wrist-assisted archive](hands-rl/cap_flip/README.md)
+[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
 
 **Thumb screw**
 
@@ -179,7 +177,7 @@ Three freejoint object tasks on the palm-up ORCA v2 hand (scene rotated so gravi
 
 #### Bottle-cap flip (180°)
 
-[最新の成功例を見る。下表は旧実験の結果です。](gifs/finger_lift.gif)
+[最新の成功例を見る。下表は旧実験の結果です。](gifs/air_ppo_11.gif)
 
 | Method | Budget | Success | Net rotation (deg) | Drop |
 |---|---|---|---|---|

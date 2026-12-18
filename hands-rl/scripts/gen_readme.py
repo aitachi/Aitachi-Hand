@@ -590,7 +590,7 @@ def render(lang: str, summary, n_runs: int) -> str:
 
 
 def current_previews(body,lang):
-    for src, target in (("cap_sac_s3", "air_ppo_11"), ("coin_sac_s2", "coin_contact")):
+    for src, target in (("cap_sac_s3", "bare_ppo_11_new"), ("coin_sac_s2", "coin_contact")):
         task = src.split("_")[0]
         note = {
             "zh": "查看最新成功回放。下表保留旧任务数据。",
@@ -599,25 +599,25 @@ def current_previews(body,lang):
             "ko": "최신 성공 영상 보기. 표는 이전 실험 결과입니다.",
         }[lang]
         body=body.replace(f"![{task}](gifs/{src}.gif)",f"[{note}](gifs/{target}.gif)")
-    return body.replace("](gifs/cap_tuned.gif)", "](gifs/air_ppo_11.gif)").replace("](gifs/finger_lift.gif)", "](gifs/air_ppo_11.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
+    return body.replace("](gifs/cap_tuned.gif)", "](gifs/bare_ppo_11_new.gif)").replace("](gifs/finger_lift.gif)", "](gifs/bare_ppo_11_new.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
 
 
 def tripod_section(lang):
     intro = {
-        "en": "**One lift, one full turn in the air** · The arm and wrist stay fixed. Two fingers carry the cap while the third repositions. The thumb (teal), index (blue) and middle finger (purple) complete 47 regrips on passive round pads. This PPO replay reaches 365.0° in 6.68 s and ends stationary above the table.",
-        "zh": "**一次捏起，空中连续转满一圈**　手臂和手腕固定。拇指（青绿）、食指（蓝）和中指（紫）使用无电机圆形指垫，轮流换位，另外两指持续承力。PPO 回放共 47 次换位，6.68 秒转过 365.0° 并悬空停稳。离台后未再接触台面。",
-        "ja": "**一度持ち上げて空中で一回転**　腕と手首を固定し、親指（青緑）、人差し指（青）、中指（紫）に受動式の丸いパッドを付けました。2 本で支えながら順に 47 回持ち替えます。PPO の例では 6.68 秒で 365.0° 回転し、台に戻さず静止しました。",
-        "ko": "**한 번 들어 공중에서 한 바퀴 회전**　팔과 손목을 고정하고 엄지(청록), 검지(파랑), 중지(보라)에 수동 원형 패드를 달았습니다. 두 손가락으로 지탱하며 47번 번갈아 다시 잡습니다. PPO 시연은 6.68초에 365.0° 회전한 후 공중에서 멈춥니다.",
+        "zh": "**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。",
+        "en": "**An airborne turn with stock ORCA fingertips** · With the arm and wrist fixed, the thumb (teal), index (blue) and middle finger (purple) lift the cap directly, without pads. Two support it while the third repositions, 20 times per finger. In this 8.12 s PPO trial the cap turns 363.75° and settles without touching the stand again.",
+        "ja": "**ORCA の純正指先で空中回転**　腕と手首を固定し、パッドを付けずに親指、人差し指、中指でキャップを持ち上げます。2 本で支えながら各指が 20 回ずつ持ち替えます。PPO の例では 8.12 秒で 363.75° 回転し、台に戻さず静止しました。",
+        "ko": "**ORCA 기본 손끝으로 공중 회전**　팔과 손목을 고정하고 추가 패드 없이 엄지, 검지, 중지로 뚜껑을 들어 올립니다. 두 손가락이 지지하는 동안 나머지 하나가 위치를 바꿉니다. 손가락마다 20번씩 반복합니다. PPO 시연에서는 8.12초 동안 363.75° 회전하고 공중에서 멈췄습니다.",
     }
     note = {
-        "en": "MuJoCo benchmark with shared grasp control. Each trained method uses three seeds on the same 100 initial states. PPO and CEM passed 300/300 each. SAC passed 37/300 and a separate retraining with 35% action range passed 300/300. The fixed trajectory passed 100/100. With ±0.18 mm localization error PPO passed 105/144.",
-        "zh": "MuJoCo 仿真，所有方法共用抓取控制器。每种学习方法用 3 个训练种子复测同一批 100 个初态。PPO、CEM 各通过 300/300，原始 SAC 为 37/300，另行限幅至 35% 重训的 SAC 为 300/300。固定轨迹对照为 100/100。加入 ±0.18 mm 定位误差后，PPO 为 105/144。",
-        "ja": "MuJoCo で共通の把持制御を使用。100 初期状態を学習シード 3 種で評価。PPO と CEM は各 300/300、SAC は 37/300、出力範囲を 35% に制限して再学習した SAC は 300/300。固定軌道は 100/100。±0.18 mm の位置誤差で PPO は 105/144。",
-        "ko": "MuJoCo에서 공통 파지 제어를 사용했습니다. 초기 상태 100개와 학습 시드 3개로 평가했습니다. PPO와 CEM은 각각 300/300, SAC는 37/300, 출력 범위를 35%로 줄여 재학습한 SAC는 300/300입니다. 고정 궤적은 100/100이며 ±0.18 mm 위치 오차에서 PPO는 105/144입니다.",
+        "zh": "MuJoCo 新测 96 个初态，每轴定位误差 ±0.18 mm。固定轨迹 94/96，逆运动学 95/96。三个训练种子复用同一组初态，PPO 283/288，SAC 286/288，CEM 280/288。滑动摩擦 1.2，滚动摩擦参数 0.0045 m。恢复旧值 0.002 m 后，五种方法在原 48 个误差初态上全部失败。",
+        "en": "MuJoCo, 96 held-out states with ±0.18 mm localization error per axis. Fixed 94/96, IK 95/96. Three training seeds each on those same states gave PPO 283/288, SAC 286/288 and CEM 280/288. Sliding friction 1.2, rolling parameter 0.0045 m. At the previous 0.002 m all five methods failed on all 48 original noisy states.",
+        "ja": "MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定軌道 94/96、逆運動学 95/96。同じ状態で学習シード 3 種を評価し、PPO 283/288、SAC 286/288、CEM 280/288。滑り摩擦 1.2、転がり摩擦パラメータ 0.0045 m。旧値 0.002 m では従来の 48 状態で全手法が全試行に失敗しました。",
+        "ko": "MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개에서 고정 궤적 94/96, 역기구학 95/96입니다. 같은 상태에서 학습 시드 3개로 PPO 283/288, SAC 286/288, CEM 280/288입니다. 미끄럼 마찰 1.2, 구름 마찰 매개변수 0.0045 m입니다. 이전 값 0.002 m에서는 기존 48개 상태에서 모든 방법이 전부 실패했습니다.",
     }
-    return ["<!-- finger-turn -->\n" + intro[lang], "", "![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)", "",
+    return ["<!-- finger-turn -->\n" + intro[lang], "", "![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)", "",
             note[lang], "",
-            "[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)", "",
+            "[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)", "",
             "**Thumb screw**", "", "![Thumb screw](gifs/thumb_screw.gif)", "",
             "[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)", ""]
 

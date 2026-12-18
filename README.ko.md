@@ -7,13 +7,13 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
-**한 번 들어 공중에서 한 바퀴 회전**　팔과 손목을 고정하고 엄지(청록), 검지(파랑), 중지(보라)에 수동 원형 패드를 달았습니다. 두 손가락으로 지탱하며 47번 번갈아 다시 잡습니다. PPO 시연은 6.68초에 365.0° 회전한 후 공중에서 멈춥니다.
+**ORCA 기본 손끝으로 공중 회전**　팔과 손목을 고정하고 추가 패드 없이 엄지, 검지, 중지로 뚜껑을 들어 올립니다. 두 손가락이 지지하는 동안 나머지 하나가 위치를 바꿉니다. 손가락마다 20번씩 반복합니다. PPO 시연에서는 8.12초 동안 363.75° 회전하고 공중에서 멈췄습니다.
 
-![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
+![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
 
-MuJoCo에서 공통 파지 제어를 사용했습니다. 초기 상태 100개와 학습 시드 3개로 평가했습니다. PPO와 CEM은 각각 300/300, SAC는 37/300, 출력 범위를 35%로 줄여 재학습한 SAC는 300/300입니다. 고정 궤적은 100/100이며 ±0.18 mm 위치 오차에서 PPO는 105/144입니다.
+MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개에서 고정 궤적 94/96, 역기구학 95/96입니다. 같은 상태에서 학습 시드 3개로 PPO 283/288, SAC 286/288, CEM 280/288입니다. 미끄럼 마찰 1.2, 구름 마찰 매개변수 0.0045 m입니다. 이전 값 0.002 m에서는 기존 48개 상태에서 모든 방법이 전부 실패했습니다.
 
-[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
+[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
 **Thumb screw**
 

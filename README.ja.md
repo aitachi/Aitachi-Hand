@@ -7,13 +7,13 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**一度持ち上げて空中で一回転**　腕と手首を固定し、親指（青緑）、人差し指（青）、中指（紫）に受動式の丸いパッドを付けました。2 本で支えながら順に 47 回持ち替えます。PPO の例では 6.68 秒で 365.0° 回転し、台に戻さず静止しました。
+**ORCA の純正指先で空中回転**　腕と手首を固定し、パッドを付けずに親指、人差し指、中指でキャップを持ち上げます。2 本で支えながら各指が 20 回ずつ持ち替えます。PPO の例では 8.12 秒で 363.75° 回転し、台に戻さず静止しました。
 
-![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
+![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
 
-MuJoCo で共通の把持制御を使用。100 初期状態を学習シード 3 種で評価。PPO と CEM は各 300/300、SAC は 37/300、出力範囲を 35% に制限して再学習した SAC は 300/300。固定軌道は 100/100。±0.18 mm の位置誤差で PPO は 105/144。
+MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定軌道 94/96、逆運動学 95/96。同じ状態で学習シード 3 種を評価し、PPO 283/288、SAC 286/288、CEM 280/288。滑り摩擦 1.2、転がり摩擦パラメータ 0.0045 m。旧値 0.002 m では従来の 48 状態で全手法が全試行に失敗しました。
 
-[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
+[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
 **Thumb screw**
 

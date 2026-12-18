@@ -1,0 +1,326 @@
+{
+  "fixed": {
+    "main": {
+      "passed": 97,
+      "n": 100,
+      "by_seed": [
+        97
+      ],
+      "clear": 100,
+      "settle_failed": 1
+    },
+    "sensor": {
+      "passed": 47,
+      "n": 48,
+      "by_seed": [
+        47
+      ],
+      "clear": 48,
+      "settle_failed": 1
+    },
+    "new": {
+      "passed": 94,
+      "n": 96,
+      "by_seed": [
+        94
+      ],
+      "clear": 96,
+      "settle_failed": 2
+    },
+    "wide": {
+      "passed": 5,
+      "n": 32,
+      "by_seed": [
+        5
+      ],
+      "clear": 8,
+      "settle_failed": 3
+    },
+    "heavy": {
+      "passed": 48,
+      "n": 48,
+      "by_seed": [
+        48
+      ],
+      "clear": 48,
+      "settle_failed": 0
+    },
+    "roll": {
+      "passed": 0,
+      "n": 48,
+      "by_seed": [
+        0
+      ],
+      "clear": 2,
+      "settle_failed": 48
+    }
+  },
+  "base": {
+    "main": {
+      "passed": 99,
+      "n": 100,
+      "by_seed": [
+        99
+      ],
+      "clear": 100,
+      "settle_failed": 1
+    },
+    "sensor": {
+      "passed": 47,
+      "n": 48,
+      "by_seed": [
+        47
+      ],
+      "clear": 48,
+      "settle_failed": 1
+    },
+    "new": {
+      "passed": 95,
+      "n": 96,
+      "by_seed": [
+        95
+      ],
+      "clear": 96,
+      "settle_failed": 1
+    },
+    "wide": {
+      "passed": 30,
+      "n": 32,
+      "by_seed": [
+        30
+      ],
+      "clear": 32,
+      "settle_failed": 2
+    },
+    "heavy": {
+      "passed": 46,
+      "n": 48,
+      "by_seed": [
+        46
+      ],
+      "clear": 48,
+      "settle_failed": 2
+    },
+    "roll": {
+      "passed": 0,
+      "n": 48,
+      "by_seed": [
+        0
+      ],
+      "clear": 23,
+      "settle_failed": 30
+    }
+  },
+  "ppo": {
+    "main": {
+      "passed": 296,
+      "n": 300,
+      "by_seed": [
+        99,
+        97,
+        100
+      ],
+      "clear": 300,
+      "settle_failed": 1
+    },
+    "sensor": {
+      "passed": 139,
+      "n": 144,
+      "by_seed": [
+        47,
+        46,
+        46
+      ],
+      "clear": 144,
+      "settle_failed": 5
+    },
+    "new": {
+      "passed": 283,
+      "n": 288,
+      "by_seed": [
+        95,
+        93,
+        95
+      ],
+      "clear": 288,
+      "settle_failed": 3
+    },
+    "wide": {
+      "passed": 96,
+      "n": 96,
+      "by_seed": [
+        32,
+        32,
+        32
+      ],
+      "clear": 96,
+      "settle_failed": 0
+    },
+    "heavy": {
+      "passed": 137,
+      "n": 144,
+      "by_seed": [
+        46,
+        46,
+        45
+      ],
+      "clear": 144,
+      "settle_failed": 7
+    },
+    "roll": {
+      "passed": 0,
+      "n": 144,
+      "by_seed": [
+        0,
+        0,
+        0
+      ],
+      "clear": 49,
+      "settle_failed": 79
+    }
+  },
+  "sac": {
+    "main": {
+      "passed": 293,
+      "n": 300,
+      "by_seed": [
+        96,
+        97,
+        100
+      ],
+      "clear": 300,
+      "settle_failed": 3
+    },
+    "sensor": {
+      "passed": 140,
+      "n": 144,
+      "by_seed": [
+        45,
+        48,
+        47
+      ],
+      "clear": 144,
+      "settle_failed": 1
+    },
+    "new": {
+      "passed": 286,
+      "n": 288,
+      "by_seed": [
+        94,
+        96,
+        96
+      ],
+      "clear": 288,
+      "settle_failed": 0
+    },
+    "wide": {
+      "passed": 93,
+      "n": 96,
+      "by_seed": [
+        30,
+        32,
+        31
+      ],
+      "clear": 96,
+      "settle_failed": 1
+    },
+    "heavy": {
+      "passed": 141,
+      "n": 144,
+      "by_seed": [
+        45,
+        48,
+        48
+      ],
+      "clear": 144,
+      "settle_failed": 3
+    },
+    "roll": {
+      "passed": 0,
+      "n": 144,
+      "by_seed": [
+        0,
+        0,
+        0
+      ],
+      "clear": 45,
+      "settle_failed": 66
+    }
+  },
+  "cem": {
+    "main": {
+      "passed": 293,
+      "n": 300,
+      "by_seed": [
+        95,
+        99,
+        99
+      ],
+      "clear": 300,
+      "settle_failed": 6
+    },
+    "sensor": {
+      "passed": 141,
+      "n": 144,
+      "by_seed": [
+        45,
+        48,
+        48
+      ],
+      "clear": 144,
+      "settle_failed": 3
+    },
+    "new": {
+      "passed": 280,
+      "n": 288,
+      "by_seed": [
+        91,
+        96,
+        93
+      ],
+      "clear": 288,
+      "settle_failed": 7
+    },
+    "wide": {
+      "passed": 95,
+      "n": 96,
+      "by_seed": [
+        32,
+        32,
+        31
+      ],
+      "clear": 96,
+      "settle_failed": 1
+    },
+    "heavy": {
+      "passed": 141,
+      "n": 144,
+      "by_seed": [
+        48,
+        48,
+        45
+      ],
+      "clear": 144,
+      "settle_failed": 3
+    },
+    "roll": {
+      "passed": 0,
+      "n": 144,
+      "by_seed": [
+        0,
+        0,
+        0
+      ],
+      "clear": 55,
+      "settle_failed": 71
+    }
+  },
+  "tray": {
+    "passed": 48,
+    "clear": 48
+  },
+  "flat": {
+    "passed": 31,
+    "clear": 33
+  }
+}

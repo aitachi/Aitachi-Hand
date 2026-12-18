@@ -7,13 +7,13 @@
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**一次捏起，空中连续转满一圈**　手臂和手腕固定。拇指（青绿）、食指（蓝）和中指（紫）使用无电机圆形指垫，轮流换位，另外两指持续承力。PPO 回放共 47 次换位，6.68 秒转过 365.0° 并悬空停稳。离台后未再接触台面。
+**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。
 
-![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
+![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
 
-MuJoCo 仿真，所有方法共用抓取控制器。每种学习方法用 3 个训练种子复测同一批 100 个初态。PPO、CEM 各通过 300/300，原始 SAC 为 37/300，另行限幅至 35% 重训的 SAC 为 300/300。固定轨迹对照为 100/100。加入 ±0.18 mm 定位误差后，PPO 为 105/144。
+MuJoCo 新测 96 个初态，每轴定位误差 ±0.18 mm。固定轨迹 94/96，逆运动学 95/96。三个训练种子复用同一组初态，PPO 283/288，SAC 286/288，CEM 280/288。滑动摩擦 1.2，滚动摩擦参数 0.0045 m。恢复旧值 0.002 m 后，五种方法在原 48 个误差初态上全部失败。
 
-[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
+[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
 **Thumb screw**
 

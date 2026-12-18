@@ -7,13 +7,13 @@
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**One lift, one full turn in the air** · The arm and wrist stay fixed. Two fingers carry the cap while the third repositions. The thumb (teal), index (blue) and middle finger (purple) complete 47 regrips on passive round pads. This PPO replay reaches 365.0° in 6.68 s and ends stationary above the table.
+**An airborne turn with stock ORCA fingertips** · With the arm and wrist fixed, the thumb (teal), index (blue) and middle finger (purple) lift the cap directly, without pads. Two support it while the third repositions, 20 times per finger. In this 8.12 s PPO trial the cap turns 363.75° and settles without touching the stand again.
 
-![PPO in-hand rotation with no table contact after lift](gifs/air_ppo_11.gif)
+![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
 
-MuJoCo benchmark with shared grasp control. Each trained method uses three seeds on the same 100 initial states. PPO and CEM passed 300/300 each. SAC passed 37/300 and a separate retraining with 35% action range passed 300/300. The fixed trajectory passed 100/100. With ±0.18 mm localization error PPO passed 105/144.
+MuJoCo, 96 held-out states with ±0.18 mm localization error per axis. Fixed 94/96, IK 95/96. Three training seeds each on those same states gave PPO 283/288, SAC 286/288 and CEM 280/288. Sliding friction 1.2, rolling parameter 0.0045 m. At the previous 0.002 m all five methods failed on all 48 original noisy states.
 
-[PDF](hands-rl/air/report.pdf) · [2,964 trials](hands-rl/air/README.md) · [PPO replay data](hands-rl/air/ppo_11.npz) · [Previous tasks](hands-rl/finger_turn/README.md)
+[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
 **Thumb screw**
 

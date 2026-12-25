@@ -15,6 +15,24 @@ MuJoCo 新测 96 个初态，每轴定位误差 ±0.18 mm。固定轨迹 94/96�
 
 [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
+### 定位误差修复｜从离台回碰到悬空停稳
+
+每轴 ±0.18 mm 定位误差下，PPO 从 **105/144（72.9%）提升到 139/144（96.5%）**。48 个初态各用 3 个训练种子。旧版 39 次失败均有离台后回碰，新版恢复其中 38 次，另有 4 次退步。新版 5 次失败均为末段线速率超限。
+
+![PPO and IK comparison](hands-rl/bare_turn/repair_rates.png)
+
+- **预抓与闭合**　按原装指尖网格和测量位置修正预抓。闭合时下探 0.8 mm，抬升时分 16 步回中。只改变下探量，裸指逆运动学基线从 31/48 提高到 47/48。
+- **交替换位**　三指相差 120 ms，两指承力时第三指卸载回摆。每 360 ms 调整高度、夹紧量和切向行程，训练时加入定位偏差。
+- **制动**　同一状态切到同一保持目标。64 ms 渐变让训练机上制动初期峰值角速率的中位数从 2.344 降至 0.551 rad/s。两种方式均通过 47/48，Windows 复测均为 41/48。
+
+左图比较完整版本，右图只改变闭合下探量。滚动摩擦、控制器和验收条件同时变化，不能把全部提升归给 PPO。恢复旧滚动参数后 528 次均未通过。
+
+![Paired outcomes by seed](hands-rl/bare_turn/repair_pairs.png)
+
+[六页修复报告](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
+
+---
+
 **Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)

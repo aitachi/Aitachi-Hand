@@ -15,6 +15,24 @@ MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개
 
 [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
+### 위치 오차 보정과 재접촉 방지
+
+축별 ±0.18 mm 오차에서 PPO가 **105/144(72.9%)에서 139/144(96.5%)** 로 향상됐습니다. 초기 상태 48개와 학습 시드 3개를 사용했습니다. 기존 실패 39건 모두 재접촉했고 이 중 38건이 성공으로 바뀌었습니다. 이전 성공 중 4건이 실패로 바뀌었고 새 버전의 실패 5건 모두 마지막 선속도가 초과됐습니다.
+
+![PPO and IK comparison](hands-rl/bare_turn/repair_rates.png)
+
+- **파지**　기본 손끝과 측정 위치에 맞춰 손가락을 닫으며 0.8 mm 내리고 16단계로 중심에 복귀합니다. 하강량만 바꾸면 역기구학 성공이 31/48에서 47/48로 증가했습니다.
+- **교대**　120 ms 간격으로 두 손가락이 지지합니다. 360 ms마다 높이, 파지력, 이동량을 조절하고 위치 오차를 포함해 훈련했습니다.
+- **제동**　64 ms 전환으로 초기 최대 각속도 중앙값이 2.344에서 0.551 rad/s로 감소했습니다. 두 방식 모두 Linux에서 47/48, Windows에서 41/48입니다.
+
+왼쪽은 전체 변경, 오른쪽은 하강량만 비교합니다. 마찰과 제어 및 판정도 바뀌어 개선을 PPO에만 귀속할 수 없습니다. 이전 구름 마찰에서는 528건 모두 실패했습니다.
+
+![Paired outcomes by seed](hands-rl/bare_turn/repair_pairs.png)
+
+[수정 보고서 (중국어 6쪽)](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
+
+---
+
 **Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)

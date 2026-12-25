@@ -15,6 +15,24 @@ MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定�
 
 [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
+### 位置誤差の修正と再接触の防止
+
+各軸 ±0.18 mm の誤差で PPO は **105/144（72.9%）から 139/144（96.5%）** に改善。48 状態を学習シード 3 種で評価しました。旧版の失敗 39 件は全て再接触し、38 件が改善。新たに 4 件が失敗し、失敗 5 件は全て終端の並進速度が超過しました。
+
+![PPO and IK comparison](hands-rl/bare_turn/repair_rates.png)
+
+- **把持**　純正指先と測定位置に合わせ、閉じながら 0.8 mm 下げ、16 段階で中心に戻します。下降量だけを変えると逆運動学は 31/48 から 47/48 に改善しました。
+- **持ち替え**　120 ms ずつ位相をずらし 2 本で支持。360 ms ごとに高さ、把持力、移動量を補正し、位置誤差を含めて学習しました。
+- **制動**　64 ms の遷移で初期ピーク角速度の中央値は 2.344 から 0.551 rad/s に低下。両方式とも Linux で 47/48、Windows で 41/48 でした。
+
+左は全変更、右は下降量のみの比較です。摩擦、制御、判定も変わり、改善を PPO 単独に帰属できません。旧転がり摩擦では 528 件全て失敗しました。
+
+![Paired outcomes by seed](hands-rl/bare_turn/repair_pairs.png)
+
+[修正報告書（中国語、全 6 ページ）](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
+
+---
+
 **Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)

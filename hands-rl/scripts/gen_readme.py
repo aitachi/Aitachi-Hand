@@ -602,6 +602,57 @@ def current_previews(body,lang):
     return body.replace("](gifs/cap_tuned.gif)", "](gifs/bare_ppo_11_new.gif)").replace("](gifs/finger_lift.gif)", "](gifs/bare_ppo_11_new.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
 
 
+def localization_repair(lang):
+    title, result, grasp, control, brake, limit, link = {
+        "zh": (
+            "定位误差修复｜从离台回碰到悬空停稳",
+            "每轴 ±0.18 mm 定位误差下，PPO 从 **105/144（72.9%）提升到 139/144（96.5%）**。48 个初态各用 3 个训练种子。旧版 39 次失败均有离台后回碰，新版恢复其中 38 次，另有 4 次退步。新版 5 次失败均为末段线速率超限。",
+            "**预抓与闭合**　按原装指尖网格和测量位置修正预抓。闭合时下探 0.8 mm，抬升时分 16 步回中。只改变下探量，裸指逆运动学基线从 31/48 提高到 47/48。",
+            "**交替换位**　三指相差 120 ms，两指承力时第三指卸载回摆。每 360 ms 调整高度、夹紧量和切向行程，训练时加入定位偏差。",
+            "**制动**　同一状态切到同一保持目标。64 ms 渐变让训练机上制动初期峰值角速率的中位数从 2.344 降至 0.551 rad/s。两种方式均通过 47/48，Windows 复测均为 41/48。",
+            "左图比较完整版本，右图只改变闭合下探量。滚动摩擦、控制器和验收条件同时变化，不能把全部提升归给 PPO。恢复旧滚动参数后 528 次均未通过。",
+            "六页修复报告",
+        ),
+        "en": (
+            "Localization error repair | Preventing contact after lift",
+            "With ±0.18 mm error per axis, PPO rose from **105/144 (72.9%) to 139/144 (96.5%)** across 48 states and three training seeds. All 39 old failures touched the stand again. Of those, 38 recovered. Four previous passes regressed. All five new failures exceeded the final linear speed limit.",
+            "**Grasp** · Fit the stock meshes to the measured position, descend 0.8 mm during closure and recenter over 16 lift increments. Changing only descent raised the IK baseline from 31/48 to 47/48.",
+            "**Regrip** · Stagger the fingers by 120 ms so two carry the load during each return. Adjust height, pinch and travel every 360 ms and train with localization bias.",
+            "**Brake** · From identical states to the same hold target, a 64 ms ramp cut median early peak angular speed from 2.344 to 0.551 rad/s on Linux. Both branches passed 47/48 there and 41/48 on Windows.",
+            "Left shows the full revision. Right isolates descent. Friction, control and scoring changed together, so the full gain cannot be attributed to PPO. All 528 trials failed at the old rolling parameter.",
+            "Six-page repair study (Chinese)",
+        ),
+        "ja": (
+            "位置誤差の修正と再接触の防止",
+            "各軸 ±0.18 mm の誤差で PPO は **105/144（72.9%）から 139/144（96.5%）** に改善。48 状態を学習シード 3 種で評価しました。旧版の失敗 39 件は全て再接触し、38 件が改善。新たに 4 件が失敗し、失敗 5 件は全て終端の並進速度が超過しました。",
+            "**把持**　純正指先と測定位置に合わせ、閉じながら 0.8 mm 下げ、16 段階で中心に戻します。下降量だけを変えると逆運動学は 31/48 から 47/48 に改善しました。",
+            "**持ち替え**　120 ms ずつ位相をずらし 2 本で支持。360 ms ごとに高さ、把持力、移動量を補正し、位置誤差を含めて学習しました。",
+            "**制動**　64 ms の遷移で初期ピーク角速度の中央値は 2.344 から 0.551 rad/s に低下。両方式とも Linux で 47/48、Windows で 41/48 でした。",
+            "左は全変更、右は下降量のみの比較です。摩擦、制御、判定も変わり、改善を PPO 単独に帰属できません。旧転がり摩擦では 528 件全て失敗しました。",
+            "修正報告書（中国語、全 6 ページ）",
+        ),
+        "ko": (
+            "위치 오차 보정과 재접촉 방지",
+            "축별 ±0.18 mm 오차에서 PPO가 **105/144(72.9%)에서 139/144(96.5%)** 로 향상됐습니다. 초기 상태 48개와 학습 시드 3개를 사용했습니다. 기존 실패 39건 모두 재접촉했고 이 중 38건이 성공으로 바뀌었습니다. 이전 성공 중 4건이 실패로 바뀌었고 새 버전의 실패 5건 모두 마지막 선속도가 초과됐습니다.",
+            "**파지**　기본 손끝과 측정 위치에 맞춰 손가락을 닫으며 0.8 mm 내리고 16단계로 중심에 복귀합니다. 하강량만 바꾸면 역기구학 성공이 31/48에서 47/48로 증가했습니다.",
+            "**교대**　120 ms 간격으로 두 손가락이 지지합니다. 360 ms마다 높이, 파지력, 이동량을 조절하고 위치 오차를 포함해 훈련했습니다.",
+            "**제동**　64 ms 전환으로 초기 최대 각속도 중앙값이 2.344에서 0.551 rad/s로 감소했습니다. 두 방식 모두 Linux에서 47/48, Windows에서 41/48입니다.",
+            "왼쪽은 전체 변경, 오른쪽은 하강량만 비교합니다. 마찰과 제어 및 판정도 바뀌어 개선을 PPO에만 귀속할 수 없습니다. 이전 구름 마찰에서는 528건 모두 실패했습니다.",
+            "수정 보고서 (중국어 6쪽)",
+        ),
+    }[lang]
+    path = "hands-rl/bare_turn"
+    return "\n\n".join([
+        "### " + title, result,
+        f"![PPO and IK comparison]({path}/repair_rates.png)",
+        "\n".join("- " + item for item in (grasp, control, brake)),
+        limit,
+        f"![Paired outcomes by seed]({path}/repair_pairs.png)",
+        f"[{link}]({path}/localization_repair.pdf) · [Force plot]({path}/repair_force.png) · [Linux]({path}/brake_pairs.json) · [Windows]({path}/brake_windows.json)",
+        "---",
+    ])
+
+
 def tripod_section(lang):
     intro = {
         "zh": "**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。",
@@ -618,6 +669,7 @@ def tripod_section(lang):
     return ["<!-- finger-turn -->\n" + intro[lang], "", "![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)", "",
             note[lang], "",
             "[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)", "",
+            localization_repair(lang), "",
             "**Thumb screw**", "", "![Thumb screw](gifs/thumb_screw.gif)", "",
             "[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)", ""]
 

@@ -15,6 +15,24 @@ MuJoCo, 96 held-out states with ±0.18 mm localization error per axis. Fixed 94/
 
 [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
 
+### Localization error repair | Preventing contact after lift
+
+With ±0.18 mm error per axis, PPO rose from **105/144 (72.9%) to 139/144 (96.5%)** across 48 states and three training seeds. All 39 old failures touched the stand again. Of those, 38 recovered. Four previous passes regressed. All five new failures exceeded the final linear speed limit.
+
+![PPO and IK comparison](hands-rl/bare_turn/repair_rates.png)
+
+- **Grasp** · Fit the stock meshes to the measured position, descend 0.8 mm during closure and recenter over 16 lift increments. Changing only descent raised the IK baseline from 31/48 to 47/48.
+- **Regrip** · Stagger the fingers by 120 ms so two carry the load during each return. Adjust height, pinch and travel every 360 ms and train with localization bias.
+- **Brake** · From identical states to the same hold target, a 64 ms ramp cut median early peak angular speed from 2.344 to 0.551 rad/s on Linux. Both branches passed 47/48 there and 41/48 on Windows.
+
+Left shows the full revision. Right isolates descent. Friction, control and scoring changed together, so the full gain cannot be attributed to PPO. All 528 trials failed at the old rolling parameter.
+
+![Paired outcomes by seed](hands-rl/bare_turn/repair_pairs.png)
+
+[Six-page repair study (Chinese)](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
+
+---
+
 **Thumb screw**
 
 ![Thumb screw](gifs/thumb_screw.gif)

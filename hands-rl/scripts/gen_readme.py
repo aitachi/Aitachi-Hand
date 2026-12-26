@@ -590,7 +590,7 @@ def render(lang: str, summary, n_runs: int) -> str:
 
 
 def current_previews(body,lang):
-    for src, target in (("cap_sac_s3", "bare_ppo_11_new"), ("coin_sac_s2", "coin_contact")):
+    for src, target in (("cap_sac_s3", "roll2_ppo_11_blind"), ("coin_sac_s2", "coin_contact")):
         task = src.split("_")[0]
         note = {
             "zh": "查看最新成功回放。下表保留旧任务数据。",
@@ -599,7 +599,7 @@ def current_previews(body,lang):
             "ko": "최신 성공 영상 보기. 표는 이전 실험 결과입니다.",
         }[lang]
         body=body.replace(f"![{task}](gifs/{src}.gif)",f"[{note}](gifs/{target}.gif)")
-    return body.replace("](gifs/cap_tuned.gif)", "](gifs/bare_ppo_11_new.gif)").replace("](gifs/finger_lift.gif)", "](gifs/bare_ppo_11_new.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
+    return body.replace("](gifs/cap_tuned.gif)", "](gifs/roll2_ppo_11_blind.gif)").replace("](gifs/finger_lift.gif)", "](gifs/roll2_ppo_11_blind.gif)").replace("![Coin V2](gifs/coin_v2.gif)", "[V2 archive](gifs/coin_v2.gif)")
 
 
 def localization_repair(lang):
@@ -653,6 +653,50 @@ def localization_repair(lang):
     ])
 
 
+def low_roll_section(lang):
+    title, demo, data, method, caveat, link = {
+        "zh": (
+            "0.002 m 滚动摩擦下的原装 ORCA 三指转盖",
+            "滑动摩擦 1.2，手腕和手臂固定。拇指、食指、中指直接接触瓶盖，各换位 20 次。PPO 在新测试组首个初态中转过 363.43°，8.12 秒内悬空停稳，离台后零回碰。",
+            "原定位误差组从全方法 0/528 提升至 525/528。另留 100 个初态，每轴初始偏移 ±0.45 mm、测量偏差 ±0.18 mm。固定轨迹 95/100，逆运动学 98/100，PPO 297/300，SAC 和 CEM 各 296/300。三个训练种子共用这 100 个初态。",
+            "**PPO 修复方法** 先检查交接丢力，再寻找稳定接触位置。运行前将固定安装位置相对上版平移 (+3.0, −1.7, +0.5) mm，重算指尖轨迹。夹持补偿从 4.5 调至 6.5，增加随相位变化的竖直补偿。每 360 ms 由 PPO 微调高度、夹持和行程，终局按末 200 ms 速度峰值扣分。按同一判据对照固定轨迹、无策略基线、旧策略及去掉速度惩罚的重训。留出组去掉惩罚后为 299/300，旧策略直接迁移为 296/300，未证实惩罚有稳定收益。",
+            "**结果边界** 只撤回安装调整，逆运动学从 48/48 降到 0/48。主要改善来自抓取几何。旧版 5 次停稳失败本次均通过。相同导出策略在两平台重算得到 Linux 141/144、Windows 143/144，仍有数值差异。仿真结果未经真机验证。",
+            "修复报告与 PPO 方法论",
+        ),
+        "en": (
+            "Stock ORCA fingertips at 0.002 m rolling friction",
+            "Sliding friction 1.2, fixed arm and wrist. Each finger regrips 20 times. In the first held-out PPO trial the cap turns 363.43° and settles in 8.12 s without touching the stand again.",
+            "The original noisy group improved from 0/528 to 525/528. On 100 fresh states (±0.45 mm position, ±0.18 mm measurement bias per axis), fixed passed 95/100, IK 98/100, PPO 297/300, SAC and CEM 296/300 each. Three training seeds reuse those states.",
+            "**PPO method** Trace support loss, shift the fixed mount by (+3.0, −1.7, +0.5) mm before the run and refit the trajectories. Raise pinch compensation from 4.5 to 6.5 and add vertical feedforward. PPO adjusts height, pinch and travel every 360 ms. Penalize peak rates in the final 200 ms. Compare fixed, IK, prior policy and retraining without this penalty. Removing the penalty gave 299/300 on held-out states and transferring the prior actor gave 296/300. A consistent penalty benefit was not established.",
+            "**Limits** Undoing the mount change alone took IK from 48/48 to 0/48. Geometry drove most of the gain. All five old stopping failures passed. Portable PPO scored 141/144 on Linux and 143/144 on Windows. Simulation only.",
+            "Repair study and PPO method (Chinese)",
+        ),
+        "ja": (
+            "転がり摩擦 0.002 m での ORCA 純正指先による回転",
+            "滑り摩擦 1.2、腕と手首は固定。各指が 20 回持ち替え、PPO の新規評価の最初の例では 8.12 秒で 363.43° 回転し、台に戻さず静止しました。",
+            "従来の誤差群は 0/528 から 525/528 に改善。新規 100 状態では固定軌道 95/100、逆運動学 98/100、PPO 297/300、SAC と CEM は各 296/300。学習シード 3 種で同じ状態を使用しました。",
+            "**PPO の手順** 固定位置を開始前に (+3.0, −1.7, +0.5) mm 移し、把持補償を 4.5 から 6.5 に変更。高さを補償し、360 ms ごとに 3 変数を補正します。最後の 200 ms の速度ピークに罰則を与え、新規群で罰則なしの再学習は 299/300、旧方策は 296/300 で、罰則の安定した効果は未確認です。",
+            "**限界** 固定位置だけを戻すと逆運動学は 48/48 から 0/48。旧失敗 5 件は全て成功。移植した PPO は Linux 141/144、Windows 143/144。実機未検証です。",
+            "修正と PPO の手法（中国語）",
+        ),
+        "ko": (
+            "구름 마찰 0.002 m에서 ORCA 기본 손끝으로 회전",
+            "미끄럼 마찰 1.2, 팔과 손목 고정. 손가락마다 20번씩 위치를 바꿉니다. 첫 신규 PPO 사례에서 8.12초간 363.43° 회전 후 공중에서 멈췄습니다.",
+            "기존 오차 그룹은 0/528에서 525/528로 개선됐습니다. 신규 100개 상태에서 고정 궤적 95/100, 역기구학 98/100, PPO 297/300, SAC와 CEM은 각각 296/300입니다. 학습 시드 3개에 같은 상태를 사용했습니다.",
+            "**PPO 방법** 실행 전 고정 위치를 (+3.0, −1.7, +0.5) mm 이동하고 파지 보상값을 4.5에서 6.5로 높였습니다. 수직 보상을 추가하고 360 ms마다 세 변수를 조정합니다. 마지막 200 ms의 최대 속도에 페널티를 주고 신규 그룹에서 페널티를 뺀 재학습은 299/300, 기존 정책은 296/300으로 일관된 효과는 확인되지 않았습니다.",
+            "**한계** 고정 위치만 되돌리면 역기구학이 48/48에서 0/48로 떨어집니다. 기존 실패 5건은 모두 성공했습니다. 이식한 PPO는 Linux 141/144, Windows 143/144입니다. 실물 검증은 하지 않았습니다.",
+            "수정 보고서 및 PPO 방법론 (중국어)",
+        ),
+    }[lang]
+    path = "hands-rl/roll2"
+    return "\n\n".join([
+        "<!-- finger-turn -->\n### " + title, demo,
+        "![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)",
+        data, method, f"![Controlled comparisons]({path}/comparison.png)", caveat,
+        f"[{link}]({path}/report.pdf) · [Trials]({path}/README.md) · [PPO]({path}/ppo_11_blind.npz)",
+    ])
+
+
 def tripod_section(lang):
     intro = {
         "zh": "**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。",
@@ -666,10 +710,11 @@ def tripod_section(lang):
         "ja": "MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定軌道 94/96、逆運動学 95/96。同じ状態で学習シード 3 種を評価し、PPO 283/288、SAC 286/288、CEM 280/288。滑り摩擦 1.2、転がり摩擦パラメータ 0.0045 m。旧値 0.002 m では従来の 48 状態で全手法が全試行に失敗しました。",
         "ko": "MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개에서 고정 궤적 94/96, 역기구학 95/96입니다. 같은 상태에서 학습 시드 3개로 PPO 283/288, SAC 286/288, CEM 280/288입니다. 미끄럼 마찰 1.2, 구름 마찰 매개변수 0.0045 m입니다. 이전 값 0.002 m에서는 기존 48개 상태에서 모든 방법이 전부 실패했습니다.",
     }
-    return ["<!-- finger-turn -->\n" + intro[lang], "", "![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)", "",
-            note[lang], "",
-            "[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)", "",
-            localization_repair(lang), "",
+    return [low_roll_section(lang), "",
+            "<details><summary>Archive · 0.0045 m</summary>", "",
+            intro[lang], "", note[lang], "",
+            "[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)", "",
+            localization_repair(lang), "", "</details>", "",
             "**Thumb screw**", "", "![Thumb screw](gifs/thumb_screw.gif)", "",
             "[PDF](hands-rl/cap_flip/report.pdf) · [PPO / SAC / CEM](hands-rl/cap_flip/README.md)", ""]
 

@@ -7,13 +7,29 @@
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**An airborne turn with stock ORCA fingertips** · With the arm and wrist fixed, the thumb (teal), index (blue) and middle finger (purple) lift the cap directly, without pads. Two support it while the third repositions, 20 times per finger. In this 8.12 s PPO trial the cap turns 363.75° and settles without touching the stand again.
+### Stock ORCA fingertips at 0.002 m rolling friction
 
-![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
+Sliding friction 1.2, fixed arm and wrist. Each finger regrips 20 times. In the first held-out PPO trial the cap turns 363.43° and settles in 8.12 s without touching the stand again.
+
+![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)
+
+The original noisy group improved from 0/528 to 525/528. On 100 fresh states (±0.45 mm position, ±0.18 mm measurement bias per axis), fixed passed 95/100, IK 98/100, PPO 297/300, SAC and CEM 296/300 each. Three training seeds reuse those states.
+
+**PPO method** Trace support loss, shift the fixed mount by (+3.0, −1.7, +0.5) mm before the run and refit the trajectories. Raise pinch compensation from 4.5 to 6.5 and add vertical feedforward. PPO adjusts height, pinch and travel every 360 ms. Penalize peak rates in the final 200 ms. Compare fixed, IK, prior policy and retraining without this penalty. Removing the penalty gave 299/300 on held-out states and transferring the prior actor gave 296/300. A consistent penalty benefit was not established.
+
+![Controlled comparisons](hands-rl/roll2/comparison.png)
+
+**Limits** Undoing the mount change alone took IK from 48/48 to 0/48. Geometry drove most of the gain. All five old stopping failures passed. Portable PPO scored 141/144 on Linux and 143/144 on Windows. Simulation only.
+
+[Repair study and PPO method (Chinese)](hands-rl/roll2/report.pdf) · [Trials](hands-rl/roll2/README.md) · [PPO](hands-rl/roll2/ppo_11_blind.npz)
+
+<details><summary>Archive · 0.0045 m</summary>
+
+**An airborne turn with stock ORCA fingertips** · With the arm and wrist fixed, the thumb (teal), index (blue) and middle finger (purple) lift the cap directly, without pads. Two support it while the third repositions, 20 times per finger. In this 8.12 s PPO trial the cap turns 363.75° and settles without touching the stand again.
 
 MuJoCo, 96 held-out states with ±0.18 mm localization error per axis. Fixed 94/96, IK 95/96. Three training seeds each on those same states gave PPO 283/288, SAC 286/288 and CEM 280/288. Sliding friction 1.2, rolling parameter 0.0045 m. At the previous 0.002 m all five methods failed on all 48 original noisy states.
 
-[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
+[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)
 
 ### Localization error repair | Preventing contact after lift
 
@@ -32,6 +48,8 @@ Left shows the full revision. Right isolates descent. Friction, control and scor
 [Six-page repair study (Chinese)](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
 
 ---
+
+</details>
 
 **Thumb screw**
 

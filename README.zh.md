@@ -7,13 +7,29 @@
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。
+### 0.002 m 滚动摩擦下的原装 ORCA 三指转盖
 
-![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
+滑动摩擦 1.2，手腕和手臂固定。拇指、食指、中指直接接触瓶盖，各换位 20 次。PPO 在新测试组首个初态中转过 363.43°，8.12 秒内悬空停稳，离台后零回碰。
+
+![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)
+
+原定位误差组从全方法 0/528 提升至 525/528。另留 100 个初态，每轴初始偏移 ±0.45 mm、测量偏差 ±0.18 mm。固定轨迹 95/100，逆运动学 98/100，PPO 297/300，SAC 和 CEM 各 296/300。三个训练种子共用这 100 个初态。
+
+**PPO 修复方法** 先检查交接丢力，再寻找稳定接触位置。运行前将固定安装位置相对上版平移 (+3.0, −1.7, +0.5) mm，重算指尖轨迹。夹持补偿从 4.5 调至 6.5，增加随相位变化的竖直补偿。每 360 ms 由 PPO 微调高度、夹持和行程，终局按末 200 ms 速度峰值扣分。按同一判据对照固定轨迹、无策略基线、旧策略及去掉速度惩罚的重训。留出组去掉惩罚后为 299/300，旧策略直接迁移为 296/300，未证实惩罚有稳定收益。
+
+![Controlled comparisons](hands-rl/roll2/comparison.png)
+
+**结果边界** 只撤回安装调整，逆运动学从 48/48 降到 0/48。主要改善来自抓取几何。旧版 5 次停稳失败本次均通过。相同导出策略在两平台重算得到 Linux 141/144、Windows 143/144，仍有数值差异。仿真结果未经真机验证。
+
+[修复报告与 PPO 方法论](hands-rl/roll2/report.pdf) · [Trials](hands-rl/roll2/README.md) · [PPO](hands-rl/roll2/ppo_11_blind.npz)
+
+<details><summary>Archive · 0.0045 m</summary>
+
+**原装 ORCA 三指空中转盖**　手臂和手腕固定，拇指（青绿）、食指（蓝）、中指（紫）直接捏起瓶盖，无附加指垫。每次两指承力、一指回摆，各换位 20 次。PPO 在 8.12 秒内完成抓取、旋转 363.75° 和悬空停稳，离台后未再接触台面。
 
 MuJoCo 新测 96 个初态，每轴定位误差 ±0.18 mm。固定轨迹 94/96，逆运动学 95/96。三个训练种子复用同一组初态，PPO 283/288，SAC 286/288，CEM 280/288。滑动摩擦 1.2，滚动摩擦参数 0.0045 m。恢复旧值 0.002 m 后，五种方法在原 48 个误差初态上全部失败。
 
-[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
+[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)
 
 ### 定位误差修复｜从离台回碰到悬空停稳
 
@@ -32,6 +48,8 @@ MuJoCo 新测 96 个初态，每轴定位误差 ±0.18 mm。固定轨迹 94/96�
 [六页修复报告](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
 
 ---
+
+</details>
 
 **Thumb screw**
 

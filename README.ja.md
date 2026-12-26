@@ -7,13 +7,29 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-**ORCA の純正指先で空中回転**　腕と手首を固定し、パッドを付けずに親指、人差し指、中指でキャップを持ち上げます。2 本で支えながら各指が 20 回ずつ持ち替えます。PPO の例では 8.12 秒で 363.75° 回転し、台に戻さず静止しました。
+### 転がり摩擦 0.002 m での ORCA 純正指先による回転
 
-![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
+滑り摩擦 1.2、腕と手首は固定。各指が 20 回持ち替え、PPO の新規評価の最初の例では 8.12 秒で 363.43° 回転し、台に戻さず静止しました。
+
+![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)
+
+従来の誤差群は 0/528 から 525/528 に改善。新規 100 状態では固定軌道 95/100、逆運動学 98/100、PPO 297/300、SAC と CEM は各 296/300。学習シード 3 種で同じ状態を使用しました。
+
+**PPO の手順** 固定位置を開始前に (+3.0, −1.7, +0.5) mm 移し、把持補償を 4.5 から 6.5 に変更。高さを補償し、360 ms ごとに 3 変数を補正します。最後の 200 ms の速度ピークに罰則を与え、新規群で罰則なしの再学習は 299/300、旧方策は 296/300 で、罰則の安定した効果は未確認です。
+
+![Controlled comparisons](hands-rl/roll2/comparison.png)
+
+**限界** 固定位置だけを戻すと逆運動学は 48/48 から 0/48。旧失敗 5 件は全て成功。移植した PPO は Linux 141/144、Windows 143/144。実機未検証です。
+
+[修正と PPO の手法（中国語）](hands-rl/roll2/report.pdf) · [Trials](hands-rl/roll2/README.md) · [PPO](hands-rl/roll2/ppo_11_blind.npz)
+
+<details><summary>Archive · 0.0045 m</summary>
+
+**ORCA の純正指先で空中回転**　腕と手首を固定し、パッドを付けずに親指、人差し指、中指でキャップを持ち上げます。2 本で支えながら各指が 20 回ずつ持ち替えます。PPO の例では 8.12 秒で 363.75° 回転し、台に戻さず静止しました。
 
 MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定軌道 94/96、逆運動学 95/96。同じ状態で学習シード 3 種を評価し、PPO 283/288、SAC 286/288、CEM 280/288。滑り摩擦 1.2、転がり摩擦パラメータ 0.0045 m。旧値 0.002 m では従来の 48 状態で全手法が全試行に失敗しました。
 
-[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
+[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)
 
 ### 位置誤差の修正と再接触の防止
 
@@ -32,6 +48,8 @@ MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定�
 [修正報告書（中国語、全 6 ページ）](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
 
 ---
+
+</details>
 
 **Thumb screw**
 

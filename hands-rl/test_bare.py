@@ -92,7 +92,7 @@ class BareTests(unittest.TestCase):
                 .split("![")[1]
                 .split("](")[1]
                 .split(")")[0],
-                "gifs/bare_ppo_11_new.gif",
+                "gifs/roll2_ppo_11_blind.gif",
             )
 
     def test_metrics(self):

@@ -7,13 +7,29 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
-**ORCA 기본 손끝으로 공중 회전**　팔과 손목을 고정하고 추가 패드 없이 엄지, 검지, 중지로 뚜껑을 들어 올립니다. 두 손가락이 지지하는 동안 나머지 하나가 위치를 바꿉니다. 손가락마다 20번씩 반복합니다. PPO 시연에서는 8.12초 동안 363.75° 회전하고 공중에서 멈췄습니다.
+### 구름 마찰 0.002 m에서 ORCA 기본 손끝으로 회전
 
-![ORCA direct fingertip grasp and airborne turn](gifs/bare_ppo_11_new.gif)
+미끄럼 마찰 1.2, 팔과 손목 고정. 손가락마다 20번씩 위치를 바꿉니다. 첫 신규 PPO 사례에서 8.12초간 363.43° 회전 후 공중에서 멈췄습니다.
+
+![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)
+
+기존 오차 그룹은 0/528에서 525/528로 개선됐습니다. 신규 100개 상태에서 고정 궤적 95/100, 역기구학 98/100, PPO 297/300, SAC와 CEM은 각각 296/300입니다. 학습 시드 3개에 같은 상태를 사용했습니다.
+
+**PPO 방법** 실행 전 고정 위치를 (+3.0, −1.7, +0.5) mm 이동하고 파지 보상값을 4.5에서 6.5로 높였습니다. 수직 보상을 추가하고 360 ms마다 세 변수를 조정합니다. 마지막 200 ms의 최대 속도에 페널티를 주고 신규 그룹에서 페널티를 뺀 재학습은 299/300, 기존 정책은 296/300으로 일관된 효과는 확인되지 않았습니다.
+
+![Controlled comparisons](hands-rl/roll2/comparison.png)
+
+**한계** 고정 위치만 되돌리면 역기구학이 48/48에서 0/48로 떨어집니다. 기존 실패 5건은 모두 성공했습니다. 이식한 PPO는 Linux 141/144, Windows 143/144입니다. 실물 검증은 하지 않았습니다.
+
+[수정 보고서 및 PPO 방법론 (중국어)](hands-rl/roll2/report.pdf) · [Trials](hands-rl/roll2/README.md) · [PPO](hands-rl/roll2/ppo_11_blind.npz)
+
+<details><summary>Archive · 0.0045 m</summary>
+
+**ORCA 기본 손끝으로 공중 회전**　팔과 손목을 고정하고 추가 패드 없이 엄지, 검지, 중지로 뚜껑을 들어 올립니다. 두 손가락이 지지하는 동안 나머지 하나가 위치를 바꿉니다. 손가락마다 20번씩 반복합니다. PPO 시연에서는 8.12초 동안 363.75° 회전하고 공중에서 멈췄습니다.
 
 MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개에서 고정 궤적 94/96, 역기구학 95/96입니다. 같은 상태에서 학습 시드 3개로 PPO 283/288, SAC 286/288, CEM 280/288입니다. 미끄럼 마찰 1.2, 구름 마찰 매개변수 0.0045 m입니다. 이전 값 0.002 m에서는 기존 48개 상태에서 모든 방법이 전부 실패했습니다.
 
-[PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [PPO replay](hands-rl/bare_turn/ppo_11_new.npz) · [Previous pad experiment](hands-rl/air/README.md)
+[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)
 
 ### 위치 오차 보정과 재접촉 방지
 
@@ -32,6 +48,8 @@ MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개
 [수정 보고서 (중국어 6쪽)](hands-rl/bare_turn/localization_repair.pdf) · [Force plot](hands-rl/bare_turn/repair_force.png) · [Linux](hands-rl/bare_turn/brake_pairs.json) · [Windows](hands-rl/bare_turn/brake_windows.json)
 
 ---
+
+</details>
 
 **Thumb screw**
 

@@ -184,8 +184,10 @@ def trajectory(
 
 
 class Engine:
-    def __init__(self, descent=0.0008):
-        self.m, self.t, self.a = plant()
+    def __init__(self, descent=0.0008, *, factory=plant, planner=trajectory):
+        self.m, self.t, self.a = factory()
+        self.pinch_gain = 4.5
+        self.brake_steps = 32
         m = self.m
         assert (
             m.body("right_R-Carpals_8d1f1041").weldid[0] == 0
@@ -201,10 +203,10 @@ class Engine:
         self.tray = m.geom("stand").id
         self.f = np.zeros(6)
         self.J = np.zeros((3, m.nv))
-        self.pre, self.loop = trajectory(m, self.t, descent=descent)
+        self.pre, self.loop = planner(m, self.t, descent=descent)
         self.shifts = np.array(
             [
-                trajectory(m, self.t, xy=offset, descent=descent)[0] - self.pre
+                planner(m, self.t, xy=offset, descent=descent)[0] - self.pre
                 for offset in ((0.00045, 0), (0, 0.00045))
             ]
         )
@@ -330,7 +332,9 @@ class Engine:
 
     def step(self, action):
         z, f, a = np.clip(action, -1.0, 1.0)
-        self.advance(self.loop + self.rise * z + self.arc * a, 4.5 + 0.35 * f)
+        self.advance(
+            self.loop + self.rise * z + self.arc * a, self.pinch_gain + 0.35 * f
+        )
         self.turn += 1
         x = self.x[self.i - 180 : self.i]
         obs = self.obs()
@@ -350,7 +354,7 @@ class Engine:
         if fail:
             reward -= 8
         if done:
-            w = np.clip(np.arange(160) / 32, 0, 1)[:, None]
+            w = np.clip(np.arange(160) / self.brake_steps, 0, 1)[:, None]
             self.advance((1 - w) * self.loop[-1] + w * self.loop[6])
             self.result = score(self.x[: self.i])
             reward += 8 * self.result["ok"] - min(4, abs(self.result["spin"] - 365) / 5)

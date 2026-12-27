@@ -7,6 +7,18 @@
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
+### Where does friction information help?
+
+A fixed-wrist ORCA study across 7 cylindrical caps and 5 friction pairs. When only the pregrasp selector received the true friction pair, success was **71.6%**. Informing only the online controller gave **44.3%**. The paired difference was 27.3 percentage points (descriptive 95% interval 21.5 to 32.6).
+
+The simulation uses known diameters and allows a different mount position before each trial. With both inputs available, tracking plus PPO passed 760/1,050. Matched feedback without PPO passed 78/105. The four replays show one nominal-friction trial per held-out size. The previous 99% result covers one cap.
+
+![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+
+[Paper draft · 11 pages](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+
+![Paired effects](hands-rl/geometry/effects.png)
+
 ### Stock ORCA fingertips at 0.002 m rolling friction
 
 Sliding friction 1.2, fixed arm and wrist. Each finger regrips 20 times. In the first held-out PPO trial the cap turns 363.43° and settles in 8.12 s without touching the stand again.

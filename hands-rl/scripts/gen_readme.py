@@ -653,6 +653,42 @@ def localization_repair(lang):
     ])
 
 
+def geometry_study(lang):
+    title, main, caution, links = {
+        "en": (
+            "Where does friction information help?",
+            "A fixed-wrist ORCA study across 7 cylindrical caps and 5 friction pairs. When only the pregrasp selector received the true friction pair, success was **71.6%**. Informing only the online controller gave **44.3%**. The paired difference was 27.3 percentage points (descriptive 95% interval 21.5 to 32.6).",
+            "The simulation uses known diameters and allows a different mount position before each trial. With both inputs available, tracking plus PPO passed 760/1,050. Matched feedback without PPO passed 78/105. The four replays show one nominal-friction trial per held-out size. The previous 99% result covers one cap.",
+            "Paper draft · 11 pages",
+        ),
+        "zh": (
+            "接触几何与残差强化学习｜摩擦信息在哪个阶段更有用？",
+            "7 种圆柱瓶盖、5 组摩擦，10 个 PPO 训练种子。仅让抓取前的安装位置选择器知道真实摩擦时，通过率 **71.6%**，仅让在线控制器知道时为 **44.3%**。配对差 27.3 个百分点，描述性 95% 区间为 21.5 至 32.6。",
+            "仿真已知直径，允许每次抓取前调整安装位置，运行时腕臂固定。两端均知摩擦时，PPO 加跟踪控制通过 760/1,050，无 PPO 的匹配反馈控制通过 78/105。未证明 PPO 具有稳定增益。下图为 4 个留出尺寸在标称摩擦下的首例，旧版 99% 只适用于单瓶盖测试。",
+            "英文论文初稿 · 11 页",
+        ),
+        "ja": (
+            "摩擦情報はどの段階で有効か",
+            "円柱形キャップ 7 種、摩擦 5 条件、学習シード 10 種で評価。把持前の位置選択だけに正しい摩擦を与えると **71.6%**、オンライン制御だけでは **44.3%** でした。差は 27.3 ポイントです。",
+            "直径は既知で、各試行前に固定位置を調整できます。両方に与えると PPO は 760/1,050、学習なしの追従制御は 78/105。映像は未学習 4 サイズの標準摩擦での例です。従来の 99% は単一サイズの結果です。",
+            "英語論文草稿 · 11 ページ",
+        ),
+        "ko": (
+            "마찰 정보는 어느 단계에서 유용한가",
+            "원통형 뚜껑 7종과 마찰 조건 5개, 학습 시드 10개를 비교했습니다. 파지 전 위치 선택에만 실제 마찰을 제공하면 **71.6%**, 온라인 제어에만 제공하면 **44.3%** 로 차이는 27.3%p입니다.",
+            "지름을 알고 매 시행 전 고정 위치를 조정할 수 있는 시뮬레이션입니다. 양쪽에 정보를 주면 PPO는 760/1,050, 학습 없는 추적 제어는 78/105입니다. 영상은 학습에 없던 4개 크기의 기본 마찰 사례입니다. 이전 99%는 단일 뚜껑의 결과입니다.",
+            "영문 논문 초안 · 11쪽",
+        ),
+    }[lang]
+    path = "hands-rl/geometry"
+    return "\n\n".join([
+        "<!-- finger-turn -->\n### " + title, main, caution,
+        "![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)",
+        f"[{links}]({path}/paper.pdf) · [Methods / 中文复核]({path}/README.md) · [Manuscript]({path}/manuscript.md) · [Data]({path}/summary.json)",
+        f"![Paired effects]({path}/effects.png)",
+    ])
+
+
 def low_roll_section(lang):
     title, demo, data, method, caveat, link = {
         "zh": (
@@ -690,7 +726,7 @@ def low_roll_section(lang):
     }[lang]
     path = "hands-rl/roll2"
     return "\n\n".join([
-        "<!-- finger-turn -->\n### " + title, demo,
+        "### " + title, demo,
         "![ORCA PPO 0.002 m](gifs/roll2_ppo_11_blind.gif)",
         data, method, f"![Controlled comparisons]({path}/comparison.png)", caveat,
         f"[{link}]({path}/report.pdf) · [Trials]({path}/README.md) · [PPO]({path}/ppo_11_blind.npz)",
@@ -710,7 +746,7 @@ def tripod_section(lang):
         "ja": "MuJoCo で各軸 ±0.18 mm の位置誤差を加えた新規 96 状態で固定軌道 94/96、逆運動学 95/96。同じ状態で学習シード 3 種を評価し、PPO 283/288、SAC 286/288、CEM 280/288。滑り摩擦 1.2、転がり摩擦パラメータ 0.0045 m。旧値 0.002 m では従来の 48 状態で全手法が全試行に失敗しました。",
         "ko": "MuJoCo에서 축별 ±0.18 mm 측정 오차를 적용한 새 초기 상태 96개에서 고정 궤적 94/96, 역기구학 95/96입니다. 같은 상태에서 학습 시드 3개로 PPO 283/288, SAC 286/288, CEM 280/288입니다. 미끄럼 마찰 1.2, 구름 마찰 매개변수 0.0045 m입니다. 이전 값 0.002 m에서는 기존 48개 상태에서 모든 방법이 전부 실패했습니다.",
     }
-    return [low_roll_section(lang), "",
+    return [geometry_study(lang), "", low_roll_section(lang), "",
             "<details><summary>Archive · 0.0045 m</summary>", "",
             intro[lang], "", note[lang], "",
             "[GIF](gifs/bare_ppo_11_new.gif) · [PDF](hands-rl/bare_turn/report.pdf) · [Trials](hands-rl/bare_turn/README.md) · [Previous pad experiment](hands-rl/air/README.md)", "",

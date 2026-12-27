@@ -1,0 +1,246 @@
+# Where friction information matters in three-finger in-hand rotation
+
+Draft manuscript • Aitachi-Hand research project • MuJoCo simulation • Author details pending
+
+## Abstract
+
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. These results identify an information-allocation effect in a limited cap family. They do not establish a general advantage of reinforcement learning or transfer to hardware.
+
+![Friction allocation](friction.png)
+
+Figure 1. The physical environment is identical in all four arms. A missing input is replaced by sliding friction 1.2 and rolling parameter 2 mm. Each bar reuses the same 105 scenes across ten seeds. The online branch includes learned and deterministic corrections.
+
+> Keywords    dexterous manipulation / finger gaiting / residual control / friction / reproducibility
+
+---
+
+# 1. Motivation and prior work
+
+## What distinguishes a good initial grasp from a good controller?
+
+A fingertip must release the object to return to the beginning of its stroke. The other contacts then have to carry the load. Initial placement determines which regions of the finger meshes carry that load, while subsequent control changes force and travel within the available reach. A policy trained at a single placement may receive information that it cannot exploit within its action bounds. This motivates comparing where an identical physical parameter enters the system.
+
+Our starting implementation achieved 297 successes in 300 trials with one cylindrical object, one friction pair and three training seeds [9]. This is a narrow benchmark. In the present study we change the objects, perturbations, policy inputs, residual ranges and test distributions. Differences from that historical number cannot be attributed to a single intervention. We therefore construct new, paired controls throughout.
+
+## Relationship to existing methods
+
+Fan et al. [1] studied finger gait planning and robust manipulation with uncertain shape and dynamics. Johannink et al. [2] combined conventional control with residual learning. Qi et al. [3] demonstrated real-world in-hand rotation across diverse objects, with adaptation learned in simulation. Huang et al. [4] applied residual experts to dexterous grasping. These studies establish substantial prior art for each of our controller components.
+
+Closely related work also connects grasp selection to later manipulation. GARL [5] incorporates grasp and hand properties into reinforcement learning for rotation. HANDFUL [6] selects initial grasps according to their suitability for subsequent tasks. We do not claim priority for grasp-conditioned policies, alternating fingers or residual RL. Our narrower contribution is a paired intervention on friction information at two decision points, accompanied by a no-actor control, phase-specific checks and cross-platform replays.
+
+## Research questions
+
+Q1. Does a single mid-training update of the mount improve success over sequential planning? Q2. Does a condition-specific selection rule generalize to new dimensions? Q3. Does the learned residual add value beyond a matched feedback law, and how much does each stage depend on friction information? Q4. How stable are the individual pass decisions across runtime environments?
+
+The first panel was used for exploration. We developed follow-up tests after seeing its failures. The friction allocation analysis is exploratory and the pairwise comparisons were not preregistered. An independent hardware study remains necessary.
+
+---
+
+# 2. Physical model and empirical feasibility
+
+## Objects, contacts and initial uncertainty
+
+We use MuJoCo 3.17.0 with 2 ms steps, gravity, a free cap joint and original distal meshes. There are no extra pads, object actuators or post-lift fixtures. The hand base and wrist remain fixed throughout each episode. The thumb, index and middle finger use ten joint targets. The cap is a 12 mm high solid collision cylinder on a 9 mm radius stand. Inertia follows a scaled version of the prior model. This benchmark studies diameter-mass pairs within one shape family.
+
+| Diameter (mm) | 25 | 26 | 27 | 28 | 29 | 30 | 31 |
+|---|---|---|---|---|---|---|---|
+| Mass (g) | 1.9 | 2.2 | 3.2 | 2.5 | 2.3 | 3.0 | 3.6 |
+| Role | test | train | test | train | test | train | test |
+
+Test offsets are uniform within ±0.65 mm per axis with an additional constant measurement bias within ±0.18 mm. Yaw is uniform over a full turn. Rotation symmetry limits the diversity introduced by yaw. We keep torsional friction at 0.0002 m. We vary dimensionless sliding friction and the rolling parameter, which has units of length. Both values are simulator settings without physical calibration.
+
+## A planar reference and its failure
+
+For two ideal planar contacts with inward radial normals separated by angle θ, equal opposed contact forces along the chord require a deviation (π − θ)/2 from each inward normal. The corresponding Coulomb bound is μ ≥ tan((π − θ)/2). We sample the two closest planned contacts at steps 30, 90 and 150 of a 180-step cycle, retain the largest required coefficient and compare it with the assigned sliding coefficient. This is a surrogate for an unloaded planar grasp. It ignores gravity, rolling moments, tracking error and loss of contact.
+
+The required coefficients range from 0.649 to 0.964. All 312 development probes satisfy this bound, yet only 154 satisfy our dynamic support screen and 46 meet the full task criteria. As a continuous ranking statistic, the pooled friction margin has an empirical area under the ROC curve of 0.524 for strict success. We count ties as half. These probes share geometry and serve for design only.
+
+## Empirical feasible set
+
+A probe counts as supported if it completes 4,060 steps, never returns to the stand after lift, has two loaded fingertips after separation, stays below 6 N per finger and avoids foreign contacts. A candidate needs at least six supported probes out of twelve and over 0.02 rad minimum joint-limit slack across nominal pregrasp and cycle targets. This finite screen provides no proof of force closure or safety.
+
+---
+
+# 3. Geometry search and policy updates
+
+The design variables are fixed mount translations relative to the stock-tip reference. We enumerate the Cartesian product of X = {1.5, 2.5, 3.5, 4.5}, Y = {−3, −1, 1} and Z = {−0.5, 1} mm, plus the origin and the previous (+3, −1.7, +0.5) mm position. The planner recomputes contact points and joint trajectories for each diameter. Diameter is known at deployment. The search does not optimize all six degrees of freedom.
+
+![Support screen](screen.png)
+
+Figure 2. Number of supported probes out of 12 for each of the 24 grid points. The origin and historical reference, omitted here, support 1 and 8 probes. Fourteen of all 26 candidates pass the empirical screen. The plotted vertical offsets are relative to the prior reference frame.
+
+## Alternating optimization
+
+Each candidate receives one placement for each of three training diameters and four friction pairs. Define S as strict success, H as supported completion and ψ as the final net yaw in degrees. The probe score is
+
+> Q = S + 0.25 H max(0, 1 − |ψ − 365| / 20).
+
+Sum Q over development probes and rank eligible poses. We retain the best three (14, 15 and 9) and append historical pose 1. Starting at pose 14, we optimize PPO for 1,280 decisions. We evaluate its deterministic exported actor at all four poses on nine new training-domain scenes. We choose the pose maximizing summed Q, reset the episode, retain the optimizer and train another 1,280 decisions. Seven seeds retained pose 14 and three switched to pose 1. The sequential control computes the same scores but keeps pose 14.
+
+This is one alternating update over a finite set. We claim neither convergence nor continuous joint optimality. The pose search and the 36 intermediate evaluations incur costs beyond the reported policy decision budget.
+
+---
+
+# 4. Residual learning and phase constraints
+
+## Control law
+
+The hand closes with 0.8 mm descent, recenters while lifting and begins rotation at 0.60 s. Three fingers follow a 360 ms cycle offset by 120 ms. A returning finger unloads while the other two receive an opposing Jacobian-transpose correction. The base pinch command is 6.5 and vertical travel includes a phase-dependent 0.15 mm term. We use a 64 ms transition to the hold target followed by 256 ms of holding.
+
+The 16 inputs include progress, scaled height and angular error, two biased horizontal positions, two tilt features, three normal forces, diameter, both friction parameters and three pose coordinates. The three normalized actions adjust vertical travel through a 0.10 mm trajectory difference, pinch by up to 0.35 command units and tangential travel through the difference between 0.320 and 0.330 rad reference arcs. We give the policy simulated state and design metadata. This is privileged observation.
+
+Let b be the smallest second-largest normal force over the last 180 samples. We multiply height and arc actions by clip(b/0.35, 0.25, 1), then subtract 0.35 times clipped height error and 0.65 times clipped angular error, respectively. These corrections also operate when the actor is zero. We bound the first cycle by ±0.35 and the final two by ±0.50. When ahead of the angular schedule we disallow extra positive travel in the last two cycles. Low height prohibits downward correction. Low support reserve prohibits reducing pinch. The common final action box is ±1.
+
+## Training and reward
+
+At each cycle we score 1 minus 0.55 times absolute normalized height error, 0.48 times absolute normalized yaw error and 0.08 times squared scaled tilt norm. A failed cycle incurs 8 additional units of loss, while strict completion earns 8. Terminal costs include capped angular error and the smaller of 3 and the sum of normalized peak angular and linear speeds. A cycle with fewer than two loaded fingers or a force at least 6 N incurs an additional unit loss in the full controller. Removing the terminal speed term leaves all acceptance criteria unchanged.
+
+PPO uses two 32-unit hidden layers, discount 0.96, learning rate 0.0005, 128 steps per update, batches of 32 and six epochs. Training draws the first three friction pairs in Figure 3 with probabilities 0.50, 0.25 and 0.25. Sliding 1.0 and rolling 3 mm are excluded from policy training but present in the geometry screen. They are not unseen by the overall system.
+
+---
+
+# 5. Experimental design and strict endpoints
+
+## Paired tests and follow-up panels
+
+Each panel crosses seven object configurations with five friction pairs and three independent placement seeds per cell. The same 105 scenes are shared within a panel. We train ten PPO policies using seeds 11 through 110 in increments of 11. Most training ablations use the first five. Actor-free controllers run once per scene. We retain all early failures. The 17,745 archived evaluation rows include repeated policies, platform replays and controls. They are not independent samples.
+
+Panel A tests the first design and an exploratory lookup rule. Panel B repeats lookup on fresh placements and adds a tracking correction. Panel C changes the placement seeds again and crosses the friction hints at selection and online control. The panels share object definitions. Diameters 25 and 31 mm extend outside the training range. Diameters 27 and 29 mm interpolate in size with different masses. Held-out geometry plans use known dimensions but their outcomes are excluded from the selector's training table.
+
+## Success and safety
+
+We require net rotation in [360°, 370°] after lift, under 1° maximum reversal, positive progress in every 100 ms rotation window and at least 19 ordered returns per finger. Each return requires unloading for 20 ms, at least 0.10 rad backward motion of a tracked fingertip point and sustained support by the two other fingers. Each digit must contribute more than 0.05 mJ of estimated positive yaw work. The cap center must remain over 2 mm above its starting reference after the lift and the upward axis component must exceed 0.97.
+
+The support requirements in Section 2 also apply. Loaded means above 1 mN. During the last 200 ms the maximum angular and linear rates must stay below 0.1 rad/s and 3 mm/s. A separate 2 ms fail-stop monitor on panel B, seed 11, halted 20 trials for insufficient support and six for hold speed. Of 79 that reached the end, 76 passed. A detected violation is a failure. No guarantee of safe recovery follows from stopping a simulator.
+
+## Statistical unit
+
+We pair policies by scene and training seed, averaging over the fixed friction and placement cells. We independently resample seed and diameter indices with replacement, cross their sampled values and compute 50,000 mean paired differences. The reported intervals are descriptive percentile intervals, conditional on this grid. Seven diameters and three placements per cell limit precision. We make no multiplicity-adjusted or population-level significance claim [7].
+
+---
+
+# 6. What did joint training add?
+
+| Panel A method | Seeds | All scenes | Held-out sizes | All (%) |
+|---|---|---|---|---|
+| Nominal command replay | 1 | 24/105 | 15/60 | 22.9 |
+| IK at historical pose | 1 | 27/105 | 17/60 | 25.7 |
+| IK at screened pose | 1 | 30/105 | 17/60 | 28.6 |
+| Feedback, zero actor | 1 | 42/105 | 22/60 | 40.0 |
+| Alternating PPO | 10 | 405/1050 | 218/600 | 38.6 |
+| Sequential PPO | 5 | 201/525 | 104/300 | 38.3 |
+| Alternating PPO, first five | 5 | 204/525 | 111/300 | 38.9 |
+| Unprojected PPO, retrained | 5 | 140/525 | 79/300 | 26.7 |
+| No peak-speed cost, retrained | 5 | 203/525 | 105/300 | 38.7 |
+| SAC | 5 | 193/525 | 100/300 | 36.8 |
+| CEM | 5 | 197/525 | 103/300 | 37.5 |
+
+Table 1. Matched scenes across methods. IK denotes inverse kinematics with support compensation. Replay records nominal commands separately for each known diameter. SAC uses the same decision budget. CEM fits a linear tanh policy with 16 candidates per generation for eight generations, keeping four elites. Its episode budget is not directly equivalent to gradient updates.
+
+## Small differences between optimizers
+
+On the five matched seeds, alternating PPO gained 38 successes and lost 35 against sequential PPO. The net change was +0.57 percentage points (interval −2.86 to +5.14). Supplying the final policies with the initially screened mount at evaluation yielded 195/525. The speed penalty changed 63 failures to successes but 62 successes to failures. These contrasts provide little support for a specific benefit of either the single pose update or the extra penalty.
+
+## Feedback is a strong control
+
+The full system exceeded retrained unprojected PPO by 12.19 points (5.14 to 19.43). That contrast changes multiple mechanisms, including deterministic correction, action constraints and a penalty. At inference, retaining dynamic corrections but dropping phase restrictions yielded 207/525, while retaining phase restrictions and dropping dynamic corrections yielded 129/525. Neither is a retrained ablation. Servo feedback alone passed 42/105. Thus the observed advantage over unprojected PPO cannot be assigned to the learned component alone.
+
+---
+
+# 7. Conditional pose selection and tracking
+
+## A training-only lookup table
+
+For each eligible pose and training diameter, use the probe corresponding to the requested friction pair. Define V = Q + 0.6 H + 0.2 clip(ψ / 360, 0, 1). For sliding friction 1.1, use 0.6 times V at 1.0 plus 0.4 times Q at 1.2, both at 2 mm rolling parameter. This heuristic was chosen during development. For query diameter d in mm, maximize the following score over eligible poses before grasping.
+
+> R(p,d) = 0.04 Σ Q(p) + Σ exp[−0.6(d − r)²] V(p,r),    r in {26, 28, 30}.
+
+The first sum is over the twelve screening probes for p. This lookup changes the physical starting configuration and can select poses outside the policy shortlist. It does not move the wrist during execution. A deployment would need a repeatable fixture or an equivalent pre-positioning operation.
+
+![Success by object and friction](transfer.png)
+
+Figure 3. Strict success percentages in panel B. Each cell contains 30 paired trials from ten policies and three placements. Rows give sliding coefficient and rolling parameter in mm. The heatmaps use the same scale, with darker cells indicating more successes.
+
+The first panel improved from 405 to 705 successes in 1,050 trials. On panel B, lookup improved from 407 to 720. It recovered 337 trials and regressed on 24. The paired gain was 29.81 points (22.19 to 38.76). Held-out sizes improved from 214/600 to 387/600. Neither result implies success on other shape families.
+
+An extra arc correction combined 0.30 times the policy command, −0.80 times normalized yaw error and 0.43 times scaled rolling offset before projection. Success reached 766/1,050, a further +4.38 points (approximately 0 to 9.52). A tighter residual box changed no binary outcomes in 525 matched runs. At sliding friction 1.0 the tracked controller still passed just 58/210.
+
+---
+
+# 8. Separating geometry from online adaptation
+
+Panel C keeps physical friction unchanged while replacing the reported pair at either input with the nominal values (1.2, 2 mm). A selector receiving true friction can reposition before lift. An informed online controller receives the pair in both the actor and deterministic tracking correction. Diameter and the chosen pose remain visible to the policy. Consequently this is a test of information channels in a specific system. The pose itself may convey friction information.
+
+| Selector input | Online input | All | Held-out diameters | Success |
+|---|---|---|---|---|
+| True | True | 760/1050 | 407/600 | 72.4% |
+| True | Nominal | 752/1050 | 412/600 | 71.6% |
+| Nominal | True | 465/1050 | 219/600 | 44.3% |
+| Nominal | Nominal | 430/1050 | 207/600 | 41.0% |
+| True | True, no actor | 78/105 | 42/60 | 74.3% |
+| Nominal | Nominal, no actor | 45/105 | 20/60 | 42.9% |
+
+Table 2. One fifth of the grid already uses the nominal pair. Those cells remain in all denominators. The actor-free control keeps the deterministic yaw, height and contact corrections.
+
+![Paired uncertainty](effects.png)
+
+Figure 4. Paired percentage-point contrasts with 95% descriptive intervals. From top to bottom, the panels are C, B, B, C, A, A and A. The first contrast compares the two single-informed-stage policies.
+
+Providing the true pair only to selection won 310 and lost 23 against informing only online control. The online branch has restricted residual authority, so the contrast does not rule out a stronger adaptive policy. Relative to the matched actor-free control, PPO changed performance by −1.90 points (−5.52 to +2.19). The experiment supports conditioning the pose. It does not establish that PPO is necessary.
+
+---
+
+# 9. Reproducibility and interpretation
+
+## Aggregate similarity can hide trial-level disagreement
+
+We exported the PPO networks and compared the NumPy implementation to each learned model on 50 random observations before evaluation. The principal inference runs use those arrays. Two Linux machines reproduced all 1,050 panel A joint-policy outcome records exactly, including measured metrics. Windows and Linux used MuJoCo 3.17.0 with NumPy 2.5.4 and 2.2.6 respectively. Both platforms used the same screening results but compiled the local model and computed local trajectories.
+
+| Four matched seeds | Linux | Windows | Changed labels | Net gap |
+|---|---|---|---|---|
+| Global pose, panel A | 167/420 | 172/420 | 33/420 | +1.19 pp |
+| Lookup and tracking, B | 309/420 | 307/420 | 48/420 | −0.48 pp |
+
+Table 3. The net gap subtracts Linux from Windows. In panel B, Windows won 23 and lost 25. Changes in individual decisions exceed the difference between the aggregate rates.
+
+Contact dynamics can magnify small numerical differences [8]. Earlier diagnostics on the single-cap implementation [9] found different compiled mesh polygons and sensitivity after first contact. The present multi-size comparison changes multiple runtime components together and cannot assign every changed outcome to one cause. We recommend reporting matched disagreement as well as mean success.
+
+## Limitations and next tests
+
+The lookup table assumes friction metadata without charging for its measurement. The dominant intervention is a mount change made before a trial. A fixed production fixture might preclude the improvement. Unknown diameter, texture, thread geometry, noisy force sensing, actuator delays and deformable caps were not evaluated. The initial posture is set by simulation, and the task does not unscrew a threaded cap. These results describe unsupported rotation of a freely moving rigid cylinder.
+
+Only three diameters contribute to the selector. The nearest-neighbor component and its constants merit comparison with continuous pose optimization and a learned selector under matched calibration costs. The policy receives true simulated quantities. No direct end-to-end joint-space policy, independent physics engine or real-hand test is included. A future blinded experiment should vary mounting error, measure the friction estimation cost and hold out entire materials and shape families.
+
+## Conclusion
+
+A condition-specific pregrasp decision accounts for the clearest gain in this experiment. The actor-free comparator and reward ablations constrain the interpretation. The main result is a testable claim about where to use friction information under bounded control authority. We found no evidence for an improved PPO algorithm.
+
+---
+
+# 10. Reproduction record and references
+
+## Availability and declarations
+
+Data availability. [Code and archived measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/geometry) include models, evaluation rows, paired counts, programs for trajectory generation and the selected replays. The README gives the file map. Screening, intermediate ranking, training episodes and the 105 monitor replays are excluded from the 17,745 evaluation rows. The four-panel GIF shows the first nominal-friction sample per held-out diameter for seed 11 under lookup, not the full test distribution.
+
+Draft status. This document is an exploratory simulation manuscript. The experiment uses no human participants or animals. Author list, contributions, funding, competing interests and any required AI-use declaration must be verified by the submitting researchers. The literature comparison is targeted and cannot establish priority.
+
+## References
+
+[1] Y. Fan, T. Tang, H.-C. Lin, Y. Zhao and M. Tomizuka. [Real-Time Robust Finger Gaits Planning under Object Shape and Dynamics Uncertainties](https://arxiv.org/abs/1710.10350). IEEE/RSJ IROS, 2017.
+
+[2] T. Johannink et al. [Residual Reinforcement Learning for Robot Control](https://arxiv.org/abs/1812.03201). IEEE ICRA, 2019.
+
+[3] H. Qi, A. Kumar, R. Calandra, Y. Ma and J. Malik. [In-Hand Object Rotation via Rapid Motor Adaptation](https://haozhi.io/hora/). Conference on Robot Learning, 2022.
+
+[4] Z. Huang, H. Yuan, Y. Fu and Z. Lu. [Efficient Residual Learning with Mixture-of-Experts for Universal Dexterous Grasping](https://proceedings.iclr.cc/paper_files/paper/2025/file/da31f4275972a58406b95c277ce7bc8d-Paper-Conference.pdf). ICLR, 2025.
+
+[5] G. Thomas, J. Rabarisoa, D. Filliat, Q.-C. Pham and M. Grossard. [GARL: Grasp-Aware Reinforcement Learning for Robust and Dexterous in-Hand Rotation](https://doi.org/10.5220/0015359700004979). SCITEPRESS, 2026.
+
+[6] E. Foong et al. [HANDFUL: Sequential Grasp-Conditioned Dexterous Manipulation with Resource Awareness](https://arxiv.org/abs/2604.25126). arXiv:2604.25126, 2026.
+
+[7] R. Agarwal et al. [Deep Reinforcement Learning at the Edge of the Statistical Precipice](https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html). NeurIPS, 2021.
+
+[8] MuJoCo project. [Computation: simulation pipeline and reproducibility](https://mujoco.readthedocs.io/en/latest/computation/). Online technical documentation.
+
+[9] Aitachi-Hand. [Single-cap 2 mm rolling-parameter experiments and historical controls](https://github.com/aitachi/Aitachi-Hand/tree/81ec474169a6b2f49106cc93f304d89db1672344/hands-rl/roll2). Version 81ec474.

@@ -11,7 +11,7 @@ from finger_turn import fixed_xml, track
 OUT = HERE / "bare_turn"
 
 
-def plant(offset=None):
+def plant(offset=None, radius=0.014):
     if offset is None:
         offset = OFFSET
     xml = fixed_xml()
@@ -21,6 +21,10 @@ def plant(offset=None):
         '<geom name="wall" type="cylinder" size=".014 .006" rgba=".98 .42 .045 1"/><geom name="top" contype="0" conaffinity="0"',
     )
     xml = xml.replace('pos="0 0 .002" mass=".0025"', 'pos="0 0 0" mass=".0025"')
+    if radius != 0.014:
+        xml = xml.replace('size=".014 .006"', f'size="{radius} .006"').replace(
+            'size=".014 .0007"', f'size="{radius} .0007"'
+        )
     m = mj.MjModel.from_xml_string(xml)
     m.body("stage").pos[:] += offset
     m.geom("stand").size[0] = 0.009
@@ -144,7 +148,7 @@ def trajectory(
         )
         return (
             -pressure + free * (gap + pressure) + opening,
-            phase * 0.014 * distance,
+            phase * m.geom("wall").size[0] * distance,
             phase * rise,
         )
 
@@ -239,6 +243,7 @@ class Engine:
 
     def advance(self, path, pinch=None):
         m, d, t, a, J = self.m, self.d, self.t, self.a, self.J
+        monitor = getattr(self, "monitor", None)
         for i, q in enumerate(path):
             target = q + d.qfrc_bias[:10] / 80
             sites = d.geom_xpos[t] + np.einsum(
@@ -294,6 +299,8 @@ class Engine:
             self.prev = yaw
             row[41] = np.degrees(self.angle)
             row[42] = 1 - 2 * (x * x + y * y)
+            if monitor is not None:
+                monitor(self.i, row)
 
     def reset(self, seed, jitter=0.00045, error=0.0):
         rng = np.random.default_rng(seed)

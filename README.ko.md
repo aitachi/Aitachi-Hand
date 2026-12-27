@@ -7,6 +7,18 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
+### 마찰 정보는 어느 단계에서 유용한가
+
+원통형 뚜껑 7종과 마찰 조건 5개, 학습 시드 10개를 비교했습니다. 파지 전 위치 선택에만 실제 마찰을 제공하면 **71.6%**, 온라인 제어에만 제공하면 **44.3%** 로 차이는 27.3%p입니다.
+
+지름을 알고 매 시행 전 고정 위치를 조정할 수 있는 시뮬레이션입니다. 양쪽에 정보를 주면 PPO는 760/1,050, 학습 없는 추적 제어는 78/105입니다. 영상은 학습에 없던 4개 크기의 기본 마찰 사례입니다. 이전 99%는 단일 뚜껑의 결과입니다.
+
+![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+
+[영문 논문 초안 · 11쪽](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+
+![Paired effects](hands-rl/geometry/effects.png)
+
 ### 구름 마찰 0.002 m에서 ORCA 기본 손끝으로 회전
 
 미끄럼 마찰 1.2, 팔과 손목 고정. 손가락마다 20번씩 위치를 바꿉니다. 첫 신규 PPO 사례에서 8.12초간 363.43° 회전 후 공중에서 멈췄습니다.

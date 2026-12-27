@@ -7,6 +7,18 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
+### 摩擦情報はどの段階で有効か
+
+円柱形キャップ 7 種、摩擦 5 条件、学習シード 10 種で評価。把持前の位置選択だけに正しい摩擦を与えると **71.6%**、オンライン制御だけでは **44.3%** でした。差は 27.3 ポイントです。
+
+直径は既知で、各試行前に固定位置を調整できます。両方に与えると PPO は 760/1,050、学習なしの追従制御は 78/105。映像は未学習 4 サイズの標準摩擦での例です。従来の 99% は単一サイズの結果です。
+
+![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+
+[英語論文草稿 · 11 ページ](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+
+![Paired effects](hands-rl/geometry/effects.png)
+
 ### 転がり摩擦 0.002 m での ORCA 純正指先による回転
 
 滑り摩擦 1.2、腕と手首は固定。各指が 20 回持ち替え、PPO の新規評価の最初の例では 8.12 秒で 363.43° 回転し、台に戻さず静止しました。

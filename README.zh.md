@@ -7,17 +7,17 @@
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-### 接触几何与残差强化学习｜摩擦信息在哪个阶段更有用？
+### 原装 ORCA 三指转盖｜连续抓取优化与延迟补偿
 
-7 种圆柱瓶盖、5 组摩擦，10 个 PPO 训练种子。仅让抓取前的安装位置选择器知道真实摩擦时，通过率 **71.6%**，仅让在线控制器知道时为 **44.3%**。配对差 27.3 个百分点，描述性 95% 区间为 21.5 至 32.6。
+手腕固定，抓起后交替换指，在空中转满 360° 并停稳。下图为 4 种已标定尺寸在 20 ms 观测延迟、滑动摩擦 1.2、滚动参数 2 mm 下的首例。复测 7 个尺寸和 5 组摩擦，PPO **86.63%**（1,516/1,750），同条件反馈 **87.43%**（306/350）。
 
-仿真已知直径，允许每次抓取前调整安装位置，运行时腕臂固定。两端均知摩擦时，PPO 加跟踪控制通过 760/1,050，无 PPO 的匹配反馈控制通过 78/105。未证明 PPO 具有稳定增益。下图为 4 个留出尺寸在标称摩擦下的首例，旧版 99% 只适用于单瓶盖测试。
+![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
 
-![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+未标定的 4 个尺寸两轮 PPO 分别为 80.4% 和 77.2%。100 ms 延迟下，反馈时差补偿把通过率从 73.43% 提到 87.43%。整体未达 90%，未证实 PPO 稳定优于反馈。4% 椭圆与六角盖均未通过，PyBullet 回放未保持悬空。尚未上真机。
 
-[英文论文初稿 · 11 页](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+[英文论文初稿 · 15 页](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
 
-![Paired effects](hands-rl/geometry/effects.png)
+![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
 
 ### 0.002 m 滚动摩擦下的原装 ORCA 三指转盖
 

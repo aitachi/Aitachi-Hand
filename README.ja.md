@@ -7,17 +7,17 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-### 摩擦情報はどの段階で有効か
+### 手首を固定した ORCA の三指回転と遅延補償
 
-円柱形キャップ 7 種、摩擦 5 条件、学習シード 10 種で評価。把持前の位置選択だけに正しい摩擦を与えると **71.6%**、オンライン制御だけでは **44.3%** でした。差は 27.3 ポイントです。
+映像は校正済みの4サイズでの初回試行。7サイズと5つの摩擦条件、観測遅延20 msで、PPOは **86.63%**（1,516/1,750）、フィードバック制御は **87.43%**（306/350）。
 
-直径は既知で、各試行前に固定位置を調整できます。両方に与えると PPO は 760/1,050、学習なしの追従制御は 78/105。映像は未学習 4 サイズの標準摩擦での例です。従来の 99% は単一サイズの結果です。
+![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
 
-![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+未校正の4サイズではPPOは80.4%と77.2%。100 msの遅延補償で制御成功率は73.43%から87.43%へ改善。全体目標90%は未達。4%の楕円と六角形は失敗し、PyBulletでは浮上を維持できませんでした。実機未検証。
 
-[英語論文草稿 · 11 ページ](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+[英語論文草稿 · 15 ページ](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
 
-![Paired effects](hands-rl/geometry/effects.png)
+![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
 
 ### 転がり摩擦 0.002 m での ORCA 純正指先による回転
 

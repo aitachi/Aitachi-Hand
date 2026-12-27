@@ -655,37 +655,37 @@ def localization_repair(lang):
 
 def geometry_study(lang):
     title, main, caution, links = {
-        "en": (
-            "Where does friction information help?",
-            "A fixed-wrist ORCA study across 7 cylindrical caps and 5 friction pairs. When only the pregrasp selector received the true friction pair, success was **71.6%**. Informing only the online controller gave **44.3%**. The paired difference was 27.3 percentage points (descriptive 95% interval 21.5 to 32.6).",
-            "The simulation uses known diameters and allows a different mount position before each trial. With both inputs available, tracking plus PPO passed 760/1,050. Matched feedback without PPO passed 78/105. The four replays show one nominal-friction trial per held-out size. The previous 99% result covers one cap.",
-            "Paper draft · 11 pages",
-        ),
         "zh": (
-            "接触几何与残差强化学习｜摩擦信息在哪个阶段更有用？",
-            "7 种圆柱瓶盖、5 组摩擦，10 个 PPO 训练种子。仅让抓取前的安装位置选择器知道真实摩擦时，通过率 **71.6%**，仅让在线控制器知道时为 **44.3%**。配对差 27.3 个百分点，描述性 95% 区间为 21.5 至 32.6。",
-            "仿真已知直径，允许每次抓取前调整安装位置，运行时腕臂固定。两端均知摩擦时，PPO 加跟踪控制通过 760/1,050，无 PPO 的匹配反馈控制通过 78/105。未证明 PPO 具有稳定增益。下图为 4 个留出尺寸在标称摩擦下的首例，旧版 99% 只适用于单瓶盖测试。",
-            "英文论文初稿 · 11 页",
+            "原装 ORCA 三指转盖｜连续抓取优化与延迟补偿",
+            "手腕固定，抓起后交替换指，在空中转满 360° 并停稳。下图为 4 种已标定尺寸在 20 ms 观测延迟、滑动摩擦 1.2、滚动参数 2 mm 下的首例。复测 7 个尺寸和 5 组摩擦，PPO **86.63%**（1,516/1,750），同条件反馈 **87.43%**（306/350）。",
+            "未标定的 4 个尺寸两轮 PPO 分别为 80.4% 和 77.2%。100 ms 延迟下，反馈时差补偿把通过率从 73.43% 提到 87.43%。整体未达 90%，未证实 PPO 稳定优于反馈。4% 椭圆与六角盖均未通过，PyBullet 回放未保持悬空。尚未上真机。",
+            "英文论文初稿 · 15 页",
+        ),
+        "en": (
+            "Fixed-wrist ORCA rotation under uncertain friction",
+            "The first nominal trials for four calibrated sizes show lift, alternating finger gaiting and a full turn with a stable hold. Across seven sizes and five friction pairs at 20 ms observation lag, PPO passed **86.63%** (1,516/1,750) and matched feedback **87.43%** (306/350).",
+            "On four sizes without individual calibration PPO reached 80.4% and 77.2% in two panels. At 100 ms, timing compensation raised feedback success from 73.43% to 87.43%. The 90% target remains open. Neither 4% ovals nor hexagons passed. PyBullet replay lost clearance. Simulation only.",
+            "Research draft · 15 pages",
         ),
         "ja": (
-            "摩擦情報はどの段階で有効か",
-            "円柱形キャップ 7 種、摩擦 5 条件、学習シード 10 種で評価。把持前の位置選択だけに正しい摩擦を与えると **71.6%**、オンライン制御だけでは **44.3%** でした。差は 27.3 ポイントです。",
-            "直径は既知で、各試行前に固定位置を調整できます。両方に与えると PPO は 760/1,050、学習なしの追従制御は 78/105。映像は未学習 4 サイズの標準摩擦での例です。従来の 99% は単一サイズの結果です。",
-            "英語論文草稿 · 11 ページ",
+            "手首を固定した ORCA の三指回転と遅延補償",
+            "映像は校正済みの4サイズでの初回試行。7サイズと5つの摩擦条件、観測遅延20 msで、PPOは **86.63%**（1,516/1,750）、フィードバック制御は **87.43%**（306/350）。",
+            "未校正の4サイズではPPOは80.4%と77.2%。100 msの遅延補償で制御成功率は73.43%から87.43%へ改善。全体目標90%は未達。4%の楕円と六角形は失敗し、PyBulletでは浮上を維持できませんでした。実機未検証。",
+            "英語論文草稿 · 15 ページ",
         ),
         "ko": (
-            "마찰 정보는 어느 단계에서 유용한가",
-            "원통형 뚜껑 7종과 마찰 조건 5개, 학습 시드 10개를 비교했습니다. 파지 전 위치 선택에만 실제 마찰을 제공하면 **71.6%**, 온라인 제어에만 제공하면 **44.3%** 로 차이는 27.3%p입니다.",
-            "지름을 알고 매 시행 전 고정 위치를 조정할 수 있는 시뮬레이션입니다. 양쪽에 정보를 주면 PPO는 760/1,050, 학습 없는 추적 제어는 78/105입니다. 영상은 학습에 없던 4개 크기의 기본 마찰 사례입니다. 이전 99%는 단일 뚜껑의 결과입니다.",
-            "영문 논문 초안 · 11쪽",
+            "손목을 고정한 ORCA 세 손가락 회전과 지연 보상",
+            "영상은 보정된 네 크기의 첫 시도입니다. 7개 크기와 5가지 마찰 조건에서 관측 지연이 20 ms일 때 PPO는 **86.63%** (1,516/1,750), 피드백 제어는 **87.43%** (306/350)입니다.",
+            "미보정 크기 네 종류에서 PPO는 80.4%와 77.2%였습니다. 100 ms 지연 보상으로 피드백 성공률이 73.43%에서 87.43%로 올랐습니다. 전체 목표 90%는 미달했습니다. 4% 타원과 육각형은 실패했고 PyBullet에서 공중 유지에 실패했습니다. 실기 검증 전입니다.",
+            "영문 논문 초안 · 15쪽",
         ),
     }[lang]
     path = "hands-rl/geometry"
     return "\n\n".join([
-        "<!-- finger-turn -->\n### " + title, main, caution,
-        "![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)",
-        f"[{links}]({path}/paper.pdf) · [Methods / 中文复核]({path}/README.md) · [Manuscript]({path}/manuscript.md) · [Data]({path}/summary.json)",
-        f"![Paired effects]({path}/effects.png)",
+        "<!-- finger-turn -->\n### " + title, main,
+        "![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)", caution,
+        f"[{links}]({path}/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript]({path}/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I]({path}/README.md)",
+        f"![PPO vs matched feedback]({path}/paired_ppo.png)",
     ])
 
 

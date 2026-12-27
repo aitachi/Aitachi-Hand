@@ -32,9 +32,9 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def plant(diameter, pose):
+def plant(diameter, pose, profile=None):
     shift = np.array(POSES[pose]) * 0.001
-    m, t, a = bare.plant(np.array(bare.OFFSET) + shift, diameter * 0.0005)
+    m, t, a = bare.plant(np.array(bare.OFFSET) + shift, diameter * 0.0005, profile)
     lid = m.body("lid")
     lid.mass[0] = MASS[diameter] * 0.001
     r = diameter / 28

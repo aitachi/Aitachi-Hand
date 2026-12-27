@@ -11,7 +11,7 @@ from finger_turn import fixed_xml, track
 OUT = HERE / "bare_turn"
 
 
-def plant(offset=None, radius=0.014):
+def plant(offset=None, radius=0.014, profile=None):
     if offset is None:
         offset = OFFSET
     xml = fixed_xml()
@@ -25,6 +25,23 @@ def plant(offset=None, radius=0.014):
         xml = xml.replace('size=".014 .006"', f'size="{radius} .006"').replace(
             'size=".014 .0007"', f'size="{radius} .0007"'
         )
+    if profile is not None:
+        vertices = " ".join(
+            f"{radius * x} {radius * y} {z}"
+            for x, y in profile
+            for z in (-0.006, 0.006)
+        )
+        xml = xml.replace(
+            "<asset>",
+            f'<asset><mesh name="profile" scale="1 1 1" vertex="{vertices}"/>',
+            1,
+        )
+        xml = re.sub(
+            '<geom name="wall" type="cylinder" size="[^"]+"',
+            '<geom name="wall" type="mesh" mesh="profile"',
+            xml,
+        )
+        assert 'mesh name="profile"' in xml
     m = mj.MjModel.from_xml_string(xml)
     m.body("stage").pos[:] += offset
     m.geom("stand").size[0] = 0.009
@@ -362,7 +379,10 @@ class Engine:
             reward -= 8
         if done:
             w = np.clip(np.arange(160) / self.brake_steps, 0, 1)[:, None]
-            self.advance((1 - w) * self.loop[-1] + w * self.loop[6])
+            index = getattr(self, "hold_index", 6)
+            if getattr(self, "smooth", False):
+                w = w * w * (3 - 2 * w)
+            self.advance((1 - w) * self.loop[-1] + w * self.loop[index])
             self.result = score(self.x[: self.i])
             reward += 8 * self.result["ok"] - min(4, abs(self.result["spin"] - 365) / 5)
         return obs, float(reward), done

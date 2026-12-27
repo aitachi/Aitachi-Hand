@@ -1,10 +1,10 @@
 # Where friction information matters in three-finger in-hand rotation
 
-Draft manuscript • Aitachi-Hand research project • MuJoCo simulation • Author details pending
+Draft manuscript • Aitachi-Hand research project • Simulation study • Author details pending
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. These results identify an information-allocation effect in a limited cap family. They do not establish a general advantage of reinforcement learning or transfer to hardware.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Uncalibrated diameters, shape shifts and independent contact replay limit transfer.
 
 ![Friction allocation](friction.png)
 
@@ -190,7 +190,93 @@ Providing the true pair only to selection won 310 and lost 23 against informing 
 
 ---
 
-# 9. Reproducibility and interpretation
+# 9. Continuous geometry and friction estimation
+
+## Study II • A calibration budget for each cap
+
+We let v = (x, y, z, a, g) specify the fixed mounting translation in mm, a stroke correction and pinch gain. For each trial the hand mount is set before lift. The inverse kinematics path is recomputed at the new mount. During cyclic motion we use q(v) = q₀ + a (q₀.₃₃ − q₀.₃₂), where the two reference paths differ in angular travel. Bounds are [0.6, 6.8], [−3.5, 3], [−2, 2.5], [−2, 3] and [5, 7.8]. This parameterizes a continuous search over commands. Contact switching still makes the objective discontinuous.
+
+For each of 35 cells we score 12 candidates over three generations with two shared placements per generation. The next center averages the top three. Proposal standard deviations shrink by 0.62 per generation. We maximize strict success plus proximity to 365° under the support gate, minimum contact count and clearance bonuses, penalizing angular error and joint slack below 0.01 rad. Scores across generations use different offsets. This creates a selection risk. We independently rescore the top four distinct candidates on six further offsets per cell.
+
+## Inferring a friction class from a material sample
+
+A simulated block slides at 2 m/s while a 15 mm radius sphere rolls at 1 m/s on a matching surface. We measure terminal speeds after 100 ms, adding independent Gaussian errors with standard deviations 0.013 and 0.003 m/s. This requires separate material access. It cannot identify an arbitrary cap through fingertip observations alone.
+
+Four GPU fits each used 1,024 uniform friction samples and 2,048 stochastic linear regressors per output. Mean absolute errors on 512 new samples ranged from 0.0223 to 0.0226 for sliding and 0.085 to 0.086 mm for rolling. We froze the three available fits before the fourth completed. On the first panel, linear inference assigned 40 of 42 lowest-friction cases to the next class. Its mean sliding estimate there was 1.070.
+
+For the next panel we average four noisy probe pairs and choose the nearest of five reference responses in units of sensor noise. This removes the linearity assumption. The cost is four observations and a reference library for the same simulator. We evaluate intermediate materials separately.
+
+> Study II adds 17,610 scored rows. Candidate searches, training, rendering and secondary-engine replays are excluded. Repeated policy runs share physical initial conditions.
+
+---
+
+# 10. When does a learned residual help?
+
+## A matched control law
+
+Every 360 ms the controller corrects height and angular error and adds a rolling-dependent feedforward term. PPO adds bounded corrections to height, pinch and travel. The gain falls with low second-finger force and is reduced at launch and during the final two cycles. Training uses 26, 28 and 30 mm caps, all five friction pairs and 0, 20, 60 or 100 ms observation lag. Each of five seeds trains for 4,096 decisions. The reward adds a strict terminal bonus and penalizes action energy. Grip geometry stays fixed within a trial. The actor-free arm zeros the residual.
+
+![Crossed estimates](paired_ppo.png)
+
+Figure 5. Differences in strict success with descriptive 95% percentile intervals from 20,000 paired resamples of diameters and policy seeds, keeping friction strata and offsets fixed. Only four diameter clusters support the last three comparisons. No correction for exploratory comparisons.
+
+| Design | Matched feedback | With PPO | Difference |
+|---|---|---|---|
+| Linear estimate | 168/210 | 874/1,050 | +3.24 pp |
+| Response matching and reselection | 306/350 | 1,532/1,750 | +0.11 pp |
+| Selected brake, fresh offsets | 306/350 | 1,516/1,750 | −0.80 pp |
+| Uncalibrated sizes | 151/200 | 804/1,000 | +4.90 pp |
+| Independent placement repeat | 153/200 | 772/1,000 | +0.70 pp |
+| Pooled affine rule | 154/200 | 740/1,000 | −3.00 pp |
+
+For odd diameters we interpolate or extrapolate from neighboring even sizes, reserving per-size tuning for the calibrated rows. The repeat interval spans −3.3 to +5.0 points. A pooled affine fit on successful training candidates reverses the sign. The apparent advantage is sensitive to geometry and placement.
+
+---
+
+# 11. Which interventions survived testing?
+
+## Distinguishing estimation, tracking and stopping
+
+On the same 350 placements with 20 ms lag, replacing the linear estimate by four-probe matching raised actor-free success from 291 to 312. Reselecting fixtures reduced this to 306, equal to oracle friction. The original grid with feedback passed 257 and fixed cyclic commands on reselected fixtures passed 215. The grid comparison includes changes in pinch and stroke as well as translation.
+
+With 100 ms observation lag, a delayed pose compared against the current target makes progress appear slow. Adding the expected missing rotation of 18.25° × lag / 360 ms to the observed phase after launch raised success from 257 to 306. The paired gain was 14.0 points [6.86, 21.71]. Only the outer observation window is delayed. Joint dynamics, low-level compensation and terminal scoring use the simulator clock.
+
+![Final calibrated panel](locked.png)
+
+Figure 6. Strict success after selecting the brake. Each cell has 10 initial conditions and five policies. Both large caps fail throughout the lowest sliding-friction row.
+
+We selected among five terminal commands on three new calibration placements per cell, using the original continuous designs. The 320 ms stopping phase and final 200 ms speed gates were unchanged. On fresh placements, feedback moved from 304 to 306 passes out of 350. PPO seed 11 moved from 310 to 311. Neither paired interval excludes zero. The full five-seed result is 86.63%. Excluding the lowest sliding setting yields 1,308/1,400 (93.43%), a post hoc subset.
+
+With known friction and zero lag on the historical 105 placements, the new rule passed 441/525 with PPO versus 90/105 with feedback. Prior PPO reached 760/1,050. These placements were already studied and the controller, seed count and training budget changed together.
+
+---
+
+# 12. Transfer limits and physical readiness
+
+## Material and shape shifts
+
+Five additional friction pairs between or outside the five reference combinations gave 147/175 with feedback and 151/175 with PPO seed 11. This uses known diameters and a separate material probe. In a collision-shape stress test we kept mass, inertia and the circular planner fixed. Diameters were 25, 27, 29 and 31 mm. We varied the initial yaw and used three offsets per cell. Mesh extents are checked at model creation.
+
+| Collision profile | Feedback | PPO seed 11 |
+|---|---|---|
+| Regular 64-gon | 52/60 | 52/60 |
+| Oval, minor/major = 0.99 | 29/60 | 30/60 |
+| Oval, minor/major = 0.96 | 0/60 | 0/60 |
+| Regular hexagon | 0/60 | 0/60 |
+
+The 64-gon control limits the extent to which the failures can be attributed to switching from a primitive to a mesh. A 4% radial reduction at 28 mm amounts to 0.56 mm, exceeding the 0.23 mm nominal indentation. A phase-dependent radial target is a testable next intervention. Changing only circular release and pressure settings did not resolve low-friction failures for the two largest cylinders.
+
+## Secondary dynamics and deployment boundary
+
+We replayed measured distal-link transforms at 2 ms in PyBullet 3.2.7 with convex finger meshes, a fixed stand and a freely simulated cylinder. Position and angular velocity were prescribed for the fingers only. On the first sample of each odd diameter and friction pair, MuJoCo passed 16/20. At both 10 and 100 micrometre mesh margins, 0/20 sustained clearance. We therefore cannot claim engine transfer. Solver parameters and friction conventions are unmatched, and replay omits joint compliance and feedback. This test cannot isolate a solver effect.
+
+The repository includes a 17-axis calibration record. We could not confirm an attached hand, calibrated force sensors, synchronized pose tracking or measured bus latencies. No actuator commands were issued. A hardware trial needs verified axis mapping, force and travel limits, a catch fixture and an independently tested stop. AnyRotate [10] reports real tactile transfer. The current evidence supports a simulation study of information allocation and failure modes.
+
+[10] M. Yang et al. [AnyRotate: Gravity-Invariant In-Hand Object Rotation with Sim-to-Real Touch](https://proceedings.mlr.press/v270/yang25c.html). PMLR 270, 4727–4747, 2025.
+
+---
+
+# 13. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -207,9 +293,9 @@ Contact dynamics can magnify small numerical differences [8]. Earlier diagnostic
 
 ## Limitations and next tests
 
-The lookup table assumes friction metadata without charging for its measurement. The dominant intervention is a mount change made before a trial. A fixed production fixture might preclude the improvement. Unknown diameter, texture, thread geometry, noisy force sensing, actuator delays and deformable caps were not evaluated. The initial posture is set by simulation, and the task does not unscrew a threaded cap. These results describe unsupported rotation of a freely moving rigid cylinder.
+The Study I lookup table assumes friction metadata without charging for its measurement. The dominant intervention is a mount change made before a trial. A fixed production fixture might preclude the improvement. Unknown diameter, texture, thread geometry, noisy force sensing, actuator delays and deformable caps were not evaluated. The initial posture is set by simulation, and the task does not unscrew a threaded cap. These results describe unsupported rotation of a freely moving rigid cylinder.
 
-Only three diameters contribute to the selector. The nearest-neighbor component and its constants merit comparison with continuous pose optimization and a learned selector under matched calibration costs. The policy receives true simulated quantities. No direct end-to-end joint-space policy, independent physics engine or real-hand test is included. A future blinded experiment should vary mounting error, measure the friction estimation cost and hold out entire materials and shape families.
+Only three diameters contribute to the Study I selector. The nearest-neighbor component and its constants merit comparison with continuous pose optimization and a learned selector under matched calibration costs. The policy receives true simulated quantities. Full closed-loop cross-engine validation and hardware testing remain open. A future blinded experiment should vary mounting error, measure the friction estimation cost and hold out entire materials and shape families.
 
 ## Conclusion
 
@@ -217,11 +303,11 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 10. Reproduction record and references
+# 14. Reproduction record and references
 
 ## Availability and declarations
 
-Data availability. [Code and archived measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/geometry) include models, evaluation rows, paired counts, programs for trajectory generation and the selected replays. The README gives the file map. Screening, intermediate ranking, training episodes and the 105 monitor replays are excluded from the 17,745 evaluation rows. The four-panel GIF shows the first nominal-friction sample per held-out diameter for seed 11 under lookup, not the full test distribution.
+Data availability. [Code and archived measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/geometry) include models, evaluation rows, paired counts, programs for trajectory generation and the selected replays. The README gives the file map. Screening, intermediate ranking, training episodes and the 105 monitor replays are excluded from the 17,745 evaluation rows. [Study II archive](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/transfer) includes the additional panels. The homepage GIF shows calibrated cases for seed 11 at nominal friction.
 
 Draft status. This document is an exploratory simulation manuscript. The experiment uses no human participants or animals. Author list, contributions, funding, competing interests and any required AI-use declaration must be verified by the submitting researchers. The literature comparison is targeted and cannot establish priority.
 

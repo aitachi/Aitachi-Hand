@@ -7,17 +7,17 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
-### 마찰 정보는 어느 단계에서 유용한가
+### 손목을 고정한 ORCA 세 손가락 회전과 지연 보상
 
-원통형 뚜껑 7종과 마찰 조건 5개, 학습 시드 10개를 비교했습니다. 파지 전 위치 선택에만 실제 마찰을 제공하면 **71.6%**, 온라인 제어에만 제공하면 **44.3%** 로 차이는 27.3%p입니다.
+영상은 보정된 네 크기의 첫 시도입니다. 7개 크기와 5가지 마찰 조건에서 관측 지연이 20 ms일 때 PPO는 **86.63%** (1,516/1,750), 피드백 제어는 **87.43%** (306/350)입니다.
 
-지름을 알고 매 시행 전 고정 위치를 조정할 수 있는 시뮬레이션입니다. 양쪽에 정보를 주면 PPO는 760/1,050, 학습 없는 추적 제어는 78/105입니다. 영상은 학습에 없던 4개 크기의 기본 마찰 사례입니다. 이전 99%는 단일 뚜껑의 결과입니다.
+![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
 
-![Held-out caps, 25 to 31 mm](gifs/geometry_transfer.gif)
+미보정 크기 네 종류에서 PPO는 80.4%와 77.2%였습니다. 100 ms 지연 보상으로 피드백 성공률이 73.43%에서 87.43%로 올랐습니다. 전체 목표 90%는 미달했습니다. 4% 타원과 육각형은 실패했고 PyBullet에서 공중 유지에 실패했습니다. 실기 검증 전입니다.
 
-[영문 논문 초안 · 11쪽](hands-rl/geometry/paper.pdf) · [Methods / 中文复核](hands-rl/geometry/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/geometry/summary.json)
+[영문 논문 초안 · 15쪽](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
 
-![Paired effects](hands-rl/geometry/effects.png)
+![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
 
 ### 구름 마찰 0.002 m에서 ORCA 기본 손끝으로 회전
 

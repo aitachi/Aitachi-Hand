@@ -18,6 +18,12 @@ Both [offline search examples](hands-rl/handoff/offline.gif) complete a revoluti
 
 [Cross-task study and evidence review](hands-rl/cross_task/README.md) · [Five-task PDF](hands-rl/cross_task/cross-task.pdf) · [Per-seed comparisons](hands-rl/cross_task/full.csv)
 
+### When does a friction reading help?
+
+Across 1,050 paired trials with a fixed mount, early hints gained 1.71 percentage points over late hints. On a separate 28 mm panel a fixed 3 mm rolling prior passed **223/360**, precise early readings **224/360** and nominal settings **152/360**. The timing rule did not transfer reliably across five control tasks. Articulated Bullet remained at 0/72 under both torque limits.
+
+[Study and data](hands-rl/cross_task/stages/README.md) · [Paper, sections 20–23](hands-rl/geometry/paper.pdf) · [Paired comparisons](hands-rl/cross_task/stages/contrasts.csv)
+
 <!-- finger-turn -->
 ### Fixed-wrist ORCA rotation across cap profiles
 
@@ -27,7 +33,7 @@ Seven sizes, five profiles, five friction pairs and two starts give 350 matched 
 
 Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 22 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 26 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

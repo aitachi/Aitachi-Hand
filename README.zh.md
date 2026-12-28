@@ -18,6 +18,12 @@
 
 [通用强化学习实验与历史证据复核](hands-rl/cross_task/README.md) · [五场景对比 PDF](hands-rl/cross_task/cross-task.pdf) · [逐种子数据](hands-rl/cross_task/full.csv)
 
+### 环境信息的价值来自测量精度还是默认值？
+
+固定抓取姿态后，1,050 组早期提示比晚期多通过 18 次。另取 28 毫米瓶盖复验，固定 3 毫米滚动参数通过 **223/360**，精确早期提示 **224/360**，标称值 **152/360**。五任务留出测试未发现稳定的时间规则。Bullet 两种限扭均为 0/72。
+
+[实验与原始数据](hands-rl/cross_task/stages/README.md) · [论文第 20–23 节](hands-rl/geometry/paper.pdf) · [逐种子对比](hands-rl/cross_task/stages/contrasts.csv)
+
 <!-- finger-turn -->
 ### 原装 ORCA 三指空中转盖｜轮廓跟踪与跨引擎复测
 
@@ -27,7 +33,7 @@
 
 全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。
 
-[英文论文初稿 · 22 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 26 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

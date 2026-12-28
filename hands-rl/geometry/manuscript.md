@@ -4,7 +4,7 @@ Draft manuscript • Aitachi-Hand research project • Simulation study • Auth
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes. With a fixed mount, early versus late hints gain 1.71 points on new starts. In a selected 28 mm replication, an early constant prior passes 223/360 versus 224 with precise readings.
 
 ![Friction allocation](friction.png)
 
@@ -429,7 +429,109 @@ Force and work depend on solver reporting. Bullet work uses contact forces and t
 
 ---
 
-# 20. Reproducibility and interpretation
+# 20. Information timing with a fixed action set
+
+## What can be identified?
+
+Selecting a grasp can change reachable states. The earlier 27.3-point difference compares two intervention packages. To isolate a narrower question we fix the mount chosen with nominal coefficients and vary only two friction inputs to the same residual and deterministic correction. We reuse ten frozen PPO policies on 105 fresh placements spanning seven diameters and five material settings. Kinematics and contact history remain observable. The initial pose cannot encode the assigned friction label, although the physical trajectory can reveal friction.
+
+Every episode reserves one simulated parameter reading. We reveal it on calls 1–10, 11–20, both or neither. Sham readings are independent material draws shared by the two timing controls. In the nominal material stratum the first four arms agree exactly. All episodes enter the denominator. Only 732 of 1,050 nominal runs reached call 11. Timing includes this opportunity effect. Conditioning on survival after treatment would change the comparison.
+
+|Input schedule|Pass / 1,050|Success|
+|---|---|---|
+|Nominal throughout|443|42.19%|
+|True early|467|44.48%|
+|True late|449|42.76%|
+|True throughout|477|45.43%|
+|Sham early|449|42.76%|
+|Sham late|452|43.05%|
+
+## Sensitivity to the unit of inference
+
+Early minus late is +1.71 points. A two-sided seed sign-flip test gives an unadjusted p of 0.031 under sign symmetry with scenes fixed. Resampling seeds and scene IDs independently 20,000 times gives a descriptive percentile interval of −0.76 to +4.57. Both windows versus nominal gain 3.24 points [0.48, 6.86]. Multiple exploratory comparisons and few physical configurations limit inference. No real sensor cost was measured.
+
+## Cost and decision rights
+
+Let V(w) be expected binary success under schedule w and c(w) its acquisition cost in success units. Net advantage is V(E) − V(L) − c(E) + c(L). Equal prepaid costs cancel algebraically. A surcharge above 0.0171 would reverse the point estimate. This sensitivity bound grants no evidence that physical sensing is affordable. Nor does a fixed mount identify how timing would matter if the hand could regrasp freely.
+
+---
+
+# 21. From material hints to actuator disturbances
+
+## A second intervention family
+
+In five vectorized simulators we inject independent signed disturbances of magnitude 0.18 per actuator for 16 steps. The policy has no direct disturbance channel. A downstream controller cancels the current disturbance during either the first or second eight steps. Matched sham corrections use independent signs. Early and late reserve the same eight readings. Future shocks are independent of past state and rewards. This is an oracle cancellation test, distinct from estimating a persistent material parameter.
+
+Scaling the command to 0.64 leaves room for both disturbance and sham without clipping. Identical initialization, paired random draws and per-cycle object spawning couple nine arms. Cancellation throughout must reproduce the scaled clean trajectory in success, outcome and duration. All 450 evaluations passed this check on 64 starts each. Shared starts and alignment branches are dependent.
+
+![Timing and scale](../cross_task/stages/stage.png)
+
+Figure. Left, the ORCA difference by diameter. Right, the actuator reserve changes PPO success even without disturbances. Hopper falls from 95.00% to 37.19%. Perfect cancellation therefore restores a different controller from the original.
+
+## Generalization test
+
+We screened 19 algorithm settings plus six continuation branches in all five tasks with three seeds. These short runs reveal sensitivity and floor effects. We then trained PPO, adaptive PPO and TRPO at the reference budgets with five seeds. Choosing the better window from four other tasks on seeds 101–303 and applying it on seeds 404 and 505 gave 67.03%, 78.75% and 80.63%, respectively. With no cancellation under disturbance the corresponding means were 71.09%, 79.22% and 84.22%. This retrospective transfer rule does not establish a reusable gain.
+
+Unlike active measurement policies [10,11], the schedules are fixed. The contribution under study is a controlled diagnostic of when a signal helps. We do not claim priority for cost-aware observation or a new policy optimizer.
+
+---
+
+# 22. Local priors and the precision of a reading
+
+## Follow the concentration of the effect
+
+Of the 18 net additional successes with early versus late information, 17 occur at 28 mm. A separate marginal partition assigns all 18 to rolling parameter 3 mm. We selected a local replication panel after this inspection. We crossed three diameters (27, 28 and 29 mm), three rolling values and eight fresh placements per diameter with the same ten policies. Sliding friction was 1.2. Positions were paired across materials. All 480 policy–scene pairs at 27 and 29 mm failed under every schedule.
+
+|28 mm cap|Nominal|Early|Late|Both|Sham early|Sham late|
+|---|---|---|---|---|---|---|
+|2.75 mm|80|80|80|79|80|80|
+|3.00 mm|19|61|22|61|61|20|
+|3.25 mm|0|0|0|0|0|0|
+
+Table. Each cell counts strict passes out of 80. The sham uses a draw from the three high rolling values, independent of the actual material. Coincidental matches are possible. Equal totals do not imply identical individual decisions.
+
+Across the 720 pairs, early minus late was +5.42 points [1.39, 10.00]. Early true minus early sham was 0.00 [−1.53, 1.39]. The crossed bootstrap resamples the ten training seeds and 24 placement IDs, keeping all three materials together within each placement. The effect concentrates between failure and saturation. Both the target population and the sham distribution differ from the broad panel.
+
+## Does a fixed correction suffice?
+
+A third panel used 12 new placements of the 28 mm cap, paired across all three rolling parameters and ten existing policies. Only the first ten calls received a non-nominal hint. True readings passed 224/360 versus 152/360 nominal. Constant hints of 2.75, 3.00 and 3.25 mm passed 207, 223 and 221. True versus fixed 3 mm gained one success and lost none, a difference of +0.28 points [0.00, 1.67]. At 3 mm both passed 104/120. At 3.25 mm all failed. This panel cannot establish equivalence or justify a universal prior. In this narrow range the selected constant explains almost all of the nominal contrast without acquiring a reading.
+
+## Interpretation
+
+A plausible mechanism is the explicit rolling-dependent correction in the third action, which shifts the command by 0.43 per millimetre of rolling parameter before projection. An early change can preserve access to later actions. The same input also enters the policy network. Isolating the deterministic path from the learned path requires a further factorial intervention. A timing effect alone does not establish the value of measuring the precise parameter.
+
+---
+
+# 23. Optimizer transfer and loaded contacts
+
+## B. Change one update rule
+
+After an update we measure the mean Gaussian KL on the collected states. The next Adam learning rate is multiplied by the square root of 0.02 divided by KL, limited to [0.7, 1.3], then bounded to [0.000075, 0.0009]. The five-task mean native success moves from 90.13% to 90.50%. This small increase reverses the direction of previous cohorts. It does not justify default adaptation.
+
+A further five seeds per locomotion task reused the full training budget and replaced the 0.64 reserve with hard saturation at the actuator limits. The clean arm retains the original action in both cohorts. Combining only those clean arms gives ten paired training seeds per task. The two-sided seed sign-flip p values are 0.656 and 0.680.
+
+|Task|Native PPO|Native adaptive|Change in points|Seed range of change|
+|---|---|---|---|---|
+|Hopper|96.72%|94.06%|−2.66|−31.25 to +25.00|
+|Walker|87.34%|91.41%|+4.06|−67.19 to +35.94|
+
+With saturation, PPO early versus late was 97.19% versus 94.69% on Hopper and 84.69% versus 85.94% on Walker. Seeds differ between reserve protocols. A separate nine-run GPU check yielded short-budget native Hopper SAC success of 81.25% locally and 98.96% remotely. SAC-TR gave identical success totals to SAC within each runtime. Library versions, hardware and random draws were not isolated. We retain both records and do not pool them.
+
+## C. Paired closed-loop transfer
+
+We paired 72 starts across three diameters, two materials, three profiles and four placements. Both Bullet conditions had a 0.16 Nm ceiling. The adaptive limit used previous fingertip forces.
+
+|Simulation|Strict pass|Peak at least 6 N|Sustained support|
+|---|---|---|---|
+|MuJoCo|36|13|38|
+|Bullet fixed|0|4|12|
+|Bullet adaptive|0|0|11|
+
+MuJoCo passed 17/24 round, 19/24 rounded and 0/24 sharp caps. Eliminating overloads did not restore two-finger support or strict rotation in Bullet. The next calibration target is loaded force and slip during release, with controller gains frozen before validation. No physical hand trial was conducted.
+
+---
+
+# 24. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -456,7 +558,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 21. Reproduction record and references
+# 25. Reproduction record and references
 
 ## Availability and declarations
 
@@ -483,3 +585,7 @@ Draft status. This document is an exploratory simulation manuscript. The experim
 [8] MuJoCo project. [Computation: simulation pipeline and reproducibility](https://mujoco.readthedocs.io/en/latest/computation/). Online technical documentation.
 
 [9] Aitachi-Hand. [Single-cap 2 mm rolling-parameter experiments and historical controls](https://github.com/aitachi/Aitachi-Hand/tree/81ec474169a6b2f49106cc93f304d89db1672344/hands-rl/roll2). Version 81ec474.
+
+[10] [Active Measure Reinforcement Learning for Observation Cost Minimization](https://arxiv.org/abs/2005.12697). arXiv:2005.12697.
+
+[11] [Act-Then-Measure](https://arxiv.org/abs/2303.08271). arXiv:2303.08271.

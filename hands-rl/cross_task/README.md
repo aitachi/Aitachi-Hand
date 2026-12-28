@@ -2,6 +2,10 @@
 
 [四页中文报告](cross-task.pdf) · [历史分层复核](history.json) · [复现脚本与记录](reproduction.zip) · [ORCA 英文论文](../geometry/paper.pdf)
 
+## 等待控制与先验复验
+
+[固定先验、延迟补偿及跨平台复放](priors/README.md) · [全预算矩阵](priors/control.csv) · [待完成列表](priors/missing.csv)
+
 ## 新增复验
 
 [固定姿态、假读数、固定先验与五任务对比](stages/README.md)。早期参数修正对部分工况有效，准确读数相对固定高摩擦先验的额外价值尚未确证。下列历史差值包含姿态选择权限。

@@ -1,0 +1,10 @@
+panel,arm,success,support_full,overload,median_spin,median_slip_mm,median_peak
+compliance,mu,17,19,8,363.908,1.038,3.669
+compliance,default,0,4,0,10.528,1.113,4.537
+compliance,1000,0,20,0,2.042,15.673,3.61
+compliance,3000,0,20,0,4.26,15.713,4.376
+mechanism,mu,19,19,7,363.012,0.794,3.639
+mechanism,default,0,3,0,9.553,0.541,4.623
+mechanism,default_zero,0,1,1,6.932,0.96,4.455
+mechanism,1000,0,18,0,2.117,1.696,3.521
+mechanism,1000_zero,0,25,0,3.683,1.38,3.644

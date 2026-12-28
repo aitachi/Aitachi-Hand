@@ -4,7 +4,7 @@ Draft manuscript • Aitachi-Hand research project • Simulation study • Auth
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes. With a fixed mount, early versus late hints gain 1.71 points on new starts. In a selected 28 mm replication, an early constant prior passes 223/360 versus 224 with precise readings.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes. With a fixed mount, early versus late hints gain 1.71 points on new starts. In a selected 28 mm replication, an early constant prior passes 223/360 versus 224 with precise readings. Before delayed sensing, replacing nominal input with the prior gains 9.44 and 8.89 points on two new local panels. A reversed actuator bias harms transfer.
 
 ![Friction allocation](friction.png)
 
@@ -531,7 +531,103 @@ MuJoCo passed 17/24 round, 19/24 rounded and 0/24 sharp caps. Eliminating overlo
 
 ---
 
-# 24. Reproducibility and interpretation
+# 24. A fixed prior is a competing decision rule
+
+## Target and cost model
+
+Let Y be strict success under a frozen controller. For each episode compare an explicit reading R with a fixed prior P. The gross difference is Pr(YR=1, YP=0) minus Pr(YR=0, YP=1). A reading improves net expected success only when this difference exceeds the incremental cost per episode in success units. Near-zero differences can arise from a useful prior, cancellation of opposite changes, failure of both policies or ceiling effects. We retain both disagreement counts. This accounting identity does not establish statistical equivalence.
+
+A preselected high prior uses sliding friction 1.2 and rolling parameter 3 mm on calls 1–10. The reference uses 1.2 and 2 mm throughout. A single simulated measurement either supplies the true parameters or adds independent Gaussian errors with standard deviations 0.05 and 0.25 mm. A four-call delay consumes the first four opportunities. Calls after 10 revert to the reference. We charge a fixed acquisition cost even if control terminates before delivery. This is a cost sensitivity analysis. No sensor, cost or latency model was fitted to hardware.
+
+## Physical panels and paired design
+
+Panel A uses 27–29 mm caps, four profiles, six materials, two starts per diameter and three trained policies. Panel B tests a selected 28 mm round cap, six fresh starts, three high rolling values and ten policies. Panel C uses 26 and 30 mm caps, three profiles, three fresh starts per diameter and three other policies. The mount is selected by diameter using nominal material. Cases reuse initial positions and sensor errors across comparable conditions. We pair policies and resample policy seeds and starting positions independently 100,000 times, preserving the materials and profiles within position. Every interval is descriptive. Each panel has only six position clusters.
+
+|Panel|Pairs|Nominal|Prior|Exact|Noisy|Late|Both|
+|---|---|---|---|---|---|---|---|
+|A|432|50|52|53|54|49|51|
+|B|180|78|114|114|108|98|95|
+|C|324|44|47|44|45|44|42|
+
+Table. Pass counts for each information schedule. Noise plus delay retains a single noisy reading. Costs of 0 to 5 percentage points are tabulated in cost.csv. Previous exploratory data informed the choice of prior and target region. None of these panels represents a blind sample of a real deployment population.
+
+---
+
+# 25. Through which path does information act?
+
+## Residual policy and deterministic feedback
+
+We cross two switches with exact readings. The neural branch supplies the three learned commands, with a gain of 0.3 on the third. The explicit branch adds a correction of −0.8 times the third observation plus 0.43 times the rolling offset in millimetres. Removing both leaves the base trajectory and the same contact and braking safeguards. The contrast therefore estimates the added corrections given a common safety layer. The interaction is the joint success rate minus each single-branch success rate plus the base rate.
+
+|Panel|Base|Network|Explicit|Joint|Prior to net|Prior to explicit|
+|---|---|---|---|---|---|---|
+|A|42|45|51|53|51|51|
+|B|30|36|110|114|113|114|
+|C|42|41|45|44|44|44|
+
+An additional intervention keeps both branches enabled but sends the prior to just one path during the first ten calls. The remaining path still receives the true reading. This isolates the information routing decision from the availability of an action correction.
+
+In panel B removing explicit feedback costs 78 successes. Removing the network costs four. This contrast is conditional on the target region. In panel A every oval and sharp hexagon fails. In panel C every high rolling value fails. Similar aggregate rates cannot certify substitutability under these floors.
+
+## General control benchmark
+
+The second experiment uses a fixed, known positive actuator-bias prior of 0.12. Each actuator draws a constant offset uniformly between 0.06 and 0.18 for the first 16 steps. Exact cancellation, noisy sensing (standard deviation 0.06), four-step delay, their combination and sign reversal are evaluated on matched starts. A wrong-sign prior compounds the disturbance. Actions saturate at the native limits. Exact cancellation must recover native success, outcome and duration for every episode.
+
+This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
+
+At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. SAC, TD3 and SAC-TR remain pending. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+
+---
+
+# 26. Operational tests for the other two studies
+
+## B. Replay versus retraining
+
+Previous short Hopper SAC retraining produced differing endpoint rates across machines. To hold training and initial conditions constant we fitted three 16,384-transition SAC policies on Linux CPU, saved the actor tensors and 128 initial joint positions and velocities per seed, and replayed the same numerical fixtures on four runtimes. Seeds 101, 202 and 303 passed 128, 53 and 128 episodes respectively on every runtime. We count first-episode outcomes. These are only three policies.
+
+|Runtime|Pass / 384|Changed labels|Changed duration|Max initial action gap|
+|---|---|---|---|---|
+|Linux CPU reference|309|0|0|0|
+|Windows CPU|309|0|76|4.18e−7|
+|Windows GPU|309|0|83|4.18e−7|
+|Linux GPU|309|0|78|2.99e−7|
+
+Table. Absolute first-action differences are upper bounds rounded upward. Agreement on this endpoint coexists with timing differences. The replay cannot identify the source of retraining differences. We next need matched replay buffers, update minibatches, training randomness and intermediate checkpoints. Version and device effects remain confounded.
+
+## C. Support without angular transport
+
+Two new panels each pair 36 starts across three profiles, three diameters and two materials. The Bullet adaptive torque ceiling stays at 0.16 Nm. Support requires at least two contacts and all 4,060 steps. At nondefault stiffness, joint contact damping is set to 4.0. This is a joint change in stiffness and damping.
+
+|Panel and contact setting|Strict pass|Full support|Median spin (deg)|
+|---|---|---|---|
+|1 / MuJoCo|17|19|363.91|
+|1 / Bullet default|0|4|10.53|
+|1 / Bullet 1000 N/m|0|20|2.04|
+|1 / Bullet 3000 N/m|0|20|4.26|
+|2 / Bullet 1000 N/m|0|18|2.12|
+|2 / 1000 N/m, no rolling resistance|0|25|3.68|
+
+Table. Removing rolling resistance is a diagnostic outside benchmark conditions. The same support trend appears on new starts, but sustained contact is insufficient for useful rotation. A follow-up needs object-relative tangential velocity, torque around the cap axis and slip synchronized to the release of each finger. No hardware inference is justified.
+
+---
+
+# 27. An operational alternative to waiting
+
+## Change the action taken before delivery
+
+A delayed controller must act before it receives a reading. We compared two defaults for those first four calls. From call five through ten both controllers use the same exact measurement. On six new placements of the targeted 28 mm round cap with three rolling values and ten policies, the nominal wait passed 91/180. The prior wait passed 108/180, gaining 24 cases and losing seven. The paired difference is +9.44 points [0.56, 18.33]. Immediate exact readings also passed 108. No evidence of a benefit from adding noise follows from the observed increase of four successes with noisy delivery.
+
+![Prior fallback](../cross_task/priors/prior.png)
+
+## Remove the exact match from the material grid
+
+We excluded 3 mm and tested six nearby rolling values on another six fresh positions. The prior wait passed 214/360 and the nominal wait 182/360. The difference was +8.89 points [4.44, 13.61]. Against immediate exact sensing (200 passes), the prior wait gained 3.89 points [−0.83, 8.33]. The fixed prior alone passed 204. The extra ten passes with delayed sensing correspond to a break-even incremental cost of 2.78 points before accounting for uncertainty.
+
+At 3.05 mm, prior wait versus nominal wait was 29 versus 8 out of 60. All failed at 3.20 mm. The two follow-ups share policies and were designed after inspecting earlier data. They support a local fallback effect. A matched test on independently trained controllers, different objects and real sensor delays remains necessary.
+
+---
+
+# 28. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -558,7 +654,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 25. Reproduction record and references
+# 29. Reproduction record and references
 
 ## Availability and declarations
 
@@ -589,3 +685,5 @@ Draft status. This document is an exploratory simulation manuscript. The experim
 [10] [Active Measure Reinforcement Learning for Observation Cost Minimization](https://arxiv.org/abs/2005.12697). arXiv:2005.12697.
 
 [11] [Act-Then-Measure](https://arxiv.org/abs/2303.08271). arXiv:2303.08271.
+
+[12] W. Yu, J. Tan, C. K. Liu and G. Turk. [Preparing for the Unknown: Learning a Universal Policy with Online System Identification](https://arxiv.org/abs/1702.02453). arXiv:1702.02453.

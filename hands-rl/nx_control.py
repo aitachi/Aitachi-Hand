@@ -164,22 +164,42 @@ class Trial:
 
 @lru_cache(None)
 def shaped(d, shape):
-    import copy
-
-    import mujoco as mj
-
-    import cg
-
+    if shape.startswith("fillet"):
+        return make_profile(d, fillet(int(shape[6:]) / 100))
     n = {"oval": 64, "mild": 64, "hex": 6, "polygon": 64}[shape]
     theta = np.arange(n) * 2 * np.pi / n
     profile = np.c_[
         np.cos(theta),
         np.sin(theta) * (0.96 if shape == "oval" else 0.99 if shape == "mild" else 1),
     ]
+    return make_profile(d, profile)
+
+
+def fillet(r):
+    if not 0 < r < 1:
+        raise ValueError(r)
+    a = np.arange(6)[:, None] * np.pi / 3
+    b = a + np.linspace(-np.pi / 6, np.pi / 6, 13)
+    return np.stack(
+        [(1 - r) * np.cos(a) + r * np.cos(b), (1 - r) * np.sin(a) + r * np.sin(b)],
+        axis=-1,
+    ).reshape(-1, 2)
+
+
+def make_profile(d, profile):
+    import copy
+
+    import mujoco as mj
+
+    import cg
+
     e = copy.copy(engine(d))
     e.m, e.t, e.a = cg.plant(d, 14, profile)
+    mesh = e.m.geom_dataid[e.m.geom("wall").id]
+    first = e.m.mesh_vertadr[mesh]
+    xyz = e.m.mesh_vert[first : first + e.m.mesh_vertnum[mesh]]
     np.testing.assert_allclose(
-        sorted(e.m.geom("wall").size)[::2], [0.006, d * 0.0005], atol=1.0e-7
+        np.linalg.norm(xyz, axis=1).max(), np.hypot(0.006, d * 0.0005), atol=1.0e-7
     )
     e.d = mj.MjData(e.m)
     e.lid = e.m.body("lid").id

@@ -280,6 +280,9 @@ class Engine:
             if self.fixed is not None:
                 target = self.fixed[self.i]
             self.command[self.i] = target
+            if getattr(self, "backend", None) is not None:
+                self.backend(self, target)
+                continue
             d.ctrl[a[:10]] = target
             mj.mj_step(m, d)
             row = self.x[self.i]

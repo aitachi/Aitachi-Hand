@@ -4,7 +4,7 @@ Draft manuscript • Aitachi-Hand research project • Simulation study • Auth
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Hexagonal caps fail throughout.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes.
 
 ![Friction allocation](friction.png)
 
@@ -355,7 +355,81 @@ A useful next test is an explicit contact schedule that chooses face pairs befor
 
 ---
 
-# 17. Reproducibility and interpretation
+# 17. Study IV • Does feedback protect the handoff?
+
+We froze the success criteria and tested 560 additional scenes. Seven diameters, five friction pairs, eight profiles and two starts per cell were crossed. The new profiles were hexagons rounded with arc radii of 90%, 65% and 30% of the outer radius. Training used 95%, 80% and 50% instead. Diameter, geometry and initial yaw remained available.
+
+## Controllers and estimands
+
+All controllers include contour tracking and cycle-level compensation for vertical drift and lost travel. On the three most angular profiles we approximate the radial pregrasp boundary and predict mesh gaps at six-step intervals. A leaky force integral modulates each fingertip. If either supporting finger carries less than 0.16 N early in a handoff, the releasing finger receives an inward correction. This local reflex uses the preceding 2 ms physics step. Cycle feedback has a 20 ms delay.
+
+Each learning method used four seeds and 8,192 decisions per seed. We trained with the original contour controller and introduced the intervention at evaluation. Seeds 11, 22 and 33 used Linux and seed 44 used Windows, confounding training platform with seed. All test simulations ran on Linux. Every policy reused the same 560 initial conditions.
+
+| Controller | Hits | Trials | Rate | Change (pp) | 95% interval |
+|---|---|---|---|---|---|
+| Original feedback | 306 | 560 | 54.64% | 0.00 | |
+| Modified feedback | 306 | 560 | 54.64% | reference | |
+| PPO | 1236 | 2240 | 55.18% | +0.54 | -0.40 to 1.61 |
+| SAC | 1241 | 2240 | 55.40% | +0.76 | 0.18 to 1.47 |
+| TD3 | 1224 | 2240 | 54.64% | 0.00 | -1.29 to 1.21 |
+| TRPO | 1227 | 2240 | 54.78% | +0.13 | -0.58 to 0.94 |
+
+We independently resampled diameter and training seed blocks 100,000 times per method. CPU recomputation matched every GPU sum. The percentile intervals are exploratory and omit multiplicity correction. SAC recovered 47 trials and lost 30 relative to modified feedback. Its small advantage does not establish broad superiority. Every method failed on all sharp hexagons.
+
+---
+
+# 18. A successful lift can precede a failed handoff
+
+The number of sharp hexagons raised by more than 2 mm at 0.6 s increased from 12 to 70 out of 70. The number reaching 6 N increased from zero to 28. A low-force failure can look safer when the object never leaves the stand.
+
+## Interlock and stroke ablations
+
+On 210 new placements, freezing the releasing joints during low support using a three-sample check at 0.2 N, with extra relief above 2.8 N, increased sustained support from 8 to 33 trials. Overloads fell from 74 to 40. None passed. The combination does not isolate each component.
+
+On another 210 placements we increased stroke in units of the stored trajectory increment. For the 65% fillet, zero, three, six and nine units yielded 0, 0, 13 and 4 passes out of 70. We fixed six units and drew four fresh placements per diameter and friction pair.
+
+| 65% fillet confirmation | No extra stroke | Six units |
+|---|---|---|
+| Strict passes | 0 / 140 | 26 / 140 |
+| Final angle in range | 0 / 140 | 44 / 140 |
+| Sustained support | 69 / 140 | 66 / 140 |
+| Peak at least 6 N | 26 / 140 | 40 / 140 |
+| Median net angle | 304.82 deg | 350.13 deg |
+
+The comparison supports a profile-specific improvement with a force penalty. We selected this gain after the primary experiment and exclude it from the main success rates.
+
+## Offline search
+
+We separately explored 56, 28 and 40 starts with increasingly flexible searches. The last compared 28 simulated candidates per cycle using privileged state copies, vertical and angular adjustments and terminal velocity costs. Two selected trajectories reached 364.94 and 364.40 degrees and settled without returning to the stand. Both temporarily lost all fingertip support. The first reached 8.99 N, reversed by 9.98 degrees and completed only 10, 8 and 14 valid exchanges. Neither qualifies as continuous supported rotation. Such search cannot estimate online performance.
+
+---
+
+# 19. Articulated closed-loop transfer
+
+A fixed-carpus, 16-joint Bullet model replaced fingertip trajectory replay. The controller reads Bullet contacts, poses and joint velocities. MuJoCo supplies bias, forward kinematics and local trajectory queries but never advances the object in these trials. We test a common model-based controller under two dynamics solvers.
+
+## Contact and actuator limits
+
+We used joint gains fitted on earlier free-space excitation. Two controllers and two Bullet contact settings shared 100 new scenes. Each pass requires continuous two-finger support after lift-off, peak force below 6 N, and the full rotation, exchange, clearance and stopping checks.
+
+| Controller and engine | Pass | Support | Overload | No return |
+|---|---|---|---|---|
+| Gap guard, MuJoCo | 46 | 46 | 17 | 52 |
+| Gap guard, Bullet default | 0 | 67 | 97 | 84 |
+| Gap guard, Bullet 3000 N/m | 0 | 90 | 100 | 72 |
+| Force integral, MuJoCo | 46 | 50 | 13 | 69 |
+| Force integral, Bullet default | 0 | 67 | 94 | 85 |
+| Force integral, Bullet 3000 N/m | 0 | 95 | 100 | 80 |
+
+On 36 additional paired scenes reducing the motor limit from 1 to 0.08 Nm reduced overloads from 35 to zero, but sustained support declined from 26 to five. A force-responsive limit capped at 0.16 Nm produced zero overloads and eight sustained-support episodes. All failed.
+
+## Interpretation
+
+Force and work depend on solver reporting. Bullet work uses contact forces and their moment arms. Explicit torsional moments were unavailable in that calculation. Free-space agreement is insufficient evidence for loaded calibration. Neither the magnitude of this transfer gap nor the method ranking should be extrapolated to hardware. Scripts and results are available in hands-rl/hx_*.py and hands-rl/handoff.
+
+---
+
+# 20. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -374,7 +448,7 @@ Contact dynamics can magnify small numerical differences [8]. Earlier diagnostic
 
 The Study I lookup table assumes friction metadata without charging for its measurement. The dominant intervention is a mount change made before a trial. A fixed production fixture might preclude the improvement. Unknown diameter, texture, thread geometry, noisy force sensing, actuator delays and deformable caps were not evaluated. The initial posture is set by simulation, and the task does not unscrew a threaded cap. These results describe unsupported rotation of a freely moving rigid cylinder.
 
-Only three diameters contribute to the Study I selector. The nearest-neighbor component and its constants merit comparison with continuous pose optimization and a learned selector under matched calibration costs. The policy receives true simulated quantities. Full closed-loop cross-engine validation and hardware testing remain open. A future blinded experiment should vary mounting error, measure the friction estimation cost and hold out entire materials and shape families.
+Only three diameters contribute to the Study I selector. The nearest-neighbor component and its constants merit comparison with continuous pose optimization and a learned selector under matched calibration costs. The policy receives true simulated quantities. Study IV tests a shared controller across engines. Hardware testing remains open. A future blinded experiment should vary mounting error, measure the friction estimation cost and hold out entire materials and shape families.
 
 ## Conclusion
 
@@ -382,7 +456,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 18. Reproduction record and references
+# 21. Reproduction record and references
 
 ## Availability and declarations
 

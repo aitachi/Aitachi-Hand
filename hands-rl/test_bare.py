@@ -92,7 +92,9 @@ class BareTests(unittest.TestCase):
                 .split("![")[1]
                 .split("](")[1]
                 .split(")")[0],
-                "gifs/profile_oval.gif",
+                "hands-rl/handoff/handoff.gif"
+                if path.name in ("README.md", "README.zh.md")
+                else "gifs/profile_oval.gif",
             )
 
     def test_metrics(self):

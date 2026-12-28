@@ -6,6 +6,16 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+### Finger handoff and articulated closed-loop transfer
+
+Across 560 matched scenes, feedback passed 54.64% and SAC averaged 55.40% over four seeds. Sharp hexagons still failed. Extra stroke on 65% fillets improved strict success from 0/140 to 26/140 on fresh placements, but overloads increased from 26 to 40.
+
+![Same TRPO policy, passing rounded cap and failing sharp hexagon](hands-rl/handoff/handoff.gif)
+
+Both [offline search examples](hands-rl/handoff/offline.gif) complete a revolution and settle. Both fail the force and support requirements.
+
+[Protocol and results](hands-rl/handoff/README.md) · [Research draft PDF](hands-rl/geometry/paper.pdf) · [Episode data](hands-rl/handoff/outcomes.csv)
+
 <!-- finger-turn -->
 ### Fixed-wrist ORCA rotation across cap profiles
 
@@ -15,7 +25,7 @@ Seven sizes, five profiles, five friction pairs and two starts give 350 matched 
 
 Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 19 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 22 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 
@@ -345,4 +355,3 @@ Simulation-scoped results; deployment requires the separate guarded replay pipel
 - 📊 12 comparison figures: `figures/`
 - 🧾 Servo command appendix: textbook Appendix A / `docs/`
 - 🌐 Project site: http://115.190.62.87/Aitachi-Hand/
-

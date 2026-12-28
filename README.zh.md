@@ -6,6 +6,16 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+### 三指换位与跨引擎闭环实验
+
+16 份策略各训练 8,192 次决策。560 个配对场景中，传统反馈通过 54.64%，SAC 四个种子平均通过 55.40%。尖角六角盖严格通过率仍为零。新初态复验中，65% 倒圆盖增加旋转行程后从 0/140 提高到 26/140，指力超限也从 26 次增至 40 次。
+
+![左侧倒圆盖成功，右侧尖角盖失败](hands-rl/handoff/handoff.gif)
+
+图中两例使用同一 TRPO 策略。另有两条[离线搜索轨迹](hands-rl/handoff/offline.gif)转满一圈并停稳，但均有承力中断与超限，计为失败。
+
+[实验与复现](hands-rl/handoff/README.md) · [研究初稿 PDF](hands-rl/geometry/paper.pdf) · [逐次记录](hands-rl/handoff/outcomes.csv)
+
 <!-- finger-turn -->
 ### 原装 ORCA 三指空中转盖｜轮廓跟踪与跨引擎复测
 
@@ -15,7 +25,7 @@
 
 全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。
 
-[英文论文初稿 · 19 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 22 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 
@@ -340,9 +350,8 @@ python scripts/gen_readme.py            # 刷新本 README
 结果限于仿真；真机部署需另走受护栏的分段回放管线（限速/电流/温度/电压/停滞四重保护+摄像头矫正）。本对比固定单一预算——逐方法调参可能改变排名，这是一次*受控*对比而非穷举对比。
 
 ## 交付物
-- 📕 全栈教材（19 页 PDF，中文）：`textbook/main.pdf`
+- 📕 全栈教材（22 页 PDF，中文）：`textbook/main.pdf`
 - 📄 IEEE 论文：`paper/ieee_main.pdf`（结果表由 `results/summary.json` 自动生成）
 - 📊 12 张对比学术图：`figures/`
 - 🧾 舵机指令附录：教材附录 A / `docs/`
 - 🌐 项目站点：http://115.190.62.87/Aitachi-Hand/
-

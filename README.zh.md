@@ -55,7 +55,9 @@
 
 [何时值得测量？](hands-rl/cross_task/priors/value125.md) 3,024 对测量决策、五任务回溯与 36 对关节仿真。Bullet 有 22 条完整轨迹通过两项力检查，仍无一转满一圈。
 
-[英文论文初稿 · 46 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[接管时机与失效边界](hands-rl/cross_task/priors/early127.md) 360 个接近条件中有 135 个在残差控制接管前已判失败。新增六臂对照、双种子回溯核验和关节指令周期实验。
+
+[英文论文初稿 · 48 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -1,0 +1,9 @@
+profile,mu,prefixes,chosen_bad,all_mounts_bad,bad_without_final_alarm,late_calls,any_arm_success
+round,1.0,45,3,0,3,4,0
+round,1.2,45,0,0,0,178,133
+fillet90,1.0,45,4,0,4,7,0
+fillet90,1.2,45,0,0,0,155,49
+oval,1.0,45,37,30,7,0,0
+oval,1.2,45,31,21,10,19,0
+fillet65,1.0,45,30,27,3,0,0
+fillet65,1.2,45,30,27,5,0,0

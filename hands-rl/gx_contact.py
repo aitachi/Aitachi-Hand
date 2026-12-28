@@ -15,9 +15,23 @@ from gx_rig import rot as matrix
 from nx_control import fillet
 
 
-def physics(e, case, gain, soft=0, contact_damping=4.0, normal_trace=None):
+def physics(
+    e,
+    case,
+    gain,
+    soft=0,
+    contact_damping=4.0,
+    normal_trace=None,
+    *,
+    substeps=1,
+    hold=1,
+    loads=None,
+):
     d, j, seed, _, _, _, shape = case
     h = build(e, *FRICTION[j])
+    if substeps not in (1, 2) or hold not in (1, 2):
+        raise ValueError("unsupported integration or command interval")
+    p.setTimeStep(0.002 / substeps)
     if soft:
         for jnt in IDS:
             p.changeDynamics(
@@ -99,8 +113,16 @@ def physics(e, case, gain, soft=0, contact_damping=4.0, normal_trace=None):
     while True:
         u = yield state
         x = np.zeros(43)
-        command(h, u, gain)
-        p.stepSimulation()
+        if e.i % hold == 0:
+            command(h, u, gain)
+        for _ in range(substeps):
+            p.stepSimulation()
+            if loads is not None:
+                f = [0.0, 0.0, 0.0]
+                for cp in p.getContactPoints(bodyA=cap, bodyB=h):
+                    if cp[4] in tips:
+                        f[tips.index(cp[4])] += cp[9]
+                loads.append(f)
         joints = p.getJointStates(h, IDS)
         x[:16] = [s[0] for s in joints]
         state = (x, [s[1] for s in joints])

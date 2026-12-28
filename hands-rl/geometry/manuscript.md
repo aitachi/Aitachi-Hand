@@ -1032,7 +1032,57 @@ MuJoCo flagged 18 trajectories at native resolution, seven at 80 ms and three at
 
 ---
 
-# 44. Reproducibility and interpretation
+# 44. Did the opportunity expire before control?
+
+The first residual call follows a 300-step approach. We replayed 360 distinct approach conditions at the selected mount and two fixed alternatives. Failure to launch within this prefix, renewed table contact, other forbidden contact, overload or loss of paired support after launch already excludes strict success. We verified zero downstream successes for every flagged selected prefix.
+
+![Prefix and paired contrasts](../cross_task/priors/early127.png)
+
+Figure. Left counts each selected prefix once. Right crosses four policies with those prefixes, resampling policies and five starts per diameter 25,000 times. Materials and profiles are fixed. Each arm has 1,440 cases. Intervals are exploratory and pointwise.
+
+For oval and fillet65, 128/180 prefixes failed irreversibly, including 105 that failed at all three mounts. A single last-frame support test would miss 32 of 135 failures across profiles. At sliding friction 1.0, only 74/180 prefixes failed early but none of the 720 policy cases succeeded in any arm. The approach alone cannot explain low-friction failure.
+
+## Changing the first four hints
+
+With a fixed sliding hint, we replaced the 3 mm rolling hint on calls 1–4 or 5–8. Early exact sensing scored 158 versus 159 fixed, a difference of −0.07 points (−2.71 to 2.71). Network-only and feedback-only substitutions each scored 158 but changed 13 and 23 outcomes respectively. On round and fillet90 at friction 1.2 the early contrast widened to −0.28 (−10.83 to 10.83). Pooled near-zero effects cannot establish interchangeability.
+
+[Act-Then-Measure](https://arxiv.org/abs/2303.08271) studies joint control and measurement choices. Here we freeze control weights and intervene on hint timing. This isolates a restricted decision opportunity without learning an optimal sensing policy.
+
+---
+
+# 45. Two checks on temporal resolution
+
+## B / Independent seed, matched proposal counts
+
+We checked seed 1912 against archived seed 1911 at the same proposal counts. The first active block is the first interval of 4,096 proposals with any step halving. This brackets activation without identifying the exact first update.
+
+|Task|KL limit|Cutoff|First block end 1911 / 1912|Cumulative counts|
+|---|---|---|---|---|
+|Navigation|0.01|32,768|16,384 / 20,480|8,378 / 9,025|
+|Navigation|0.001|32,768|8,192 / 8,192|19,954 / 20,600|
+|Grasp|0.01|12,288|Neither by cutoff|0 / 0|
+|Grasp|0.001|12,288|4,096 / 4,096|477 / 508|
+
+Table. Counts are proposals requiring one or more halvings. Task-specific interim cutoffs reflect available matched logs. They do not support comparisons of final performance.
+
+The shorter diagnostic misses default-threshold activation on navigation in both seeds. This replicates a monitoring issue. Return, transfer and device sensitivity remain open. Neither partial CPU panel is combined with the historical GPU results.
+
+## C / Integration step versus command hold
+
+We varied the Bullet integration step and the interval between motor commands independently. The outer controller ran every 2 ms. Each cell reused eight 28 mm cases crossing round and hexagonal profiles with two friction settings and two starts. Force checks used all substeps from the detected lift sample for support and the entire trace for peaks.
+
+|Step / command (ms)|Full length|Force violations|Maximum spin|Peak load|
+|---|---|---|---|---|
+|2 / 2|6/8|1|10.96 deg|4.60 N|
+|2 / 4|5/8|0|21.01 deg|4.71 N|
+|1 / 2|6/8|1|17.37 deg|5.72 N|
+|1 / 4|7/8|1|12.21 deg|5.53 N|
+
+All 32 lifted and none succeeded. At 1 ms, retaining only controller samples understated seven of sixteen peaks by up to 0.58 N without changing a binary violation flag. The tested timing changes alone did not rescue rotation. Fixed numerical servo gains need not match physical impedance across steps. No hardware inference is warranted.
+
+---
+
+# 46. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1059,7 +1109,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 45. Reproduction record and references
+# 47. Reproduction record and references
 
 ## Availability and declarations
 

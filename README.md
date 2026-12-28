@@ -55,7 +55,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [When does a reading help?](hands-rl/cross_task/priors/value125.md) · 3,024 paired decisions, five-task backtracking and 36 matched hand cases. In Bullet, 22 full trajectories passed both force checks but none completed a turn.
 
-[Research draft · 46 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[When control starts too late](hands-rl/cross_task/priors/early127.md) · 135 of 360 approach conditions already failed before residual control. Six interventions, two training seeds for onset checks and a separate command-rate test.
+
+[Research draft · 48 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

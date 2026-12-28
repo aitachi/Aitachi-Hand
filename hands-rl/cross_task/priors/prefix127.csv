@@ -1,0 +1,13 @@
+shape,pose,cases,any_irreversible,never_lifted,returned,other,overload,lost_pair,last_pair_missing
+round,chosen,90,3,0,3,0,0,0,0
+round,zero,90,7,0,7,0,0,6,0
+round,one,90,3,0,3,0,0,0,0
+fillet90,chosen,90,4,0,4,0,0,4,0
+fillet90,zero,90,0,0,0,0,0,0,0
+fillet90,one,90,0,0,0,0,0,0,0
+oval,chosen,90,68,1,66,0,0,68,51
+oval,zero,90,70,0,66,0,0,70,45
+oval,one,90,72,0,72,0,0,72,44
+fillet65,chosen,90,60,12,60,0,0,60,52
+fillet65,zero,90,60,13,60,0,0,60,55
+fillet65,one,90,54,18,54,0,0,54,51

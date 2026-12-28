@@ -15,7 +15,7 @@ from gx_rig import rot as matrix
 from nx_control import fillet
 
 
-def physics(e, case, gain, soft=0, contact_damping=4.0):
+def physics(e, case, gain, soft=0, contact_damping=4.0, normal_trace=None):
     d, j, seed, _, _, _, shape = case
     h = build(e, *FRICTION[j])
     if soft:
@@ -132,6 +132,8 @@ def physics(e, case, gain, soft=0, contact_damping=4.0):
                 )
                 dx, dy, _ = np.subtract(c[5], pos)
                 x[32 + i] += dx * force[1] - dy * force[0]
+                if normal_trace is not None:
+                    normal_trace[e.i, i] += c[9] * (dx * c[7][1] - dy * c[7][0])
             else:
                 x[37] += 1
 

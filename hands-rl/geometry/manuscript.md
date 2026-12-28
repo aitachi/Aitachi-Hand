@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 36 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 40 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -785,7 +785,61 @@ Table. Signed impulses over the first 80 ms after release, in micro N m s. Each 
 
 ---
 
-# 34. Reproducibility and interpretation
+# 34. What should the controller assume while waiting?
+
+## A. Delay, acquisition and shape
+
+We fixed sliding friction at 1.2 and varied rolling length over 2.1, 2.5, 2.9 and 3.1 mm. Across three profiles, diameters 27–29 mm, four placements per diameter and four frozen policies, 576 matched cases each received 11 simulations. Until delivery, both the policy and feedback used a nominal 2 mm or a high 3 mm value. From call 11 both used 2 mm. No arm changes the action bounds. An immediate reading passed 190 cases. Without delivery, nominal passed 180 and high passed 184.
+
+|Calls before delivery|Nominal passes|High passes|High wins / losses|Net vs holding high (pp)|
+|---|---|---|---|---|
+|2|193|186|9 / 16|−0.65|
+|4|187|186|20 / 21|−0.65|
+|6|188|190|27 / 25|+0.04|
+|8|188|181|27 / 34|−1.52|
+
+Net gain charges one percentage point per scheduled reading even on early termination. Equal weighting of these delays gives high minus nominal −0.56 points (95% crossed bootstrap −2.91 to +1.74). By diameter the estimates were +1.69, +0.39 and −3.78. By profile they were −5.08 for fillet90, −0.39 for mild and +3.78 for round.
+
+## A rule selected on the first panel
+
+We chose high only for round caps using known labels. We then changed policy seeds and starts and tested 26–30 mm. Across 720 cases and four delays, nominal, high and the rule passed 728, 799 and 749 of 2,880 respectively. High gained 2.47 points over nominal [0.97, 3.89]. Even at 27–29 mm it gained 3.47 points. On fillet90 within these diameters, the estimate reversed to +6.08. Policy and placement changes remain confounded.
+
+The rule lost 1.74 points to always high [−3.13, −0.35]. Against assigning high randomly with probability one third, its advantage was −0.09 [−0.67, 0.52] using the exact expected comparator. Even free shape information did not establish better targeting.
+
+Waiting contrasts use 50,000 draws of policies and placements within fixed diameters, preserving repeated delays and materials. Four policies provide limited resolution. [Lee and Jamieson (2026)](https://arxiv.org/abs/2603.03480) study regret under delayed observations. Here only a material reading is delayed, the policy is frozen and success is terminal. Their bounds do not establish the value of this waiting rule.
+
+---
+
+# 35. Optimizer transfer and contact mechanics
+
+## B. Does learning-rate feedback transfer at full budget?
+
+We trained fixed PPO and a KL controller on seeds 1411–1413, pairing both arms on one CPU host per task and seed. They share the first update. The controller rescales the next rate by the square root of target KL (0.02) over observed KL, clipped to 0.7–1.3, with rate limits 0.000075 and 0.0009. These 30 runs are separate from the main matrix. Each uses 64 starts per condition. Differences below are percentage points.
+
+|Test|Fixed %|Adaptive %|Walker difference|Other four mean|
+|---|---|---|---|---|
+|Native|89.90|86.04|−19.79|+0.13|
+|Reversed bias with prior|74.27|65.52|−53.65|+2.47|
+
+On Walker under reversal with correction, adaptive minus fixed was −26.56, −76.56 and −57.81 points. Subtracting the corresponding difference without correction gives −26.56, −71.88 and +1.56. Thus the large performance deficit replicates in direction, but a specific interaction with the prior is uncertain. Three paired seeds allow a minimum two-sided sign-test p of 0.25. Task exclusion is exploratory.
+
+## C. Does normal force explain the release gap?
+
+We reproduced the preceding release panel and added 36 starts. Across all settings, 15 new starts shared the releasing finger. Mean signed yaw impulses in the next 80 ms are in micro N m s. Each row uses exactly those starts.
+
+|Setting|Normal|Tangential|Strict passes on all 36|
+|---|---|---|---|
+|MuJoCo|−68.5|494.9|17|
+|Bullet 1000 / 1|20.2|−110.1|0|
+|Bullet 1000 / 4|76.9|−51.0|0|
+|Bullet 3000 / 1|100.3|−169.1|0|
+|Bullet 3000 / 4|32.2|−225.4|0|
+
+Normal contributions oppose the observed gap. Eight sliding-sphere tests check Bullet force signs. Event selection and differing states prevent causal attribution. Force moments omit contact couples. Articulated transfer and hardware safety remain open.
+
+---
+
+# 36. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -812,7 +866,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 35. Reproduction record and references
+# 37. Reproduction record and references
 
 ## Availability and declarations
 

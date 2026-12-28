@@ -45,7 +45,9 @@ Seven sizes, five profiles, five friction pairs and two starts give 350 matched 
 
 Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 36 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[New paired tests](hands-rl/cross_task/priors/waiting.md) · Using a high prior only for round caps passed 749 of 2,880 held-out cases across delays, versus 799 with a uniform high prior. The adaptive learning rate reduced Walker success under reversed bias with a fixed correction in all three new seeds.
+
+[Research draft · 38 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

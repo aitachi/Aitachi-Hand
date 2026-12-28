@@ -33,11 +33,24 @@ def trace(e, torque):
     return [fixed, None, None, None, None]
 
 
-def run(c):
+def run(c, decompose=False):
     if not p.isConnected():
         p.connect(p.DIRECT)
     e = engine(c[0]) if c[-1] == "round" else shaped(c[0], c[-1])
     moment = np.zeros((4060, 3))
+    normal = np.zeros_like(moment) if decompose else None
+    parts = []
+
+    def summarize(torque, event):
+        if event[1] is None:
+            return None
+        i = event[1]
+        n = normal[i : i + 40]
+        shear = torque[i : i + 40] - n
+        values = [float(0.002 * a.sum()) for a in (n, shear)]
+        assert np.isclose(sum(values), event[4][0], atol=1e-12, rtol=0)
+        return values
+
     seen = []
     wrench = np.zeros(6)
 
@@ -60,6 +73,9 @@ def run(c):
             force = sign * (wrench[:3] @ con.frame.reshape(3, 3))
             dx, dy, _ = con.pos - e.d.xipos[e.lid]
             moment[t, e.t.index(g)] += dx * force[1] - dy * force[0]
+            if decompose:
+                n = sign * wrench[0] * con.frame.reshape(3, 3)[0]
+                normal[t, e.t.index(g)] += dx * n[1] - dy * n[0]
 
     assert getattr(e, "monitor", None) is None
     e.monitor = monitor
@@ -70,19 +86,27 @@ def run(c):
     assert seen == list(range(260, e.i))
     out = [c, r]
     traces = [trace(e, moment)]
+    if decompose:
+        parts.append(summarize(moment, traces[-1]))
     original = hx_loop.physics
     try:
         for soft in (1000, 3000):
             for damping in (1.0, 4.0):
-                hx_loop.physics = partial(gx_contact.physics, contact_damping=damping)
+                if decompose:
+                    normal.fill(0)
+                hx_loop.physics = partial(
+                    gx_contact.physics, contact_damping=damping, normal_trace=normal
+                )
                 e.backend = Adaptive(c, 0.16)
                 e.backend.soft = soft
                 out.append(Force().run(c))
                 traces.append(trace(e, e.x[:, 32:35]))
+                if decompose:
+                    parts.append(summarize(e.x[:, 32:35], traces[-1]))
     finally:
         hx_loop.physics = original
         e.backend = None
-    return out, traces
+    return (out, traces, parts) if decompose else (out, traces)
 
 
 if __name__ == "__main__":

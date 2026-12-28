@@ -656,36 +656,36 @@ def localization_repair(lang):
 def geometry_study(lang):
     title, main, caution, links = {
         "zh": (
-            "原装 ORCA 三指转盖｜连续抓取优化与延迟补偿",
-            "手腕固定，抓起后交替换指，在空中转满 360° 并停稳。下图为 4 种已标定尺寸在 20 ms 观测延迟、滑动摩擦 1.2、滚动参数 2 mm 下的首例。复测 7 个尺寸和 5 组摩擦，PPO **86.63%**（1,516/1,750），同条件反馈 **87.43%**（306/350）。",
-            "未标定的 4 个尺寸两轮 PPO 分别为 80.4% 和 77.2%。100 ms 延迟下，反馈时差补偿把通过率从 73.43% 提到 87.43%。整体未达 90%，未证实 PPO 稳定优于反馈。4% 椭圆与六角盖均未通过，PyBullet 回放未保持悬空。尚未上真机。",
-            "英文论文初稿 · 15 页",
+            "原装 ORCA 三指空中转盖｜轮廓跟踪与跨引擎复测",
+            "固定手腕，三指直接接触。7 种尺寸 × 5 种外形 × 5 档摩擦 × 2 个初态共 350 个场景。4% 椭圆盖从圆形规划的 **0/70** 提高到动态轮廓反馈的 **46/70**。下图精选低摩擦 1.0 下 4 个成功试次，同组 PPO 种子 11 通过 7/14。",
+            "全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。",
+            "英文论文初稿 · 19 页",
         ),
         "en": (
-            "Fixed-wrist ORCA rotation under uncertain friction",
-            "The first nominal trials for four calibrated sizes show lift, alternating finger gaiting and a full turn with a stable hold. Across seven sizes and five friction pairs at 20 ms observation lag, PPO passed **86.63%** (1,516/1,750) and matched feedback **87.43%** (306/350).",
-            "On four sizes without individual calibration PPO reached 80.4% and 77.2% in two panels. At 100 ms, timing compensation raised feedback success from 73.43% to 87.43%. The 90% target remains open. Neither 4% ovals nor hexagons passed. PyBullet replay lost clearance. Simulation only.",
-            "Research draft · 15 pages",
+            "Fixed-wrist ORCA rotation across cap profiles",
+            "Seven sizes, five profiles, five friction pairs and two starts give 350 matched scenes. Dynamic feedback raised 4% oval success from **0/70 to 46/70**. The four selected PPO successes below use sliding friction 1.0. Seed 11 passed 7/14 in this subset.",
+            "Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.",
+            "Research draft · 19 pages",
         ),
         "ja": (
-            "手首を固定した ORCA の三指回転と遅延補償",
-            "映像は校正済みの4サイズでの初回試行。7サイズと5つの摩擦条件、観測遅延20 msで、PPOは **86.63%**（1,516/1,750）、フィードバック制御は **87.43%**（306/350）。",
-            "未校正の4サイズではPPOは80.4%と77.2%。100 msの遅延補償で制御成功率は73.43%から87.43%へ改善。全体目標90%は未達。4%の楕円と六角形は失敗し、PyBulletでは浮上を維持できませんでした。実機未検証。",
-            "英語論文草稿 · 15 ページ",
+            "手首を固定した ORCA の三指回転と輪郭追従",
+            "7サイズ、5形状、摩擦5条件、初期状態2通りの350場面で評価。4%の楕円は **0/70 から46/70** に改善。映像は摩擦係数1.0での成功例4件です。同条件でPPOシード11は7/14でした。",
+            "全条件でMuJoCoのフィードバックは **65.14%**、PPOは **64.95%**。速度補正したPyBulletの指先再生では18.29%と16.86%。六角形は全件失敗し、90%目標は未達。実機未検証。",
+            "英語論文草稿 · 19 ページ",
         ),
         "ko": (
-            "손목을 고정한 ORCA 세 손가락 회전과 지연 보상",
-            "영상은 보정된 네 크기의 첫 시도입니다. 7개 크기와 5가지 마찰 조건에서 관측 지연이 20 ms일 때 PPO는 **86.63%** (1,516/1,750), 피드백 제어는 **87.43%** (306/350)입니다.",
-            "미보정 크기 네 종류에서 PPO는 80.4%와 77.2%였습니다. 100 ms 지연 보상으로 피드백 성공률이 73.43%에서 87.43%로 올랐습니다. 전체 목표 90%는 미달했습니다. 4% 타원과 육각형은 실패했고 PyBullet에서 공중 유지에 실패했습니다. 실기 검증 전입니다.",
-            "영문 논문 초안 · 15쪽",
+            "손목을 고정한 ORCA 세 손가락 회전과 윤곽 추적",
+            "크기 7종, 형상 5종, 마찰 5조건, 초기 상태 2개로 총 350개 장면을 평가했습니다. 4% 타원의 성공 건수는 **0/70에서 46/70** 으로 늘었습니다. 영상은 마찰 계수 1.0의 성공 사례 4건입니다. PPO 시드 11은 이 조건에서 7/14에 성공했습니다.",
+            "전체 MuJoCo 피드백 성공률은 **65.14%**, PPO는 **64.95%** 입니다. 속도를 보정한 PyBullet 손끝 재생에서는 18.29%와 16.86%입니다. 육각형은 모두 실패했고 90% 목표는 미달했습니다. 실기 검증 전입니다.",
+            "영문 논문 초안 · 19쪽",
         ),
     }[lang]
     path = "hands-rl/geometry"
     return "\n\n".join([
         "<!-- finger-turn -->\n### " + title, main,
-        "![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)", caution,
-        f"[{links}]({path}/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript]({path}/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I]({path}/README.md)",
-        f"![PPO vs matched feedback]({path}/paired_ppo.png)",
+        "![Four successful oval replays at sliding friction 1.0](gifs/profile_oval.gif)", caution,
+        f"[{links}]({path}/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript]({path}/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I]({path}/README.md)",
+        f"![Contour tracking ablations]({path}/outline.png)",
     ])
 
 

@@ -7,17 +7,17 @@
 언어: [English](README.md) | [中文](README.zh.md) | [日本語](README.ja.md) | **한국어**
 
 <!-- finger-turn -->
-### 손목을 고정한 ORCA 세 손가락 회전과 지연 보상
+### 손목을 고정한 ORCA 세 손가락 회전과 윤곽 추적
 
-영상은 보정된 네 크기의 첫 시도입니다. 7개 크기와 5가지 마찰 조건에서 관측 지연이 20 ms일 때 PPO는 **86.63%** (1,516/1,750), 피드백 제어는 **87.43%** (306/350)입니다.
+크기 7종, 형상 5종, 마찰 5조건, 초기 상태 2개로 총 350개 장면을 평가했습니다. 4% 타원의 성공 건수는 **0/70에서 46/70** 으로 늘었습니다. 영상은 마찰 계수 1.0의 성공 사례 4건입니다. PPO 시드 11은 이 조건에서 7/14에 성공했습니다.
 
-![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
+![Four successful oval replays at sliding friction 1.0](gifs/profile_oval.gif)
 
-미보정 크기 네 종류에서 PPO는 80.4%와 77.2%였습니다. 100 ms 지연 보상으로 피드백 성공률이 73.43%에서 87.43%로 올랐습니다. 전체 목표 90%는 미달했습니다. 4% 타원과 육각형은 실패했고 PyBullet에서 공중 유지에 실패했습니다. 실기 검증 전입니다.
+전체 MuJoCo 피드백 성공률은 **65.14%**, PPO는 **64.95%** 입니다. 속도를 보정한 PyBullet 손끝 재생에서는 18.29%와 16.86%입니다. 육각형은 모두 실패했고 90% 목표는 미달했습니다. 실기 검증 전입니다.
 
-[영문 논문 초안 · 15쪽](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
+[영문 논문 초안 · 19쪽](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
-![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
+![Contour tracking ablations](hands-rl/geometry/outline.png)
 
 ### 구름 마찰 0.002 m에서 ORCA 기본 손끝으로 회전
 

@@ -1,5 +1,7 @@
 # 接触几何与残差强化学习联合优化
 
+[第三项研究 · 最新全外形评测与跨引擎验证](../profile/README.md)
+
 [第二项研究与最新结果](../transfer/README.md) · [连续优化回放](../../gifs/contact_delay.gif)
 
 [英文论文初稿 PDF](paper.pdf) · [可编辑论文](manuscript.md) · [四尺寸实测 GIF](../../gifs/geometry_transfer.gif) · [结果](summary.json) · [配对数据](paired.json) · [区间](intervals.json)

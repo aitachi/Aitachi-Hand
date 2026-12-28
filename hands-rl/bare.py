@@ -261,7 +261,10 @@ class Engine:
     def advance(self, path, pinch=None):
         m, d, t, a, J = self.m, self.d, self.t, self.a, self.J
         monitor = getattr(self, "monitor", None)
+        adjust = getattr(self, "adjust", None)
         for i, q in enumerate(path):
+            if adjust is not None:
+                q = adjust(self, i, q)
             target = q + d.qfrc_bias[:10] / 80
             sites = d.geom_xpos[t] + np.einsum(
                 "ijk,ik->ij", d.geom_xmat[t].reshape(3, 3, 3), self.local

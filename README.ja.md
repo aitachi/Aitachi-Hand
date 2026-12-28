@@ -7,17 +7,17 @@
 言語：[English](README.md) | [中文](README.zh.md) | **日本語** | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-### 手首を固定した ORCA の三指回転と遅延補償
+### 手首を固定した ORCA の三指回転と輪郭追従
 
-映像は校正済みの4サイズでの初回試行。7サイズと5つの摩擦条件、観測遅延20 msで、PPOは **86.63%**（1,516/1,750）、フィードバック制御は **87.43%**（306/350）。
+7サイズ、5形状、摩擦5条件、初期状態2通りの350場面で評価。4%の楕円は **0/70 から46/70** に改善。映像は摩擦係数1.0での成功例4件です。同条件でPPOシード11は7/14でした。
 
-![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
+![Four successful oval replays at sliding friction 1.0](gifs/profile_oval.gif)
 
-未校正の4サイズではPPOは80.4%と77.2%。100 msの遅延補償で制御成功率は73.43%から87.43%へ改善。全体目標90%は未達。4%の楕円と六角形は失敗し、PyBulletでは浮上を維持できませんでした。実機未検証。
+全条件でMuJoCoのフィードバックは **65.14%**、PPOは **64.95%**。速度補正したPyBulletの指先再生では18.29%と16.86%。六角形は全件失敗し、90%目標は未達。実機未検証。
 
-[英語論文草稿 · 15 ページ](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
+[英語論文草稿 · 19 ページ](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
-![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
+![Contour tracking ablations](hands-rl/geometry/outline.png)
 
 ### 転がり摩擦 0.002 m での ORCA 純正指先による回転
 

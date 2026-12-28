@@ -1,10 +1,10 @@
-# Where friction information matters in three-finger in-hand rotation
+# Contact geometry and feedback in three-finger in-hand rotation
 
 Draft manuscript • Aitachi-Hand research project • Simulation study • Author details pending
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Uncalibrated diameters, shape shifts and independent contact replay limit transfer.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Hexagonal caps fail throughout.
 
 ![Friction allocation](friction.png)
 
@@ -276,7 +276,86 @@ The repository includes a 17-axis calibration record. We could not confirm an at
 
 ---
 
-# 13. Reproducibility and interpretation
+# 13. Can contour tracking recover rotation?
+
+## Study III • Matched shape and friction strata
+
+Study II left a specific ambiguity. Does failure on a noncircular cap reflect limited finger authority or the use of a circular reference? We held the hand, object mass and inertia rules, controller clock and strict endpoint fixed. The new panel crossed seven diameters, five friction pairs and five profiles, with two offsets per cell. Strategies shared the same 350 starts. Shape, size and initial yaw were known. Friction was inferred with the four-probe library. The mount used the original calibrated continuous design. Study III includes the previously unsuccessful profiles in the denominator.
+
+## A pose-dependent radial correction
+
+For a unit circumradius polygon with vertices v, we fit the support deficit h(a) = max over v of v · (cos a, sin a) − 1. A constant and eight cosine terms encode the symmetry of the profile. Three independent GPU runs used 2,048 sampled angles per profile, each averaging 1,024 stochastic fits. At a radius of 14 mm the hexagon had a root mean square approximation error near 0.012 mm. A support function describes a contact plane. It does not determine which corner of a mesh will touch a curved fingertip.
+
+For each reference sample, J stacks the three contact Jacobians and B inserts one planar radial direction per finger. We add G u to the reference joint angles, where G = transpose(J) inverse(J transpose(J) + 1e-7 I) B. Each component of u is the cap radius times h evaluated at the difference between fingertip bearing and predicted cap yaw. The yaw prediction advances 18.25° per 360 ms cycle, correcting the 20 ms outer observation lag after launch. No generalized force is applied to the cap.
+
+From the second cycle onward we take the 65th percentile of each fingertip load over the lagged cycle. Above-average load moves a finger outward, by 0.04 mm per newton with differences clipped to ±0.45 N. The maximum correction is only 0.018 mm. A matched arm removes this term.
+
+## Scope of policy learning
+
+We trained residual PPO independently for 2,048 and 4,096 decisions per seed (11, 22 and 33). The policy observed the same 16 features as in Study II. The planner had profile information. The actor received no explicit profile identifier. All five shapes occurred during training. This evaluates control with a supplied contour, not category discovery. Three training diameters and seven calibrated fixture sizes preclude a claim of zero-shot hardware transfer.
+
+---
+
+# 14. Effects of geometry and control authority
+
+![Contour ablation](outline.png)
+
+Figure 7. The four bars use the same 70 scenes per shape. PPO averages three seeds. The initial-profile arm freezes the orientation at pickup. The circular plan omits the pressure term. Separate paired ablations below isolate both changes.
+
+| MuJoCo arm | Passes | Rate | 4% oval |
+|---|---|---|---|
+| Circular reference | 147/350 | 42.00% | 0/70 |
+| Frozen orientation + pressure | 188/350 | 53.71% | 10/70 |
+| Dynamic contour alone | 227/350 | 64.86% | 49/70 |
+| Dynamic contour + pressure | 228/350 | 65.14% | 46/70 |
+| Same + PPO, 2,048 steps | 682/1,050 | 64.95% | 144/210 |
+| Same + PPO, 4,096 steps | 681/1,050 | 64.86% | 141/210 |
+
+Updating orientation at matched pressure gained 11.43 points [9.14, 14.00]. Pressure redistribution recovered six cases and lost five. At equal geometry, PPO recovered 18 and lost 20 relative to feedback, a difference of −0.19 points [−1.33, 0.86]. Doubling the training budget gave no aggregate gain. Intervals resample seven diameters and, where applicable, three seeds independently while holding the friction and shape strata fixed. These are exploratory comparisons with few clusters.
+
+At sliding friction 1.0, feedback passed 37/70. A targeted search found three 30 mm candidates with a successful initial trial. Each was replayed on the same 40 new starts and passed 3, 1 and 10 times respectively. None of the corresponding 31 mm circular candidates passed screening. We kept these searches separate from the main panel.
+
+---
+
+# 15. What transfers to a second engine?
+
+## Dynamic fingertip proxies and a free cap
+
+We tracked measured ORCA distal mesh transforms with three 15 g dynamic proxies in PyBullet. At each step we reset their velocities toward the next target. Only the fingertips and stand interact with the free cap. We shifted targets inward by 0.08 mm, using a 0.01 mm finger margin and contact stiffness and damping settings of 5,000 and 4. These are surrogate settings. The replay cannot demonstrate articulated torque control. Work uses contact-force moments in Bullet and omits intrinsic contact torques unavailable in that trace.
+
+On a single development start, none of 168 stiffness and stroke-offset candidates, 120 dynamic proxy settings or 160 tangential scaling candidates passed. Repeating an interior gait cycle while keeping the 8.12 s window fixed yielded two passes in 216 tests. We locked the passing setting nearest 365°. We also tested a clock that adjusted progression from lagged Bullet yaw, bounding the phase increment between 0.85 and 1.35 samples per step. On 40 fresh 28 mm round starts, rigid and unretimed controls passed zero, fixed 22-cycle replay passed one and feedback timing passed two.
+
+![Timing and friction](timing.png)
+
+Figure 8. Each stratum contains all five shapes. The feedback clock changes progression along the recorded trajectory. PPO labels identify the policy producing that trajectory. The policy does not execute inside Bullet.
+
+On all 350 starts, feedback trajectories passed 46 cases with fixed timing and 64 with retiming. PPO trajectories improved from 134 to 177 out of 1,050 (+4.10 points [1.62, 6.29]). Requiring success in both engines retained 59/350 for feedback and 163/1,050 for PPO. Neither trajectory source met the target.
+
+---
+
+# 16. Failure analysis and replication
+
+## A persistent failure at corners
+
+The regular hexagon failed every main-panel test. With a radius of 14 mm its support changes by about 1.88 mm between a vertex and a face normal. The maximum pressure correction is under 1% of this excursion. Even an accurate scalar profile cannot guarantee that the two loaded fingers provide opposing contact normals during regrasp.
+
+We tested an alternative lookup of per-finger displacements from exact mesh distances at 2° yaw intervals, applying two inverse-kinematics corrections at each grid point. Four scale factors across three diameters and 20 starts each gave 0/240. In a separate 28 mm panel, we varied static indentation, force integral gain and readout delay. None of 288 runs passed. Maximum net turn was 64.47°. These interventions reused placements within panels. They are diagnostic trials, not independent draws from a population of objects.
+
+## Generalization and robustness
+
+At four outer-loop observation delays (0, 20, 60 and 100 ms), feedback passed 114, 114, 113 and 116 of the same 175 fresh scenes. Policy seed 11 passed 115, 113, 115 and 113. These marginal counts do not measure sensitivity to real actuator delays. Within the main panel, sliding friction 1.0 yielded 109/210 with PPO. Across the full matrix PPO passed 184/210 on cylinders and 0/210 on hexagons.
+
+A useful next test is an explicit contact schedule that chooses face pairs before crossing a vertex and rejects proposals with inadequate force closure. It should be tested on unseen corner radii with measured fingertip compliance. Current results cannot distinguish all effects of contact geometry, object pose estimation, unmodeled elasticity and numerical contact resolution. We did not move physical hardware.
+
+## Reproducibility and reporting units
+
+[Study III scripts and measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/profile) retain scores, trial keys, training logs, final actor parameters, search failures and the four rendered trajectories. The main MuJoCo comparison contains 3,500 scored rows. The two replay clocks add 2,800 paired outcomes. We do not pool engine results as independent cases. Truncated reference runs retain their failure labels. The new homepage GIF selects four successful 4% oval examples at sliding coefficient 1.0. The featured actor passed 7/14 in that subset.
+
+> The robust effect in Study III is updating contact geometry during motion. Neither the extra pressure term nor the longer PPO budget established a consistent advantage. The 90% all-condition objective remains unmet.
+
+---
+
+# 17. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -299,15 +378,15 @@ Only three diameters contribute to the Study I selector. The nearest-neighbor co
 
 ## Conclusion
 
-A condition-specific pregrasp decision accounts for the clearest gain in this experiment. The actor-free comparator and reward ablations constrain the interpretation. The main result is a testable claim about where to use friction information under bounded control authority. We found no evidence for an improved PPO algorithm.
+A condition-specific pregrasp decision accounts for the clearest gain in this experiment. The actor-free comparator and reward ablations constrain the interpretation. The main result is a testable claim about where to use friction information under bounded control authority. Updating the contour during motion recovered many oval trials. Replaying the fingertip paths with timing feedback improved transfer, yet fewer than one in five trials passed. We found no consistent advantage of PPO over matched feedback.
 
 ---
 
-# 14. Reproduction record and references
+# 18. Reproduction record and references
 
 ## Availability and declarations
 
-Data availability. [Code and archived measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/geometry) include models, evaluation rows, paired counts, programs for trajectory generation and the selected replays. The README gives the file map. Screening, intermediate ranking, training episodes and the 105 monitor replays are excluded from the 17,745 evaluation rows. [Study II archive](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/transfer) includes the additional panels. The homepage GIF shows calibrated cases for seed 11 at nominal friction.
+Data availability. [Code and archived measurements](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/geometry) include models, evaluation rows, paired counts, programs for trajectory generation and the selected replays. The README gives the file map. Screening, intermediate ranking, training episodes and the 105 monitor replays are excluded from the 17,745 evaluation rows. [Study II archive](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/transfer) includes the additional panels. The Study II GIF shows calibrated cases for seed 11 at nominal friction.
 
 Draft status. This document is an exploratory simulation manuscript. The experiment uses no human participants or animals. Author list, contributions, funding, competing interests and any required AI-use declaration must be verified by the submitting researchers. The literature comparison is targeted and cannot establish priority.
 

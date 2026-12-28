@@ -206,7 +206,7 @@ def pdf():
     ]:
         pdfmetrics.registerFont(TTFont(name, os.getenv("FONT_" + name, win + base)))
     c = Canvas(str(D / "paper.pdf"), pagesize=(595, 842), invariant=1)
-    c.setTitle("Where friction information matters in three-finger rotation")
+    c.setTitle("Contact geometry and feedback in three-finger in-hand rotation")
     c.setAuthor("Aitachi")
     pages = (D / "manuscript.md").read_text(encoding="utf8").strip().split("\n---\n")
 
@@ -217,7 +217,7 @@ def pdf():
 
     for i, page in enumerate(pages, 1):
         label(50, 36, "AITACHI   /   DEXTEROUS MANIPULATION", 9, "Head", green)
-        label(408, 36, "RESEARCH DRAFT     •     v2.0", 9)
+        label(408, 36, "RESEARCH DRAFT     •     v3.0", 9)
         y = 58
         c.setStrokeColor("#cedce1")
         c.line(50, 795, 545, 795)

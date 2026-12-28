@@ -7,17 +7,17 @@
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-### Fixed-wrist ORCA rotation under uncertain friction
+### Fixed-wrist ORCA rotation across cap profiles
 
-The first nominal trials for four calibrated sizes show lift, alternating finger gaiting and a full turn with a stable hold. Across seven sizes and five friction pairs at 20 ms observation lag, PPO passed **86.63%** (1,516/1,750) and matched feedback **87.43%** (306/350).
+Seven sizes, five profiles, five friction pairs and two starts give 350 matched scenes. Dynamic feedback raised 4% oval success from **0/70 to 46/70**. The four selected PPO successes below use sliding friction 1.0. Seed 11 passed 7/14 in this subset.
 
-![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
+![Four successful oval replays at sliding friction 1.0](gifs/profile_oval.gif)
 
-On four sizes without individual calibration PPO reached 80.4% and 77.2% in two panels. At 100 ms, timing compensation raised feedback success from 73.43% to 87.43%. The 90% target remains open. Neither 4% ovals nor hexagons passed. PyBullet replay lost clearance. Simulation only.
+Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 15 pages](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 19 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
-![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
+![Contour tracking ablations](hands-rl/geometry/outline.png)
 
 ### Stock ORCA fingertips at 0.002 m rolling friction
 

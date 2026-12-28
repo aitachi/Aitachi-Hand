@@ -7,17 +7,17 @@
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 <!-- finger-turn -->
-### 原装 ORCA 三指转盖｜连续抓取优化与延迟补偿
+### 原装 ORCA 三指空中转盖｜轮廓跟踪与跨引擎复测
 
-手腕固定，抓起后交替换指，在空中转满 360° 并停稳。下图为 4 种已标定尺寸在 20 ms 观测延迟、滑动摩擦 1.2、滚动参数 2 mm 下的首例。复测 7 个尺寸和 5 组摩擦，PPO **86.63%**（1,516/1,750），同条件反馈 **87.43%**（306/350）。
+固定手腕，三指直接接触。7 种尺寸 × 5 种外形 × 5 档摩擦 × 2 个初态共 350 个场景。4% 椭圆盖从圆形规划的 **0/70** 提高到动态轮廓反馈的 **46/70**。下图精选低摩擦 1.0 下 4 个成功试次，同组 PPO 种子 11 通过 7/14。
 
-![Calibrated ORCA replays at 20 ms](gifs/contact_delay.gif)
+![Four successful oval replays at sliding friction 1.0](gifs/profile_oval.gif)
 
-未标定的 4 个尺寸两轮 PPO 分别为 80.4% 和 77.2%。100 ms 延迟下，反馈时差补偿把通过率从 73.43% 提到 87.43%。整体未达 90%，未证实 PPO 稳定优于反馈。4% 椭圆与六角盖均未通过，PyBullet 回放未保持悬空。尚未上真机。
+全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。
 
-[英文论文初稿 · 15 页](hands-rl/geometry/paper.pdf) · [Study II / 中文实验报告](hands-rl/transfer/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/transfer/results.json) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 19 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
-![PPO vs matched feedback](hands-rl/geometry/paired_ppo.png)
+![Contour tracking ablations](hands-rl/geometry/outline.png)
 
 ### 0.002 m 滚动摩擦下的原装 ORCA 三指转盖
 

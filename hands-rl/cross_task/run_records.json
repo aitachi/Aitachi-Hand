@@ -1,0 +1,5126 @@
+[
+ [
+  {
+   "task": "nav",
+   "method": "a2c",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.296875,
+   "noisy": 0.40625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "a2c",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 8.6,
+   "eval_success": 0.296875,
+   "eval_outcome": -0.09375,
+   "eval_len": 70.46875,
+   "eval_return": -1.323262095451355,
+   "eval_return_std": 2.8159568309783936,
+   "eval_success_noisy": 0.40625,
+   "eval_outcome_noisy": 0.015625,
+   "last_train_metrics": {
+    "pi_loss": -0.3453854024410248,
+    "vf_loss": 0.47242271900177,
+    "entropy": 1.8392771482467651,
+    "log_std": -0.49869054555892944,
+    "optimizer_steps": 1
+   },
+   "reward_term_audit": {
+    "progress": 0.00566710764542222,
+    "time": -0.009999998845160007,
+    "effort": -0.008766365237534046,
+    "success": 0.0,
+    "collision": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "a2c",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "a2c",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 32.6,
+   "eval_success": 0.0,
+   "eval_outcome": -0.05000568926334381,
+   "eval_len": 32.21875,
+   "eval_return": -37.4766731262207,
+   "eval_return_std": 51.185333251953125,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.030720386654138565,
+   "last_train_metrics": {
+    "pi_loss": 0.36192214488983154,
+    "vf_loss": 1681.446044921875,
+    "entropy": 1.8378771543502808,
+    "log_std": -0.49999040365219116,
+    "optimizer_steps": 1
+   },
+   "reward_term_audit": {
+    "speed": -0.4737420082092285,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0017560463165864348
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "a2c",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "a2c",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 10.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.5521504878997803,
+   "eval_return_std": 0.23573552072048187,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.11726988106966019,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4938190281391144,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -1.2431211471557617,
+    "vf_loss": 0.3870786130428314,
+    "entropy": 3.677154302597046,
+    "log_std": -0.49990764260292053,
+    "optimizer_steps": 1
+   },
+   "reward_term_audit": {
+    "approach": 4.484085366129875e-05,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "a2c",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "a2c",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 20.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.491214752197266,
+   "eval_return_std": 0.30975210666656494,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.16361549496650696,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -1.718269944190979,
+    "vf_loss": 0.5891106724739075,
+    "entropy": 3.674354314804077,
+    "log_std": -0.5003615021705627,
+    "optimizer_steps": 1
+   },
+   "reward_term_audit": {
+    "approach": -0.004228212870657444,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "a2c",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.046875,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "a2c",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 50.8,
+   "eval_success": 0.046875,
+   "eval_outcome": -0.4659944772720337,
+   "eval_len": 229.984375,
+   "eval_return": -280.33642578125,
+   "eval_return_std": 167.0547332763672,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.3901832401752472,
+   "last_train_metrics": {
+    "pi_loss": -24.54202651977539,
+    "vf_loss": 1783.373046875,
+    "entropy": 3.674354314804077,
+    "log_std": -0.5004978179931641,
+    "optimizer_steps": 1
+   },
+   "reward_term_audit": {
+    "speed": -0.7591215968132019,
+    "alive": 0.4765625,
+    "fall": -0.09375,
+    "effort": -0.0034994487650692463
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "acer",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.390625,
+   "noisy": 0.46875,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "acer",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.7,
+   "eval_success": 0.390625,
+   "eval_outcome": 0.0,
+   "eval_len": 40.28125,
+   "eval_return": -0.30326858162879944,
+   "eval_return_std": 2.5919411182403564,
+   "eval_success_noisy": 0.46875,
+   "eval_outcome_noisy": 0.046875,
+   "last_train_metrics": {
+    "loss": 0.1186225488781929,
+    "replay_loss": 0.1531224548816681,
+    "replay_blocks": 2
+   },
+   "reward_term_audit": {
+    "progress": 0.018065739423036575,
+    "time": -0.009999998845160007,
+    "effort": -0.008145155385136604,
+    "success": 0.0,
+    "collision": -0.0625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "acer",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "acer",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 6.3,
+   "eval_success": 0.0,
+   "eval_outcome": -0.016444941982626915,
+   "eval_len": 32.4375,
+   "eval_return": -29.1735782623291,
+   "eval_return_std": 39.5278434753418,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.011620880104601383,
+   "last_train_metrics": {
+    "loss": 26.32524299621582,
+    "replay_loss": 24.290491104125977,
+    "replay_blocks": 2
+   },
+   "reward_term_audit": {
+    "speed": -0.3769834041595459,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0015621264465153217
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "acer",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.046875,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "acer",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.2,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -4.3608598709106445,
+   "eval_return_std": 0.3114193379878998,
+   "eval_success_noisy": 0.046875,
+   "eval_outcome_noisy": 0.046875,
+   "diag_dist": 0.3845105469226837,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.45537352561950684,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "loss": 0.044742897152900696,
+    "replay_loss": 0.022632095962762833,
+    "replay_blocks": 2
+   },
+   "reward_term_audit": {
+    "approach": -0.06947022676467896,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "acer",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "acer",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.3361496925354,
+   "eval_return_std": 2.588010311126709,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.3300073742866516,
+   "diag_grasp": 0.109375,
+   "diag_completed": 0.0,
+   "diag_height": 0.036151520907878876,
+   "diag_objx": 0.1629064977169037,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "loss": 0.011061610653996468,
+    "replay_loss": -0.007510324940085411,
+    "replay_blocks": 2
+   },
+   "reward_term_audit": {
+    "approach": -0.009363574907183647,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "acer",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "acer",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 22.9,
+   "eval_success": 0.0,
+   "eval_outcome": -0.08006638288497925,
+   "eval_len": 70.5,
+   "eval_return": -54.132850646972656,
+   "eval_return_std": 120.250244140625,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.12513841688632965,
+   "last_train_metrics": {
+    "loss": 23.123910903930664,
+    "replay_loss": 23.539688110351562,
+    "replay_blocks": 2
+   },
+   "reward_term_audit": {
+    "speed": -0.3457340896129608,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0033631306141614914
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "dapo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 37922,
+   "clean": 0.28125,
+   "noisy": 0.40625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "dapo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 37922,
+   "wall_s": 9.1,
+   "eval_success": 0.28125,
+   "eval_outcome": 0.09375,
+   "eval_len": 97.34375,
+   "eval_return": -1.5279083251953125,
+   "eval_return_std": 2.88653564453125,
+   "eval_success_noisy": 0.40625,
+   "eval_outcome_noisy": 0.078125,
+   "last_train_metrics": {
+    "pi_loss": -0.7438575029373169,
+    "ratio_dev": 0.0,
+    "clip_high_frac": 0.0,
+    "kept": 686.0,
+    "group_std": 0.4565044641494751,
+    "success": 0.3671875,
+    "log_std": -0.5002359747886658,
+    "optimizer_steps": 1,
+    "episode_return_mean": -0.033015601336956024,
+    "episode_success": 0.3671875,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "dapo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 35819,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "dapo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 35819,
+   "wall_s": 127.9,
+   "eval_success": 0.0,
+   "eval_outcome": -0.05559004843235016,
+   "eval_len": 41.09375,
+   "eval_return": -35.68904495239258,
+   "eval_return_std": 61.43035125732422,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.03454715013504028,
+   "last_train_metrics": {
+    "pi_loss": 0.13297864546378454,
+    "ratio_dev": 0.001735995290800929,
+    "clip_high_frac": 0.0,
+    "kept": 5809.0,
+    "group_std": 55.65373611450195,
+    "success": 0.7109375,
+    "log_std": -0.499936044216156,
+    "optimizer_steps": 3,
+    "episode_return_mean": -15.26344108581543,
+    "episode_success": 0.7109375,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "dapo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 40960,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "dapo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 40960,
+   "wall_s": 8.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.9581258296966553,
+   "eval_return_std": 0.270386666059494,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.25270718336105347,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.5012446045875549,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": 0.0,
+    "kept": 0.0,
+    "ratio_dev": 0.0,
+    "group_std": 0.6525386571884155,
+    "success": 0.0,
+    "optimizer_steps": 0,
+    "episode_return_mean": -1.7706420421600342,
+    "episode_success": 0.0,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "dapo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 38400,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "dapo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 38400,
+   "wall_s": 17.1,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -7.192904472351074,
+   "eval_return_std": 0.2963441014289856,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.3976297974586487,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": 0.0,
+    "kept": 0.0,
+    "ratio_dev": 0.0,
+    "group_std": 0.5940857529640198,
+    "success": 0.0,
+    "optimizer_steps": 0,
+    "episode_return_mean": -2.139362335205078,
+    "episode_success": 0.0,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "dapo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 34387,
+   "clean": 0.03125,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "dapo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 34387,
+   "wall_s": 304.9,
+   "eval_success": 0.03125,
+   "eval_outcome": -0.11499893665313721,
+   "eval_len": 93.84375,
+   "eval_return": -57.589839935302734,
+   "eval_return_std": 139.07191467285156,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.2558528780937195,
+   "last_train_metrics": {
+    "pi_loss": -0.01562774647027254,
+    "ratio_dev": 0.0031996454345062375,
+    "clip_high_frac": 0.0,
+    "kept": 7491.0,
+    "group_std": 57.0355339050293,
+    "success": 0.9296875,
+    "log_std": -0.500365674495697,
+    "optimizer_steps": 4,
+    "episode_return_mean": -0.3216984272003174,
+    "episode_success": 0.9296875,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "es",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.28125,
+   "noisy": 0.40625,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "es",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 6.3,
+   "eval_success": 0.28125,
+   "eval_outcome": -0.0625,
+   "eval_len": 62.078125,
+   "eval_return": -2.544239044189453,
+   "eval_return_std": 3.919503927230835,
+   "eval_success_noisy": 0.40625,
+   "eval_outcome_noisy": 0.140625,
+   "last_train_metrics": {
+    "es_fitness": -0.4479512870311737,
+    "episode_success": 0.484375,
+    "generations": 8.0,
+    "episode_return_mean": -0.4479512870311737,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "es",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "es",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 6.5,
+   "eval_success": 0.0,
+   "eval_outcome": -0.022275913506746292,
+   "eval_len": 3.984375,
+   "eval_return": -18.340181350708008,
+   "eval_return_std": 1.1102380752563477,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.021948808804154396,
+   "last_train_metrics": {
+    "es_fitness": -280.8837890625,
+    "episode_success": 0.0,
+    "generations": 8.0,
+    "episode_return_mean": -280.8837890625,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "es",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "es",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 4.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -6.102032661437988,
+   "eval_return_std": 0.1932186633348465,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.9372054934501648,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4411693811416626,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "es_fitness": -1.3752655982971191,
+    "episode_success": 0.0,
+    "generations": 8.0,
+    "episode_return_mean": -1.3752655982971191,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "es",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "es",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 11.2,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -9.048225402832031,
+   "eval_return_std": 0.27945470809936523,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.9028247594833374,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "es_fitness": -1.2984776496887207,
+    "episode_success": 0.0,
+    "generations": 8.0,
+    "episode_return_mean": -1.2984776496887207,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "es",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "es",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 12.2,
+   "eval_success": 0.0,
+   "eval_outcome": -0.03209081292152405,
+   "eval_len": 9.859375,
+   "eval_return": -28.660152435302734,
+   "eval_return_std": 19.15796661376953,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.04805700108408928,
+   "last_train_metrics": {
+    "es_fitness": -168.4841766357422,
+    "episode_success": 0.0,
+    "generations": 8.0,
+    "episode_return_mean": -168.4841766357422,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "espo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.546875,
+   "noisy": 0.546875,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "espo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 11.0,
+   "eval_success": 0.546875,
+   "eval_outcome": 0.140625,
+   "eval_len": 21.859375,
+   "eval_return": 0.5005342960357666,
+   "eval_return_std": 2.5499038696289062,
+   "eval_success_noisy": 0.546875,
+   "eval_outcome_noisy": 0.125,
+   "last_train_metrics": {
+    "pi_loss": -0.01700620978954248,
+    "vf_loss": 0.1824597828090191,
+    "entropy": 1.834479734301567,
+    "approx_kl": 0.03849834521921972,
+    "clip_frac": 0.2809651692708333,
+    "log_std": -0.5018277267615,
+    "epochs": 3,
+    "optimizer_steps": 24
+   },
+   "reward_term_audit": {
+    "progress": 0.005711574573069811,
+    "time": -0.009999998845160007,
+    "effort": -0.009541265666484833,
+    "success": 0.0,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "espo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "espo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 17.6,
+   "eval_success": 0.0,
+   "eval_outcome": 0.08523204922676086,
+   "eval_len": 14.984375,
+   "eval_return": 22.91358184814453,
+   "eval_return_std": 2.0406882762908936,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.08569172769784927,
+   "last_train_metrics": {
+    "pi_loss": -0.016647085731771465,
+    "vf_loss": 203.43265215555826,
+    "entropy": 1.83341017862161,
+    "approx_kl": 0.0351992051776809,
+    "clip_frac": 0.2843221028645833,
+    "log_std": -0.5023262575268745,
+    "epochs": 3,
+    "optimizer_steps": 24
+   },
+   "reward_term_audit": {
+    "speed": 0.27312979102134705,
+    "alive": 0.46875,
+    "fall": -0.125,
+    "effort": -0.0018380091059952974
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "espo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "espo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 8.6,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -4.076999664306641,
+   "eval_return_std": 0.15265673398971558,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.2883303761482239,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.48271703720092773,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.021176428252753492,
+    "vf_loss": 0.07658598603059848,
+    "entropy": 3.6787385841210685,
+    "approx_kl": 0.03803129300528477,
+    "clip_frac": 0.309326171875,
+    "log_std": -0.49918990085522336,
+    "epochs": 3,
+    "optimizer_steps": 24
+   },
+   "reward_term_audit": {
+    "approach": -0.017345840111374855,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "espo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "espo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 12.2,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.88646936416626,
+   "eval_return_std": 0.19365628063678741,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.02083333395421505,
+   "diag_dist": 0.28918373584747314,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.025857101478322875,
+    "vf_loss": 0.08956446312367916,
+    "entropy": 3.6681176722049713,
+    "approx_kl": 0.02575965843607264,
+    "clip_frac": 0.2474365234375,
+    "log_std": -0.5019303299486637,
+    "epochs": 2,
+    "optimizer_steps": 16
+   },
+   "reward_term_audit": {
+    "approach": -0.008011686615645885,
+    "lift": 9.826221503317356e-05,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "espo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "espo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 30.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.03102796897292137,
+   "eval_len": 11.984375,
+   "eval_return": 10.265633583068848,
+   "eval_return_std": 1.379246473312378,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.03712300583720207,
+   "last_train_metrics": {
+    "pi_loss": -0.0070845676673343405,
+    "vf_loss": 141.84991931915283,
+    "entropy": 3.6669624745845795,
+    "approx_kl": 0.017998852190430625,
+    "clip_frac": 0.217498779296875,
+    "log_std": -0.502244595438242,
+    "epochs": 2,
+    "optimizer_steps": 16
+   },
+   "reward_term_audit": {
+    "speed": 0.2638378441333771,
+    "alive": 0.4765625,
+    "fall": -0.09375,
+    "effort": -0.0037521051708608866
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "frozen",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.484375,
+   "noisy": 0.5625,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "frozen",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0",
+   "eval_success": "0.484375",
+   "eval_outcome": "0.078125",
+   "eval_len": "37.953125",
+   "eval_return": "0.10700251162052155",
+   "eval_return_std": "2.5641660690307617",
+   "eval_success_noisy": "0.5625",
+   "eval_outcome_noisy": "0.1875"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "frozen",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "frozen",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0",
+   "eval_success": "0.0",
+   "eval_outcome": "0.011612163856625557",
+   "eval_len": "25.09375",
+   "eval_return": "0.6533761024475098",
+   "eval_return_std": "35.3285026550293",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0035216710530221462"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "frozen",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "frozen",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.555903196334839",
+   "eval_return_std": "0.21357539296150208",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.11845767498016357",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.4945635497570038",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "frozen",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "frozen",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.545044422149658",
+   "eval_return_std": "0.2381150722503662",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.18139509856700897",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "frozen",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.046875,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "frozen",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0",
+   "eval_success": "0.046875",
+   "eval_outcome": "0.028844758868217468",
+   "eval_len": "39.109375",
+   "eval_return": "5.825896263122559",
+   "eval_return_std": "54.61553955078125",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "-0.05420421436429024"
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "grpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 36303,
+   "clean": 0.296875,
+   "noisy": 0.375,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "grpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 36303,
+   "wall_s": 8.5,
+   "eval_success": 0.296875,
+   "eval_outcome": 0.1875,
+   "eval_len": 96.0625,
+   "eval_return": -1.3481884002685547,
+   "eval_return_std": 2.853534460067749,
+   "eval_success_noisy": 0.375,
+   "eval_outcome_noisy": -0.046875,
+   "last_train_metrics": {
+    "pi_loss": 0.19407014548778534,
+    "ratio_dev": 0.001885445633282264,
+    "clip_high_frac": 0.0,
+    "kept": 4818.0,
+    "group_std": 0.5686861872673035,
+    "success": 0.46875,
+    "log_std": -0.5003992319107056,
+    "optimizer_steps": 3,
+    "episode_return_mean": 0.08677784353494644,
+    "episode_success": 0.46875,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "grpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 35819,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "grpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 35819,
+   "wall_s": 84.0,
+   "eval_success": 0.0,
+   "eval_outcome": -0.05559004843235016,
+   "eval_len": 41.09375,
+   "eval_return": -35.68904495239258,
+   "eval_return_std": 61.43035125732422,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.03454715013504028,
+   "last_train_metrics": {
+    "pi_loss": 0.13297864546378454,
+    "ratio_dev": 0.001735995290800929,
+    "clip_high_frac": 0.0,
+    "kept": 5809.0,
+    "group_std": 55.65373611450195,
+    "success": 0.7109375,
+    "log_std": -0.499936044216156,
+    "optimizer_steps": 3,
+    "episode_return_mean": -15.26344108581543,
+    "episode_success": 0.7109375,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "grpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 40960,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "grpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 40960,
+   "wall_s": 5.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.9981822967529297,
+   "eval_return_std": 0.3252294957637787,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.2659244239330292,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.49910232424736023,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.000262274406850338,
+    "ratio_dev": 0.01194619657471776,
+    "clip_high_frac": 0.0,
+    "kept": 20480.0,
+    "group_std": 0.558790385723114,
+    "success": 0.0,
+    "log_std": -0.4999133348464966,
+    "optimizer_steps": 10,
+    "episode_return_mean": -1.548704981803894,
+    "episode_success": 0.0,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "grpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 38400,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "grpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 38400,
+   "wall_s": 9.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -7.046762466430664,
+   "eval_return_std": 0.6110444068908691,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.34881144762039185,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.0004931441508233547,
+    "ratio_dev": 0.037430595435006056,
+    "clip_high_frac": 0.0009936951836080927,
+    "kept": 38400.0,
+    "group_std": 0.5940857529640198,
+    "success": 0.0,
+    "log_std": -0.5002439022064209,
+    "optimizer_steps": 19,
+    "episode_return_mean": -2.139362335205078,
+    "episode_success": 0.0,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "grpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 40187,
+   "clean": 0.109375,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "grpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 40187,
+   "wall_s": 192.2,
+   "eval_success": 0.109375,
+   "eval_outcome": -0.10580164194107056,
+   "eval_len": 191.703125,
+   "eval_return": -107.01151275634766,
+   "eval_return_std": 146.9792022705078,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.26566082239151,
+   "last_train_metrics": {
+    "pi_loss": 0.26411656439304354,
+    "ratio_dev": 0.0032920700032263994,
+    "clip_high_frac": 0.0,
+    "kept": 8198.0,
+    "group_std": 50.05917739868164,
+    "success": 0.9296875,
+    "log_std": -0.50004643201828,
+    "optimizer_steps": 5,
+    "episode_return_mean": -1.9224671125411987,
+    "episode_success": 0.9296875,
+    "resampled_steps": 0.0
+   },
+   "reward_term_audit": {}
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppg",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.65625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "ppg",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 9.1,
+   "eval_success": 0.65625,
+   "eval_outcome": 0.3125,
+   "eval_len": 19.015625,
+   "eval_return": 0.9581479430198669,
+   "eval_return_std": 2.4491989612579346,
+   "eval_success_noisy": 0.65625,
+   "eval_outcome_noisy": 0.3125,
+   "last_train_metrics": {
+    "pi_loss": -0.0078012203448452055,
+    "entropy": 1.8239806815981865,
+    "clip_frac": 0.0888671875,
+    "approx_kl": 0.006712532373967406,
+    "vf_loss": 0.0,
+    "log_std": -0.5071212947368622,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.008740183897316456,
+    "time": -0.009999998845160007,
+    "effort": -0.010898008942604065,
+    "success": 0.046875,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppg",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppg",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 25.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.022414371371269226,
+   "eval_len": 20.4375,
+   "eval_return": 14.655792236328125,
+   "eval_return_std": 10.78239917755127,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.009175719693303108,
+   "last_train_metrics": {
+    "pi_loss": -0.005076285568065941,
+    "entropy": 1.8343090377748013,
+    "clip_frac": 0.0600738525390625,
+    "approx_kl": 0.004859794924414018,
+    "vf_loss": 0.0,
+    "log_std": -0.5017843414098024,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -1.0208927392959595,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0021603782661259174
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppg",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppg",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 9.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.6545205116271973,
+   "eval_return_std": 0.1508907824754715,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.15102960169315338,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4793836176395416,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.011540969360794406,
+    "entropy": 3.6730919927358627,
+    "clip_frac": 0.113128662109375,
+    "approx_kl": 0.008485882447530457,
+    "vf_loss": 0.0,
+    "log_std": -0.5006879270076752,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.008858807384967804,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppg",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppg",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 32.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.4103169441223145,
+   "eval_return_std": 0.26721101999282837,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.1354272961616516,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.010036535335530061,
+    "entropy": 3.660514436662197,
+    "clip_frac": 0.1023712158203125,
+    "approx_kl": 0.007542529115198704,
+    "vf_loss": 0.0,
+    "log_std": -0.503895703703165,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.005832256283611059,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppg",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.03125,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "ppg",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 65.9,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0022051099222153425,
+   "eval_len": 25.546875,
+   "eval_return": -3.0788774490356445,
+   "eval_return_std": 42.75886917114258,
+   "eval_success_noisy": 0.03125,
+   "eval_outcome_noisy": 0.02854815497994423,
+   "last_train_metrics": {
+    "pi_loss": -0.004837970715016127,
+    "entropy": 3.6744077652692795,
+    "clip_frac": 0.0540924072265625,
+    "approx_kl": 0.004557039403152885,
+    "vf_loss": 0.0,
+    "log_std": -0.5003043841570616,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.5239513516426086,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0035120502579957247
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.65625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 7.0,
+   "eval_success": 0.65625,
+   "eval_outcome": 0.328125,
+   "eval_len": 17.9375,
+   "eval_return": 0.9883582592010498,
+   "eval_return_std": 2.47249436378479,
+   "eval_success_noisy": 0.65625,
+   "eval_outcome_noisy": 0.328125,
+   "last_train_metrics": {
+    "pi_loss": -0.008348759336513467,
+    "vf_loss": 0.27858954248949885,
+    "entropy": 1.8253884427249432,
+    "approx_kl": 0.006675933928818267,
+    "clip_frac": 0.090362548828125,
+    "log_std": -0.5064059644937515,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.016120627522468567,
+    "time": -0.009999998845160007,
+    "effort": -0.009485096670687199,
+    "success": 0.046875,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 18.6,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0226353220641613,
+   "eval_len": 20.09375,
+   "eval_return": 14.985368728637695,
+   "eval_return_std": 10.222390174865723,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.014574992470443249,
+   "last_train_metrics": {
+    "pi_loss": -0.003346536643221043,
+    "vf_loss": 315.5713167190552,
+    "entropy": 1.826484963297844,
+    "approx_kl": 0.0034589027854963206,
+    "clip_frac": 0.037200927734375,
+    "log_std": -0.5057474933564663,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.08188094943761826,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0018854486988857388
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 6.0,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.716078281402588,
+   "eval_return_std": 0.12985725700855255,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.17156904935836792,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4979850649833679,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.011696619345457293,
+    "vf_loss": 0.05836980068124831,
+    "entropy": 3.6589783132076263,
+    "approx_kl": 0.008519567337316403,
+    "clip_frac": 0.1146392822265625,
+    "log_std": -0.5043228585273027,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.02241019532084465,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 12.0,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.507882118225098,
+   "eval_return_std": 0.19275447726249695,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.16835808753967285,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.01025434146868065,
+    "vf_loss": 0.08469234150834382,
+    "entropy": 3.6535984724760056,
+    "approx_kl": 0.007240130035825132,
+    "clip_frac": 0.0987396240234375,
+    "log_std": -0.505633320659399,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.0019258462125435472,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 36.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.023013582453131676,
+   "eval_len": 26.28125,
+   "eval_return": 14.514655113220215,
+   "eval_return_std": 16.344284057617188,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.04815203323960304,
+   "last_train_metrics": {
+    "pi_loss": -0.0049648374115349725,
+    "vf_loss": 245.5249376296997,
+    "entropy": 3.6644411757588387,
+    "approx_kl": 0.00422629797958507,
+    "clip_frac": 0.0479736328125,
+    "log_std": -0.5028504710644484,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.4211036264896393,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.003778193611651659
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.640625,
+   "noisy": 0.671875,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "ppo",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.08430501818656921",
+   "eval_success": "0.640625",
+   "eval_outcome": "0.3125",
+   "eval_len": "20.5625",
+   "eval_return": "0.8998289108276367",
+   "eval_return_std": "2.4864938259124756",
+   "eval_success_noisy": "0.671875",
+   "eval_outcome_noisy": "0.359375"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "ppo",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.04318632557988167",
+   "eval_success": "0.0",
+   "eval_outcome": "0.025084272027015686",
+   "eval_len": "20.0",
+   "eval_return": "16.471519470214844",
+   "eval_return_std": "8.710248947143555",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.015080193057656288"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "ppo",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.07636371999979019",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.6857705116271973",
+   "eval_return_std": "0.13751214742660522",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.1613333523273468",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.47859981656074524",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "ppo",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.06719721108675003",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.621521949768066",
+   "eval_return_std": "0.18242140114307404",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.20624735951423645",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.109375,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "ppo",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.02740621007978916",
+   "eval_success": "0.109375",
+   "eval_outcome": "0.08246271312236786",
+   "eval_len": "65.453125",
+   "eval_return": "-4.325595855712891",
+   "eval_return_std": "111.79035186767578",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.019526083022356033"
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_e01",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.703125,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_e01",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.8,
+   "eval_success": 0.65625,
+   "eval_outcome": 0.34375,
+   "eval_len": 26.296875,
+   "eval_return": 0.9233745336532593,
+   "eval_return_std": 2.4616470336914062,
+   "eval_success_noisy": 0.703125,
+   "eval_outcome_noisy": 0.421875,
+   "last_train_metrics": {
+    "pi_loss": -0.004468228456971701,
+    "vf_loss": 0.25237260246649384,
+    "entropy": 1.8301575891673565,
+    "approx_kl": 0.002306672514350794,
+    "clip_frac": 0.1274566650390625,
+    "log_std": -0.5039302334189415,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.020114755257964134,
+    "time": -0.009999998845160007,
+    "effort": -0.009508229792118073,
+    "success": 0.0,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_e01",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_e01",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 10.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.014510608278214931,
+   "eval_len": 25.421875,
+   "eval_return": 2.279879093170166,
+   "eval_return_std": 34.180503845214844,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.001193591975606978,
+   "last_train_metrics": {
+    "pi_loss": -0.001884375829831697,
+    "vf_loss": 366.3589916229248,
+    "entropy": 1.8295109681785107,
+    "approx_kl": 0.0009278065945181879,
+    "clip_frac": 0.04119873046875,
+    "log_std": -0.504243167117238,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.2931827902793884,
+    "alive": 0.4765625,
+    "fall": -0.09375,
+    "effort": -0.00188467837870121
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_e01",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_e01",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 5.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.5136990547180176,
+   "eval_return_std": 0.14029885828495026,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.1043514758348465,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4952390193939209,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.007309860004170332,
+    "vf_loss": 0.05041755852289498,
+    "entropy": 3.6662114560604095,
+    "approx_kl": 0.0031908463870422565,
+    "clip_frac": 0.1675262451171875,
+    "log_std": -0.5024353321641684,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.016304057091474533,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_e01",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_e01",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 4.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.432001113891602,
+   "eval_return_std": 0.1813233643770218,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.14366386830806732,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.0075180273270234466,
+    "vf_loss": 0.0867388506885618,
+    "entropy": 3.66241754591465,
+    "approx_kl": 0.002732494776864769,
+    "clip_frac": 0.1509246826171875,
+    "log_std": -0.5033638197928667,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.0078008719719946384,
+    "lift": 0.0001973230391740799,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_e01",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.125,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_e01",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 17.5,
+   "eval_success": 0.125,
+   "eval_outcome": 0.10402631014585495,
+   "eval_len": 73.078125,
+   "eval_return": 20.91625213623047,
+   "eval_return_std": 88.5348129272461,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": -0.048124246299266815,
+   "last_train_metrics": {
+    "pi_loss": -0.002527076521801064,
+    "vf_loss": 257.2911286354065,
+    "entropy": 3.674032613635063,
+    "approx_kl": 0.0011942687378905248,
+    "clip_frac": 0.055328369140625,
+    "log_std": -0.5004222691059113,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.7126423716545105,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.003776601515710354
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_e03",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.578125,
+   "noisy": 0.65625,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_e03",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 4.8,
+   "eval_success": 0.578125,
+   "eval_outcome": 0.203125,
+   "eval_len": 19.15625,
+   "eval_return": 0.6481226682662964,
+   "eval_return_std": 2.5499484539031982,
+   "eval_success_noisy": 0.65625,
+   "eval_outcome_noisy": 0.3125,
+   "last_train_metrics": {
+    "pi_loss": -0.011749895813409239,
+    "vf_loss": 0.28084945725277066,
+    "entropy": 1.8251386545598507,
+    "approx_kl": 0.012588261004566448,
+    "clip_frac": 0.0714263916015625,
+    "log_std": -0.5065315589308739,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.006479367613792419,
+    "time": -0.009999998845160007,
+    "effort": -0.009363953024148941,
+    "success": 0.0,
+    "collision": -0.046875
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_e03",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_e03",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 5.6,
+   "eval_success": 0.0,
+   "eval_outcome": 0.016982119530439377,
+   "eval_len": 18.25,
+   "eval_return": 10.957233428955078,
+   "eval_return_std": 9.108953475952148,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.015941636636853218,
+   "last_train_metrics": {
+    "pi_loss": -0.005978179575322429,
+    "vf_loss": 278.26537227630615,
+    "entropy": 1.82475046813488,
+    "approx_kl": 0.007874183931562584,
+    "clip_frac": 0.0406494140625,
+    "log_std": -0.5066677294671535,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.02505708485841751,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0018775577191263437
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_e03",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_e03",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 1.9,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.9730753898620605,
+   "eval_return_std": 0.195560485124588,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.256830632686615,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.5000430345535278,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.014391657343367115,
+    "vf_loss": 0.06544391275383532,
+    "entropy": 3.6602035015821457,
+    "approx_kl": 0.013149887340659916,
+    "clip_frac": 0.0711822509765625,
+    "log_std": -0.5039766393601894,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.023176155984401703,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_e03",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_e03",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.631507873535156,
+   "eval_return_std": 0.17927247285842896,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.20884458720684052,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.01081760289525846,
+    "vf_loss": 0.08209490473382175,
+    "entropy": 3.648232914507389,
+    "approx_kl": 0.011348018508215318,
+    "clip_frac": 0.0608062744140625,
+    "log_std": -0.5070134438574314,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.010943345725536346,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_e03",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_e03",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 20.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.01512344740331173,
+   "eval_len": 18.9375,
+   "eval_return": 11.862916946411133,
+   "eval_return_std": 6.892462730407715,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.04466864466667175,
+   "last_train_metrics": {
+    "pi_loss": -0.007796897632943001,
+    "vf_loss": 246.19192028045654,
+    "entropy": 3.661324992775917,
+    "approx_kl": 0.009254640825929528,
+    "clip_frac": 0.0455780029296875,
+    "log_std": -0.5036743059754372,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": 0.06753610074520111,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0037886667996644974
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_ent",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.625,
+   "noisy": 0.640625,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_ent",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 2.6,
+   "eval_success": 0.625,
+   "eval_outcome": 0.296875,
+   "eval_len": 21.9375,
+   "eval_return": 0.8395016193389893,
+   "eval_return_std": 2.5059995651245117,
+   "eval_success_noisy": 0.640625,
+   "eval_outcome_noisy": 0.296875,
+   "last_train_metrics": {
+    "pi_loss": -0.008056733990088105,
+    "vf_loss": 0.23984526470303535,
+    "entropy": 1.829956777393818,
+    "approx_kl": 0.0065558933674765285,
+    "clip_frac": 0.0887451171875,
+    "log_std": -0.5041076336055994,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.009605539962649345,
+    "time": -0.009999998845160007,
+    "effort": -0.009400608018040657,
+    "success": 0.0,
+    "collision": -0.03125
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_ent",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_ent",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 11.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.022438377141952515,
+   "eval_len": 19.890625,
+   "eval_return": 14.863956451416016,
+   "eval_return_std": 10.494935989379883,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.016195638105273247,
+   "last_train_metrics": {
+    "pi_loss": -0.004182291639153846,
+    "vf_loss": 320.289345741272,
+    "entropy": 1.8342200256884098,
+    "approx_kl": 0.0036991606384617626,
+    "clip_frac": 0.0412445068359375,
+    "log_std": -0.5017542876303196,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.6380319595336914,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0018895642133429646
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_ent",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_ent",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 4.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.7054288387298584,
+   "eval_return_std": 0.12979179620742798,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.16801048815250397,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.49516332149505615,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.011618475735303946,
+    "vf_loss": 0.05902503407560289,
+    "entropy": 3.6744998320937157,
+    "approx_kl": 0.008480878269438108,
+    "clip_frac": 0.1139678955078125,
+    "log_std": -0.5003706915304065,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.022238850593566895,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_ent",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_ent",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 3.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.541201114654541,
+   "eval_return_std": 0.18195515871047974,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.17956387996673584,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.009931796870660037,
+    "vf_loss": 0.08640510798431933,
+    "entropy": 3.6671328023076057,
+    "approx_kl": 0.007037904749267909,
+    "clip_frac": 0.09527587890625,
+    "log_std": -0.5021843761205673,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.0004691943759098649,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_ent",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.046875,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_ent",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 19.1,
+   "eval_success": 0.0,
+   "eval_outcome": 0.02642805501818657,
+   "eval_len": 30.234375,
+   "eval_return": 18.246562957763672,
+   "eval_return_std": 11.375337600708008,
+   "eval_success_noisy": 0.046875,
+   "eval_outcome_noisy": 0.07219599932432175,
+   "last_train_metrics": {
+    "pi_loss": -0.004827810807910282,
+    "vf_loss": 231.58675479888916,
+    "entropy": 3.6843759566545486,
+    "approx_kl": 0.004347105379565619,
+    "clip_frac": 0.04827880859375,
+    "log_std": -0.4977670330554247,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.38748785853385925,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0037920987233519554
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_kl",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.609375,
+   "noisy": 0.625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_kl",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 11.7,
+   "eval_success": 0.609375,
+   "eval_outcome": 0.25,
+   "eval_len": 18.859375,
+   "eval_return": 0.788418173789978,
+   "eval_return_std": 2.518760919570923,
+   "eval_success_noisy": 0.625,
+   "eval_outcome_noisy": 0.25,
+   "last_train_metrics": {
+    "pi_loss": -0.013484114737366326,
+    "vf_loss": 0.2782090324908495,
+    "entropy": 1.8361393548548222,
+    "approx_kl": 0.029830766449777002,
+    "clip_frac": 0.2798614501953125,
+    "log_std": -0.500877907499671,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.019539080560207367,
+    "time": -0.009999998845160007,
+    "effort": -0.009755350649356842,
+    "success": 0.0,
+    "collision": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_kl",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_kl",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 24.0,
+   "eval_success": 0.0,
+   "eval_outcome": 0.072048619389534,
+   "eval_len": 19.40625,
+   "eval_return": 31.337474822998047,
+   "eval_return_std": 3.998791217803955,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.07350227981805801,
+   "last_train_metrics": {
+    "pi_loss": -0.01212933570786845,
+    "vf_loss": 169.37041759490967,
+    "entropy": 1.8369284011423588,
+    "approx_kl": 0.03329829707672616,
+    "clip_frac": 0.2909393310546875,
+    "log_std": -0.5004464946687222,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": 0.2080003321170807,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0019461165647953749
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_kl",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_kl",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 12.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -4.3561601638793945,
+   "eval_return_std": 0.3087967336177826,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.38185006380081177,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4925277829170227,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.020994655787944794,
+    "vf_loss": 0.08125668531283736,
+    "entropy": 3.6835888251662254,
+    "approx_kl": 0.07473381721592887,
+    "clip_frac": 0.4391937255859375,
+    "log_std": -0.4979495732113719,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.0624079629778862,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_kl",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_kl",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 18.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.9442243576049805,
+   "eval_return_std": 0.23144203424453735,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0364583358168602,
+   "diag_dist": 0.306095153093338,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.026558577083051205,
+    "vf_loss": 0.0721790895331651,
+    "entropy": 3.663465738296509,
+    "approx_kl": 0.11661049665326573,
+    "clip_frac": 0.5275726318359375,
+    "log_std": -0.5030437167733908,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.011595562100410461,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_kl",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_kl",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 22.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.030478212982416153,
+   "eval_len": 12.296875,
+   "eval_return": 11.220133781433105,
+   "eval_return_std": 1.4913729429244995,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.04877081885933876,
+   "last_train_metrics": {
+    "pi_loss": -0.004448462030268274,
+    "vf_loss": 150.3495364189148,
+    "entropy": 3.6677251905202866,
+    "approx_kl": 0.011843215627777681,
+    "clip_frac": 0.1617889404296875,
+    "log_std": -0.5019851718097925,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.33063557744026184,
+    "alive": 0.4765625,
+    "fall": -0.09375,
+    "effort": -0.0039025552105158567
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_novc",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.640625,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_novc",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 4.1,
+   "eval_success": 0.65625,
+   "eval_outcome": 0.328125,
+   "eval_len": 17.828125,
+   "eval_return": 0.9855964183807373,
+   "eval_return_std": 2.470280647277832,
+   "eval_success_noisy": 0.640625,
+   "eval_outcome_noisy": 0.296875,
+   "last_train_metrics": {
+    "pi_loss": -0.008380676692468114,
+    "vf_loss": 0.27538269059732556,
+    "entropy": 1.8252547085285187,
+    "approx_kl": 0.006744758906279458,
+    "clip_frac": 0.091339111328125,
+    "log_std": -0.506478214636445,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.016120608896017075,
+    "time": -0.009999998845160007,
+    "effort": -0.009485096670687199,
+    "success": 0.046875,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_novc",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_novc",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 5.2,
+   "eval_success": 0.0,
+   "eval_outcome": 0.022422075271606445,
+   "eval_len": 20.0,
+   "eval_return": 14.96674919128418,
+   "eval_return_std": 9.590738296508789,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.01547823753207922,
+   "last_train_metrics": {
+    "pi_loss": -0.003990985613199882,
+    "vf_loss": 322.3894624710083,
+    "entropy": 1.8275926932692528,
+    "approx_kl": 0.004036978400108637,
+    "clip_frac": 0.0458221435546875,
+    "log_std": -0.505189586430788,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.5139858722686768,
+    "alive": 0.484375,
+    "fall": -0.0625,
+    "effort": -0.00188687932677567
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_novc",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_novc",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 5.6,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.7474365234375,
+   "eval_return_std": 0.14694660902023315,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.1820061206817627,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.5009810924530029,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.011981186296907254,
+    "vf_loss": 0.05811307788826525,
+    "entropy": 3.6587520092725754,
+    "approx_kl": 0.008602460386100574,
+    "clip_frac": 0.116912841796875,
+    "log_std": -0.5043835174292326,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.02239753119647503,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_novc",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_novc",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 2.9,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.57409143447876,
+   "eval_return_std": 0.17816244065761566,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.1905411034822464,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.009590499648766126,
+    "vf_loss": 0.08472962374798954,
+    "entropy": 3.6533097699284554,
+    "approx_kl": 0.006831385850091465,
+    "clip_frac": 0.0916290283203125,
+    "log_std": -0.5057085938751698,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.0005167899653315544,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_novc",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.03125,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_novc",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 23.1,
+   "eval_success": 0.0,
+   "eval_outcome": 0.028129886835813522,
+   "eval_len": 30.546875,
+   "eval_return": 18.84815788269043,
+   "eval_return_std": 14.30600643157959,
+   "eval_success_noisy": 0.03125,
+   "eval_outcome_noisy": 0.051488928496837616,
+   "last_train_metrics": {
+    "pi_loss": -0.005313370413205121,
+    "vf_loss": 266.4178795814514,
+    "entropy": 3.666570119559765,
+    "approx_kl": 0.004765589119415381,
+    "clip_frac": 0.05621337890625,
+    "log_std": -0.5023309718817472,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.6237666010856628,
+    "alive": 0.484375,
+    "fall": -0.0625,
+    "effort": -0.003772531170397997
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.578125,
+   "noisy": 0.640625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 7.6,
+   "eval_success": 0.578125,
+   "eval_outcome": 0.21875,
+   "eval_len": 26.0,
+   "eval_return": 0.608742356300354,
+   "eval_return_std": 2.5232648849487305,
+   "eval_success_noisy": 0.640625,
+   "eval_outcome_noisy": 0.296875,
+   "last_train_metrics": {
+    "pi_loss": -0.0077810833172407,
+    "vf_loss": 0.25769786443561316,
+    "entropy": 1.8248897604644299,
+    "approx_kl": 0.005939726862379757,
+    "clip_frac": 0.080780029296875,
+    "log_std": -0.5066580828279257,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.008918609470129013,
+    "time": -0.009999998845160007,
+    "effort": -0.009666945785284042,
+    "success": 0.0,
+    "collision": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 16.0,
+   "eval_success": 0.0,
+   "eval_outcome": 0.02298886887729168,
+   "eval_len": 20.765625,
+   "eval_return": 15.102474212646484,
+   "eval_return_std": 10.586580276489258,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.011168843135237694,
+   "last_train_metrics": {
+    "pi_loss": -0.0029049845470581204,
+    "vf_loss": 314.08149337768555,
+    "entropy": 1.8265859931707382,
+    "approx_kl": 0.002915020570071647,
+    "clip_frac": 0.0258941650390625,
+    "log_std": -0.5056927800178528,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.3002353012561798,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0018744193948805332
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 5.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.6894075870513916,
+   "eval_return_std": 0.11187980324029922,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.16268537938594818,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.49173861742019653,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.0106271488184575,
+    "vf_loss": 0.06651194335427135,
+    "entropy": 3.6572453528642654,
+    "approx_kl": 0.007225513153571228,
+    "clip_frac": 0.094879150390625,
+    "log_std": -0.5047602616250515,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": 0.02133098989725113,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 10.1,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.54371452331543,
+   "eval_return_std": 0.17443698644638062,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.18036048114299774,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.010324359122023452,
+    "vf_loss": 0.08509109471924603,
+    "entropy": 3.653325341641903,
+    "approx_kl": 0.006321127782030089,
+    "clip_frac": 0.082855224609375,
+    "log_std": -0.5057050678879023,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -3.3682212233543396e-05,
+    "lift": 0.0013250673655420542,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.015625,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 33.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.025723090395331383,
+   "eval_len": 30.3125,
+   "eval_return": 19.65237808227539,
+   "eval_return_std": 12.023792266845703,
+   "eval_success_noisy": 0.015625,
+   "eval_outcome_noisy": 0.06143820658326149,
+   "last_train_metrics": {
+    "pi_loss": -0.004765228790347464,
+    "vf_loss": 217.58976221084595,
+    "entropy": 3.6640023589134216,
+    "approx_kl": 0.0035112516170556773,
+    "clip_frac": 0.0355377197265625,
+    "log_std": -0.5029626376926899,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": -0.6224594712257385,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.003778399433940649
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "recap",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.546875,
+   "noisy": 0.625,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "recap",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "819",
+   "deviation": "0.009222459979355335",
+   "eval_success": "0.546875",
+   "eval_outcome": "0.171875",
+   "eval_len": "33.65625",
+   "eval_return": "0.40466082096099854",
+   "eval_return_std": "2.5472214221954346",
+   "eval_success_noisy": "0.625",
+   "eval_outcome_noisy": "0.296875"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "recap",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "recap",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "819",
+   "deviation": "0.010385684669017792",
+   "eval_success": "0.0",
+   "eval_outcome": "0.01536731980741024",
+   "eval_len": "24.34375",
+   "eval_return": "3.8933496475219727",
+   "eval_return_std": "31.802837371826172",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.00181542057543993"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "recap",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "recap",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.011548076756298542",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.552417516708374",
+   "eval_return_std": "0.22391799092292786",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.1172725111246109",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.49190160632133484",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "recap",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "recap",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.010856954380869865",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.508991718292236",
+   "eval_return_std": "0.2379995882511139",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.1693492829799652",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "recap",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0625,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "recap",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.010764328762888908",
+   "eval_success": "0.0625",
+   "eval_outcome": "0.05412131920456886",
+   "eval_len": "47.015625",
+   "eval_return": "7.465751647949219",
+   "eval_return_std": "52.73738479614258",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "-0.029514115303754807"
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "sac",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.34375,
+   "noisy": 0.3125,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "sac",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 134.9,
+   "eval_success": 0.34375,
+   "eval_outcome": 0.328125,
+   "eval_len": 96.859375,
+   "eval_return": -2.6714296340942383,
+   "eval_return_std": 4.118112564086914,
+   "eval_success_noisy": 0.3125,
+   "eval_outcome_noisy": 0.3125,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "progress": 0.002962112193927169,
+    "time": -0.009999999776482582,
+    "effort": -0.013553224503993988,
+    "success": 0.0,
+    "collision": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "sac",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 1.0,
+   "noisy": 1.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "sac",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 183.4,
+   "eval_success": 1.0,
+   "eval_outcome": 0.8995281457901001,
+   "eval_len": 247.5,
+   "eval_return": 86.34097290039062,
+   "eval_return_std": 29.099931716918945,
+   "eval_success_noisy": 1.0,
+   "eval_outcome_noisy": 0.9044785499572754,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 0.5770650506019592,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.002683467697352171
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "sac",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "sac",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 165.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.8586597442626953,
+   "eval_return_std": 1.3986406326293945,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.3562329113483429,
+   "diag_grasp": 0.015625,
+   "diag_grip": 0.5819040536880493,
+   "diag_height": 0.006887457333505154,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": 0.002724866848438978,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "sac",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "sac",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 180.3,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -7.256042957305908,
+   "eval_return_std": 1.613891363143921,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.4899804890155792,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.0072808582335710526,
+   "diag_objx": 0.20610564947128296,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": 0.00012458162382245064,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "sac",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 1.0,
+   "noisy": 0.984375,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "sac",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 52.0,
+   "eval_success": 1.0,
+   "eval_outcome": 0.8998297452926636,
+   "eval_len": 233.390625,
+   "eval_return": 89.01597595214844,
+   "eval_return_std": 30.900615692138672,
+   "eval_success_noisy": 0.984375,
+   "eval_outcome_noisy": 0.8724985718727112,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 0.05454884096980095,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.005724716931581497
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "sac_tr",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.34375,
+   "noisy": 0.3125,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "sac_tr",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 89.9,
+   "eval_success": 0.34375,
+   "eval_outcome": 0.328125,
+   "eval_len": 96.859375,
+   "eval_return": -2.6712236404418945,
+   "eval_return_std": 4.117973804473877,
+   "eval_success_noisy": 0.3125,
+   "eval_outcome_noisy": 0.3125,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "progress": 0.0029626162722706795,
+    "time": -0.009999999776482582,
+    "effort": -0.013553399592638016,
+    "success": 0.0,
+    "collision": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "sac_tr",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 1.0,
+   "noisy": 0.984375,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "sac_tr",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 128.2,
+   "eval_success": 1.0,
+   "eval_outcome": 0.885407030582428,
+   "eval_len": 243.15625,
+   "eval_return": 87.40470123291016,
+   "eval_return_std": 28.458444595336914,
+   "eval_success_noisy": 0.984375,
+   "eval_outcome_noisy": 0.8941386938095093,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 0.449227511882782,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.0027462344150990248
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "sac_tr",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "sac_tr",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 92.1,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.8586840629577637,
+   "eval_return_std": 1.398648977279663,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.3562399744987488,
+   "diag_grasp": 0.015625,
+   "diag_grip": 0.5819023251533508,
+   "diag_height": 0.006887448951601982,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": 0.0027245732489973307,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "sac_tr",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "sac_tr",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 107.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -7.2559404373168945,
+   "eval_return_std": 1.6138389110565186,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.4899413287639618,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.0072808582335710526,
+   "diag_objx": 0.20610161125659943,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": 0.00012513669207692146,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "sac_tr",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 1.0,
+   "noisy": 0.984375,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "sac_tr",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 137.3,
+   "eval_success": 1.0,
+   "eval_outcome": 0.8998297452926636,
+   "eval_len": 233.390625,
+   "eval_return": 89.01597595214844,
+   "eval_return_std": 30.900615692138672,
+   "eval_success_noisy": 0.984375,
+   "eval_outcome_noisy": 0.8724985718727112,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 0.05454884096980095,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.005724716931581497
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "td3",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.765625,
+   "source": "wen03"
+  },
+  {
+   "env": "nav",
+   "algo": "td3",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 46.6,
+   "eval_success": 0.65625,
+   "eval_outcome": 0.328125,
+   "eval_len": 11.46875,
+   "eval_return": 0.9094159007072449,
+   "eval_return_std": 2.5810627937316895,
+   "eval_success_noisy": 0.765625,
+   "eval_outcome_noisy": 0.53125,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "progress": 0.07613730430603027,
+    "time": -0.009999999776482582,
+    "effort": -0.01559489406645298,
+    "success": 0.234375,
+    "collision": -0.046875
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "td3",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "hopper",
+   "algo": "td3",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 56.9,
+   "eval_success": 0.0,
+   "eval_outcome": 0.1626800298690796,
+   "eval_len": 10.171875,
+   "eval_return": 16.016429901123047,
+   "eval_return_std": 1.5465266704559326,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.16095644235610962,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 1.334857702255249,
+    "alive": 0.4609375,
+    "fall": -0.15625,
+    "effort": -0.007082878611981869
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "td3",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "grasp",
+   "algo": "td3",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 39.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -6.002477169036865,
+   "eval_return_std": 0.5310550332069397,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.7631394863128662,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.0,
+   "diag_height": 0.00791952945291996,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": -0.018623273819684982,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "td3",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.015625,
+   "noisy": 0.15625,
+   "source": "wen03"
+  },
+  {
+   "env": "graspseq",
+   "algo": "td3",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 47.5,
+   "eval_success": 0.015625,
+   "eval_outcome": 0.2552083432674408,
+   "eval_len": 297.578125,
+   "eval_return": 3.7632813453674316,
+   "eval_return_std": 11.094500541687012,
+   "eval_success_noisy": 0.15625,
+   "eval_outcome_noisy": 0.4010416865348816,
+   "diag_dist": 0.1456609070301056,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.765625,
+   "diag_height": 0.005364842712879181,
+   "diag_objx": 0.2543642222881317,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "approach": 0.009092703461647034,
+    "lift": 0.007279977202415466,
+    "milestone": 0.0,
+    "zone_milestone": 0.03125,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": -0.012665797024965286,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "td3",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "wen03"
+  },
+  {
+   "env": "walker",
+   "algo": "td3",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 44.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.13416573405265808,
+   "eval_len": 8.5625,
+   "eval_return": 7.975399017333984,
+   "eval_return_std": 0.9482918977737427,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.1336795687675476,
+   "last_train_metrics": {},
+   "reward_term_audit": {
+    "speed": 0.7411572933197021,
+    "alive": 0.4375,
+    "fall": -0.25,
+    "effort": -0.01408560574054718
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "token",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.671875,
+   "noisy": 0.625,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "token",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.05523618683218956",
+   "eval_success": "0.671875",
+   "eval_outcome": "0.34375",
+   "eval_len": "17.71875",
+   "eval_return": "1.0429877042770386",
+   "eval_return_std": "2.4441583156585693",
+   "eval_success_noisy": "0.625",
+   "eval_outcome_noisy": "0.265625"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "token",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "token",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.034014005213975906",
+   "eval_success": "0.0",
+   "eval_outcome": "0.02800970897078514",
+   "eval_len": "21.1875",
+   "eval_return": "16.873451232910156",
+   "eval_return_std": "8.619783401489258",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.016746457666158676"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "token",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "token",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.0479043647646904",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.6964268684387207",
+   "eval_return_std": "0.12705275416374207",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.16486088931560516",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.4766513705253601",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "token",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "token",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.048450153321027756",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.639499664306641",
+   "eval_return_std": "0.19648735225200653",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.21228069067001343",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "token",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.171875,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "token",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.025982286781072617",
+   "eval_success": "0.171875",
+   "eval_outcome": "0.0596272312104702",
+   "eval_len": "79.28125",
+   "eval_return": "-2.3324055671691895",
+   "eval_return_std": "132.6595916748047",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.009211406111717224"
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "token_free",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.65625,
+   "noisy": 0.625,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "token_free",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.06321696937084198",
+   "eval_success": "0.65625",
+   "eval_outcome": "0.328125",
+   "eval_len": "19.0",
+   "eval_return": "0.9785767793655396",
+   "eval_return_std": "2.4655332565307617",
+   "eval_success_noisy": "0.625",
+   "eval_outcome_noisy": "0.28125"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "token_free",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "token_free",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.03970186784863472",
+   "eval_success": "0.0",
+   "eval_outcome": "0.030704740434885025",
+   "eval_len": "21.265625",
+   "eval_return": "16.77369499206543",
+   "eval_return_std": "8.642263412475586",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.016319312155246735"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "token_free",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "token_free",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.05000027269124985",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.7137951850891113",
+   "eval_return_std": "0.1242789477109909",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.17057634890079498",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.4740355908870697",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "token_free",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "token_free",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.052027974277734756",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.65411376953125",
+   "eval_return_std": "0.19660277664661407",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.21705085039138794",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "token_free",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.203125,
+   "noisy": 0.015625,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "token_free",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "0",
+   "deviation": "0.02862885780632496",
+   "eval_success": "0.203125",
+   "eval_outcome": "0.04883640632033348",
+   "eval_len": "93.859375",
+   "eval_return": "-15.913108825683594",
+   "eval_return_std": "148.01385498046875",
+   "eval_success_noisy": "0.015625",
+   "eval_outcome_noisy": "-0.013007162138819695"
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "tr_ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.328125,
+   "noisy": 0.375,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "tr_ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 11.7,
+   "eval_success": 0.328125,
+   "eval_outcome": -0.109375,
+   "eval_len": 46.1875,
+   "eval_return": -0.614327073097229,
+   "eval_return_std": 2.523409605026245,
+   "eval_success_noisy": 0.375,
+   "eval_outcome_noisy": -0.140625,
+   "last_train_metrics": {
+    "pi_loss": 0.058785232715308666,
+    "vf_loss": 0.1948098144493997,
+    "entropy": 1.8343468382954597,
+    "approx_kl": 0.08571683340051095,
+    "clip_frac": 0.4203033447265625,
+    "log_std": -0.5018336549401283,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "progress": 0.006899943109601736,
+    "time": -0.009999998845160007,
+    "effort": -0.009554803371429443,
+    "success": 0.046875,
+    "collision": -0.03125
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "tr_ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.203125,
+   "noisy": 0.078125,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "tr_ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 19.1,
+   "eval_success": 0.203125,
+   "eval_outcome": 0.24695849418640137,
+   "eval_len": 17.71875,
+   "eval_return": 29.267709732055664,
+   "eval_return_std": 6.011276721954346,
+   "eval_success_noisy": 0.078125,
+   "eval_outcome_noisy": 0.21896183490753174,
+   "last_train_metrics": {
+    "pi_loss": 0.12893048298428766,
+    "vf_loss": 136.98569774627686,
+    "entropy": 1.8326777592301369,
+    "approx_kl": 0.13322954858813318,
+    "clip_frac": 0.4074859619140625,
+    "log_std": -0.5026728995144367,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": 1.0776472091674805,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0020678704604506493
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "tr_ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "tr_ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 8.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -4.102832317352295,
+   "eval_return_std": 0.16043207049369812,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.29234421253204346,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.486562579870224,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": 0.14845292554673506,
+    "vf_loss": 0.07863099570386112,
+    "entropy": 3.671519473195076,
+    "approx_kl": 0.1843029105630194,
+    "clip_frac": 0.528839111328125,
+    "log_std": -0.5010667964816093,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.05018404498696327,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "tr_ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "tr_ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 14.7,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.467406272888184,
+   "eval_return_std": 2.2493486404418945,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0260416679084301,
+   "diag_dist": 0.32723116874694824,
+   "diag_grasp": 0.078125,
+   "diag_completed": 0.0,
+   "diag_height": 0.027076929807662964,
+   "diag_objx": 0.16153845191001892,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": 0.15576844341558171,
+    "vf_loss": 0.07380054984241724,
+    "entropy": 3.65622541308403,
+    "approx_kl": 0.23552325568016386,
+    "clip_frac": 0.57440185546875,
+    "log_std": -0.5049294047057629,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "approach": -0.011069877073168755,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "tr_ppo_rb",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "tr_ppo_rb",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 26.8,
+   "eval_success": 0.0,
+   "eval_outcome": 0.029411468654870987,
+   "eval_len": 10.28125,
+   "eval_return": 9.532746315002441,
+   "eval_return_std": 0.9600984454154968,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.03747370094060898,
+   "last_train_metrics": {
+    "pi_loss": 0.015844294423004612,
+    "vf_loss": 113.36222100257874,
+    "entropy": 3.662501350045204,
+    "approx_kl": 0.03645828274147789,
+    "clip_frac": 0.321044921875,
+    "log_std": -0.5033451523631811,
+    "epochs": 4,
+    "optimizer_steps": 32
+   },
+   "reward_term_audit": {
+    "speed": 0.19889579713344574,
+    "alive": 0.5,
+    "fall": 0.0,
+    "effort": -0.004035032819956541
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "trpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.46875,
+   "noisy": 0.515625,
+   "source": "local"
+  },
+  {
+   "env": "nav",
+   "algo": "trpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 42.0,
+   "eval_success": 0.46875,
+   "eval_outcome": 0.15625,
+   "eval_len": 43.375,
+   "eval_return": 0.15814071893692017,
+   "eval_return_std": 2.54309344291687,
+   "eval_success_noisy": 0.515625,
+   "eval_outcome_noisy": 0.171875,
+   "last_train_metrics": {
+    "pi_loss": -0.01880817860364914,
+    "vf_loss": 0.18820803565904498,
+    "trpo_accept": 1.0,
+    "post_kl": 0.009211697615683079,
+    "log_std": -0.5078603029251099,
+    "optimizer_steps": 8
+   },
+   "reward_term_audit": {
+    "progress": 0.014069581404328346,
+    "time": -0.009999998845160007,
+    "effort": -0.008950717747211456,
+    "success": 0.046875,
+    "collision": -0.015625
+   }
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "trpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "hopper",
+   "algo": "trpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 53.5,
+   "eval_success": 0.0,
+   "eval_outcome": 0.012357671745121479,
+   "eval_len": 17.8125,
+   "eval_return": 5.716027736663818,
+   "eval_return_std": 8.758973121643066,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.017935944721102715,
+   "last_train_metrics": {
+    "pi_loss": -0.013071329332888126,
+    "vf_loss": 318.96331310272217,
+    "trpo_accept": 1.0,
+    "post_kl": 0.008713825605809689,
+    "log_std": -0.5064021348953247,
+    "optimizer_steps": 8
+   },
+   "reward_term_audit": {
+    "speed": -0.4867640733718872,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.0017758787143975496
+   }
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "trpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "grasp",
+   "algo": "trpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 32.4,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 160.0,
+   "eval_return": -3.457029342651367,
+   "eval_return_std": 0.09323376417160034,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.0851922333240509,
+   "diag_grasp": 0.0,
+   "diag_grip": 0.4801110625267029,
+   "diag_height": 0.008174999617040157,
+   "last_train_metrics": {
+    "pi_loss": -0.02354699745774269,
+    "vf_loss": 0.06579948886064813,
+    "trpo_accept": 1.0,
+    "post_kl": 0.008824284188449383,
+    "log_std": -0.4984170198440552,
+    "optimizer_steps": 8
+   },
+   "reward_term_audit": {
+    "approach": 0.01349668763577938,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "grasp_event": 0.0,
+    "success": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "trpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "env": "graspseq",
+   "algo": "trpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 21.9,
+   "eval_success": 0.0,
+   "eval_outcome": 0.0,
+   "eval_len": 300.0,
+   "eval_return": -6.4692206382751465,
+   "eval_return_std": 0.07312142848968506,
+   "eval_success_noisy": 0.0,
+   "eval_outcome_noisy": 0.0,
+   "diag_dist": 0.1559286117553711,
+   "diag_grasp": 0.0,
+   "diag_completed": 0.0,
+   "diag_height": 0.008174999617040157,
+   "diag_objx": 0.17286743223667145,
+   "diag_ev_release": 0.0,
+   "diag_ev_zone": 0.0,
+   "diag_ev_place": 0.0,
+   "diag_ev_settle_out": 0.0,
+   "last_train_metrics": {
+    "pi_loss": -0.026348698884248734,
+    "vf_loss": 0.06763437495101243,
+    "trpo_accept": 1.0,
+    "post_kl": 0.008584428578615189,
+    "log_std": -0.5034757256507874,
+    "optimizer_steps": 8
+   },
+   "reward_term_audit": {
+    "approach": 0.006946111097931862,
+    "lift": 0.0,
+    "milestone": 0.0,
+    "zone_milestone": 0.0,
+    "release_zone": 0.0,
+    "grasp_event": 0.0,
+    "carry": 0.0,
+    "place": 0.0,
+    "drop": 0.0
+   }
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "trpo",
+   "protocol": "from_scratch",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.015625,
+   "source": "local"
+  },
+  {
+   "env": "walker",
+   "algo": "trpo",
+   "reward": "dense",
+   "seed": 7,
+   "total_steps": 32768,
+   "wall_s": 43.0,
+   "eval_success": 0.0,
+   "eval_outcome": 0.027568815276026726,
+   "eval_len": 23.453125,
+   "eval_return": 15.71925163269043,
+   "eval_return_std": 8.144171714782715,
+   "eval_success_noisy": 0.015625,
+   "eval_outcome_noisy": 0.05355709791183472,
+   "last_train_metrics": {
+    "pi_loss": -0.017357872799038887,
+    "vf_loss": 210.45695209503174,
+    "trpo_accept": 1.0,
+    "post_kl": 0.00853367242962122,
+    "log_std": -0.5004559755325317,
+    "optimizer_steps": 8
+   },
+   "reward_term_audit": {
+    "speed": -0.4731837511062622,
+    "alive": 0.4921875,
+    "fall": -0.03125,
+    "effort": -0.003804504405707121
+   }
+  }
+ ],
+ [
+  {
+   "task": "nav",
+   "method": "unconditional",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.53125,
+   "noisy": 0.59375,
+   "source": "local"
+  },
+  {
+   "task": "nav",
+   "seed": "7",
+   "method": "unconditional",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "819",
+   "deviation": "0.008604823611676693",
+   "eval_success": "0.53125",
+   "eval_outcome": "0.15625",
+   "eval_len": "34.734375",
+   "eval_return": "0.32612869143486023",
+   "eval_return_std": "2.565227746963501",
+   "eval_success_noisy": "0.59375",
+   "eval_outcome_noisy": "0.25"
+  }
+ ],
+ [
+  {
+   "task": "hopper",
+   "method": "unconditional",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "hopper",
+   "seed": "7",
+   "method": "unconditional",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "819",
+   "deviation": "0.009181646630167961",
+   "eval_success": "0.0",
+   "eval_outcome": "0.015883591026067734",
+   "eval_len": "24.84375",
+   "eval_return": "3.866591453552246",
+   "eval_return_std": "31.75770378112793",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "-0.006880696397274733"
+  }
+ ],
+ [
+  {
+   "task": "grasp",
+   "method": "unconditional",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "grasp",
+   "seed": "7",
+   "method": "unconditional",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.007241066079586744",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "160.0",
+   "eval_return": "-3.5396814346313477",
+   "eval_return_std": "0.196468785405159",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.11307215690612793",
+   "diag_grasp": "0.0",
+   "diag_grip": "0.49412763118743896",
+   "diag_height": "0.008174999617040157"
+  }
+ ],
+ [
+  {
+   "task": "graspseq",
+   "method": "unconditional",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.0,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "graspseq",
+   "seed": "7",
+   "method": "unconditional",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.006602135021239519",
+   "eval_success": "0.0",
+   "eval_outcome": "0.0",
+   "eval_len": "300.0",
+   "eval_return": "-6.474020957946777",
+   "eval_return_std": "0.2571721076965332",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "0.0",
+   "diag_dist": "0.1577610969543457",
+   "diag_grasp": "0.0",
+   "diag_completed": "0.0",
+   "diag_height": "0.008174999617040157",
+   "diag_objx": "0.17286743223667145",
+   "diag_ev_release": "0.0",
+   "diag_ev_zone": "0.0",
+   "diag_ev_place": "0.0",
+   "diag_ev_settle_out": "0.0"
+  }
+ ],
+ [
+  {
+   "task": "walker",
+   "method": "unconditional",
+   "protocol": "shared_ppo",
+   "seed": 7,
+   "steps": 32768,
+   "clean": 0.03125,
+   "noisy": 0.0,
+   "source": "local"
+  },
+  {
+   "task": "walker",
+   "seed": "7",
+   "method": "unconditional",
+   "warm_steps": "16384",
+   "budget_steps": "16384",
+   "correction_count": "801",
+   "deviation": "0.010523483157157898",
+   "eval_success": "0.03125",
+   "eval_outcome": "0.026821855455636978",
+   "eval_len": "42.078125",
+   "eval_return": "4.600133895874023",
+   "eval_return_std": "54.84330368041992",
+   "eval_success_noisy": "0.0",
+   "eval_outcome_noisy": "-0.02848268672823906"
+  }
+ ]
+]

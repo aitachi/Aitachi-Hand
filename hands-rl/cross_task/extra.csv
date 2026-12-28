@@ -1,0 +1,16 @@
+env,algo,seed,reward,total_steps,eval_success,eval_success_noisy
+nav,ppo,7,sparse,32768,0.328125,0.40625
+nav,ppo,7,pbs,32768,0.59375,0.671875
+nav,ppo,7,curriculum,32768,0.640625,0.640625
+hopper,ppo,7,sparse,32768,0.0,0.0
+hopper,ppo,7,pbs,32768,0.0,0.0
+hopper,ppo,7,curriculum,32768,0.0,0.0
+grasp,ppo,7,sparse,32768,0.0,0.0
+grasp,ppo,7,pbs,32768,0.0,0.0
+grasp,ppo,7,curriculum,32768,0.0,0.0
+graspseq,ppo,7,sparse,32768,0.0,0.0
+graspseq,ppo,7,pbs,32768,0.0,0.0
+graspseq,ppo,7,curriculum,32768,0.0,0.0
+walker,ppo,7,sparse,32768,0.0,0.125
+walker,ppo,7,pbs,32768,0.0,0.046875
+walker,ppo,7,curriculum,32768,0.0,0.0

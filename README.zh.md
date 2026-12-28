@@ -16,6 +16,8 @@
 
 [实验与复现](hands-rl/handoff/README.md) · [研究初稿 PDF](hands-rl/geometry/paper.pdf) · [逐次记录](hands-rl/handoff/outcomes.csv)
 
+[通用强化学习实验与历史证据复核](hands-rl/cross_task/README.md) · [五场景对比 PDF](hands-rl/cross_task/cross-task.pdf) · [逐种子数据](hands-rl/cross_task/full.csv)
+
 <!-- finger-turn -->
 ### 原装 ORCA 三指空中转盖｜轮廓跟踪与跨引擎复测
 

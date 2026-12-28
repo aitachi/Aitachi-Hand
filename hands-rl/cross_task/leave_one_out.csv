@@ -1,0 +1,16 @@
+held_out,selector,method,clean,noisy_panel
+nav,ppo,ppo,0.6666666666666666,0.6354166666666666
+nav,average,ppo_kl,0.671875,0.6458333333333334
+nav,risk,trpo,0.6875,0.6354166666666666
+hopper,ppo,ppo,0.9895833333333334,1.0
+hopper,average,trpo,0.9635416666666666,0.9583333333333334
+hopper,risk,trpo,0.9635416666666666,0.9583333333333334
+grasp,ppo,ppo,1.0,1.0
+grasp,average,trpo,1.0,1.0
+grasp,risk,trpo,1.0,1.0
+graspseq,ppo,ppo,1.0,1.0
+graspseq,average,ppo_kl,0.984375,0.9791666666666666
+graspseq,risk,trpo,1.0,1.0
+walker,ppo,ppo,0.7239583333333334,0.8854166666666666
+walker,average,ppo_ent,0.7604166666666666,0.875
+walker,risk,ppo_ent,0.7604166666666666,0.875

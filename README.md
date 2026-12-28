@@ -16,6 +16,8 @@ Both [offline search examples](hands-rl/handoff/offline.gif) complete a revoluti
 
 [Protocol and results](hands-rl/handoff/README.md) · [Research draft PDF](hands-rl/geometry/paper.pdf) · [Episode data](hands-rl/handoff/outcomes.csv)
 
+[Cross-task study and evidence review](hands-rl/cross_task/README.md) · [Five-task PDF](hands-rl/cross_task/cross-task.pdf) · [Per-seed comparisons](hands-rl/cross_task/full.csv)
+
 <!-- finger-turn -->
 ### Fixed-wrist ORCA rotation across cap profiles
 

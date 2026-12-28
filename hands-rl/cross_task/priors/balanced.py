@@ -34,6 +34,10 @@ out = [
 ]
 for m in sorted({r["method"] for r in rows}):
     panel = [r for r in rows if r["method"] == m]
+    # The historical SAC-TR batch used an invalid KL estimator. Preserve
+    # the raw archive for audit but never count it as an independent method.
+    if m == "sac_tr":
+        continue
     if len(panel) != 15:
         continue
     arr = []

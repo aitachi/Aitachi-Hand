@@ -1,5 +1,7 @@
 # 论文 A 补充实验 · 环境信息何时有用
 
+[勘误](../priors/correction.md)　历史 SAC-TR 的 KL 计算有误。保留下列原始记录，不据此评价信赖域效果。
+
 [论文第 20–23 节](../../geometry/paper.pdf) · [逐种子结果](rates.csv) · [配对差及未校正检验](contrasts.csv) · [完整回合数据](episodes.json.gz) · [原动作幅度复验](clip.json.gz)
 
 ## A1　把姿态选择权和信息时机分开

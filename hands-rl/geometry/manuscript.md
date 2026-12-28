@@ -515,7 +515,7 @@ A further five seeds per locomotion task reused the full training budget and rep
 |Hopper|96.72%|94.06%|−2.66|−31.25 to +25.00|
 |Walker|87.34%|91.41%|+4.06|−67.19 to +35.94|
 
-With saturation, PPO early versus late was 97.19% versus 94.69% on Hopper and 84.69% versus 85.94% on Walker. Seeds differ between reserve protocols. A separate nine-run GPU check yielded short-budget native Hopper SAC success of 81.25% locally and 98.96% remotely. SAC-TR gave identical success totals to SAC within each runtime. Library versions, hardware and random draws were not isolated. We retain both records and do not pool them.
+With saturation, PPO early versus late was 97.19% versus 94.69% on Hopper and 84.69% versus 85.94% on Walker. Seeds differ between reserve protocols. A separate nine-run GPU check yielded short-budget native Hopper SAC success of 81.25% locally and 98.96% remotely. Legacy SAC-TR matched SAC totals within each runtime (see Section 39). Library versions, hardware and random draws were not isolated. We retain both records and do not pool them.
 
 ## C. Paired closed-loop transfer
 
@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 24 of 25 configurations completed all 15 cells (207,360 episodes). The prior improved 8 configuration means, reduced 13 and left 3 unchanged. Under sign reversal 22 declined. Shared tasks and branches preclude treating this as independent replication. The 14 available SAC-TR runs are excluded. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+All 300 jobs finished. After the Section 39 exclusion, 24 configurations qualify (207,360 episodes). The prior improved 8 configuration means, reduced 13 and left 3 unchanged. Under sign reversal 22 declined. Shared tasks and branches preclude treating this as independent replication. All 15 legacy SAC-TR runs are excluded. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -893,7 +893,53 @@ We imposed slip on a 20 g sphere at 2 ms intervals and measured opposing drag di
 
 ---
 
-# 38. Reproducibility and interpretation
+# 38. Which reset effect survives a new panel?
+
+## A. Factorial controls and a failed replication
+
+The earlier reset comparison bundled yaw, displacement and localization error. We independently enabled uniform yaw, planar displacement up to 0.65 mm per axis and localization error up to 0.18 mm per axis. Disabled draws were consumed before zeroing to preserve the other factors. The design crosses eight masks with four sensing protocols, 12 reset seeds per diameter, three diameters, four materials and two policies. Of 9,216 runs, 576 reproduced the previous four-call waiting comparison, including durations and guard counts. Removing all variation creates repeated deterministic starts.
+
+With displacement and error enabled, randomizing yaw shifted the high-minus-low waiting contrast by +5.90 points (95% interval +0.69 to +11.11). With policies 33 and 77 and 24 fresh resets per diameter the shift was only +0.35 (−3.13 to +3.82). Thus the selected effect did not replicate. On this second panel with all factors on, immediate exact information passed 128/576 versus 161/576 for the high prior without acquisition, a difference of −5.73 points (−9.38 to −1.91).
+
+## A. Separating the policy input from the deterministic correction
+
+A third panel crossed three contours and diameters 27–29 mm with policies 44 and 99, four rolling lengths and ten fresh resets per diameter. A fixed input of 3 mm passed 237/720. For the first ten calls we independently substituted the true value into the network or the deterministic correction. The other path retained 3 mm. All arms subsequently used 2 mm.
+
+|Input intervention|Passes|Change vs 3 mm (pp)|95% interval|
+|---|---|---|---|
+|Exact in network only|243|+0.83|−0.14 to +1.81|
+|Exact in feedback only|223|−1.94|−4.31 to +0.56|
+|Exact in both|222|−2.08|−4.44 to +0.28|
+|Noise SD 0.25 mm in both|229|−1.11|−3.47 to +1.25|
+
+The interaction was −0.97 points (−2.78 to +0.69). Charging one point per acquisition makes even the network-only point estimate negative. Intervals resample reset blocks within diameter, conditioning on policies. None identifies a universal substitute for sensing.
+
+---
+
+# 39. Auditing constraints before comparing methods
+
+## B. A trust region that did not measure the intended KL
+
+The historical matrix now contains all 300 jobs. For every SAC and SAC-TR pair, all archived success, outcome and duration arrays agreed across 15 task-by-seed cells. The legacy diagonal Gaussian KL subtracted two instead of one inside each half-scaled dimension term. It therefore reported minus half the action dimension even for identical distributions. The error could suppress backtracking. Identical outputs alone cannot show why the runs agreed.
+
+We excluded the 15 SAC-TR cells from the main comparison. The [corrected implementation](https://github.com/aitachi/Reinforcement-Learning-Policy/commit/a4c9d3c8ed2b784c6dc992ba3330f48c22fed5a8) checks the proposed actor, tries up to six halvings and restores the saved actor weights on failure. Adam moments persist. Tests compare KL against an independent distribution implementation. The budget concerns the batch mean before tanh.
+
+|KL threshold|Actor proposals|Backtracked|Rejected|
+|---|---|---|---|
+|0.01|5,280|0|0|
+|0.001|5,280|50|0|
+
+Each threshold used 8,192 training steps per task and one seed. The tighter limit activated on four tasks. This is a mechanism check. We started a separate full-budget CPU comparison against matched SAC and withhold efficacy claims until all pairs pass validation.
+
+## C. Does joint calibration transfer?
+
+Following the [MuJoCo impedance documentation](https://mujoco.readthedocs.io/en/stable/XMLreference.html#option-impratio), we crossed six time constants with seven frictional-to-normal impedance ratios. We minimized drag-ratio error subject to at most 5% normal-load error on all 32 calibration probes. The selected 4 ms setting with ratio 2 reached 0.0202 mean absolute drag-ratio error and 4.01% worst load error.
+
+Across 144 new combinations of load, friction, speed and direction, drag-ratio error was 0.0220, but 24 trials exceeded the normal-load tolerance. Maximum error was 14.62%. Extending the same trials to six successive 80 ms windows gave a worst window mean error of 44.51%. Discarding the initial transient does not rescue this setting. The sphere test cannot establish hand safety or articulated transfer.
+
+---
+
+# 40. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -920,7 +966,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 39. Reproduction record and references
+# 41. Reproduction record and references
 
 ## Availability and declarations
 

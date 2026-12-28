@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+[SAC-TR 勘误与先验复验](hands-rl/cross_task/priors/correction.md) · 历史训练已完成 300/300。因 KL 公式错误，已隔离 15 个旧 SAC-TR 结果，保留 24 个配置、207,360 个评估回合。修正版与 SAC 正在同机配对重训。
+
 ### 三指换位与跨引擎闭环实验
 
 16 份策略各训练 8,192 次决策。560 个配对场景中，传统反馈通过 54.64%，SAC 四个种子平均通过 55.40%。尖角六角盖严格通过率仍为零。新初态复验中，65% 倒圆盖增加旋转行程后从 0/140 提高到 26/140，指力超限也从 26 次增至 40 次。
@@ -49,7 +51,7 @@
 
 [先验反转与学习率对照](hands-rl/cross_task/priors/crossover.md) · 倒圆六角上，换起点后八个策略的先验收益全部反向。独立复测两组均通过 359/1,536。行走任务八个新种子中，开环学习率递增复现了 KL 控制器的全部评估结果。
 
-[英文论文初稿 · 40 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 42 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

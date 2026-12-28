@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 18 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 31 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -676,7 +676,61 @@ A new 36-start panel crossed stiffness of 1,000 and 3,000 N/m with damping setti
 
 ---
 
-# 30. Reproducibility and interpretation
+# 30. Does predicting the value of a reading help?
+
+## Paired supervision and held-out decisions
+
+We compared four actions after a common prefix of four calls using the 3 mm prior. The controller can retain the prior, receive an exact reading on call five, receive it on call seven or receive a noisy reading on call seven. The last condition adds one Gaussian rolling error with standard deviation 0.25 mm. The controller reverts to nominal after call ten. Requests are charged at call five even if the trial ends before delivery. All simulated arms must agree on their physical prefixes.
+
+For 288 calibration episodes we recorded each intervention and its paired change in strict success relative to retaining the prior. For 262 eligible prefixes we fitted independent linear ridge regressions to each change and to the rolling parameter, using only the standardized physical history. We use penalty 10 and an unpenalized intercept. The value rule requests a reading when predicted gain exceeds 0.01. The mismatch rule requests one for a predicted deviation above 0.25 mm. Both are evaluated by selecting among paired outcomes. This design tests one decision and assumes no effect of measurement before delivery.
+
+Calibration used diameters 26, 28 and 30 mm, round and mildly elliptical caps, and policies 11, 22 and 33. Testing changed all policy seeds, diameters, materials and placements. The test also included rounded hexagons. Of 384 held-out episodes, 324 reached the decision. The remaining 60 enter every denominator. This control addresses a narrower question than learning a sensing policy [11] or modeling adverse effects of observation [14].
+
+|Delivery|Always read|Value rule|Reads|Matched random|Net gain, points|
+|---|---|---|---|---|---|
+|Immediate|96|104|91|106.07|−1.80|
+|Two calls late|97|104|133|104.66|−1.91|
+|Late with noise|97|106|100|105.99|−1.30|
+
+Table. Counts out of 384. Matched random is the expected count for uniform selection among eligible cases at the same read budget. The reference without measurement passed 110. The final column charges one success point per read. For immediate readings the crossed interval for net gain is [−4.15, 0.57] points, conditional on the fitted model.
+
+## Failure analysis
+
+Immediate exact readings rescued five cases but lost 19. The mismatch rule passed 98 with 164 reads. Better selection than a weak comparator does not establish positive utility. The exact reading overrides the default in a fixed controller. This experiment cannot show that having more information harms an optimal decision maker who may ignore it.
+
+---
+
+# 31. Separating numerical and mechanical effects
+
+## B. One unstable decision under three replay protocols
+
+The previous pitch test identified a label change at seed 202, index 127 and a perturbation of magnitude 0.3 radians. We repeated the first 60 steps from the same 128 initial states. In each protocol the environment still advances a full batch. Only the action computation changes. We report the targeted case, which terminated within the recorded horizon in every setting.
+
+|Action protocol|Linux CPU|Windows CPU|
+|---|---|---|
+|Batch of 128|Failure at step 50|Success at step 51|
+|Saved Linux actions|Failure at step 50|Failure at step 50|
+|One policy input at a time|Success at step 51|Success at step 50|
+
+At step zero the observations agree and the maximum absolute batch-action difference is 1.19 × 10⁻⁷. With the saved Linux actions the entire recorded target observation sequence agrees. Changing only the inference batch size on Linux changes this label. This localizes a sensitivity to policy evaluation and closed-loop amplification in a selected trajectory. It does not isolate a specific instruction, backend or operating system. Other cases remain active at step 60 and must not be counted as failures.
+
+## C. A common definition of angular impulse
+
+We paired 36 new starts across five simulator settings. For samples 460 through 639 at 2 ms per step we integrated the signed vertical moment of each fingertip contact force about the cap center. We excluded direct contact couples from the measurement on both sides, retaining the original dynamics. A second MuJoCo pass with instrumentation reproduced every original final angle and success label.
+
+|Condition|Positive impulse|Median signed impulse|Full support|Pass|
+|---|---|---|---|---|
+|MuJoCo|35|1253|19|19|
+|Bullet 1000 / 1|14|−322|19|0|
+|Bullet 1000 / 4|10|−558|20|0|
+|Bullet 3000 / 1|8|−913|21|0|
+|Bullet 3000 / 4|11|−597|22|0|
+
+Table. Counts out of 36. Impulses in micro N m s. Bullet rows give stiffness and damping settings. All five median sums of absolute per-finger impulses were between 6,400 and 7,700 in the same units. Similar load magnitude can accompany opposite directions. This quantity excludes direct couples and support reactions. It is not the total angular momentum change. A fixed window also need not represent identical contact phases across solvers.
+
+---
+
+# 32. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -703,7 +757,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 31. Reproduction record and references
+# 33. Reproduction record and references
 
 ## Availability and declarations
 
@@ -738,3 +792,5 @@ Draft status. This document is an exploratory simulation manuscript. The experim
 [12] W. Yu, J. Tan, C. K. Liu and G. Turk. [Preparing for the Unknown: Learning a Universal Policy with Online System Identification](https://arxiv.org/abs/1702.02453). arXiv:1702.02453.
 
 [13] P. Liotet, D. Maran, L. Bisi and M. Restelli. [Delayed Reinforcement Learning by Imitation](https://arxiv.org/abs/2205.05569). arXiv:2205.05569.
+
+[14] D. Gao et al. [Active Measuring in Reinforcement Learning With Delayed Negative Effects](https://arxiv.org/abs/2510.14315). arXiv:2510.14315.

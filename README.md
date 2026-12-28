@@ -22,6 +22,8 @@ Both [offline search examples](hands-rl/handoff/offline.gif) complete a revoluti
 
 Using a fixed 3 mm rolling prior for the first four calls before the same reading arrived raised passes from **91 to 108 out of 180**. On six new rolling values excluding 3 mm, passes rose from **182 to 214 out of 360**. These local results concern a 28 mm round cap. On five other control tasks a wrong-sign prior reduced mean PPO success by 11.67 points.
 
+**Transfer check** · Excluding 28 mm, the prior won 18 pairs and lost 11 out of 768. The gain fell to 0.91 percentage points (95% interval −1.17 to 2.99). [Identification and transfer tests](hands-rl/cross_task/priors/transfer.md)
+
 [Results and limitations](hands-rl/cross_task/priors/README.md) · [Paired physical results](hands-rl/cross_task/priors/sense.csv) · [Full-budget coverage](hands-rl/cross_task/priors/balanced.csv)
 
 ### When does a friction reading help?
@@ -39,7 +41,7 @@ Seven sizes, five profiles, five friction pairs and two starts give 350 matched 
 
 Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 30 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 32 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -22,6 +22,8 @@
 
 前四次控制先使用 3 毫米滚动先验，再切换到相同读数。28 毫米圆盖通过次数从 **91/180 提升至 108/180**。排除与先验相同的材料后，六档邻近值从 **182/360 提升至 214/360**。五项控制任务中，偏差反向时沿用原先验使 PPO 平均成功率下降 11.67 个百分点。
 
+**迁移复验** · 排除 28 毫米后，768 对中先验独赢 18 次、独输 11 次。增益缩至 0.91 个百分点，95% 区间为 −1.17 至 2.99。[在线辨识及跨直径对照](hands-rl/cross_task/priors/transfer.md)
+
 [实验、消融与限制](hands-rl/cross_task/priors/README.md) · [物理分层结果](hands-rl/cross_task/priors/sense.csv) · [完整预算对比](hands-rl/cross_task/priors/balanced.csv)
 
 ### 环境信息的价值来自测量精度还是默认值？
@@ -39,7 +41,7 @@
 
 全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。
 
-[英文论文初稿 · 30 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 32 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

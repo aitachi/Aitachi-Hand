@@ -217,7 +217,7 @@ def pdf():
 
     for i, page in enumerate(pages, 1):
         label(50, 36, "AITACHI   /   DEXTEROUS MANIPULATION", 9, "Head", green)
-        label(408, 36, "RESEARCH DRAFT     •     v4.2", 9)
+        label(408, 36, "RESEARCH DRAFT     •     v4.3", 9)
         y = 58
         c.setStrokeColor("#cedce1")
         c.line(50, 795, 545, 795)

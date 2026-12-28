@@ -4,7 +4,7 @@ Draft manuscript • Aitachi-Hand research project • Simulation study • Auth
 
 ## Abstract
 
-Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes. With a fixed mount, early versus late hints gain 1.71 points on new starts. In a selected 28 mm replication, an early constant prior passes 223/360 versus 224 with precise readings. Before delayed sensing, replacing nominal input with the prior gains 9.44 and 8.89 points on two new local panels. A reversed actuator bias harms transfer.
+Should a robot use a friction estimate to select an initial grasp or to adjust a learned controller during manipulation? We study this question on a fixed-wrist ORCA hand that lifts an unsupported cap, advances it through one revolution by alternating three fingertips, and holds it still. We screen 26 mount translations and alternate discrete pose selection with residual proximal policy optimization (PPO). An additional lookup rule selects a pose before each trial using only training-object probes. We then independently replace the true friction pair with a nominal value at the selector and the online controller, keeping physical friction unchanged. With the same ten policies and 105 matched scenes, informing the selector alone yields 71.6% strict success versus 44.3% when only the online controller is informed. The paired difference is 27.3 percentage points (descriptive 95% crossed bootstrap interval 21.5 to 32.6). Under correct friction information a matched controller without a learned residual reaches 74.3%, compared with 72.4% for PPO. With continuous calibration and noisy material probes, PPO reaches 86.6% versus 87.4% for feedback. Across five profiles, updating orientation gains 11.43 points over a frozen profile. PPO passes 64.95% in MuJoCo and 16.86% in retimed Bullet replay. Sharp hexagons fail throughout. Added stroke recovers 26/140 rounded hexagons but raises overloads. Articulated Bullet feedback yields zero strict passes. With a fixed mount, early versus late hints gain 1.71 points on new starts. In a selected 28 mm replication, an early constant prior passes 223/360 versus 224 with precise readings. Before delayed sensing, replacing nominal input with the prior gains 9.44 and 8.89 points on two new local panels. Excluding 28 mm reduces the waiting gain to 0.91 points [−1.17, 2.99].
 
 ![Friction allocation](friction.png)
 
@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. SAC, TD3 and SAC-TR remain pending. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 18 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -627,7 +627,56 @@ At 3.05 mm, prior wait versus nominal wait was 29 versus 8 out of 60. All failed
 
 ---
 
-# 28. Reproducibility and interpretation
+# 28. Does the waiting advantage survive a change of object?
+
+## External diameter test
+
+We removed 28 mm entirely. Four frozen policies (77, 88, 99 and 110) encountered 26, 27, 29 and 30 mm caps with round, mildly elliptical or rounded hexagonal profiles. The sliding coefficient was 1.2. Rolling values were 2.05, 2.45, 2.95 and 3.05 mm. Each diameter used four fresh positions shared across materials, profiles and policies. The two waiting arms received the same reading on call five. All initial conditions, including early failures, enter the comparison.
+
+|Diameter|Pairs|Fixed prior|Immediate exact|Nominal wait|Prior wait|
+|---|---|---|---|---|---|
+|26 mm|192|47|61|59|57|
+|27 mm|192|49|48|49|47|
+|29 mm|192|65|62|63|63|
+|30 mm|192|42|39|36|47|
+|Total|768|203|210|207|214|
+
+Prior wait gained 18 episodes and lost 11. Its advantage shrank to +0.91 points [−1.17, 2.99]. We resampled policy seeds and positions within diameter 100,000 times, keeping the four diameters fixed. Excluding 30 mm reverses the sign (−4/576). Both high rolling levels failed throughout, accounting for 384 pairs. This outcome limits the previous finding to a selected operating region. These are new placements and a change of target distribution. Policies were reused from earlier studies.
+
+## Identification from physical history
+
+A ridge regression with penalty 10 predicts the rolling parameter from four ten-dimensional physical observations. The intercept is unpenalized. Standardization uses 93 eligible prefixes from 96 calibration episodes. Predictions are clipped to 2–3.2 mm. Neither assigned material nor explicit friction channels enter the predictor. All test arms use the prior before call five. Training uses diameter 28, policies 11–33 and four materials. Evaluation changes the policies, materials and placements, retaining 28 alongside 26 and 30 mm. This is a small linear identification control. Delayed-policy imitation [13] and online identification [12] remain stronger comparisons.
+
+Of 216 test episodes, 195 reached call five. On these, absolute error fell from 0.425 mm for a constant 3 mm and 0.379 mm for the calibration mean to 0.248 mm. Success remained 83/216 with either regression or the prior. Delayed exact readings passed 87. More accurate identification alone did not improve binary success.
+
+---
+
+# 29. Measurement selection and robustness checks
+
+## Buying a reading only after predicted mismatch
+
+A retrospective rule requests a reading when the prediction differs from the prior by more than 0.25 mm. All actions up to the decision match exactly across the stored arms. The rule has no access to the outcome or true friction at selection. We assume immediate availability after the request on call five. This favors the gate if sensing takes time. The 96 calibration trials are reported separately and excluded from the marginal-cost calculation.
+
+|Schedule|Reads|Success count|Net at 1 point|Net at 5 points|
+|---|---|---|---|---|
+|Prior only|0|83|38.43%|38.43%|
+|Estimated value|0|83|38.43%|38.43%|
+|Read whenever eligible|195|87|39.38%|35.76%|
+|Mismatch rule|121|85|38.79%|36.55%|
+
+Table. Net utility is the number of successes less the stated cost per reading in success units, divided by 216. A uniform random choice of 121 of the 195 eligible cases yields 85.48 expected successes. This rule provides no demonstrated selection benefit. The measurement decision should be tested against predicted action value, including uncertainty and delay.
+
+## B. Fixed-policy CPU replay under pitch offsets
+
+We perturbed the saved Hopper initial pitch by signed offsets of 0.1, 0.2 and 0.3 radians, using the same sign per start across levels. Among 1,152 paired episodes on Linux and Windows CPUs, 218 durations and one success label differed. At 0.3 rad, seed 202, zero-based index 127, Linux terminated after 50 steps with failure and Windows after 51 with success. The runtimes differ on multiple dimensions. The mismatch repeated on a second replay with identical signed offsets. This does not attribute the difference to the operating system alone.
+
+## C. Separate contact stiffness and damping
+
+A new 36-start panel crossed stiffness of 1,000 and 3,000 N/m with damping settings of 1 and 4. Sustained two-finger support over 4,060 steps occurred in 21, 21, 23 and 22 trials, respectively. Median rotation was 0.22°, 2.54°, 2.72° and 3.94°. No Bullet condition exceeded the force threshold or passed. MuJoCo passed 17/36. Improving support in isolation still fails to generate adequate rotation. The next calibration should measure signed tangential impulse and object-relative slip at matched release events.
+
+---
+
+# 30. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -654,7 +703,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 29. Reproduction record and references
+# 31. Reproduction record and references
 
 ## Availability and declarations
 
@@ -687,3 +736,5 @@ Draft status. This document is an exploratory simulation manuscript. The experim
 [11] [Act-Then-Measure](https://arxiv.org/abs/2303.08271). arXiv:2303.08271.
 
 [12] W. Yu, J. Tan, C. K. Liu and G. Turk. [Preparing for the Unknown: Learning a Universal Policy with Online System Identification](https://arxiv.org/abs/1702.02453). arXiv:1702.02453.
+
+[13] P. Liotet, D. Maran, L. Bisi and M. Restelli. [Delayed Reinforcement Learning by Imitation](https://arxiv.org/abs/2205.05569). arXiv:2205.05569.

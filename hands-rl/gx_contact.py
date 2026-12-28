@@ -15,12 +15,14 @@ from gx_rig import rot as matrix
 from nx_control import fillet
 
 
-def physics(e, case, gain, soft=0):
+def physics(e, case, gain, soft=0, contact_damping=4.0):
     d, j, seed, _, _, _, shape = case
     h = build(e, *FRICTION[j])
     if soft:
         for jnt in IDS:
-            p.changeDynamics(h, jnt, contactStiffness=soft, contactDamping=4.0)
+            p.changeDynamics(
+                h, jnt, contactStiffness=soft, contactDamping=contact_damping
+            )
     margin = 0.00001
     stiffness = 0
     damping = 0

@@ -1,0 +1,90 @@
+"""Paired pre-contact mount interventions with a fixed post-lift prior."""
+
+from functools import partial
+from multiprocessing import Pool
+
+import numpy as np
+
+import cg_core
+from cg import write
+from cg_core import actor
+from cg_refine import OUT, choose
+from hx_early127 import PARAMS, make
+
+
+def trial(key, panel=128):
+    d, k, i, j = key
+    cg_core.FRICTION = PARAMS
+    if make.cache_info().currsize >= 3:
+        make.cache_clear()
+    bank = make(d, k)
+    case = d, j, panel * 1000000 + 100 * d + i
+    rows = []
+    for p in (choose(d, 0), 0, 1):
+        arms = []
+        prev = None
+        for s in (11, 22, 44, 66) if panel == 128 else (33, 55, 77, 99):
+            pi = actor(OUT / f"joint_{s}.npz")
+            calls = []
+
+            def controller(obs, pi=pi, calls=calls):
+                x = obs.copy()
+                x[11:13] = [1.0, float(len(calls) < 10)]
+                calls.append(1)
+                u = pi(x).astype(float)
+                u[2] = 0.3 * u[2] - 0.8 * x[2] + 0.43 * float(x[12])
+                return u
+
+            z = bank.run(case, p, controller)
+            x = bank.e.x[:300]
+            start = z["launch"]
+            pre = [
+                start,
+                int(x[start:, 36].sum()),
+                int(x[:, 37].sum()),
+                float(x[:, 29:32].max()),
+                float(np.sort(x[start:, 29:32], axis=1)[:, 1].min()),
+            ]
+            if arms:
+                assert pre == prev
+            prev = pre
+            arms.append(
+                [
+                    int(z["ok"]),
+                    len(calls),
+                    z["spin"],
+                    z["peak"],
+                    z["min_pairs"],
+                    z["steps"],
+                ]
+            )
+        rows.append([p, pre, arms])
+    return key, rows
+
+
+def simulate(panel):
+    label = {128: "mount128", 129: "confirm129", 130: "low130"}[panel]
+    shapes = (
+        ("round", "fillet90", "oval", "fillet65")
+        if panel == 128
+        else ("round", "fillet90")
+    )
+    materials = {128: range(6), 129: range(3, 6), 130: range(3)}[panel]
+    keys = [
+        (d, k, i, j)
+        for d in (26, 28, 30)
+        for k in shapes
+        for i in range(8)
+        for j in materials
+    ]
+    with Pool(12, maxtasksperchild=24) as pool:
+        write(
+            OUT / (label + ".json"),
+            pool.map(partial(trial, panel=panel), keys, chunksize=1),
+        )
+
+
+if __name__ == "__main__":
+    import sys
+
+    simulate(int(sys.argv[1]) if len(sys.argv) > 1 else 128)

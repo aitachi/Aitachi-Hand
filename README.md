@@ -57,7 +57,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [When control starts too late](hands-rl/cross_task/priors/early127.md) · 135 of 360 approach conditions already failed before residual control. Six interventions, two training seeds for onset checks and a separate command-rate test.
 
-[Research draft · 48 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[When measurement helps](hands-rl/cross_task/priors/mount128.md) · At sliding friction 1.2, choosing a mount by final success gave exact rolling information a 5.99-point advantage over a friction-matched prior. At 1.0 the advantage vanished.
+
+[Research draft · 50 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

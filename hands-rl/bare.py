@@ -414,7 +414,9 @@ def score(x):
                 events.append((start, j))
     order = [j for _, j in sorted(events)]
     count = np.bincount(order, minlength=3)
-    alternate = all(len(set(order[k : k + 3])) == 3 for k in range(len(order) - 2))
+    alternate = len(order) >= 3 and all(
+        len(set(order[k : k + 3])) == 3 for k in range(len(order) - 2)
+    )
     work = (
         np.diff(x[299 : 300 + len(rot), 41])[:, None] * np.pi / 180 * rot[:, 32:35]
     ).clip(min=0).sum(0) * 1000

@@ -1082,7 +1082,41 @@ All 32 lifted and none succeeded. At 1 ms, retaining only controller samples und
 
 ---
 
-# 46. Reproducibility and interpretation
+# 46. A tie can reverse the value of sensing
+
+We tested three pre-contact mounts per condition, holding the residual controller and its nominal hints fixed. From Section 44 we retained only approach feasibility labels for five starts per material. Blind selection pools six materials within each diameter and profile. Informed selection conditions on the exact sliding and rolling bins. Both choose a mount with the highest historical approach pass rate.
+
+![Six shared priority orders](../cross_task/priors/mount128.png)
+
+Figure. Each row gives both selectors the same priority among tied candidates. Codes 0, 1 and 2 denote the original diameter-specific mount and fixed poses 0 and 1. Intervals resample policies and starts within diameter 30,000 times. Orderings are sensitivity checks on the same trajectories.
+
+Of 576 new conditions, 384 yielded ties for blind selection and 440 for informed selection. Original-first priority 0-1-2 gave 272 versus 247 strict successes over four policies. All 25 net gains came from 26 mm. The original fixed-by-diameter prescription already achieved 272. Exact sensing changed 128 mount choices versus that prescription without changing a single binary outcome.
+
+Across all six shared orderings, the apparent sensing effect ranged from −6.90 to +2.30 points. Uniform selection among maximizers gave −1.44 points in expectation. The [grasp quality review](https://doi.org/10.1007/s10514-014-9402-3) motivates distinguishing task metrics. Here the same feasibility objective admits different choices whose downstream effects disagree. Conditioning also reduces the number of calibration samples per cell. This is a property of a fitted decision rule, not a negative value of information for an optimal agent.
+
+---
+
+# 47. Replication and diagnostic corrections
+
+## A / New starts and four different policies
+
+We calibrated mount choice on final success from Section 46 and evaluated new starts and disjoint policies on round and fillet90 profiles. This subset was selected after the first analysis. Both selectors know the sliding bin. One pools rolling lengths, the other conditions on them. Ties are averaged uniformly.
+
+At sliding friction 1.2 the informed rule achieved 385.5 expected successes versus 351 of 576, a gain of 5.99 points (95% interval 3.13 to 9.55). Gaussian reading error of 0.25 and 0.50 mm reduced this to +1.91 and −3.35 points. At friction 1.0 both rules achieved 36/576 versus zero for the original mount. All 36 used fillet90 at 2 mm rolling length. Intervals condition on one calibration table. Different calibration budgets prevent attributing the change solely to the objective.
+
+## B / Activation at common checkpoints
+
+For seeds 1911 and 1912, default-limit backtracking first appeared by proposal 8,192 in both Hopper and Walker. Navigation and grasp first showed it at the 16,384 and 20,480 checkpoints respectively by seed. At 32,768 all four tasks had activated in both seeds. Grasp cycle had only 4,096 matched proposals at extraction, with zero default and 17 tight-limit interventions in each seed. These interim counters cannot rank policies.
+
+## C / A completed trajectory can lack a single triplet
+
+At 1 ms integration and 2 ms commands, we halved Bullet position gains on the eight archived cases. Full trajectories rose from six to eight. Maximum signed spin fell from 17.37 to 14.08 degrees. Each arm had one load violation and zero successes. Positive work on all fingers did not imply a complete sequence of releases.
+
+The old alternation flag tested every consecutive triple. With fewer than three events the empty test passed. Eight of sixteen archived flags were true in this comparison, yet no run contained a complete three-finger sequence. We now require a triplet before testing order. Strict success already required minimum release counts per finger, so this correction changes the diagnostic alone. No hardware was tested.
+
+---
+
+# 48. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1109,7 +1143,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 47. Reproduction record and references
+# 49. Reproduction record and references
 
 ## Availability and declarations
 

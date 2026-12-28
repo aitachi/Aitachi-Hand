@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 31 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 36 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -730,7 +730,62 @@ Table. Counts out of 36. Impulses in micro N m s. Bullet rows give stiffness and
 
 ---
 
-# 32. Reproducibility and interpretation
+# 32. Should an accurate measurement replace the prior?
+
+## Partial updates under matched access
+
+We retained the 3 mm rolling prior for four calls. On calls five through ten, the update either used the entire measured offset from 3 mm, applied half, clipped its magnitude at 0.25 mm or rejected offsets above 0.25 mm. All arms revert to 2 mm after call ten. A distinct control never updates the prior during the first ten calls. Noisy arms share a Gaussian error with standard deviation 0.25 mm. All decisions before delivery agree across the nine arms.
+
+The panel crosses four policies, diameters 27 to 29 mm, three profiles, three positions per diameter and four rolling values from 2.1 to 3.1 mm. Of 432 starts, 377 reached the fifth call. We include early failures and report gross success before measurement costs. Descriptive intervals resample policies and positions within diameter 50,000 times, holding the diameter, profile and material grid fixed.
+
+|Update|Exact passes|Noisy passes|Exact minus hold, points|
+|---|---|---|---|
+|Hold|146|146|Reference|
+|Full|160|153|+3.24 [0.00, 7.41]|
+|Half|150|145|+0.93 [−2.08, 3.47]|
+|Clip|153|152|+1.62 [−1.39, 4.63]|
+|Reject|149|148|+0.69 [−0.46, 2.08]|
+
+## Replication on shared positions
+
+The sign of the full update differed from Section 30. Ten of the 14 additional successes arose at 28 mm. We therefore repeated hold and full update on new starts with only 27 and 29 mm objects, six positions per diameter, and all seven policies from the union of both cohorts.
+
+Holding the prior passed 276/1,008 and updating passed 266/1,008. There were 17 gains and 27 losses. The difference was −0.99 points [−3.08, 1.19]. The two overlapping policy subsets gave −1.04 and −0.87 points on the same positions. This weakens the explanation that the choice of policy seeds alone produced the original reversal. The subsets share seed 77 and are not independent replications.
+
+A two-point equivalence margin would be too narrow for this descriptive interval. That margin is illustrative and was not registered in advance. The data do not establish equivalence or justify dropping the sensor.
+
+---
+
+# 33. Stress tests beyond the selected failure
+
+## B. Policy batch size on fresh perturbations
+
+We kept the environment batch at 128 and evaluated policy batches of 128, eight and one on both CPUs. The same three SAC actors each received 128 new initial pitch offsets sampled uniformly within ±0.36 radians. The archived offsets agree across machines. We recorded every first episode to termination with a single CPU thread per run.
+
+|Policy batch|Linux passes|Windows passes|Different durations across systems|
+|---|---|---|---|
+|128|308|308|89|
+|8|308|308|90|
+|1|308|308|90|
+
+Changing from 128 to one input changed 93 durations on Linux and 88 on Windows. All six label vectors agreed. This panel reproduces sensitivity of duration but gives no new example of the selected binary label change in Section 31. Batched and sliced computations may use different numerical paths [15]. The experiment does not assign the discrepancy to a specific kernel.
+
+## C. Align to a supported release
+
+A fixed time window might compare different phases. On 36 new paired starts we searched from sample 300 for a finger carrying more than 0.001 N for five samples, then less than 0.000001 N for five samples while the other two fingers remained loaded. We retained the first qualifying release with 40 post-event samples and paired only events involving the same finger. Signed impulses use force moments only, as in Section 31. This event does not require the backward sweep used for strict task scoring.
+
+|Bullet setting|Events|Same finger|MuJoCo median|Bullet median|MuJoCo larger|
+|---|---|---|---|---|---|
+|1000 / 1|30|22|393|−27|22|
+|1000 / 4|28|20|402|−96|20|
+|3000 / 1|27|27|422|−85|27|
+|3000 / 4|30|28|409|−20|27|
+
+Table. Signed impulses over the first 80 ms after release, in micro N m s. Each row uses its own matched subset. The opposing median directions persist. Conditioning on release removes some failures and cannot establish causality. Across all starts, MuJoCo passed 18/36 and each Bullet setting passed zero. The next test should separate normal and tangential moments and check cap-relative contact locations at release.
+
+---
+
+# 34. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -757,7 +812,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 33. Reproduction record and references
+# 35. Reproduction record and references
 
 ## Availability and declarations
 
@@ -794,3 +849,5 @@ Draft status. This document is an exploratory simulation manuscript. The experim
 [13] P. Liotet, D. Maran, L. Bisi and M. Restelli. [Delayed Reinforcement Learning by Imitation](https://arxiv.org/abs/2205.05569). arXiv:2205.05569.
 
 [14] D. Gao et al. [Active Measuring in Reinforcement Learning With Delayed Negative Effects](https://arxiv.org/abs/2510.14315). arXiv:2510.14315.
+
+[15] PyTorch. [Numerical accuracy and batched computations](https://docs.pytorch.org/docs/main/notes/numerical_accuracy.html). Technical documentation.

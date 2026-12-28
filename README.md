@@ -26,6 +26,8 @@ Using a fixed 3 mm rolling prior for the first four calls before the same readin
 
 [Measurement and force diagnostics](hands-rl/cross_task/priors/action_value.md) · On 384 held-out episodes, requesting immediate readings by predicted gain passed 104 versus 110 with the fixed prior. The median signed fingertip angular impulse had opposite signs across engines in a fixed window.
 
+[Update rules and release alignment](hands-rl/cross_task/priors/update_test.md) · On 1,008 pairs outside 28 mm, retaining the prior passed 276 and applying exact readings passed 266. The evidence does not establish equivalence.
+
 [Results and limitations](hands-rl/cross_task/priors/README.md) · [Paired physical results](hands-rl/cross_task/priors/sense.csv) · [Full-budget coverage](hands-rl/cross_task/priors/balanced.csv)
 
 ### When does a friction reading help?
@@ -43,7 +45,7 @@ Seven sizes, five profiles, five friction pairs and two starts give 350 matched 
 
 Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed PyBullet fingertip replay reached 18.29% and 16.86%. Hexagons failed throughout. The 90% target remains open. No articulated Bullet or hardware validation.
 
-[Research draft · 34 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 36 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

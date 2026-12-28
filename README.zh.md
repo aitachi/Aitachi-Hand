@@ -26,6 +26,8 @@
 
 [测量决策与力矩方向复核](hands-rl/cross_task/priors/action_value.md) · 384 例新留出测试中，按预测收益购买即时读数通过 104 例，保留先验通过 110 例。固定时间窗内两套引擎的指尖角冲量中位数方向相反。
 
+[读数更新策略与释放时刻对齐](hands-rl/cross_task/priors/update_test.md) · 排除 28 毫米后的 1,008 对复验中，保留先验通过 276 次，精确更新通过 266 次。未证实两者等效。
+
 [实验、消融与限制](hands-rl/cross_task/priors/README.md) · [物理分层结果](hands-rl/cross_task/priors/sense.csv) · [完整预算对比](hands-rl/cross_task/priors/balanced.csv)
 
 ### 环境信息的价值来自测量精度还是默认值？
@@ -43,7 +45,7 @@
 
 全工况 MuJoCo 反馈 **65.14%**，PPO **64.95%**。PyBullet 动态指尖回放调速后分别为 18.29% 和 16.86%。六角盖仍为零，整体未达 90%。回放未复现全部关节，尚无真机结果。
 
-[英文论文初稿 · 34 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 36 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

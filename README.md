@@ -53,7 +53,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [When readings arrive and force averages fail](hands-rl/cross_task/priors/timing.md) · In 1,440 held-out cases, selective sensing saved 380 readings but lost four successes versus always reading at call five. On a separate contact probe, a full-window average hid 19 failures in 36 conditions.
 
-[Research draft · 44 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[When does a reading help?](hands-rl/cross_task/priors/value125.md) · 3,024 paired decisions, five-task backtracking and 36 matched hand cases. In Bullet, 22 full trajectories passed both force checks but none completed a turn.
+
+[Research draft · 46 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

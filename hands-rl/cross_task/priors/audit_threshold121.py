@@ -40,7 +40,7 @@ if len(sys.argv) > 1:
         a = json.loads(path.read_text())
         t, m, s, n, v = a
         meta = json.loads(
-            (path.parent / "raw" / t / f"{t}_sac_tr_dense_s{s}.json").read_text()
+            (path.parent / "raw" / t / f"{m}_dense_s{s}.json").read_text()
         )
         assert [meta[k] for k in ("env", "algo", "seed", "total_steps")] == a[:4]
         records.append([path.parent.parent.name, a, meta["last_train_metrics"]])

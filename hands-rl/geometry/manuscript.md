@@ -993,7 +993,46 @@ At 2 ms one entire window lost normal support. We retained the failure and exclu
 
 ---
 
-# 42. Reproducibility and interpretation
+# 42. Can we learn when a reading helps?
+
+A mismatch need not imply a useful intervention. We fit the signed difference between read and hold success on 791 eligible historical pairs (65 discordant). Ridge regression uses four physical observations, a frozen rolling estimate and squared terms. It buys at predicted gain above 0.01. Outcome-based choice follows [Qian and Murphy (2011)](https://doi.org/10.1214/10-AOS864). Our simulator provides both outcomes. We claim no new estimator or performance guarantee.
+
+Both arms start with a 3 mm hint. Only calls 5–10 can use the exact rolling length instead, in both network and feedback. The sliding hint stays fixed. We checked identical prefixes for 3,024 pairs. Selectors replay those branches without seeing material labels or future outcomes. The final column retrospectively chooses a winning branch whenever possible.
+
+|Panel|Pairs|Hold|Read if live|Mismatch|Learned|Best of two|
+|---|---|---|---|---|---|---|
+|Reference profiles|1,728|403|416|412|411|441|
+|Contour shift|1,296|202|202|202|201|205|
+
+Table. Strict successes including early termination. Six materials, three diameters and eight starts per diameter. Four policies then three, with two shared. Only the second panel excludes all calibration and value-fit policies.
+
+On reference profiles, learned selection used 378 instead of 1,179 readings, losing five successes. At a hypothetical cost of 0.01 per reading, net gain over hold was 0.24 percentage points (95% interval −0.48 to 1.04). Against uniform eligible purchases at matched volume, gain was 0.22 (−0.56 to 1.00), then −0.08 (−0.40 to 0.19) under shift. We resampled policies and starts within diameter 50,000 times, keeping materials and contours fixed. Few policies limit precision.
+
+## Where a better predictor cannot help
+
+Only 24 of 432 oval and zero of 432 fillet65 trials reached call five. Neither branch solved any. On these resets, even perfect choice within this action set cannot rescue the two profiles. Earlier intervention needs a separate test. Neither sensor equivalence nor general targeting benefit follows.
+
+---
+
+# 43. When monitoring hides the mechanism
+
+## B / A short pilot misses late backtracking
+
+![Backtracking by interval](../cross_task/priors/activation125.png)
+
+Figure. Fraction of actor proposals requiring at least one step halving per disjoint block of 4,096. Ten CPU runs at seed 1911, truncated at a common 57,344 proposals. These are interventions, not rejections or independent replicates.
+
+At limit 0.01, no first-block proposal needed backtracking. Over the final four blocks shown, rates rose to 74.36% in navigation, 99.39% in grasp, 65.13% in grasp cycle, 82.59% in Hopper and 100% in Walker. At 0.001 every proposal required it in those four blocks across all tasks. The paths can diverge. These counts cannot establish a return advantage or distinguish optimizer state from step-size effects.
+
+## C / Force monitoring on articulated hands
+
+We logged fingertip normal force every 2 ms for 36 matched resets per engine across three profiles, three diameters and two friction settings. All lifted. We flag any peak at least 6 N or second-highest load at most 1 mN after lift (peaks include approach). Moving means with a one-sample stride are diagnostic only.
+
+MuJoCo flagged 18 trajectories at native resolution, seven at 80 ms and three at 480 ms. Bullet flagged two, then zero at both longer windows. Strict successes were 18/36 and 0/36 respectively. Even among 24 full-length Bullet runs, 22 passed both native force checks yet maximum spin across all 24 was only 9.51 degrees. Load retention cannot certify torque transfer. Two starts per cell and early termination limit inference. No hardware was tested.
+
+---
+
+# 44. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1020,7 +1059,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 43. Reproduction record and references
+# 45. Reproduction record and references
 
 ## Availability and declarations
 

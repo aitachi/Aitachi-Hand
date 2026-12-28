@@ -51,7 +51,9 @@
 
 [先验反转与学习率对照](hands-rl/cross_task/priors/crossover.md) · 倒圆六角上，换起点后八个策略的先验收益全部反向。独立复测两组均通过 359/1,536。行走任务八个新种子中，开环学习率递增复现了 KL 控制器的全部评估结果。
 
-[英文论文初稿 · 42 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[传感时机与短时失载复核](hands-rl/cross_task/priors/timing.md) · 1,440 个留出条件中，按失配读取比第五次调用统一读取少测 380 次、少成功 4 次。独立滑球试验中，480 ms 均值掩盖了 36 个条件中的 19 个短窗失败。
+
+[英文论文初稿 · 44 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

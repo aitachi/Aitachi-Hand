@@ -51,7 +51,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Reset sensitivity and optimizer controls](hands-rl/cross_task/priors/crossover.md) · On rounded hexagons the prior effect reversed with the starts for all eight policies. A fresh test tied at 359/1,536 per arm. On Walker, an open-loop ramp reproduced every evaluation output of the KL controller across eight new seeds.
 
-[Research draft · 42 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[When readings arrive and force averages fail](hands-rl/cross_task/priors/timing.md) · In 1,440 held-out cases, selective sensing saved 380 readings but lost four successes versus always reading at call five. On a separate contact probe, a full-window average hid 19 failures in 36 conditions.
+
+[Research draft · 44 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -939,7 +939,61 @@ Across 144 new combinations of load, friction, speed and direction, drag-ratio e
 
 ---
 
-# 40. Reproducibility and interpretation
+# 40. When does a friction reading arrive in time?
+
+## A. Frozen mismatch detection
+
+The controller uses 3 mm for the first ten calls, then 2 mm. At call five a frozen ridge model estimates rolling length using the first four ten-component physical observations. It requests the exact rolling length only when the estimate is below 2.5 mm. No simulator material label enters the detector. A read changes both the policy hint and the deterministic correction through call ten. The sliding hint stays at 1.2 even when the actual coefficient changes.
+
+Unlike [Act-Then-Measure](https://arxiv.org/abs/2303.08271), this is a fixed rule with one opportunity to measure. We test whether the timing and allocation of readings matter for a frozen controller. On a first 576-case panel, 251 cases reached call five. Their mean absolute estimation error fell from 0.546 mm for a constant 3 mm to 0.197 mm, yet replacing the prior with the estimate reduced successes from 99 to 96.
+
+A second panel tested 216 paired cases per sliding coefficient. None succeeded at 0.85, 0.95, 1.00 or 1.05 even with immediate rolling information. Only 30 of those 864 cases reached call five under the prior. This limits what a delayed intervention can repair.
+
+![Measurement eligibility and window sensitivity](../cross_task/priors/time121.png)
+
+Figure. Left, denominators include all starts. Right, maximum load error on the new grid in Section 41.
+
+## Testing the gate on fresh starts
+
+We repeated at sliding coefficients 1.1 and 1.2 with four different policies and 30 fresh resets. Among 1,440 cases, the gate bought 586 readings instead of 966 and passed 302 instead of 306. Its benefit over uniform acquisition at the same expected volume was +0.11 points (95% interval −0.67 to +0.89). Each of 50,000 draws resampled policies and resets within diameter and recomputed the matching rate. All 720 cases at 3.15 mm failed under every arm.
+
+On 864 additional cases at 2.05, 2.35, 2.65 and 2.95 mm, all four materials admitted successes. The gate passed 376 versus 381 for the prior and 380 with uniform delayed sensing. Its difference from matched random acquisition was −0.50 points (−1.74 to +0.67).
+
+---
+
+# 41. Short windows change the interpretation
+
+## B. Backtracking during ongoing training
+
+The earlier activation check covered 1,056 proposals per task. A separate paired CPU run uses seeds 1911–1913 and equal transition budgets for thresholds 0.01 and 0.001. The following cumulative counters come from the first seed only. They count actor proposals, not environment steps.
+
+|Task|Default at 4,096|Tight at 4,096|Default at 8,192|Tight at 8,192|
+|---|---|---|---|---|
+|Navigation|0|0|0|2|
+|Grasp|0|15|0|18|
+|Sequential grasp|0|17|0|17|
+|Hopper|0|624|121|4,383|
+|Walker|0|1,880|67|5,944|
+
+A short run can miss activation even at the default threshold. We cannot infer final performance, safety or between-seed variation from these interim counts. The same-host comparison to ordinary SAC remains separate.
+
+## C. Integration step and command period
+
+We checked vertical impulse over six 80 ms windows. Every window must stay within 5% of imposed load. For the selected 4 ms time constant and impedance ratio 2, at a 0.5 ms integration step, resetting velocity every integration step failed on 8/36 cases. Holding the command period at 2 ms failed on 3/36. The numerical step and command rate must be varied independently.
+
+On a second grid we changed friction, load, speed and heading. All commands were issued every 2 ms. Errors below are the largest absolute relative deviations across conditions. The peak is the maximum step force divided by the imposed load.
+
+|Step (ms)|Any window failed|Worst 80 ms|Worst 480 ms|Peak ratio|
+|---|---|---|---|---|
+|2|19 / 36|100%|4.94%|32.92|
+|0.5|7 / 36|16.49%|1.78%|22.85|
+|0.25|3 / 36|8.66%|0.75%|20.48|
+
+At 2 ms one entire window lost normal support. We retained the failure and excluded that window only from ratios requiring a positive denominator. Long averages hide short violations. This velocity-driven sphere diagnostic does not certify a hand controller.
+
+---
+
+# 42. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -966,7 +1020,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 41. Reproduction record and references
+# 43. Reproduction record and references
 
 ## Availability and declarations
 

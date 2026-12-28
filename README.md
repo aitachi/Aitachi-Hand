@@ -59,7 +59,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [When measurement helps](hands-rl/cross_task/priors/mount128.md) · At sliding friction 1.2, choosing a mount by final success gave exact rolling information a 5.99-point advantage over a friction-matched prior. At 1.0 the advantage vanished.
 
-[Research draft · 50 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Sensing under a fixed budget](hands-rl/cross_task/priors/transfer131.md) · Targeting outperformed random allocation on two panels but was sensitive to recalibration.
+
+[Research draft · 52 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

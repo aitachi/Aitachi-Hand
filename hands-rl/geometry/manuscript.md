@@ -1116,7 +1116,42 @@ The old alternation flag tested every consecutive triple. With fewer than three 
 
 ---
 
-# 48. Reproducibility and interpretation
+# 48. Testing a fixed sensing budget off the grid
+
+Using identical historical trajectories for approach and endpoint calibration, we ranked six diameter and profile groups by the predicted gain from observing rolling length before mount choice. The three highest-ranked groups buy a reading. A uniform random half-budget has the same cost in expectation and can be implemented by sampling exactly half the cases. The test grid at sliding friction 1.2 uses 2.2, 2.4, 2.6 and 2.8 mm, all absent from the calibration grid.
+
+![Read budgets and calibration sensitivity](../cross_task/priors/transfer131.png)
+
+Figure. Green points condition on one fitted table and resample starts and policy seeds 30,000 times. Orange shows median and central 95% across 2,000 calibration refits on fixed test outcomes. Neither interval resamples physical profiles.
+
+For nearest-bin choice, targeting gained 1.97 and 1.79 points versus random half-budget purchases. Against no purchase the gains were 1.82 and 1.04 points, with the second interval crossing zero. The repeat used new starts and shared one policy. Refitting on even versus odd calibration starts reversed the repeat contrast against no purchase from −2.89 to +2.78. Deployment claims need independent calibration batches.
+
+A failure of linear interpolation was concentrated at 28 mm on the mild ellipse at 2.4 mm. Switching mounts lost all 24 paired trials in panel 131. The resulting degenerate interval reflects the fixed material and shape grid. It does not imply population certainty. Decision-aware objectives are established in [predict-then-optimize research](https://proceedings.mlr.press/v119/elmachtoub20a.html). The open question here is whether the purchase rule survives recalibration and geometry shift.
+
+---
+
+# 49. Activation and release bottlenecks
+
+## B / The second seed reaches the common cutoff
+
+Across all five tasks we now compare seeds 1911 and 1912 through 57,344 actor proposals. In the final 16,384 proposals at limit 0.001, nine of ten traces backtracked every time. Navigation at seed 1912 had seven exceptions. With limit 0.01, grasp cycle first triggered by the 24,576 checkpoint in both seeds but its late rate changed from 65.13% to 88.15%. Similar onset does not imply similar intervention frequency. These counters cannot rank returns.
+
+## C / Which fingers fail to release?
+
+We recorded native 2 ms fingertip load, azimuth, torque and lid yaw in 12 matched cases per engine. The closed-loop simulation used a 28 mm cap, three profiles, two friction levels and two starts. Each counted event needs a bounded unload of at least 20 ms, a backward sweep above 0.10 rad and two supporting fingers throughout.
+
+|Engine|Thumb|Index|Middle|Strict success|
+|---|---|---|---|---|
+|MuJoCo|164|166|169|7/12|
+|Bullet|0|0|87|0/12|
+
+Table. Events accumulate within trajectories of different duration. Unwrapping azimuth changed no event count. Only four Bullet thumb releases and no index releases reached the duration threshold. None of the four passed the sweep test.
+
+The original radial force override only runs on selected shapes, here the hexagon. We enabled it for all three shapes in both follow-up arms. Requesting an extra 1.2 mm thumb or index clearance when both other fingers carried more than 0.16 N failed to restore those releases. Support losses increased from one to six trajectories. Neither arm succeeded. The command is subject to rate limits and does not establish achieved displacement. This exploratory intervention reused the same cases. No hardware was tested.
+
+---
+
+# 50. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1143,7 +1178,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 49. Reproduction record and references
+# 51. Reproduction record and references
 
 ## Availability and declarations
 

@@ -47,7 +47,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [New paired tests](hands-rl/cross_task/priors/waiting.md) · Using a high prior only for round caps passed 749 of 2,880 held-out cases across delays, versus 799 with a uniform high prior. The adaptive learning rate reduced Walker success under reversed bias with a fixed correction in all three new seeds.
 
-[Research draft · 38 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Reset sensitivity and optimizer controls](hands-rl/cross_task/priors/crossover.md) · On rounded hexagons the prior effect reversed with the starts for all eight policies. A fresh test tied at 359/1,536 per arm. On Walker, an open-loop ramp reproduced every evaluation output of the KL controller across eight new seeds.
+
+[Research draft · 40 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

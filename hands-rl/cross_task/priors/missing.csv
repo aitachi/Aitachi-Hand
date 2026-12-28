@@ -1,6 +1,2 @@
 task,method,seed
-grasp,td3,1203
-graspseq,sac,1203
 graspseq,sac_tr,1203
-hopper,sac_tr,1203
-walker,td3,1203

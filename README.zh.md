@@ -47,7 +47,9 @@
 
 [新增配对实验](hands-rl/cross_task/priors/waiting.md) · 等待读数时仅圆盖采用高先验，在 2,880 个留出条件与延迟组合中通过 749 个，统一高先验通过 799 个。在偏差反向且沿用旧补偿时，自适应学习率使行走任务的三个新种子成功率均下降。
 
-[英文论文初稿 · 38 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[先验反转与学习率对照](hands-rl/cross_task/priors/crossover.md) · 倒圆六角上，换起点后八个策略的先验收益全部反向。独立复测两组均通过 359/1,536。行走任务八个新种子中，开环学习率递增复现了 KL 控制器的全部评估结果。
+
+[英文论文初稿 · 40 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

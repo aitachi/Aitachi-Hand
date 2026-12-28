@@ -575,7 +575,7 @@ The second experiment uses a fixed, known positive actuator-bias prior of 0.12. 
 
 This protocol gives the prior the generating mean by design. It measures robustness to residual uncertainty and misspecification. Unlike online system identification [12], it does not train an estimator. The matrix targets 19 configurations and six shared-initialization branches across five tasks and three seeds. We report only finished cells. A common budget in transitions does not imply equal computation or sample independence.
 
-At this snapshot 22 of 25 configurations completed all 15 cells (190,080 episodes). The prior improved eight configuration means, reduced 13 and left one unchanged. Under sign reversal 20 declined. Shared tasks and branches preclude treating this as independent replication. Another 40 of 45 SAC, TD3 and SAC-TR runs are archived and excluded from balanced contrasts. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
+At this snapshot 24 of 25 configurations completed all 15 cells (207,360 episodes). The prior improved 8 configuration means, reduced 13 and left 3 unchanged. Under sign reversal 22 declined. Shared tasks and branches preclude treating this as independent replication. The 14 available SAC-TR runs are excluded. PPO mean success rose from 83.44% without cancellation to 85.94% with the prior. Exact cancellation scored 84.90%. Reversing the bias lowered success from 78.02% without correction to 66.35% with the same prior. This counterexample rules out unconditional deployment.
 
 ---
 
@@ -839,7 +839,61 @@ Normal contributions oppose the observed gap. Eight sliding-sphere tests check B
 
 ---
 
-# 36. Reproducibility and interpretation
+# 36. Does the sign follow the policy or the starts?
+
+## A. Crossing the two cohorts
+
+On fillet90 at 27–29 mm, both the policy seeds and the reset seeds changed between the two panels in Section 34. We completed the two missing cells with 2,688 simulations. Each difference compares a 3 mm with a 2 mm input while awaiting the same exact reading. We average over four materials and four delays. Reset draws include jitter and positioning error.
+
+|Policy seeds|Starts per diameter|2 mm passes|3 mm passes|Difference (pp)|
+|---|---|---|---|---|
+|11, 33, 66, 99|First four|182 / 768|143 / 768|−5.08|
+|22, 44, 77, 110|First four|181 / 768|146 / 768|−4.56|
+|11, 33, 66, 99|Next three|69 / 576|95 / 576|+4.51|
+|22, 44, 77, 110|Next three|62 / 576|97 / 576|+6.08|
+
+All eight policies reversed direction between reset panels. Changing resets shifted the waiting contrast by +10.11 points (95% interval +2.45 to +17.73). Changing policies shifted it by +1.04 (−2.08 to +4.38). The interaction was +1.04 (−4.91 to +7.03). We resampled policies within cohorts and resets within diameter and panel 50,000 times. The same weights apply across matched cells.
+
+Permuting the three-versus-four labels within diameter gives 1,567 of 42,875 assignments at least as extreme in absolute value. The resulting p of 0.0365 assumes exchangeability and ignores our earlier selection of this contour. It is exploratory. The contrast does not identify which physical error matters.
+
+## Independent reset panel
+
+We evaluated two remaining policies (55 and 88) at 16 new starts per diameter. Both inputs passed 359 of 1,536 cases. Holding the two policies fixed, the reset bootstrap interval for the difference was −2.93 to +2.93 points. At 17 starts the higher input helped on average, at 15 it hurt and at 16 the mean tied. This null average does not establish equivalence or justify selecting a prior from simulator reset identifiers.
+
+![Reset effects and learning rates](../cross_task/priors/crossover.png)
+
+Figure. Left, 95% bootstrap intervals. Right, the Walker schedule for seed 1511 in Section 37.
+
+---
+
+# 37. Two ways a calibration can mislead
+
+## B. Does the KL controller actually vary the schedule?
+
+On Walker we ran 32 CPU trainings at 606,208 steps, pairing four schedules on seeds 1511–1518. Alongside Section 35's controls, we used a fixed ramp from 0.0003 multiplied by 1.3 per update up to 0.0009, and a constant at its arithmetic mean (0.0008517). The ramp uses no observations of policy change.
+
+|Schedule|Native %|Reversed %|Reversed with prior %|
+|---|---|---|---|
+|Fixed 0.0003|88.09|67.58|51.76|
+|KL feedback|80.47|67.58|40.23|
+|Open-loop ramp|80.47|67.58|40.23|
+|Constant mean|96.68|89.06|58.59|
+
+Feedback spent 32 of 37 updates at the ceiling in every run. Rates differed from the ramp by at most 1.09e−19. All recorded KL values and evaluation outputs agreed exactly. Under reversal with the prior, feedback lost 11.52 points against fixed PPO, with mixed signs (paired sign-flip p = 0.367). The earlier large deficit weakened. The matched-mean result is exploratory.
+
+The [RSL-RL PPO implementation](https://github.com/leggedrobotics/rsl_rl/blob/main/rsl_rl/algorithms/ppo.py) also adapts rates using KL. Its rule and timing differ. Our result concerns the bounded controller in Section 35. In earlier traces only Walker and Hopper matched the ramp across all three seeds within 1e−12.
+
+## Independent transfer check
+
+We trained both schedules on five tasks, seeds 1611 and 1612, on two CPU hosts (40 runs). Within each host the schedules again gave identical evaluation outputs on Walker and Hopper. On navigation, grasp and sequential grasp they changed 134, 20 and 12 of 2,304 binary labels per task. Each denominator includes repeated conditions. The two hosts used different PyTorch builds. Under feedback alone, 171 of 1,152 Walker labels differed between hosts. A reproducible within-host contrast can coexist with poor agreement on individual outcomes. Two hosts do not double the seed count.
+
+## C. Tangential fit versus load accuracy
+
+We imposed slip on a 20 g sphere at 2 ms intervals and measured opposing drag divided by normal force. Four speeds, eight headings, two loads and two friction values gave 640 probes across five settings. Minimizing mean absolute ratio error against Bullet at 0.2 N selected the MuJoCo elliptic cone with a 4 ms time constant. At 0.8 N error fell from 0.2704 (20 ms) to 0.0234. However, 8 of 64 low-load probes at 4 ms missed normal load by over 5%, with worst error 14.49%. This calibration fails the joint criterion. Neither engine establishes physical truth.
+
+---
+
+# 38. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -866,7 +920,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 37. Reproduction record and references
+# 39. Reproduction record and references
 
 ## Availability and declarations
 

@@ -136,7 +136,7 @@ def off_policy(keys, width, epochs):
     sa = t.optim.Adam([sac, logstd], lr=0.008)
     ta = t.optim.Adam([td], lr=0.014)
     memory = t.empty(2 * n, 8 * 32 * width, 7)
-    batch = 2048
+    batch = 16384
     row = t.arange(2 * n)[:, None]
     scores = []
     for e in range(epochs):

@@ -1,0 +1,5 @@
+# A149 internal protocol
+
+One fresh five-family fit per invocation, review before the next. Reuse A148 development motors for model choice only. Use paired branches and equal motor authority. Primary cost 0.01, ages 0/4/8/12. Maximize development saving subject to nonnegative success difference and net gain overall and per family (ties by net then earlier). If none passes, minimize worst deficit first. Freeze before examining test outcomes. No deployment claim if the held-out mean success difference is negative. For evidence of non-decrease require lower bound of a paired 95% interval >= 0, overall and separately for PPO and A2C. Report coverage and realized loss events even if net success is positive.
+
+Fresh seed blocks 8401–8424 on drives 6–8. Same mechanical configurations as A148, new draws. Intervals across 24 seeds conditional on the selected sensing model. Secondary analyses by contact, switch timing and family. Exploratory transfer to coupled joints and ORCA cap rotation. No tuning on these panels. Reject silent fallback to always purchasing. The upper estimates are empirical safety margins, without distribution-free conditional coverage.

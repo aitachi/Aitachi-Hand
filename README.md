@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Contact and delayed sensing](hands-rl/paper_a/contact_value/paper.pdf)** · [20 reviewed rounds, code and data](hands-rl/paper_a/contact_value/README.md). Across 24 training seeds and five motor families, the rule skipped 29.71% of readings. Net utility rose 0.061 points while success fell 0.117 percentage points. Contact-specific gains remain uncertain.
+
 **[Paper A · Why a useful sensing rule can buy too little](hands-rl/paper_a/sequential/paper.pdf)** · [20 reviewed rounds and data](hands-rl/paper_a/sequential/README.md). Across three held-out servo models, selective purchases gained 0.081 points over equal-volume random allocation but lost 0.042 to buying every usable packet. Includes 24 fresh seeds and a MuJoCo contact check.
 
 **[Paper A · Is a second measurement worth buying?](hands-rl/paper_a/dynamic/paper.pdf)** · [Data and 40 interventions](hands-rl/paper_a/dynamic/README.md). Across five algorithms and five tasks, source-only allocation trailed buying twice by 0.057 net points. Task calibration saved fees and gained 0.635 points, with slightly lower success. The independent PPO interval included zero.

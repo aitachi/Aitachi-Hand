@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 接触与动力学突变下的测量价值](hands-rl/paper_a/contact_value/paper.pdf)** · [20 轮复审与完整数据](hands-rl/paper_a/contact_value/README.md)。五类控制器、24 个新种子。少买 29.71% 的读数，净分提高 0.061，成功率下降 0.117 个百分点。接触组的净收益仍不确定。
+
 **[论文 A · 为什么能挑对读数，却买得太少？](hands-rl/paper_a/sequential/paper.pdf)** · [20 轮复审、数据和中文分析](hands-rl/paper_a/sequential/README.md)。3 种留出动力学、24 个新种子，学习策略比等量随机分配高 0.081 分，比只拒绝过期读数低 0.042 分。附 MuJoCo 碰撞挡块复核。
 
 **[论文 A · 第二次测量值得买吗？](hands-rl/paper_a/dynamic/paper.pdf)** · [中文分析、数据及两轮各 20 次优化](hands-rl/paper_a/dynamic/README.md)。五算法、五任务、每组十个种子。跨任务分配比每次测量低 0.057 个净得分点。加入任务标定后节省费用，净分提高 0.635 点，成功率略降。独立 PPO 复验区间跨零。

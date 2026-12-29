@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · When is one measurement enough?](hands-rl/paper_a/frontier/paper.pdf)** · [20 reviews and paired data](hands-rl/paper_a/frontier/README.md). At eight actions of delay, the screened one-order rule saved 7.85% for SAC and 9.44% for TD3 against one early order. Overall 13/40 groups qualified. Hexagonal caps still failed the full rotation test.
+
 **[Paper A · When sensors arrive late](hands-rl/paper_a/triage/paper.pdf)** · [Joint risk bounds, 20 reviews and replication](hands-rl/paper_a/triage/README.md). The raw policy recovered positive net gain at long delays, but success still fell at 12 steps. The joint screen enabled 3 of 40 groups. An independent SAC follow-up saved 6.75–7.02% of readings at 8 steps by limiting purchases to one. Hexagonal caps remain unsolved.
 
 **[Paper A · When does a robot benefit from measuring again?](hands-rl/paper_a/recheck/paper.pdf)** · [20 reviews and replication data](hands-rl/paper_a/recheck/README.md). With immediate readings and possible actuator shifts, success rose from 94.130% to 95.110% with 5.634% fewer readings. PPO and A2C improved. Long delays reversed the gain. Hexagonal caps still failed.

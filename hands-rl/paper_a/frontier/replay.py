@@ -1,6 +1,6 @@
 """Diagnostic only, inspect the single held-out overload and rerun revised controller."""
 
-from shield import trial, make, np
+from shield import make, np, trial
 
 if __name__ == "__main__":
     r = trial((44, 30, 0, 2, 0.35, 4.5, 0, 1, 0.35))

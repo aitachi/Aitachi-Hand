@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 什么时候只测一次就够了？](hands-rl/paper_a/frontier/paper.pdf)** · [20 轮复审与配对数据](hands-rl/paper_a/frontier/README.md)。延迟 8 步，联合筛选方案相对固定早测在 SAC、TD3 上分别节省 7.85%、9.44% 的读数。总体 13/40 组通过。六角盖超力由 36/72 降至 1/72，仍未完成整圈旋转。
+
 **[论文 A · 传感器晚到时，如何同时保护成功率、成本与尾部风险？](hands-rl/paper_a/triage/paper.pdf)** · [20 轮复审与复现数据](hands-rl/paper_a/triage/README.md)。候选在长延迟下净分转正，但 12 步成功率仍下降。联合筛选仅 3/40 组通过。8 步 SAC 独立补测中，允许延后首测、禁止重复购买可节省 6.75%–7.02% 读数。六角盖仍未成功。
 
 **[论文 A · 动力学突变后，机器人何时值得再测一次？](hands-rl/paper_a/recheck/paper.pdf)** · [20 轮复审、风险上界与复现数据](hands-rl/paper_a/recheck/README.md)。即时送达且执行器偏差可能变化时，成功率从 94.130% 升至 95.110%，付费读数减少 5.634%。PPO、A2C 均改善，长延迟下收益反转。六角瓶盖仍未成功。

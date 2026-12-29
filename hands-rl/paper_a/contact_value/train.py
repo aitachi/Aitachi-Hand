@@ -13,11 +13,11 @@ from motors import off_policy, on_policy
 from servo import paired
 
 
-def run(seed, tasks, reps, width, n, epochs):
+def run(seed, tasks, reps, width, n, epochs, batch=16384):
     t.manual_seed(seed)
     keys = t.tensor(tasks).repeat_interleave(reps)
     w, c, kl = on_policy(keys, width, epochs)
-    z, d = off_policy(keys, width, epochs)
+    z, d = off_policy(keys, width, epochs, batch)
     assert kl.max() <= 0.010001
     w = t.cat([w, z])
     task = keys.repeat(5)
@@ -46,6 +46,9 @@ def job(mode, i, width):
     elif mode == "dev":
         assert i == 0
         args = (6200, [4, 5], 12, width, 192, 24)
+    elif mode == "scale":
+        assert i in (0, 1) and Path("lock.json").exists()
+        args = (7200 + i, [6, 7, 8], 3 if i == 0 else 6, width, 192, 96, 32768)
     elif mode == "hold":
         assert 1 <= i <= 24 and Path("lock.json").exists()
         args = (6400 + i, [6, 7, 8], 1, width, 192, 24)
@@ -84,7 +87,7 @@ def job(mode, i, width):
         "width": width,
         "gpu": t.cuda.get_device_name(),
         "version": str(t.__version__),
-        "steps": len(data["w"]) * width * 24 * 32,
+        "steps": len(data["w"]) * width * args[5] * 32,
         "avg": raw[:, 0].mean(),
         "median": np.median(raw[:, 0]),
         "high": (raw[:, 0] >= 95).mean(),

@@ -19,12 +19,12 @@ def trial(args):
     last = [None]
 
     def step(m, d, *extra, **kw):
-        if d is not e.d or e.i < 65 or not mode:
+        if d is not e.d or (e.i < 65 and mode != 3) or not mode:
             return old(m, d, *extra, **kw)
         ids = e.a[:10]
         ix = e.i if e.i < 300 else 300 + (e.i - 300) % 180
         ctrl = d.ctrl[ids].copy()
-        if last[0] is not None:
+        if last[0] is not None and e.i > 65:
             ctrl = last[0] + alpha * (ctrl - last[0])
         last[0] = ctrl
 

@@ -1,0 +1,10 @@
+{
+  "winner": 11,
+  "hashes": {
+    "runs/fit11.json": "2550bae3653f60225371b8f8756f204c6fbc4c4538cdfc7c94bb0473a9200cf5",
+    "runs/actor11.npz": "eb5260bff48661f4e5ad40c94e491343459b54b6e7d7536a1ae412e595bdd4f2",
+    "protocol.md": "68fe0d91210fe32f2ebec46538bfc886b57d93544f12f3fd045afba1fad21b47",
+    "world.py": "bb4f8b519a140c46eb4f6b0ea3bc6e0d3e8622e5c5b98c4a1021cf597f67f2d5",
+    "agent.py": "97616a94b5b518eb97a30d35dc16ff000bf33633730dc24cb900d6ece5146214"
+  }
+}

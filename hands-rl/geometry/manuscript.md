@@ -1345,7 +1345,45 @@ The monitoring parser now accepts integral backtrack counts printed with a trail
 
 ---
 
-# 60. Reproducibility and interpretation
+# 60. Learning the benefit of a reading
+
+We trained a ridge model on 402 eligible prefixes from Section 58. Its target was the paired change in success after measurement. We standardized 40 physical observations on training data alone and used unit regularization on mean squared error. We purchased when predicted gain exceeded 0.01. This is a cost-sensitive choice related to learning to defer (Mozannar and Sontag, ICML 2020). Here a reading changes subsequent dynamics.
+
+We switched from policies 88 and 99 to 33 and 77, changed diameters to 26 and 30 mm and tested round and mildly elliptical objects. Only 362 of 512 cases reached the purchase decision. We kept early failures in every denominator. The chart uses 30,000 paired resamples of starts within diameter, conditional on the two policies.
+
+![Gain and support](../cross_task/priors/panel140.png)
+
+The gain rule ordered 81 measurements versus 242 for mismatch detection. Immediate use produced 90 successes, matching the fixed prior. Net gain after cost was −0.16 percentage points (95% interval −0.74 to 0.40). Three calls of delay gave 91 successes and +0.04 points (−0.24 to 0.43). Neither contrast with matched random allocation excluded zero.
+
+An additional test supplied the true rolling coefficient from the first call. It rescued none of the 150 cases that had terminated before call five under the prior. All 256 cases at 2.8 and 3.1 mm failed under every timing. This floor prevents a claim of equivalence. Geometry and feasible actuation need separate tests before further optimization of the purchase rule.
+
+---
+
+# 61. Which support check changes the outcome?
+
+We separated a four-frame load history check from a 6 ms linear forecast on 16 new Bullet cases. Every active intervention required both supporting fingers to exceed 0.16 N in the preceding frame. We logged candidate frames before either extra check and reconstructed each decision offline. Nominal extra index clearance was capped at 0.75 mm.
+
+| Condition | Loss cases | Loss duration | Full horizon |
+|---|---|---|---|
+| No extra clearance | 1 | 6 ms | 10 |
+| Static | 10 | 84 ms | 7 |
+| History only | 10 | 106 ms | 8 |
+| Forecast only | 5 | 34 ms | 6 |
+| Both | 4 | 34 ms | 7 |
+
+Both checks together prevented six losses relative to static control with no new losses (exact paired p = 0.03125). History alone prevented two and introduced two. None of five exploratory contrasts survived Holm adjustment at 0.05.
+
+We also randomly retained static commands with probability 4003/4706 from the previous panel. Three random streams enabled 3,830, 3,794 and 4,095 frames versus 3,832 with both checks. Loss affected eight, eleven and ten cases. The same starts were reused. Matching frame counts approximately leaves command magnitude and exposure time uncontrolled.
+
+Across 128 trajectories, peak force stayed below 6 N. No bounded index release lasted 20 ms and no turn succeeded. The no-extra-clearance baseline remained safest on this endpoint. No hardware was used.
+
+## Independent training panels
+
+We verified 28 of 30 reduced learning rate records and 10 of 60 threshold holdout records. A new analysis checks the learning rate interaction by differencing across algorithms and rates in both orders. It withholds results until both learning rate panels are complete.
+
+---
+
+# 62. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1372,7 +1410,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 61. Reproduction record and references
+# 63. Reproduction record and references
 
 ## Availability and declarations
 

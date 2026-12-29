@@ -71,7 +71,9 @@
 
 [等预算测量与支撑力预测](hands-rl/cross_task/priors/gate139.md) 检测器选中全部 14 次挽救，也选中 16 次损失，固定先验多成功 2 次。
 
-[英文论文初稿 · 62 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[测量收益预测与支撑检查消融](hands-rl/cross_task/priors/gain140.md) 收益模型将测量次数从 242 次降至 81 次，立即读取时与固定先验同为 90/512。
+
+[英文论文初稿 · 64 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

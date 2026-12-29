@@ -1,0 +1,16 @@
+{
+  "k": 11,
+  "tau": 0.5,
+  "dynamic_tau": 0.875,
+  "skip": [
+    "grasp",
+    "graspseq"
+  ],
+  "static": {
+    "nav": "AS",
+    "hopper": "VS",
+    "grasp": "RR",
+    "graspseq": "RR",
+    "walker": "AU"
+  }
+}

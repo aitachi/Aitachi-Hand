@@ -67,7 +67,9 @@
 
 [测量通道与训练约束](hands-rl/cross_task/priors/factor137.md) 滑动系数 1.1 下，仅向反馈环节提供精确滚动系数，4 次由败转胜、20 次由胜转败。
 
-[英文论文初稿 · 58 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[初态交叉验证](hands-rl/cross_task/priors/bridge138.md) 固定策略后更换初态样本，两组策略的摩擦交互方向均反转。
+
+[英文论文初稿 · 60 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

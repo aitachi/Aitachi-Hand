@@ -1267,7 +1267,48 @@ Across 16 matched Bullet cases we doubled the correction limit from 0.0045 to 0.
 
 ---
 
-# 56. Reproducibility and interpretation
+# 56. Does feedback value follow the reset sample?
+
+Section 54 found that exact rolling feedback alone lost 16 successes at sliding friction 1.1. A fresh panel changed both starts and policies, and the sign reversed. To separate these factors we filled both missing cells. All six frozen policies now face the same two panels. Pose selection, neural hints and action bounds stay fixed. Only the deterministic correction uses the rolling reading during calls one to ten.
+
+| Reset panel | Policies | Gain at 1.1 | Gain at 1.2 | Difference |
+|---|---|---|---|---|
+| 137 | 33, 55, 77, 99 | −3.33 | +1.25 | +4.58 |
+| 137 | 88, 110 | −1.67 | 0.00 | +1.67 |
+| 138 | 33, 55, 77, 99 | +2.50 | −0.83 | −3.33 |
+| 138 | 88, 110 | +2.50 | −2.92 | −5.42 |
+
+Entries are paired success changes in percentage points against a 3 mm prior. Both policy groups reversed direction across reset panels. The pooled interaction was −0.21 points (95% interval −2.64 to 2.29). We resampled starts within diameter and panel 30,000 times, retaining all policy and material pairings. Excluding identical commands at 3 mm left gains of −0.19 and −0.46 points. These conditional estimates cannot establish equivalence for new policies.
+
+For policies 88 and 110 on panel 138, we compared the first five calls with the next five. Earlier measurement use gained 1.67 and 2.92 points respectively across friction levels. Both differences fell inside the simultaneous error margin of 4.58 points across 21 contrasts. Against a constant 2.625 mm hint, ten calls of exact feedback changed only one net success in either direction per 240 cases. The apparent value of measurement depends on which constant it replaces.
+
+---
+
+# 57. Support before and after a release command
+
+A safety gate checks the past. Does it also protect the next part of a contact transition? We kept the original joint slew limit and compared two Bullet controllers with the same gap correction. One added up to 2 mm of nominal index clearance along the planned release profile. Both other fingers had to exceed 0.16 N in the preceding frame. We verified every active gate from the logged forces. Commanded clearance is not measured displacement.
+
+We crossed two diameters (26 and 30 mm), two profiles (round and hexagonal), two sliding coefficients (1.0 and 1.2) and two new starts per cell. Each pair shared the initial 300 frames.
+
+| Outcome | Baseline | Extra clearance |
+|---|---|---|
+| Full horizon | 8/16 | 2/16 |
+| Any loss of two contacts | 0/16 | 16/16 |
+| Total loss duration | 0 ms | 392 ms |
+| Bounded index unloads | 0 | 89 |
+| At least 20 ms | 0 | 2 |
+| Valid index returns | 0 | 0 |
+| Strict success | 0/16 | 0/16 |
+
+Loss began 8 to 372 ms after the first gate opening. Of 196 deficient frames, only 23 coincided with an active gate. Neither long unload met the return threshold of 0.1 rad. Peak force stayed below 6 N. A force ceiling and a previous-frame support check therefore failed to secure sustained contact in this test. Early termination limits exposure comparisons. A predictive support test needs a separate evaluation before use. No hardware was operated.
+
+## Independent learning checks
+
+Thirteen of thirty reduced learning rate records passed archive checks. Twelve of sixty holdout jobs had logged updates. We found no counter discontinuities in the inspected segment. Neither panel qualifies for outcome analysis yet.
+
+---
+
+# 58. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1294,7 +1335,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 57. Reproduction record and references
+# 59. Reproduction record and references
 
 ## Availability and declarations
 

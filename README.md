@@ -67,7 +67,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Measurement pathways](hands-rl/cross_task/priors/factor137.md) · At sliding friction 1.1, feeding the exact rolling coefficient to feedback alone rescued four trials but lost twenty.
 
-[Research draft · 58 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Crossed reset test](hands-rl/cross_task/priors/bridge138.md) · Both policy groups reversed their friction interaction across two reset samples.
+
+[Research draft · 60 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

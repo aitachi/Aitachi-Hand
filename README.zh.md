@@ -61,7 +61,9 @@
 
 [等预算测量复验](hands-rl/cross_task/priors/transfer131.md) 两组定向读取优于等量随机读取，重新标定后收益可能反转。
 
-[英文论文初稿 · 52 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[独立标定与修正版 CPU 对照](hands-rl/cross_task/priors/cal133.md) 三批新标定复核测量分配，SAC-TR 完成 30 项配对训练，平均收益对种子敏感。
+
+[英文论文初稿 · 54 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

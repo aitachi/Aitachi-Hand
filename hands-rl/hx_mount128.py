@@ -23,7 +23,7 @@ def trial(key, panel=128):
         make.cache_clear()
     bank = make(d, k)
     case = d, j, panel * 1000000 + 100 * d + i
-    seeds = (11, 22, 44, 66) if panel == 128 else (33, 55, 77, 99)
+    seeds = (11, 22, 44, 66) if panel in (128, 133, 134, 135) else (33, 55, 77, 99)
     if panel in (131, 132):
         seeds = (55, 77, 88, 110) if panel == 131 else (33, 77, 99)
     rows = []
@@ -76,6 +76,7 @@ def simulate(panel):
         130: "low130",
         131: "transfer131",
         132: "repeat132",
+        **{k: f"cal{k}" for k in (133, 134, 135)},
     }[panel]
     shapes = (
         ("round", "fillet90", "oval", "fillet65")
@@ -90,6 +91,7 @@ def simulate(panel):
         130: range(3),
         131: range(4),
         132: range(4),
+        **{k: range(3, 6) for k in (133, 134, 135)},
     }[panel]
     keys = [
         (d, k, i, j)

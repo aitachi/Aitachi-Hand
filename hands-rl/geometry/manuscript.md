@@ -1151,7 +1151,48 @@ The original radial force override only runs on selected shapes, here the hexago
 
 ---
 
-# 50. Reproducibility and interpretation
+# 50. Replicating the calibration experiment
+
+We froze the nearest-bin half-budget selector and simulated three new calibration batches. Each used eight new starts per diameter and the same four frozen calibration policies, for 5,184 new trajectories. The two evaluation panels from Section 48 were reused unchanged. This isolates replacement of the calibration starts. It does not supply new test policies.
+
+|Test panel|Half vs random|Half vs blind|All vs blind|
+|---|---|---|---|
+|131|+1.56 [0.84, 2.32]|+1.22 [−0.14, 2.66]|−0.68 [−2.01, 0.74]|
+|132|+1.41 [0.09, 2.64]|+0.73 [−1.43, 2.82]|−1.36 [−3.30, 0.69]|
+
+Table. Success differences in percentage points. We resampled three whole new calibration batches, test starts within diameter and test policy seeds 30,000 times. Materials, profiles and calibration policies remain fixed. Random purchase averages all 20 ways to select three of six groups.
+
+Targeting beat equal-cost random purchase on both reused panels. Its advantage over never buying remains uncertain. At the observed point estimates, a cost of 0.015 success units per reading would erase the gain on panel 132. Repeated test panels and only three calibration batches limit inference.
+
+## C / Distance at matched articulated states
+
+On twelve new paired cases, both engines scored zero with the force correction enabled for every profile. We projected commanded and measured joints into the same MuJoCo hand model at the recorded cap pose. During scheduled release, mean index fingertip planar tracking error was 0.42 mm in MuJoCo and 1.38 mm in Bullet.
+
+A replay queried Bullet closest distances every 10 ms. Fitting one additive correction on two round cases gave a 0.963 mm difference between the common projection and Bullet. Subtracting this offset on ten held-out runs reduced mean absolute disagreement from 0.975 to 0.034 mm. Distance-sign agreement rose from 17.96% to 99.42%. This is a geometry diagnostic. We have neither identified the underlying solver parameter nor demonstrated a closed-loop or hardware improvement.
+
+---
+
+# 51. Corrected CPU comparison at full budget
+
+We completed all 30 runs on one CPU host, pairing SAC and corrected SAC-TR at seeds 1201–1203 on each task. Native evaluation used 64 resets per run. The flawed historical GPU implementation remains excluded. The training seed is the replication unit, consistent with the few-run concerns of [Agarwal et al. (2021)](https://proceedings.neurips.cc/paper_files/paper/2021/file/f514cec81cb148559cf475e7426eed5e-Paper.pdf).
+
+![CPU paired differences and backtracking](../cross_task/priors/cpu133.png)
+
+Figure. Each point is a seed. Of 2,160,144 actor proposals, 1,679,869 required at least one halving. No proposal was fully rejected. Identical binary scores on locomotion tasks reflect ceiling performance.
+
+|Native success (%)|SAC|SAC-TR|Difference (pp)|
+|---|---|---|---|
+|Navigation|82.81|82.29|−0.52|
+|Grasp|73.44|64.58|−8.85|
+|Grasp cycle|18.23|48.96|+30.73|
+|Hopper and Walker, each|100|100|0|
+|Five-task macro|74.90|79.17|+4.27|
+
+The three seed-level macro differences were −8.75, −7.50 and +29.06 points. Omitting seed 1203 reverses the aggregate to −8.13. Grasp cycle spans −40.63 to +100 points across seeds. We cannot infer a reliable algorithm ranking. A separate paired experiment halves only the actor learning rate, leaving the critic and temperature optimizers unchanged. Its outcomes are pending.
+
+---
+
+# 52. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1178,7 +1219,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 51. Reproduction record and references
+# 53. Reproduction record and references
 
 ## Availability and declarations
 

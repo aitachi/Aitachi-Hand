@@ -47,6 +47,11 @@ def load(tag, shapes, starts, bins, n=4):
 a = load("mount128", ("round", "fillet90", "oval", "fillet65"), 8, 6)[:, :2, :, 3:]
 
 
+def mix(score):
+    m = score == score.max(-1, keepdims=True)
+    return m / m.sum(-1, keepdims=True)
+
+
 def audit(panel):
     tag, n = {131: ("transfer131", 4), 132: ("repeat132", 3)}[panel]
     b = load(tag, profiles, 6, 4, n)[..., 1:]
@@ -58,10 +63,6 @@ def audit(panel):
         avg = x.mean((1, 3))
         t = np.einsum("din,bdi,bn->b", avg, w, s, optimize=True) / 3
         return np.round([100 * x.mean(), *np.percentile(t * 100, [2.5, 97.5])], 4)
-
-    def mix(score):
-        m = score == score.max(-1, keepdims=True)
-        return m / m.sum(-1, keepdims=True)
 
     rows = [
         [

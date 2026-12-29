@@ -61,7 +61,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Sensing under a fixed budget](hands-rl/cross_task/priors/transfer131.md) · Targeting outperformed random allocation on two panels but was sensitive to recalibration.
 
-[Research draft · 52 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Calibration and corrected CPU results](hands-rl/cross_task/priors/cal133.md) · Targeting beats random allocation under the same budget. SAC-TR gains depend on the training seed.
+
+[Research draft · 54 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

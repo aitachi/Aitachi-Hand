@@ -42,6 +42,29 @@ def features(d,c):
         for edge in [.75,2.5]:
             scale=1/(1+np.exp(np.clip(6*(u+edge),-30,30)))
             base.extend([scale*feature for feature in [one,risk,10*residual*x,10*residual*v,abs(x),abs(v)]])
+    if c.get('physical'):
+        design=h[...,:3]
+        accel=h[...,3]
+        X=design-design.mean(-2,keepdims=True)
+        Y=accel-accel.mean(-1,keepdims=True)
+        Xt=X.swapaxes(-1,-2)
+        coef=np.linalg.solve(Xt@X+.02*np.eye(3),Xt@Y[...,None])[...,0]
+        innovation=Y-(X*coef[...,None,:]).sum(-1)
+        err=np.log1p(np.sqrt((innovation**2).mean(-1)))
+        tail=np.log1p(abs(innovation[...,-5:]).max(-1))
+        gain=coef[...,2].clip(.5,6)/3
+        base.extend([err,tail,gain,gain**2*risk,tail*risk,err*abs(x)])
+        if c.get('change'):
+            early=design[...,:8,:]
+            A=early-early.mean(-2,keepdims=True)
+            B=accel[...,:8]-accel[...,:8].mean(-1,keepdims=True)
+            T=A.swapaxes(-1,-2)
+            beta=np.linalg.solve(T@A+.02*np.eye(3),T@B[...,None])[...,0]
+            past=accel[...,:8].mean(-1,keepdims=True)
+            out=accel[...,8:]-past-((design[...,8:,:]-early.mean(-2,keepdims=True))*beta[...,None,:]).sum(-1)
+            drift=np.log1p(abs(out).max(-1))
+            bias=np.arcsinh(out[...,-4:].mean(-1))
+            base.extend([drift,abs(bias),drift*risk,drift*u,bias*residual,bias*x])
     return np.stack(base,-1)
 
 def fit(d,c):
@@ -61,6 +84,15 @@ def fit(d,c):
             mask=strata==group
             selected=(pred[mask]<PRICE)
             err=((g[mask]-pred[mask])*selected).sum(0)/(20+selected.sum(0))
+            if c['cal']>=2:
+                grid=np.array([-2,-.06,-.03,-.015,-.005,0,.005,.01,.015,.02,.03,.05,.08,.15,2.])
+                benefit=(pred[mask,None,:]<grid[None,:,None])*(PRICE-g[mask,None,:])
+                objective=benefit.mean(0)
+                if c['cal']>=3:
+                    n=d['state'].shape[1]
+                    cluster=benefit.reshape(-1,n,len(grid),4).mean(1)
+                    objective-=cluster.std(0)/np.sqrt(max(1,len(cluster)-1))
+                err=PRICE-grid[objective.argmax(0)]
             offsets.append(err)
         return np.vstack([np.linalg.solve(a.T@a+reg,a.T@g),offsets])
     if c.get('margin'):

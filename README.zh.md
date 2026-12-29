@@ -65,7 +65,9 @@
 
 [跨摩擦复测和间隙闭环验证](hands-rl/cross_task/priors/paired136.md) 新材料组合下，定向测量在滑动系数 1.2 时优于等预算随机分配，1.1 时未复现。
 
-[英文论文初稿 · 56 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[测量通道与训练约束](hands-rl/cross_task/priors/factor137.md) 滑动系数 1.1 下，仅向反馈环节提供精确滚动系数，4 次由败转胜、20 次由胜转败。
+
+[英文论文初稿 · 58 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

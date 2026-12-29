@@ -1228,7 +1228,46 @@ We matched all five tasks and three seeds at 90,112 proposals. In the last 16,38
 
 ---
 
-# 54. Reproducibility and interpretation
+# 54. Where does a rolling measurement help?
+
+A sensor can provide the correct value and still reduce task success. To locate this effect we crossed three switches. The first selected a conditional pregrasp instead of a pooled pose. The other two independently replaced a fixed 3 mm hint with the measured rolling coefficient in the policy input and the deterministic correction. Both hints reverted to 2 mm after ten residual calls. The sliding hint stayed at 1.2. Every controller retained the same actions and network.
+
+We froze the pose tables on panels 133 to 135 at sliding friction 1.2. Four other policies shared five new starts per diameter across two profiles and four rolling coefficients. Identical commands within a case shared a rollout. The eight combinations required 4,560 simulations for 7,680 outcomes.
+
+![Paired contrasts](../cross_task/priors/factor137.png)
+
+At sliding friction 1.1, routing the reading to feedback alone rescued four trials but lost twenty. Routing to all channels changed success from 107 to 101 of 480. At 1.2 the corresponding totals were 264 and 274. The difference between these paired effects was 3.33 percentage points (95% interval −0.42 to 7.71).
+
+We averaged marginal changes over all six switch orders. Unlike attribution of individual predictions (Heskes et al., NeurIPS 2020), these contrasts use simulated controller interventions. Feedback accounted for 3.30 points of the between-material change. Its simultaneous interval across three channels included zero (−0.35 to 6.94). We used the maximum absolute centered deviation across 30,000 paired resamples of policies and starts within diameter, holding profiles and materials fixed. Four policies limit precision. These ideal readings leave acquisition delay and noise unresolved.
+
+---
+
+# 55. Update constraints and joint release
+
+## An independent CPU comparison
+
+We matched SAC-TR training seeds 1911 to 1913 across two KL limits on one host. Each final policy faced 64 resets. Training budgets ranged from 400,000 navigation steps to 800,000 grasp cycle steps. The table reports native policy success in percent. Each task has equal weight in the macro average.
+
+| Task | KL 0.01 | KL 0.001 | Change (pp) |
+|---|---|---|---|
+| Navigation | 78.13 | 83.33 | +5.21 |
+| Grasp | 22.92 | 57.81 | +34.90 |
+| Grasp cycle | 32.81 | 44.27 | +11.46 |
+| Hopper | 100.00 | 97.92 | −2.08 |
+| Walker | 100.00 | 100.00 | 0.00 |
+| Macro | 66.77 | 76.67 | +9.90 |
+
+The tighter limit rejected 9,425 of 2,160,144 proposals outright. Walker seed 1912 alone contributed 9,273. Grasp gains ranged from −4.69 to +59.38 points. Macro gains were positive for all three seeds, but the exact two-sided sign-flip test gave p = 0.25, its minimum at this sample size.
+
+During collection we specified an independent check on seeds 2011 through 2016. After all 60 runs finish, we will test the native macro difference across six seed blocks using all 64 sign patterns at two-sided alpha 0.05. We expect a positive difference. The learning rate experiment is separate.
+
+## Does faster joint correction restore handoff?
+
+Across 16 matched Bullet cases we doubled the correction limit from 0.0045 to 0.009 rad per 2 ms before pinch and bias. Mean clipping fell from 47.39% to 10.53%. Nine trajectories per arm reached the horizon. Neither arm exceeded 6 N or sustained index release for 20 ms. Peak signed rotation was 13.69 versus 12.79 degrees. Neither arm completed a turn. A targeted unloading test requires verified support from the other fingers. No hardware was tested.
+
+---
+
+# 56. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1255,7 +1294,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 55. Reproduction record and references
+# 57. Reproduction record and references
 
 ## Availability and declarations
 

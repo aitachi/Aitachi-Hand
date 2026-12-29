@@ -17,7 +17,12 @@ budgets = {
     "walker": 600000,
 }
 limits = {"tight": 0.001, "default": 0.01}
-root = D / "low121.json.gz"
+holdout = "--holdout" in sys.argv
+if holdout:
+    sys.argv.remove("--holdout")
+seeds = range(2011, 2017) if holdout else range(1911, 1914)
+name = "hold137" if holdout else "low121"
+root = D / (name + ".json.gz")
 checkpoint = {}
 next_check = {}
 for line in (D / "updates121.txt").read_text().splitlines():
@@ -51,12 +56,7 @@ data = {}
 for tag, a, metrics in records:
     t, m, s, n, v = a
     key = t, s, tag
-    assert (
-        key not in data
-        and s in (1911, 1912, 1913)
-        and m == "sac_tr"
-        and budgets[t] == n
-    )
+    assert key not in data and s in seeds and m == "sac_tr" and budgets[t] == n
     assert len(v) == 1 and np.isin(v[0]["ok"], [0, 1]).all()
     for z in v[0].values():
         assert np.shape(z) == (9, 64) and z[3] == z[8] and np.isfinite(z).all()
@@ -86,8 +86,8 @@ if len(sys.argv) > 1:
             mtime=0,
         )
     )
-if len(data) == 30:
-    with (D / "low121.csv").open("w", newline="") as f:
+if len(data) == len(seeds) * len(limits) * len(budgets):
+    with (D / (name + ".csv")).open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [

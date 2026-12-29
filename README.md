@@ -69,7 +69,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Crossed reset test](hands-rl/cross_task/priors/bridge138.md) · Both policy groups reversed their friction interaction across two reset samples.
 
-[Research draft · 60 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Matched measurement budgets](hands-rl/cross_task/priors/gate139.md) · The detector selected all 14 rescues but also 16 losses. The fixed prior retained two more successes.
+
+[Research draft · 62 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -24,7 +24,7 @@ for row in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
         continue
     event, task, seed, arm, u, b = row.split()
     key = task, seed, arm
-    u, b = int(u), int(b)
+    u, b = int(u), int(b.removesuffix(".0"))
     prev, old = seen.get(key, (0, 0))
     assert key not in done and prev <= u <= jobs[key] and 0 <= b - old <= u - prev, row
     if event == "DONE":

@@ -69,7 +69,9 @@
 
 [初态交叉验证](hands-rl/cross_task/priors/bridge138.md) 固定策略后更换初态样本，两组策略的摩擦交互方向均反转。
 
-[英文论文初稿 · 60 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[等预算测量与支撑力预测](hands-rl/cross_task/priors/gate139.md) 检测器选中全部 14 次挽救，也选中 16 次损失，固定先验多成功 2 次。
+
+[英文论文初稿 · 62 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -1308,7 +1308,44 @@ Thirteen of thirty reduced learning rate records passed archive checks. Twelve o
 
 ---
 
-# 58. Reproducibility and interpretation
+# 58. Does a mismatch identify useful measurements?
+
+We froze the ridge estimator and its 2.5 mm threshold from Section 40. Two previously trained policies (88 and 99) faced 576 cases with fresh starts. All arms shared the first four residual calls. Of 402 cases reaching call five, the detector ordered 263 readings. We simulated five branches per case and reconstructed the one-time decision from their identical prefixes. The policy received no sliding coefficient label.
+
+For each policy, diameter and profile, we allocated exactly the same number of readings uniformly without replacement among eligible cases. We convolved the distributions of rescued, lost and unchanged outcomes across these twelve blocks. This integrates random allocation on a fixed panel. It does not estimate uncertainty across policies.
+
+![Matched allocation](../cross_task/priors/gate139.png)
+
+The detector selected all 14 possible rescues and 16 of 21 losses. It achieved 157 successes, compared with 159 for the prior, 152 for universal measurement and 154.77 expected for random allocation. Random allocation matched or exceeded the detector 24.78% of the time.
+
+The advantage over random was 0.39 percentage points (95% interval −0.75 to 1.21). Delaying the reading by three calls reduced the estimate to 0.23 points. Symmetric errors of 0.2 mm gave 0.05 points. We resampled starts within diameter 20,000 times and recomputed budgets in each draw. These conditional results motivate predicting net benefit rather than thresholding a material estimate. Active measurement with observation costs already appears in Active Measure Reinforcement Learning for Observation Cost Minimization (arXiv 2005.12697).
+
+---
+
+# 59. Forecasting support before releasing the index
+
+We tested six commands on the same 16 fresh Bullet cases. The static gate checked thumb and middle finger loads one frame before release. Its extension required four consecutive frames above threshold and a linear extrapolation above threshold for each finger. The slope used the endpoints of the preceding 6 ms. We retained all 2 ms losses after launch.
+
+An initial implementation reused the parent controller's material prediction flag. Reset overwrote the experimental switch and the paired traces were identical. We discarded that batch, isolated the switch and reran every arm. The audit now checks for actual intervention differences and reconstructs the load condition for every enabled frame.
+
+| Clearance and gate | Cases losing support | Total loss | Full horizon |
+|---|---|---|---|
+| No extra clearance | 1/16 | 4 ms | 9/16 |
+| 2 mm static, 0.16 N | 15/16 | 418 ms | 1/16 |
+| 0.75 mm static, 0.16 N | 13/16 | 72 ms | 6/16 |
+| With 6 ms forecast | 4/16 | 26 ms | 6/16 |
+| 0.75 mm static, 0.60 N | 8/16 | 32 ms | 7/16 |
+| With 24 ms forecast | 3/16 | 22 ms | 8/16 |
+
+The two paired comparisons avoided nine and five losses without introducing new ones (exploratory exact two-sided p values 0.0039 and 0.0625). History and prediction changed together. Neither comparison isolates forecasting alone. No arm completed a turn or exceeded 6 N. The baseline still lost support least often. Early termination changes exposure time. These data support a safety ablation, not deployment.
+
+## Training integrity
+
+The monitoring parser now accepts integral backtrack counts printed with a trailing decimal zero. Four completed holdout records matched their logs. The learning rate panel reached 20 of 30 records. Outcome comparisons remain deferred.
+
+---
+
+# 60. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1335,7 +1372,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 59. Reproduction record and references
+# 61. Reproduction record and references
 
 ## Availability and declarations
 

@@ -63,7 +63,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Calibration and corrected CPU results](hands-rl/cross_task/priors/cal133.md) · Targeting beats random allocation under the same budget. SAC-TR gains depend on the training seed.
 
-[Research draft · 54 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Paired friction test](hands-rl/cross_task/priors/paired136.md) · On a new material grid, targeted readings beat equal-cost random allocation at sliding friction 1.2. The effect did not replicate at 1.1.
+
+[Research draft · 56 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

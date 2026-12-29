@@ -1192,7 +1192,43 @@ The three seed-level macro differences were −8.75, −7.50 and +29.06 points. 
 
 ---
 
-# 52. Reproducibility and interpretation
+# 52. When the material grid changes
+
+We locked the three calibration tables from Section 50 before testing 2.1, 2.3, 2.7 and 2.9 mm rolling lengths. At each of two sliding coefficients we replayed the same initial conditions and four frozen policies. The 480 conditions each used three actual mount trials per policy, giving 5,760 new simulations. The policy saw unchanged nominal friction hints. The purchasing decision depended only on known diameter and profile group.
+
+![Matched friction and sensor-error contrasts](../cross_task/priors/paired136.png)
+
+Figure. Each point compares targeted purchase on half the conditions against a specified baseline. Error bars resample whole calibration batches, policy seeds and starts within diameter. The profiles and material grid stay fixed.
+
+With exact readings at sliding friction 1.2, targeted purchasing gained 1.25 points over random and 2.06 over no purchase. At 1.1 the contrasts were −0.45 and +0.63. The paired difference between friction settings was 1.70 points (95% interval 0.33 to 3.05) against random and 1.44 (−1.09 to 4.03) against no purchase. At 1.2 with 0.50 mm noise the contrast against no purchase fell to −1.06 (−1.95 to −0.27). These are pointwise intervals on a fixed grid.
+
+Reading errors are modeled by integrating Gaussian probability mass over the three nearest-bin regions. In the late condition, one in four purchases independently misses the mount deadline and uses the blind choice. This is an expected decision cost under a specified error model. No additional physical trajectories or hardware latency measurements are implied.
+
+---
+
+# 53. Does the correction reach the controller?
+
+## C / Held-out diameters in closed loop
+
+We froze the 0.9634 mm offset from Section 50 and tested 26 and 30 mm caps in Bullet. Sixteen new cases crossed diameter, round or hexagonal profile, friction and start. At 10 ms intervals the uncorrected baseline projection differed from native distance by 0.974 mm on average. Subtracting the offset reduced this to 0.038 mm, improving all sixteen cases.
+
+We then used the previous measured joint and object state to project the gap. During scheduled thumb or index release we requested up to 0.8 mm of outward correction, conditional on both supporting fingers exceeding 0.16 N. Commands passed through the same rate limiter. The two feedback arms differed only in the distance offset.
+
+|Feedback|Nonzero requests|Lost support|Thumb / index / middle|Success|
+|---|---|---|---|---|
+|None added|0|1/16|8 / 0 / 63|0/16|
+|Raw projection|1,409|1/16|8 / 0 / 47|0/16|
+|Corrected|11,477|2/16|10 / 0 / 47|0/16|
+
+Table. Counts are accumulated releases. Support and the 6 N peak limit were checked every 2 ms. No peak violation occurred. No index release passed the full criterion. Better distance agreement changed the commands substantially but did not restore rotation. The extra loss is one paired case in a small sample. Hardware transfer remains untested.
+
+## B / Saturation in the third training seed
+
+We matched all five tasks and three seeds at 90,112 proposals. In the last 16,384 proposals every tight-limit run required at least one halving on every proposal. Three of fifteen default-limit runs did so, all Walker. The counters do not separate a single halving from repeated halvings or establish better returns. Following the implementation concerns raised for policy gradients in [this study](https://openreview.net/pdf?id=r1etN1rtPB), we keep the actor learning-rate control separate from the threshold comparison.
+
+---
+
+# 54. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1219,7 +1255,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 53. Reproduction record and references
+# 55. Reproduction record and references
 
 ## Availability and declarations
 

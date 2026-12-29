@@ -19,6 +19,10 @@ def trial(key, panel=128):
         if panel in (131, 132)
         else PARAMS
     )
+    if panel == 136:
+        cg_core.FRICTION = tuple(
+            (mu, r / 1000) for mu in (1.1, 1.2) for r in (2.1, 2.3, 2.7, 2.9)
+        )
     if make.cache_info().currsize >= 3:
         make.cache_clear()
     bank = make(d, k)
@@ -76,6 +80,7 @@ def simulate(panel):
         130: "low130",
         131: "transfer131",
         132: "repeat132",
+        136: "paired136",
         **{k: f"cal{k}" for k in (133, 134, 135)},
     }[panel]
     shapes = (
@@ -83,7 +88,7 @@ def simulate(panel):
         if panel == 128
         else ("round", "fillet90")
     )
-    if panel in (131, 132):
+    if panel in (131, 132, 136):
         shapes = ("round", "fillet90", "mild", "fillet85")
     materials = {
         128: range(6),
@@ -91,13 +96,14 @@ def simulate(panel):
         130: range(3),
         131: range(4),
         132: range(4),
+        136: range(8),
         **{k: range(3, 6) for k in (133, 134, 135)},
     }[panel]
     keys = [
         (d, k, i, j)
         for d in (26, 28, 30)
         for k in shapes
-        for i in range(6 if panel in (131, 132) else 8)
+        for i in range(5 if panel == 136 else 6 if panel in (131, 132) else 8)
         for j in materials
     ]
     with Pool(12, maxtasksperchild=24) as pool:

@@ -48,13 +48,13 @@ def start(shape):
     return 2 * t.rand(shape) - 1, t.rand(shape) - 0.5
 
 
-def train(task):
+def train(task, epochs=32):
     shape = (len(task), N)
     w = t.zeros(len(task), 4, requires_grad=True)
     b = t.zeros(len(task), 5, requires_grad=True)
     opt = t.optim.Adam([w, b], lr=0.035)
     progress = []
-    for epoch in range(32):
+    for epoch in range(epochs):
         with t.no_grad():
             x, v = start(shape)
             k = params(task, shape)

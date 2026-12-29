@@ -17,7 +17,7 @@ def validate(shard, filename):
         task = t.arange(7)
         w, curve = train(task)
         t.manual_seed(seed + 510000)
-        data = dict(w=w, curve=curve, task=task, seed=task * 0 + seed)
+        data = {"w": w, "curve": curve, "task": task, "seed": task * 0 + seed}
         for tag, change in [("", False), ("shift", True)]:
             x, y, s = replay(task, w, change)
             data.update({tag + "x": x, tag + "y": y, tag + "success": s})

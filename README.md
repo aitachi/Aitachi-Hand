@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · When sensors arrive late](hands-rl/paper_a/triage/paper.pdf)** · [Joint risk bounds, 20 reviews and replication](hands-rl/paper_a/triage/README.md). The raw policy recovered positive net gain at long delays, but success still fell at 12 steps. The joint screen enabled 3 of 40 groups. An independent SAC follow-up saved 6.75–7.02% of readings at 8 steps by limiting purchases to one. Hexagonal caps remain unsolved.
+
 **[Paper A · When does a robot benefit from measuring again?](hands-rl/paper_a/recheck/paper.pdf)** · [20 reviews and replication data](hands-rl/paper_a/recheck/README.md). With immediate readings and possible actuator shifts, success rose from 94.130% to 95.110% with 5.634% fewer readings. PPO and A2C improved. Long delays reversed the gain. Hexagonal caps still failed.
 
 **[Paper A · When is a robot safe to skip a measurement?](hands-rl/paper_a/bound/paper.pdf)** · [Reviewed fits and replication data](hands-rl/paper_a/bound/README.md). Twenty fits and 24 validation seeds. The rule skipped 19.55% of readings and improved pooled success by 0.139 percentage points. PPO and A2C failed the success criterion. Includes a coupled arm and ORCA.

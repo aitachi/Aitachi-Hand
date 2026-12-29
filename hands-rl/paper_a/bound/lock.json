@@ -1,0 +1,11 @@
+{
+  "winner": 15,
+  "checks": {
+    "runs/table15.npy": "5e3be7fcbbefebecb58e8a976181267b904ce02db2d51150dc7101d89a1d2fd3",
+    "runs/config15.json": "4482cb4e8cfac11f4ddcca7d3782d57898d329af81ab0f42d9203b707b9dc2d8",
+    "decision.py": "25ae305cbaa826a9f69ba83a5c2f92fe7dd84bd9869cf6d98e7137684af0ab20",
+    "protocol.md": "975d4ec97818416360da0975e29d49828228184d39a8d4ea502b99a2bcfbf201",
+    "transfer.md": "8d3801a65b016c7c42492c6ad40196b07fab9b521325479bf338fae8a1ced0fc",
+    "runs/hand.jsonl": "ec8bbe87ac47e9f8e69c87fa72fd214014a4d9cd966e8e9f4ae71bb349db6e71"
+  }
+}

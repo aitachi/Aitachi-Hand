@@ -6,7 +6,7 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-[SAC-TR correction and new controls](hands-rl/cross_task/priors/correction.md) · All 300 historical jobs finished. A KL error invalidated 15 SAC-TR cells for trust-region inference. The 24 remaining configurations cover 207,360 evaluation episodes. Matched retraining is in progress.
+[SAC-TR correction and new controls](hands-rl/cross_task/priors/correction.md) · All 300 historical jobs finished. A KL error invalidated 15 SAC-TR cells for trust-region inference. The 24 remaining configurations cover 207,360 evaluation episodes. The corrected 30-job cohort is complete. Independent holdouts are in progress.
 
 ### Finger handoff and articulated closed-loop transfer
 
@@ -77,9 +77,11 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Collision model sensitivity](hands-rl/cross_task/priors/contact142.md) · Material-guided pose selection gained 25 points on the native cylinder but lost 12.5 to 24 points on circular meshes relative to pose 0.
 
+[First Walker transition and sensing cost](hands-rl/cross_task/priors/transition144.md) · Rewards differed before learning on 159 of 192 paired transitions across two CPU builds.
+
 [Mesh orientation and actor exchange](hands-rl/cross_task/priors/transfer143.md) · The reversal persisted at both mesh orientations. Native Walker labels followed the trained weights across hosts.
 
-[Research draft · 70 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Research draft · 71 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -1492,7 +1492,34 @@ All six slower conditions had more losses than the corresponding fast condition.
 
 ---
 
-# 68. Reproducibility and interpretation
+# 68. Where does disagreement begin?
+
+## Calibration and deployment mix
+
+We reweighted Section 66 by the prevalence of the lower rolling band. We calibrated on one actor and one to five starts and tested the other actor on the remaining starts. Both rules knew the deployment mixture. The fixed rule chose one pose. The conditional rule chose by band and skipped sensing when both choices agreed.
+
+| Low band | Fixed cylinder | Conditional | Gain (pp) |
+| 10% | 60.00% | 69.26% | 9.26 |
+| 25% | 50.00% | 73.15% | 23.15 |
+| 50% | 46.30% | 79.63% | 33.33 |
+| 75% | 69.44% | 86.11% | 16.67 |
+| 90% | 83.33% | 90.00% | 6.67 |
+
+The means agreed at 24 and 120 calibration trials. All six meshes skipped sensing. A charge of 0.10 success units per reading would erase the cylinder benefit at both extremes. The 62 overlapping splits reuse six starts and cannot establish minimum sample size.
+
+## Walker before the first optimizer step
+
+We traced twelve short CPU runs at KL limit 0.001 using three seeds, two hosts and two runtime settings. Both hosts already reported AVX2. Explicit AVX2 settings reproduced all 544 local digests per run. Across hosts the first 192 observations, actions and terminal flags agreed. Rewards differed in 159 entries by at most 0.00000167. Next observations also differed. Independent batch captures matched the original replay hashes.
+
+Actor, critic and CPU random state digests agreed through 4,032 transitions before optimization. The first critic gradient and updated weights differed before actor backtracking. Prior work on [deterministic deep Q-learning](https://arxiv.org/abs/1809.05676) isolates sources separately. We still need identical replay inputs to isolate optimizer arithmetic. Host and software remain confounded.
+
+## Monitoring loss of support
+
+Of 144 archived trajectories, 77 lost support at 1 ms resolution. Sampling every 2 ms missed all events in 1 or 15 of these trajectories depending on phase. At 4 ms the range was 14 to 24. This offline audit changes neither control nor exposure within a trajectory. No complete rotation was recovered.
+
+---
+
+# 69. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1519,7 +1546,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 69. Reproduction record and references
+# 70. Reproduction record and references
 
 ## Availability and declarations
 

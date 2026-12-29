@@ -6,7 +6,7 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-[SAC-TR 勘误与先验复验](hands-rl/cross_task/priors/correction.md) · 历史训练已完成 300/300。因 KL 公式错误，已隔离 15 个旧 SAC-TR 结果，保留 24 个配置、207,360 个评估回合。修正版与 SAC 正在同机配对重训。
+[SAC-TR 勘误与先验复验](hands-rl/cross_task/priors/correction.md) · 历史训练已完成 300/300。因 KL 公式错误，已隔离 15 个旧 SAC-TR 结果，保留 24 个配置、207,360 个评估回合。修正版 30 项已完成，独立留出训练进行中。
 
 ### 三指换位与跨引擎闭环实验
 
@@ -77,9 +77,11 @@
 
 [碰撞模型与测量收益反转](hands-rl/cross_task/priors/contact142.md) 与固定姿态 0 比较，按材料选姿在原生圆柱上增加 25 个百分点，在圆形网格上下降 12.5 至 24 个百分点。
 
+[首次转移与测量成本](hands-rl/cross_task/priors/transition144.md) 两台主机在首次更新前已有 159/192 个配对奖励值不同，最大绝对差约 0.00000167。
+
 [网格相位与跨主机权重互换](hands-rl/cross_task/priors/transfer143.md) 两种网格相位均复现收益反转。Walker 固定权重后跨机原生成功标签全部一致。
 
-[英文论文初稿 · 70 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[英文论文初稿 · 71 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

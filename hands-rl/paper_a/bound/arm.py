@@ -33,7 +33,7 @@ def simulate(n=48):
         rng = np.random.default_rng(998100 + row // 5)
 
         def step(j, residual, coef=vec):
-            model.dof_damping[0] = 1.5 if j >= switch else 0.35
+            model.dof_damping[0] = 1.5 if j >= switch else 0.35  # noqa: B023
             x, q = d.qpos
             v, dq = d.qvel
             motor = math.tanh(

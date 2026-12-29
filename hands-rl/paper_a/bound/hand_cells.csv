@@ -1,0 +1,5 @@
+shape,large,n,mean,upper,safety,skip
+round,False,65,-0.015384615384615385,0.013851759039039575,0.028469946250867045,False
+round,True,5,0.0,0.0,0.0,False
+oval,False,16,0.0,0.0,0.0,True
+oval,True,1,0.0,0.0,0.0,False

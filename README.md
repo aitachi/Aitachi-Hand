@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · When is a robot safe to skip a measurement?](hands-rl/paper_a/bound/paper.pdf)** · [Reviewed fits and replication data](hands-rl/paper_a/bound/README.md). Twenty fits and 24 validation seeds. The rule skipped 19.55% of readings and improved pooled success by 0.139 percentage points. PPO and A2C failed the success criterion. Includes a coupled arm and ORCA.
+
 **[Paper A · Contact and delayed sensing](hands-rl/paper_a/contact_value/paper.pdf)** · [20 reviewed rounds, code and data](hands-rl/paper_a/contact_value/README.md). Across 24 training seeds and five motor families, the rule skipped 29.71% of readings. Net utility rose 0.061 points while success fell 0.117 percentage points. Contact-specific gains remain uncertain.
 
 **[Paper A · Why a useful sensing rule can buy too little](hands-rl/paper_a/sequential/paper.pdf)** · [20 reviewed rounds and data](hands-rl/paper_a/sequential/README.md). Across three held-out servo models, selective purchases gained 0.081 points over equal-volume random allocation but lost 0.042 to buying every usable packet. Includes 24 fresh seeds and a MuJoCo contact check.

@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 机器人何时可以少测一次？](hands-rl/paper_a/bound/paper.pdf)** · [20 轮复审与跨任务数据](hands-rl/paper_a/bound/README.md)。少买 19.55% 的测量，整体成功率提高 0.139 个百分点，但 PPO 和 A2C 未通过成功率约束。附双关节机械臂和 ORCA 三指转盖验证。
+
 **[论文 A · 接触与动力学突变下的测量价值](hands-rl/paper_a/contact_value/paper.pdf)** · [20 轮复审与完整数据](hands-rl/paper_a/contact_value/README.md)。五类控制器、24 个新种子。少买 29.71% 的读数，净分提高 0.061，成功率下降 0.117 个百分点。接触组的净收益仍不确定。
 
 **[论文 A · 为什么能挑对读数，却买得太少？](hands-rl/paper_a/sequential/paper.pdf)** · [20 轮复审、数据和中文分析](hands-rl/paper_a/sequential/README.md)。3 种留出动力学、24 个新种子，学习策略比等量随机分配高 0.081 分，比只拒绝过期读数低 0.042 分。附 MuJoCo 碰撞挡块复核。

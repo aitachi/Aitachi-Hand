@@ -10,17 +10,19 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import cap
+import cg
 import cg_core
 import finger_turn
 from hx_sense import MATERIALS, OUT, actor, make
 
 cap.HERE = finger_turn.HERE = Path(os.environ.get("ORCA_HOME", str(cap.HERE)))
 cg_core.FRICTION = MATERIALS
+cg.CACHE = Path(__file__).resolve().parent / 'runs'
 
 
-def job(key):
+def job(key, start=2):
     seed, shape, i, j = key
-    case = (28, j, 14900000 + seed * 10000 + i * 10 + j)
+    case = (28, j, (14900000 if start else 24900000) + seed * 10000 + i * 10 + j)
     policy = actor(OUT / f"joint_{seed}.npz")
     bank = make(28, shape)
     pair = []
@@ -28,19 +30,19 @@ def job(key):
     for paid in (False, True):
         calls = []
 
-        def controller(o):
+        def controller(o, calls=calls, paid=paid):
             t = len(calls)
             calls.append(t)
-            if t == 2:
+            if t == start:
                 prefix.append(o[:10].copy())
             if i % 2 and t == 5:
                 bank.e.configure(23, *MATERIALS[(j + 2) % 6])
             x = o.copy()
             hint = (
                 MATERIALS[j]
-                if paid and 2 <= t < 10
+                if paid and start <= t < 10
                 else (1.2, 0.003)
-                if 2 <= t < 10
+                if start <= t < 10
                 else MATERIALS[0]
             )
             x[11:13] = [(hint[0] - 1.1) * 10, (hint[1] - 0.002) * 1000]
@@ -49,7 +51,7 @@ def job(key):
             return u
 
         r = bank.run(case, 23, controller)
-        if len(calls) <= 2:
+        if len(calls) <= start:
             prefix.append(np.empty(0))
         pair.append(
             {

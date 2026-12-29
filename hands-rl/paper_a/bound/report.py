@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from gate import forecast
 from scipy.stats import t
 
 from decision import METHODS, OLD, R, decide, fit, labels, read, write
@@ -14,7 +13,14 @@ from decision import METHODS, OLD, R, decide, fit, labels, read, write
 def locked():
     info = json.loads(Path("lock.json").read_text())
     for name, digest in info["checks"].items():
-        assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
+        assert (
+            hashlib.sha256(
+                Path(name).read_bytes()
+                if name.endswith(".npy")
+                else Path(name).read_bytes().replace(b"\r\n", b"\n")
+            ).hexdigest()
+            == digest
+        ), name
     i = info["winner"]
     return (
         i,
@@ -74,6 +80,8 @@ def masks(d):
 
 
 def evaluate(d, panel, rows, paired, ablation):
+    from gate import forecast
+
     i, c, table = locked()
     g, b = labels(d)
     obs = {k: d[k] for k in ["state", "w", "history", "method"]}
@@ -169,6 +177,8 @@ def evaluate(d, panel, rows, paired, ablation):
         t0 = fit(source, cfg)
         if tag == "no_success":
             t0[:, 4:6] = 0
+        if tag == "mean":
+            t0[~np.isfinite(t0)] = 0
         alt = decide(obs, cfg, t0)[0]
         diff = skip.astype(float) - alt
         r = {

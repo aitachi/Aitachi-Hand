@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**条件上界与成功率约束** [14 页英文论文](bound/paper.pdf) · [20 轮复审和多关节实验](bound/README.md)。总体净收益和成功率改善，PPO 和 A2C 成功率仍下降。
+
 **接触与突变实验** [中文分析和 20 轮复审](contact_value/README.md) · [13 页论文](contact_value/paper.pdf)。净收益与任务成功率变化方向相反，接触后跳过的读数仍被低估。
 
 **前期延迟实验** [20 轮复审与独立验证](sequential/README.md) · [12 页英文论文](sequential/paper.pdf)。测量对象的选择和购买总量对净收益产生相反影响。

@@ -1,0 +1,4 @@
+shape,large,n,mean,upper,safety,skip
+round,False,24,0.0,0.06481812160876686,0.09722718241315027,False
+mild,False,24,0.0,0.0,0.0,True
+hex,False,24,0.0,0.0,0.0,True

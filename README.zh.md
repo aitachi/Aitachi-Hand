@@ -73,7 +73,9 @@
 
 [测量收益预测与支撑检查消融](hands-rl/cross_task/priors/gain140.md) 收益模型将测量次数从 242 次降至 81 次，立即读取时与固定先验同为 90/512。
 
-[英文论文初稿 · 64 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[轮廓先验与材料测量](hands-rl/cross_task/priors/stage141.md) 选择性测量使成功数从 74/256 增至 90/256，增益全部来自同一轮廓和材料组合。
+
+[英文论文初稿 · 66 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

@@ -73,7 +73,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Learning measurement value](hands-rl/cross_task/priors/gain140.md) · A gain model ordered 81 readings versus 242 for mismatch detection. It matched the fixed prior at 90 successes in 512 cases.
 
-[Research draft · 64 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Shape and material information](hands-rl/cross_task/priors/stage141.md) · Selective sensing improved 74/256 to 90/256. All 16 gains occurred in one material and shape condition.
+
+[Research draft · 66 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

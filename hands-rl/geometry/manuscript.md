@@ -1383,7 +1383,44 @@ We verified 28 of 30 reduced learning rate records and 10 of 60 threshold holdou
 
 ---
 
-# 62. Reproducibility and interpretation
+# 62. When geometry changes the value of sensing
+
+We revisited the 256 high rolling resistance failures from Section 60. Three alternative initial offsets yielded 16, 52 and 35 successes with the fixed hint. The first offset worked only at 26 mm and the other two only at 30 mm. We selected the first for 26 mm and the second for 30 mm. On new starts and policies 55 and 110 this rule rescued 65 high resistance cases but lost 22 net successes at lower resistance.
+
+![Geometry and acquisition](../cross_task/priors/panel141.png)
+
+We next fixed the 30 mm offset and bought one binary material reading only at 26 mm. On policies 22 and 44 this yielded 158 successes versus 142 without measurement. A retrospective shape rule achieved 165 without a material reading. We therefore froze this stronger comparator for another panel.
+
+At 26 mm with policies 66 and 88, using shape alone yielded 74 successes out of 256. Material alone yielded 73. Buying a reading only for round objects and retaining the shape prior for mild ellipses yielded 90. All 16 additional successes came from round objects at sliding coefficient 1.2 and rolling coefficient 3.1 mm. This concentration replicated across starts but provides no evidence of transfer to nearby materials.
+
+We assumed known shape and integrated symmetric sensor errors over paired simulated outcomes. Earlier access also allowed a change of initial offset that later feedback could not make. Timing and action authority remain confounded.
+
+---
+
+# 63. Learning rates and physical time resolution
+
+## A change of rank under a smaller actor step
+
+The completed CPU panel paired SAC and corrected SAC-TR across five tasks and three seeds. Halving only the actor learning rate from 0.00030 to 0.00015 raised native SAC success from 74.90% to 76.46% and reduced SAC-TR success from 79.17% to 75.31%. The interaction was −5.42 points (two-sided sign-flip p = 0.50). Seed sensitivity is well established (Eimer et al., ICML 2023).
+
+The largest task interaction occurred in grasp cycles (−36.98 points). We selected this task after inspection and launched a separate six-seed check at 800,000 steps per model. After all 24 records arrive we will test the native interaction using all 64 seed sign patterns at two-sided alpha 0.05. We expect a negative difference. The independent KL threshold panel has 14 of 60 records.
+
+## Command refresh and integration
+
+We ran 16 matched Bullet cases per setting, holding controller computation at 2 ms. The table counts trajectories losing support at any physics step from the detected lift sample. Combined protection checks both recent loads and their linear forecast.
+
+| Integration | Command refresh | Static | Combined |
+|---|---|---|---|
+| 2 ms | 2 ms | 8 | 3 |
+| 2 ms | 4 ms | 12 | 6 |
+| 1 ms | 2 ms | 13 | 4 |
+| 1 ms | 4 ms | 15 | 14 |
+
+At 1 ms integration and 2 ms refresh, controller samples missed two cases per arm violating either force or support constraints. Six trajectories reached the force ceiling across the 1 ms conditions. None of the 128 turns succeeded. Actuator response must be matched before interpreting the timing effect as a property of the controller. No hardware was used.
+
+---
+
+# 64. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1410,7 +1447,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 63. Reproduction record and references
+# 65. Reproduction record and references
 
 ## Availability and declarations
 

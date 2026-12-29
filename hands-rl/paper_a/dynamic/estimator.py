@@ -72,7 +72,9 @@ def pack(folder, mode):
     with (ROOT / (mode + "_manifest.csv")).open() as h:
         for r in csv.DictReader(h):
             with np.load(
-                folder / "fusion" / "{task}_{method}_{seed}.npz".format(**r)
+                folder
+                / ("fusion" if mode in ("dev", "test", "confirm") else "fusion_" + mode)
+                / "{task}_{method}_{seed}.npz".format(**r)
             ) as f:
                 assert f["meta"][-1] == r["sha"]
                 paths = f["paths"].tolist()

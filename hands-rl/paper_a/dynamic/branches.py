@@ -35,6 +35,8 @@ def signal(t, s, d, condition="nominal"):
     bias = np.stack([a, b])
     pilot = bias.mean(-1) + rng.normal(0, 0.14, (2, B))
     sensor = bias + rng.normal(0, 0.06, (2, B, d))
+    fusion = condition.startswith("fusion")
+    condition = condition.removeprefix("fusion_")
     if condition == "noisy":
         sensor = bias + 2 * (sensor - bias)
     elif condition == "offset":
@@ -49,7 +51,7 @@ def signal(t, s, d, condition="nominal"):
         raise ValueError(condition)
     shrunk = 0.5 * sensor + 0.5 * sensor.mean(-1, keepdims=True)
 
-    if condition == "fusion":
+    if fusion:
         from estimator import pairs
 
         v = pairs(sensor, pilot, FUSION)
@@ -101,7 +103,7 @@ def checkpoint(t, m, s):
 
 @torch.no_grad()
 def run(t, m, s, condition="nominal"):
-    paths = FUSION if condition == "fusion" else PATHS
+    paths = FUSION if condition.startswith("fusion") else PATHS
     folder = "episodes" if condition == "nominal" else condition
     target = Path(folder) / f"{t}_{m}_{s}.npz"
     if target.exists():
@@ -150,7 +152,7 @@ def run(t, m, s, condition="nominal"):
             initial = u[:B].abs().mean(1).numpy()
         if i == 8:
             mid = []
-            for a in "RDMAV" if condition == "fusion" else FIRST:
+            for a in "RDMAV" if condition.startswith("fusion") else FIRST:
                 indices = [j for j, p in enumerate(paths) if p[0] == a]
                 j = indices[0]
                 sel = live.view(K, B)[j]

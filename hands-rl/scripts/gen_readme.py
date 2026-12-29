@@ -559,8 +559,8 @@ def render(lang: str, summary, n_runs: int) -> str:
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
     paper_a = {
-        'en': '**[Paper A · When should a controller pay for a measurement?](hands-rl/paper_a/paper.pdf)** · [Data, code and replication](hands-rl/paper_a/README.md). With equal request counts, the router gained 1.41 and 1.70 percentage points over random allocation in two PPO panels. It trailed always measuring by 0.60 and 0.67 points. The gains came from Hopper and Walker.',
-        'zh': '**[论文 A · 控制器何时值得为测量付费？](hands-rl/paper_a/paper.pdf)** · [中文报告、数据与复算](hands-rl/paper_a/README.md)。两批完整预算 PPO 的自适应分配比等量随机测量高 1.41 和 1.70 个百分点，比每次测量低 0.60 和 0.67 个百分点。收益集中在 Hopper 和 Walker。',
+        'en': '**[Paper A · Is a second measurement worth buying?](hands-rl/paper_a/dynamic/paper.pdf)** · [Data and 40 interventions](hands-rl/paper_a/dynamic/README.md). Across five algorithms and five tasks, source-only allocation trailed buying twice by 0.057 net points. Task calibration saved fees and gained 0.635 points, with slightly lower success. The independent PPO interval included zero.\n\n**[Paper A · When should a controller pay for a measurement?](hands-rl/paper_a/paper.pdf)** · [Data, code and replication](hands-rl/paper_a/README.md). With equal request counts, the router gained 1.41 and 1.70 percentage points over random allocation in two PPO panels. It trailed always measuring by 0.60 and 0.67 points. The gains came from Hopper and Walker.',
+        'zh': '**[论文 A · 第二次测量值得买吗？](hands-rl/paper_a/dynamic/paper.pdf)** · [中文分析、数据及两轮各 20 次优化](hands-rl/paper_a/dynamic/README.md)。五算法、五任务、每组十个种子。跨任务分配比每次测量低 0.057 个净得分点。加入任务标定后节省费用，净分提高 0.635 点，成功率略降。独立 PPO 复验区间跨零。\n\n**[论文 A · 控制器何时值得为测量付费？](hands-rl/paper_a/paper.pdf)** · [中文报告、数据与复算](hands-rl/paper_a/README.md)。两批完整预算 PPO 的自适应分配比等量随机测量高 1.41 和 1.70 个百分点，比每次测量低 0.60 和 0.67 个百分点。收益集中在 Hopper 和 Walker。',
     }
     if lang in paper_a:
         out += [paper_a[lang], ""]

@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Is a second measurement worth buying?](hands-rl/paper_a/dynamic/paper.pdf)** · [Data and 40 interventions](hands-rl/paper_a/dynamic/README.md). Across five algorithms and five tasks, source-only allocation trailed buying twice by 0.057 net points. Task calibration saved fees and gained 0.635 points, with slightly lower success. The independent PPO interval included zero.
+
 **[Paper A · When should a controller pay for a measurement?](hands-rl/paper_a/paper.pdf)** · [Data, code and replication](hands-rl/paper_a/README.md). With equal request counts, the router gained 1.41 and 1.70 percentage points over random allocation in two PPO panels. It trailed always measuring by 0.60 and 0.67 points. The gains came from Hopper and Walker.
 
 [SAC-TR correction and new controls](hands-rl/cross_task/priors/correction.md) · All 300 historical jobs finished. A KL error invalidated 15 SAC-TR cells for trust-region inference. The 24 remaining configurations cover 207,360 evaluation episodes. The corrected 30-job cohort is complete. Independent holdouts are in progress.

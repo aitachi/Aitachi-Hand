@@ -166,7 +166,7 @@ def select():
         "skip": skip,
         "static": static,
     }
-    (ROOT / "refined.json").write_text(json.dumps(lock, indent=2) + "\n")
+    (ROOT / "refined.json").write_text(json.dumps(lock, indent=2) + "\n", newline="\n")
 
 
 def score(mode):

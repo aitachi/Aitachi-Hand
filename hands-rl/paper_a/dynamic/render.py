@@ -53,7 +53,7 @@ for number, page in enumerate(pages, 1):
             w, h = ImageReader(str(path)).getSize()
             height = h * 500 / w
             y -= height
-            c.drawImage(str(path), 46, y, 500, height)
+            c.drawImage(ImageReader(str(path)), 46, y, 500, height)
             y -= 10
         elif block.startswith("|"):
             rows = [
@@ -88,7 +88,7 @@ for number, page in enumerate(pages, 1):
                     x += widths[idx] + (503 - sum(widths)) / len(widths)
             y -= 13
         else:
-            style = ("Text", 10.3, 15, navy)
+            style = ("Text", 11, 16, navy)
             if block.startswith("# "):
                 style = ("Title", 18, 23, navy)
             if block.startswith("## "):

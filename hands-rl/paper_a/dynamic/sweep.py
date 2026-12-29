@@ -79,7 +79,7 @@ def dev():
     write("development", records)
     write("rounds", out)
     winners = {t: int(i) for t, i in zip(TASKS, best[-1], strict=True)}
-    (ROOT / "lock.json").write_text(json.dumps(winners, indent=2) + "\n")
+    (ROOT / "lock.json").write_text(json.dumps(winners, indent=2) + "\n", newline="\n")
     print(winners)
 
 

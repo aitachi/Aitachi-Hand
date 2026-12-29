@@ -6,13 +6,13 @@ from pathlib import Path
 CONDITIONS = ["noisy", "offset", "drop", "stale"]
 
 
-def simulate(rank, n):
+def simulate(rank, n, prefix=""):
     from branches import TASKS, run, torch
 
     torch.set_num_threads(1)
     jobs = [(t, s, c) for s in range(3101, 3111) for t in TASKS for c in CONDITIONS]
     for t, s, c in jobs[rank::n]:
-        run(t, "ppo", s, c)
+        run(t, "ppo", s, prefix + c)
 
 
 def evaluate():
@@ -55,7 +55,9 @@ def evaluate():
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "simulate":
+    if sys.argv[1] == "fusion":
+        simulate(int(sys.argv[2]), int(sys.argv[3]), "fusion_")
+    elif sys.argv[1] == "simulate":
         simulate(*map(int, sys.argv[2:]))
     elif sys.argv[1] == "pack":
         from data import pack

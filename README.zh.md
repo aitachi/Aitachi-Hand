@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 第二次测量值得买吗？](hands-rl/paper_a/dynamic/paper.pdf)** · [中文分析、数据及两轮各 20 次优化](hands-rl/paper_a/dynamic/README.md)。五算法、五任务、每组十个种子。跨任务分配比每次测量低 0.057 个净得分点。加入任务标定后节省费用，净分提高 0.635 点，成功率略降。独立 PPO 复验区间跨零。
+
 **[论文 A · 控制器何时值得为测量付费？](hands-rl/paper_a/paper.pdf)** · [中文报告、数据与复算](hands-rl/paper_a/README.md)。两批完整预算 PPO 的自适应分配比等量随机测量高 1.41 和 1.70 个百分点，比每次测量低 0.60 和 0.67 个百分点。收益集中在 Hopper 和 Walker。
 
 [SAC-TR 勘误与先验复验](hands-rl/cross_task/priors/correction.md) · 历史训练已完成 300/300。因 KL 公式错误，已隔离 15 个旧 SAC-TR 结果，保留 24 个配置、207,360 个评估回合。修正版 30 项已完成，独立留出训练进行中。

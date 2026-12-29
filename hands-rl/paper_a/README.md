@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**后续研究** [第二次测量值得买吗？](dynamic/README.md) · [11 页论文](dynamic/paper.pdf)。五算法完整预算对比、两轮各 20 次优化与独立 PPO 复验。以下保留原单次测量研究。
+
 [独立英文论文 PDF](paper.pdf) · [英文原稿](paper.md) · [主试验约定](protocol.md) · [独立复验约定](replication.md) · [逐种子检验](tests.json) · [复验检验](replication_tests.json)
 
 **结论限于仿真。** 按信号分配有限读数，两批完整预算 PPO 均优于等量随机分配。优势来自 Hopper 和 Walker。每次都买读数的净得分仍高于自适应方案，首要优效假设未通过。未证明固定先验可以普遍代替精确测量。研究稿未经同行评审。

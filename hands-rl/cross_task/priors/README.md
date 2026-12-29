@@ -1,5 +1,7 @@
 # 控制先验能否替代逐次测量
 
+[论文 A 独立报告与复验](../../paper_a/README.md) · [英文 PDF](../../paper_a/paper.pdf)
+
 [首次状态转移、标定预算与短时失载](transition144.md)
 
 [网格相位复验与跨主机权重互换](transfer143.md)

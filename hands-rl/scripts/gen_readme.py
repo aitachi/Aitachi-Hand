@@ -558,6 +558,12 @@ def render(lang: str, summary, n_runs: int) -> str:
     L = LANGS[lang]
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
+    paper_a = {
+        'en': '**[Paper A · When should a controller pay for a measurement?](hands-rl/paper_a/paper.pdf)** · [Data, code and replication](hands-rl/paper_a/README.md). With equal request counts, the router gained 1.41 and 1.70 percentage points over random allocation in two PPO panels. It trailed always measuring by 0.60 and 0.67 points. The gains came from Hopper and Walker.',
+        'zh': '**[论文 A · 控制器何时值得为测量付费？](hands-rl/paper_a/paper.pdf)** · [中文报告、数据与复算](hands-rl/paper_a/README.md)。两批完整预算 PPO 的自适应分配比等量随机测量高 1.41 和 1.70 个百分点，比每次测量低 0.60 和 0.67 个百分点。收益集中在 Hopper 和 Walker。',
+    }
+    if lang in paper_a:
+        out += [paper_a[lang], ""]
     out += tripod_section(lang) + coin_section(lang)
     coin_update = {'en': '**Coin V2 · 360° and settle** — A CEM-tuned two-finger controller passed 100/100 held-out trials in 2.44 s median on a low-friction palm (μ=0.20). Double jitter 89/100, μ=1.20 0/100. Simulation only. Historical RL tables below describe V1.', 'zh': '**硬币 V2 · 转满一圈并停稳**\u3000交叉熵法优化的双指控制器在低摩擦掌面（μ=0.20）通过 100/100 个独立测试，中位 2.44 秒。初态扰动加倍为 89/100，μ=1.20 时为 0/100。仅限仿真，下方历史强化学习表格对应 V1。', 'ja': '**コイン V2**\u3000低摩擦の手のひら（μ=0.20）で 360° 回転後に静止。CEM で最適化した制御器は 100/100 回成功、中央値 2.44 秒。初期変動が 2 倍で 89/100、μ=1.20 で 0/100。シミュレーションのみ。従来の学習結果は V1。', 'ko': '**동전 V2**\u3000저마찰 손바닥(μ=0.20)에서 한 바퀴 회전 후 정지. CEM 제어기는 100/100회 성공, 중앙값 2.44초. 초기 변동 2배에서 89/100, μ=1.20에서 0/100. 시뮬레이션 결과이며 기존 학습 표는 V1 기준입니다.'}
     out += [coin_update[lang], '', '[800 trials](hands-rl/coin_v2/README.md) · [Metrics](hands-rl/coin_v2/metrics.json)\n\n![Coin V2](gifs/coin_v2.gif)', '']

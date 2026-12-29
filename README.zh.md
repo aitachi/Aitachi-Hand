@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 动力学突变后，机器人何时值得再测一次？](hands-rl/paper_a/recheck/paper.pdf)** · [20 轮复审、风险上界与复现数据](hands-rl/paper_a/recheck/README.md)。即时送达且执行器偏差可能变化时，成功率从 94.130% 升至 95.110%，付费读数减少 5.634%。PPO、A2C 均改善，长延迟下收益反转。六角瓶盖仍未成功。
+
 **[论文 A · 机器人何时可以少测一次？](hands-rl/paper_a/bound/paper.pdf)** · [20 轮复审与跨任务数据](hands-rl/paper_a/bound/README.md)。少买 19.55% 的测量，整体成功率提高 0.139 个百分点，但 PPO 和 A2C 未通过成功率约束。附双关节机械臂和 ORCA 三指转盖验证。
 
 **[论文 A · 接触与动力学突变下的测量价值](hands-rl/paper_a/contact_value/paper.pdf)** · [20 轮复审与完整数据](hands-rl/paper_a/contact_value/README.md)。五类控制器、24 个新种子。少买 29.71% 的读数，净分提高 0.061，成功率下降 0.117 个百分点。接触组的净收益仍不确定。

@@ -1,9 +1,12 @@
 """Sensitivity to equal delivery delay. The 12-step arm suppresses expired orders."""
-from world import t, R, init, mean, np,step
-from evaluation import motors,locked
-from agent import load,act
+
+from agent import act, load
+from evaluation import locked, motors
+from world import R, init, mean, np, step, t
+
+
 @t.no_grad()
-def simulate(lib, n, seed, shock=0.14,delay=0):
+def simulate(lib, n, seed, shock=0.14, delay=0):
     t.manual_seed(seed)
     task, method, w = lib
     x, v, k = init(task, n)
@@ -44,15 +47,24 @@ def simulate(lib, n, seed, shock=0.14,delay=0):
     )
     X = x.expand(2, -1, -1)
     V = v.expand_as(X)
-    ordered=t.stack([pilot,first])
-    corr=ordered if not delay else pilot.expand_as(ordered)
+    ordered = t.stack([pilot, first])
+    corr = ordered if not delay else pilot.expand_as(ordered)
     err = []
     for j in range(4):
-        if j>=delay:corr=ordered
+        if j >= delay:
+            corr = ordered
         u = mean(w, X, V)
         xn, vn, L = step(X, V, u + (b if j < 2 else after) - corr, k, 16 + j)
         err.append(
-            ((vn - V) / 0.08 + 0.4 * V + 0.7 * X + L + 0.08 * (t.randn_like(L[:1]) if delay else t.randn_like(L))) / 3 - u
+            (
+                (vn - V) / 0.08
+                + 0.4 * V
+                + 0.7 * X
+                + L
+                + 0.08 * (t.randn_like(L[:1]) if delay else t.randn_like(L))
+            )
+            / 3
+            - u
         )
         X, V = xn, vn
     e = (err[2] + err[3]) / 2
@@ -80,7 +92,13 @@ def simulate(lib, n, seed, shock=0.14,delay=0):
     V = V.repeat_interleave(2, 0)
     corrections = t.stack([pilot, second, first, second])
     for j in range(4, 16):
-        applied=corrections if j>=4+delay else ordered.repeat_interleave(2,0) if j>=delay else pilot
+        applied = (
+            corrections
+            if j >= 4 + delay
+            else ordered.repeat_interleave(2, 0)
+            if j >= delay
+            else pilot
+        )
         X, V, _ = step(X, V, mean(w, X, V) + after - applied, k, j + 16)
     energy = X.square() + 0.18 * V.square()
     return {
@@ -95,18 +113,26 @@ def simulate(lib, n, seed, shock=0.14,delay=0):
     }
 
 
-
-if __name__=='__main__':
-    t.set_default_device('cuda')
-    models,c=load(locked())
-    lib=motors()
-    for shock in (.14,0):
-        for delay in (0,4,8,12):
-            d=simulate(lib,384,1550910,shock,delay)
-            if delay:assert t.equal(d['f1'][0],d['f1'][1])
-            a=act(models,d,c)
-            if delay==12:
-                assert t.equal(d['y'][:,0],d['y'][:,1]) and t.equal(d['y'][:,2],d['y'][:,3])
-                a=a//2*2
-            np.savez_compressed(R/f'lag{int(shock>0)}_{delay}.npz',candidate=a.cpu().numpy().astype(np.uint8),**{k:d[k].cpu().numpy() for k in ['ok','y','method','event','hit','task']})
-
+if __name__ == "__main__":
+    t.set_default_device("cuda")
+    models, c = load(locked())
+    lib = motors()
+    for shock in (0.14, 0):
+        for delay in (0, 4, 8, 12):
+            d = simulate(lib, 384, 1550910, shock, delay)
+            if delay:
+                assert t.equal(d["f1"][0], d["f1"][1])
+            a = act(models, d, c)
+            if delay == 12:
+                assert t.equal(d["y"][:, 0], d["y"][:, 1]) and t.equal(
+                    d["y"][:, 2], d["y"][:, 3]
+                )
+                a = a // 2 * 2
+            np.savez_compressed(
+                R / f"lag{int(shock > 0)}_{delay}.npz",
+                candidate=a.cpu().numpy().astype(np.uint8),
+                **{
+                    k: d[k].cpu().numpy()
+                    for k in ["ok", "y", "method", "event", "hit", "task"]
+                },
+            )

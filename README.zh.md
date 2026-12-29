@@ -77,7 +77,9 @@
 
 [碰撞模型与测量收益反转](hands-rl/cross_task/priors/contact142.md) 与固定姿态 0 比较，按材料选姿在原生圆柱上增加 25 个百分点，在圆形网格上下降 12.5 至 24 个百分点。
 
-[英文论文初稿 · 68 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[网格相位与跨主机权重互换](hands-rl/cross_task/priors/transfer143.md) 两种网格相位均复现收益反转。Walker 固定权重后跨机原生成功标签全部一致。
+
+[英文论文初稿 · 70 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

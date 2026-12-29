@@ -1454,7 +1454,45 @@ Under combined protection, slower refresh introduced ten and nine new support fa
 
 ---
 
-# 66. Reproducibility and interpretation
+# 66. Does mesh orientation explain the reversal?
+
+We forced a trajectory cache reload before each of 2,016 MuJoCo simulations. All representations shared identical hashes of the initial generalized state, stage position, localization error, object inertia and planned arrays for each start and pose. Policies 33 and 55 faced six fresh starts, three sliding coefficients and rolling coefficients of 2.3, 2.4, 2.5 and 3.1 mm. Both poses used fixed feedback hints.
+
+![Matched geometry and servo tests](../cross_task/priors/panel143.png)
+
+The rule chose pose 14 below 2.6 mm and pose 0 otherwise. It gained 69.44 percentage points over pose 0 on the cylinder but lost 33.33 to 62.50 points across three mesh resolutions at two angular offsets. All half-facet shifts were smaller than the simultaneous 95% margin of 13.19 points across thirteen contrasts. We resampled the six shared starts 30,000 times, conditional on policies and materials.
+
+The new panel oversampled low resistance. Within the common 2.4 mm stratum alone, the cylinder gained 35 of 36 cases while each mesh lost at least twelve. On the cylinder the advantage over the better fixed pose was only 24 of 144.
+
+A retrospective calibration on Section 64 data selected pose 0 in both material bins for every mesh. The reversal concerns transfer of a decision rule. A controller allowed to ignore the measurement can avoid that penalty. Mesh contact geometry remains a potential explanation.
+
+---
+
+# 67. Crossing hosts and varying position gain
+
+## Training versus evaluation
+
+We trained sixteen short Walker policies on two CPU hosts, crossing four seeds with two KL limits and 8,192 steps per run. We exchanged numeric actor weights and evaluated every policy on both hosts. Local replay reproduced the saved results.
+
+With the same actor, all 1,024 paired native success labels agreed across evaluation hosts. Changing the training host while holding evaluation fixed changed 39 of 512 labels on each host. At seed 2211 and KL limit 0.001 the two actors succeeded 41 and 49 times, differing on fourteen resets in either evaluation environment. At 0.01 the ordering reversed (49 versus 43).
+
+Continuous outcomes still differed and three of 7,168 paired labels changed across the seven additional perturbation arms. These shared resets do not constitute independent training seeds. Hardware and software versions remain confounded. The two independent long training panels have 24 of 60 and 3 of 24 records.
+
+## Position gain under sustained load
+
+We varied position gain after an identical 600 ms warmup. Physics advanced every millisecond and the controller computed every two milliseconds. Each cell counts cases losing support out of sixteen.
+
+| Gain multiplier | 2 ms | 4 ms even | 4 ms odd |
+|---|---|---|---|
+| 0.75 | 5 | 7 | 10 |
+| 1.00 | 5 | 10 | 9 |
+| 1.25 | 6 | 13 | 12 |
+
+All six slower conditions had more losses than the corresponding fast condition. No paired comparison survived Holm correction at 0.05. Varying position gain alone did not match loaded actuator dynamics. All 144 trajectories stayed below 6 N and none completed a turn. No hardware was operated.
+
+---
+
+# 68. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1481,7 +1519,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 67. Reproduction record and references
+# 69. Reproduction record and references
 
 ## Availability and declarations
 

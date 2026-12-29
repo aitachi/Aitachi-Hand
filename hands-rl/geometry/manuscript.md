@@ -1420,7 +1420,41 @@ At 1 ms integration and 2 ms refresh, controller samples missed two cases per ar
 
 ---
 
-# 64. Reproducibility and interpretation
+# 64. A change of sign across collision models
+
+On a finer grid of 26 mm objects, the binary pregrasp rule achieved 69 successes in 432 cases versus 24 for shape alone and 51 for fixed pose 0. Of 45 rescues, 44 occurred at sliding coefficient 1.2. A reading after four calls could change feedback but could no longer change the mount. We therefore tested the same two initial poses under different collision representations.
+
+![Collision and timing](../cross_task/priors/panel142.png)
+
+Policies 22 and 77 shared six fresh starts across four sliding and four rolling coefficients. The material rule selected pose 14 below 2.6 mm and pose 0 otherwise. On the native cylinder, the rule beat pose 0 by 25.00 points (109 versus 61 of 192). On circular meshes with 32, 64 and 128 sides it lost 15.63, 23.96 and 12.50 points respectively. The entire difference occurred at 2.4 mm, the only stratum where the chosen poses differed.
+
+The simultaneous margin was 6.25 points for the four effects and three cylinder versus mesh contrasts. We used the maximum absolute centered deviation across 30,000 shared-start resamples. This exploratory interval conditions on two policies and the material grid. The meshes change local contact geometry. Varying mesh orientation and checking initialization and trajectory caches are necessary before attributing the reversal to any particular numerical mechanism.
+
+---
+
+# 65. Repeatability and command timing
+
+## Matched short training runs
+
+Two CPU hosts used identical Python source files within each panel but different PyTorch builds. We repeated each task and training seed twice per host with 8,192 steps of corrected SAC-TR. The 32 runs reproduced the recorded metrics exactly within each host.
+
+Navigation and grasp cycle matched across hosts at KL limit 0.01, with no backtracking. At 0.001 both Hopper and Walker had differences in continuous outcomes. For Walker seed 2211 the two hosts recorded 11 and 20 backtracks. Success differed on 14 of 64 native resets, with totals of 41 and 49. Task and threshold changed together. These probes do not isolate the cause or establish full-budget performance. The independent threshold panel has 20 of 60 completed records.
+
+## Identical warmup before changing command cadence
+
+We held integration at 1 ms and controller computation at 2 ms. All six arms per case shared the first 600 ms of commands and identical force traces over that interval. We then changed the command interval to 4 ms on either even or odd controller frames, or kept it at 2 ms.
+
+| Refresh | Static losses | Combined losses | Combined loss time |
+|---|---|---|---|
+| 2 ms | 12/16 | 2/16 | 15 ms |
+| 4 ms even | 16/16 | 12/16 | 108 ms |
+| 4 ms odd | 15/16 | 11/16 | 89 ms |
+
+Under combined protection, slower refresh introduced ten and nine new support failures with no reverse changes (paired exact p values 0.00195 and 0.00391). Truncating all six runs to the earliest termination per case gave two, twelve and ten failures. None of the 96 turns succeeded. These findings concern simulated support only. No hardware was tested.
+
+---
+
+# 66. Reproducibility and interpretation
 
 ## Aggregate similarity can hide trial-level disagreement
 
@@ -1447,7 +1481,7 @@ A condition-specific pregrasp decision accounts for the clearest gain in this ex
 
 ---
 
-# 65. Reproduction record and references
+# 67. Reproduction record and references
 
 ## Availability and declarations
 

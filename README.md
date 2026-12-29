@@ -75,7 +75,9 @@ Across all shapes MuJoCo feedback passed **65.14%** and PPO **64.95%**. Retimed 
 
 [Shape and material information](hands-rl/cross_task/priors/stage141.md) · Selective sensing improved 74/256 to 90/256. All 16 gains occurred in one material and shape condition.
 
-[Research draft · 66 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[Collision model sensitivity](hands-rl/cross_task/priors/contact142.md) · Material-guided pose selection gained 25 points on the native cylinder but lost 12.5 to 24 points on circular meshes relative to pose 0.
+
+[Research draft · 68 pages](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

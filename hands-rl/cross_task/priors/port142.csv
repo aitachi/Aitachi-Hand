@@ -1,0 +1,13 @@
+task,seed,pair,equal,native_success_changes,native_outcome_changes,native_length_changes,backtrack_a,backtrack_b
+nav,2211,within2,1,0,0,0,0.0,0.0
+nav,2211,within3,1,0,0,0,0.0,0.0
+nav,2211,across,1,0,0,0,0.0,0.0
+nav,2212,within2,1,0,0,0,0.0,0.0
+nav,2212,within3,1,0,0,0,0.0,0.0
+nav,2212,across,1,0,0,0,0.0,0.0
+graspseq,2211,within2,1,0,0,0,0.0,0.0
+graspseq,2211,within3,1,0,0,0,0.0,0.0
+graspseq,2211,across,1,0,0,0,0.0,0.0
+graspseq,2212,within2,1,0,0,0,0.0,0.0
+graspseq,2212,within3,1,0,0,0,0.0,0.0
+graspseq,2212,across,1,0,0,0,0.0,0.0

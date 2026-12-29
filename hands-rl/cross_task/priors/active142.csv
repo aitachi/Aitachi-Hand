@@ -1,0 +1,13 @@
+task,seed,pair,equal,native_success_changes,native_outcome_changes,native_length_changes,backtrack_a,backtrack_b
+hopper,2211,within2,1,0,0,0,6.0,6.0
+hopper,2211,within3,1,0,0,0,6.0,6.0
+hopper,2211,across,0,0,54,1,6.0,6.0
+hopper,2212,within2,1,0,0,0,28.0,28.0
+hopper,2212,within3,1,0,0,0,28.0,28.0
+hopper,2212,across,0,0,64,9,28.0,28.0
+walker,2211,within2,1,0,0,0,11.0,11.0
+walker,2211,within3,1,0,0,0,20.0,20.0
+walker,2211,across,0,14,64,55,11.0,20.0
+walker,2212,within2,1,0,0,0,1.0,1.0
+walker,2212,within3,1,0,0,0,1.0,1.0
+walker,2212,across,0,0,64,6,1.0,1.0

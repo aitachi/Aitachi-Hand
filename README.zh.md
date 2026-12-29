@@ -75,7 +75,9 @@
 
 [轮廓先验与材料测量](hands-rl/cross_task/priors/stage141.md) 选择性测量使成功数从 74/256 增至 90/256，增益全部来自同一轮廓和材料组合。
 
-[英文论文初稿 · 66 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
+[碰撞模型与测量收益反转](hands-rl/cross_task/priors/contact142.md) 与固定姿态 0 比较，按材料选姿在原生圆柱上增加 25 个百分点，在圆形网格上下降 12.5 至 24 个百分点。
+
+[英文论文初稿 · 68 页](hands-rl/geometry/paper.pdf) · [Study III / 中文实验报告](hands-rl/profile/README.md) · [Manuscript](hands-rl/geometry/manuscript.md) · [Data](hands-rl/profile/summary.json) · [Study II](hands-rl/transfer/README.md) · [Study I](hands-rl/geometry/README.md)
 
 ![Contour tracking ablations](hands-rl/geometry/outline.png)
 

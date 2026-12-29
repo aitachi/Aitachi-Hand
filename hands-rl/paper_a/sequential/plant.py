@@ -106,8 +106,19 @@ def replay(task, w, shift=False):
     k = params(task, shape)
     a = (t.rand(shape) * 2 - 1) * 0.32
     m = a + 0.05 * t.randn(shape)
+    history = []
     for _ in range(16):
-        x, v = step(x, v, (mean(w, x, v) - m + a).clamp(-1, 1), k)
+        ctrl = mean(w, x, v)
+        history.append(S([ctrl, x, v], -1))
+        x, v = step(x, v, (ctrl - m + a).clamp(-1, 1), k)
+    logs = S(history, -2)
+    dv = t.diff(t.cat([logs[..., 2], v[..., None]], -1), dim=-1) / 0.08
+    logs = logs - logs.mean(-2, keepdim=True)
+    gram = logs.transpose(-1, -2) @ logs
+    coeff = t.linalg.solve(
+        gram + 0.003 * t.eye(3), logs.transpose(-1, -2) @ dv[..., None]
+    ).squeeze(-1)
+
     b = t.where(t.rand(shape) < 0.45, -a, a) + t.randn(shape) * 0.07
     b = b.clamp(-0.4, 0.4)
     if shift:
@@ -132,7 +143,7 @@ def replay(task, w, shift=False):
     assert t.equal(utility[0, 1], utility[0, 2])
     assert t.equal(utility[0, 0], utility[-1, 0])
     return (
-        S([m, z, x, v, mean(w, x, v)], -1),
+        t.cat([S([m, z, x, v, mean(w, x, v)], -1), coeff], -1),
         utility.permute(2, 0, 3, 1),
         success.permute(2, 0, 3, 1),
     )

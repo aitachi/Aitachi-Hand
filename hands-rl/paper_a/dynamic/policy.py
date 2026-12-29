@@ -3,8 +3,9 @@
 from dataclasses import dataclass
 
 import numpy as np
-from data import PRICE, B, F, H, subset
 from scipy.special import expit, softmax
+
+from data import PRICE, B, F, H, subset
 
 NAMES = [
     "pilot threshold",

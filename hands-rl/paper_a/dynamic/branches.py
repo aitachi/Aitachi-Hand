@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 import torch
 from algos.nets import GaussianActor, mlp
-from full import TASKS, train
 from stage import reset
+
+from full import TASKS, train
 
 FIRST = "PRMD"
 NEXT = ["PRMD", "PRMD", "PRMDCF", "PRMDCF"]
@@ -18,9 +19,13 @@ PATHS = [a + b for a, opts in zip(FIRST, NEXT, strict=True) for b in opts] + [
 ]
 B = 128
 K = len(PATHS)
+FUSION = (
+    ["RR", "DD", "MM", "AA"] + [a + b for a in "VA" for b in "VTSBRCUE"] + ["XX", "NN"]
+)
+assert len(FUSION) == K
 
 
-def signal(t, s, d):
+def signal(t, s, d, condition="nominal"):
     rng = np.random.default_rng(1460000 + TASKS.index(t) * 10000 + s)
     group = np.repeat(np.arange(8), B // 8)
     sign = np.where(group % 2, -1, 1)
@@ -30,7 +35,32 @@ def signal(t, s, d):
     bias = np.stack([a, b])
     pilot = bias.mean(-1) + rng.normal(0, 0.14, (2, B))
     sensor = bias + rng.normal(0, 0.06, (2, B, d))
+    if condition == "noisy":
+        sensor = bias + 2 * (sensor - bias)
+    elif condition == "offset":
+        sensor += 0.08
+    elif condition == "drop":
+        sensor *= rng.random((2, B, 1)) >= 0.25
+    elif condition == "stale":
+        # The instrument reports the previous window (zero before onset).
+        sensor[1] = sensor[0]
+        sensor[0] = 0
+    elif condition not in ("nominal", "fusion"):
+        raise ValueError(condition)
     shrunk = 0.5 * sensor + 0.5 * sensor.mean(-1, keepdims=True)
+
+    if condition == "fusion":
+        from estimator import pairs
+
+        v = pairs(sensor, pilot, FUSION)
+        perturb = bias[:, None] - v.clip(-0.30, 0.30)
+        perturb[:, -2:] = 0
+        stats = np.stack([sensor[0].mean(1), sensor[0].std(1)], axis=1)
+        return (
+            pilot.T,
+            stats,
+            torch.as_tensor(perturb, dtype=torch.float32).flatten(1, 2),
+        )
 
     def correct(t, option, first):
         if option == "M":
@@ -70,14 +100,16 @@ def checkpoint(t, m, s):
 
 
 @torch.no_grad()
-def run(t, m, s):
-    target = Path("episodes") / f"{t}_{m}_{s}.npz"
+def run(t, m, s, condition="nominal"):
+    paths = FUSION if condition == "fusion" else PATHS
+    folder = "episodes" if condition == "nominal" else condition
+    target = Path(folder) / f"{t}_{m}_{s}.npz"
     if target.exists():
         return
     f = checkpoint(t, m, s)
     torch.manual_seed(0)
     env, x = reset(t, 200000 + TASKS.index(t) * 10000 + s, B, K, "cpu")
-    z, first, noise = signal(t, s, env.act_dim)
+    z, first, noise = signal(t, s, env.act_dim, condition)
     net = (
         mlp(env.obs_dim, (256, 256), env.act_dim * (1 + (m == "sac")))
         if m in ("td3", "sac")
@@ -118,8 +150,8 @@ def run(t, m, s):
             initial = u[:B].abs().mean(1).numpy()
         if i == 8:
             mid = []
-            for a in FIRST:
-                indices = [j for j, p in enumerate(PATHS) if p[0] == a]
+            for a in "RDMAV" if condition == "fusion" else FIRST:
+                indices = [j for j, p in enumerate(paths) if p[0] == a]
                 j = indices[0]
                 sel = live.view(K, B)[j]
                 for q in indices:
@@ -150,7 +182,7 @@ def run(t, m, s):
     tmp = target.with_suffix(".tmp.npz")
     np.savez_compressed(
         tmp,
-        paths=PATHS,
+        paths=paths,
         z=z,
         first=first,
         x=initial,

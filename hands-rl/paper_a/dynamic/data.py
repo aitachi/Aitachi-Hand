@@ -3,11 +3,12 @@
 import csv
 import sys
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-TASKS = "nav hopper grasp graspseq walker".split()
-METH = "ppo sac td3 trpo a2c".split()
+TASKS = ["nav", "hopper", "grasp", "graspseq", "walker"]
+METH = ["ppo", "sac", "td3", "trpo", "a2c"]
 A = "PRMD"
 B = ["PRMD", "PRMD", "PRMDCF", "PRMDCF"]
 PATHS = [a + b for a, bs in zip(A, B, strict=True) for b in bs] + ["XX", "NN"]
@@ -29,6 +30,7 @@ def pack(folder, mode):
         "dev": [*range(3001, 3004), *range(3201, 3211)],
         "test": range(3101, 3111),
         "confirm": range(3301, 3311),
+        **{k: range(3101, 3111) for k in ("noisy", "offset", "drop", "stale")},
     }[mode]
     methods = METH if mode == "test" else ["ppo"]
     meta = []

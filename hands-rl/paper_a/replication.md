@@ -1,0 +1,7 @@
+# Prospective replication after the primary result
+
+The A145 primary comparison failed (intersection-union p=.8202). The gate exceeded its randomized matched-purchase comparator by 1.409 points and bought 87.19% of episodes. Record an independent test before launching seeds 3201–3210. Do not pool these seeds with the first panel. Repeat the same five tasks and 13 channels with full PPO, no change of the calibration actors, cut points or query prices.
+
+The single replication hypothesis is positive net benefit over random selection at exactly the same expected demand within task and seed. Use the same exact random-subset expectation, a one-sided paired t test at .05 on ten seed macro scores, and report the exact sign-flip sensitivity. Retain comparison to always sensing regardless of the outcome. This replication changes both training seeds and reset draws. It tests the frozen router conditional on the original calibration.
+
+Additional diagnosis only: compare source-only routing, one-task local calibration (192 contexts from the existing small strata of the three calibration actors on that task), and a low-magnitude-only source gate with matched 192 contexts (16 per actor, eight per sign). No held-out outcome is used for routing. The local variant gives up zero-shot task transfer. Include all query costs and report the calibration break-even point. Do not use the local variant as a replacement primary.

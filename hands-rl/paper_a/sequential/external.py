@@ -43,6 +43,14 @@ def main():
                     "never": (net - y0).mean(),
                 }
             )
+    contrast = []
+    for k in [0, 1]:
+        d = read("rail" + str(k))
+        score = predict(d, "", cfg, w)
+        gap = d["y"][..., 1] - d["y"][..., 0] - 0.01
+        contrast.append(((score <= 0.01) * (-gap)).mean((1, 2)))
+    diff, lo, hi = stats(contrast[1] - contrast[0])
+    write("block_effect.csv", [{"delta": diff, "lo": lo, "hi": hi}])
     write("extra.csv", rows)
     write("gpu.csv", gpu)
     for x in rows:

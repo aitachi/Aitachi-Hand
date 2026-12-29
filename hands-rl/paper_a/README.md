@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**最新延迟实验** [20 轮复审与独立验证](sequential/README.md) · [12 页英文论文](sequential/paper.pdf)。测量对象的选择和购买总量对净收益产生相反影响。
+
 **后续研究** [第二次测量值得买吗？](dynamic/README.md) · [11 页论文](dynamic/paper.pdf)。五算法完整预算对比、两轮各 20 次优化与独立 PPO 复验。以下保留原单次测量研究。
 
 [独立英文论文 PDF](paper.pdf) · [英文原稿](paper.md) · [主试验约定](protocol.md) · [独立复验约定](replication.md) · [逐种子检验](tests.json) · [复验检验](replication_tests.json)

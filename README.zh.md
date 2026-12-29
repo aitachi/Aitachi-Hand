@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 为什么能挑对读数，却买得太少？](hands-rl/paper_a/sequential/paper.pdf)** · [20 轮复审、数据和中文分析](hands-rl/paper_a/sequential/README.md)。3 种留出动力学、24 个新种子，学习策略比等量随机分配高 0.081 分，比只拒绝过期读数低 0.042 分。附 MuJoCo 碰撞挡块复核。
+
 **[论文 A · 第二次测量值得买吗？](hands-rl/paper_a/dynamic/paper.pdf)** · [中文分析、数据及两轮各 20 次优化](hands-rl/paper_a/dynamic/README.md)。五算法、五任务、每组十个种子。跨任务分配比每次测量低 0.057 个净得分点。加入任务标定后节省费用，净分提高 0.635 点，成功率略降。独立 PPO 复验区间跨零。
 
 **[论文 A · 控制器何时值得为测量付费？](hands-rl/paper_a/paper.pdf)** · [中文报告、数据与复算](hands-rl/paper_a/README.md)。两批完整预算 PPO 的自适应分配比等量随机测量高 1.41 和 1.70 个百分点，比每次测量低 0.60 和 0.67 个百分点。收益集中在 Hopper 和 Walker。

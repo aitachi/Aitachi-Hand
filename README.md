@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Why a useful sensing rule can buy too little](hands-rl/paper_a/sequential/paper.pdf)** · [20 reviewed rounds and data](hands-rl/paper_a/sequential/README.md). Across three held-out servo models, selective purchases gained 0.081 points over equal-volume random allocation but lost 0.042 to buying every usable packet. Includes 24 fresh seeds and a MuJoCo contact check.
+
 **[Paper A · Is a second measurement worth buying?](hands-rl/paper_a/dynamic/paper.pdf)** · [Data and 40 interventions](hands-rl/paper_a/dynamic/README.md). Across five algorithms and five tasks, source-only allocation trailed buying twice by 0.057 net points. Task calibration saved fees and gained 0.635 points, with slightly lower success. The independent PPO interval included zero.
 
 **[Paper A · When should a controller pay for a measurement?](hands-rl/paper_a/paper.pdf)** · [Data, code and replication](hands-rl/paper_a/README.md). With equal request counts, the router gained 1.41 and 1.70 percentage points over random allocation in two PPO panels. It trailed always measuring by 0.60 and 0.67 points. The gains came from Hopper and Walker.

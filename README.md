@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Which part of an adaptive critic helps?](hands-rl/paper_a/substitute/paper.pdf)** · [Offline research archive](hands-rl/paper_a/substitute/report.html) · [Evidence](hands-rl/paper_a/substitute/README.md). Across 24 paired seeds, the enriched approach gained 0.219 terminal score points over ridge. Adaptive interpolation did not outperform the fixed enhanced predictor.
+
 **[Paper A · Learning when to pay for sensing](hands-rl/paper_a/paired/paper.pdf)** · [Paired experiments](hands-rl/paper_a/paired/README.md). Feedback candidates qualified in 21/40 cells, up from 13. Screened policies saved 17.81% of additional readings. Exact gradient integration had no clear advantage. TRPO and hexagonal rotation remain unresolved.
 
 **[Paper A · When is one measurement enough?](hands-rl/paper_a/frontier/paper.pdf)** · [20 reviews and paired data](hands-rl/paper_a/frontier/README.md). At eight actions of delay, the screened one-order rule saved 7.85% for SAC and 9.44% for TD3 against one early order. Overall 13/40 groups qualified. Hexagonal caps still failed the full rotation test.

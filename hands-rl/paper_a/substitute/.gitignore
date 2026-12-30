@@ -1,3 +1,7 @@
 /control/
 /results/
 /cache/
+/grid/
+/neural/
+/longer/
+/MUJOCO_LOG.TXT

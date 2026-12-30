@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 价值基线改进来自哪里？](hands-rl/paper_a/substitute/paper.pdf)** · [单文件中文研究汇报](hands-rl/paper_a/substitute/report.html) · [实验复现](hands-rl/paper_a/substitute/README.md)。24 对种子相对岭回归平均提高 0.219 分，自适应插值未胜过固定增强拟合。
+
 **[论文 A · 反馈、调度与强化学习的贡献](hands-rl/paper_a/paired/paper.pdf)** · [20 轮复审、配对实验与底层算法消融](hands-rl/paper_a/paired/README.md)。更换候选后通过 21/40 组，原为 13 组。筛选后少买 17.81% 的额外读数。精确梯度未显示明确优势，TRPO 和六角盖仍未解决。
 
 **[论文 A · 什么时候只测一次就够了？](hands-rl/paper_a/frontier/paper.pdf)** · [20 轮复审与配对数据](hands-rl/paper_a/frontier/README.md)。延迟 8 步，联合筛选方案相对固定早测在 SAC、TD3 上分别节省 7.85%、9.44% 的读数。总体 13/40 组通过。六角盖超力由 36/72 降至 1/72，仍未完成整圈旋转。

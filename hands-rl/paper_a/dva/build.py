@@ -21,6 +21,8 @@ head = (
 )
 extra = ""
 for file in [
+    "audit02/tests.csv",
+    "audit02/summary.csv",
     "audit01/tests.csv",
     "review.csv",
     "results.csv",

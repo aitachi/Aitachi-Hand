@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · DVA-RL](hands-rl/paper_a/dva/paper.pdf)** · [Report](hands-rl/paper_a/dva/report.html) · [Evidence ledger](hands-rl/paper_a/dva/history.md) · [16 ablations and 51 new motor fits](hands-rl/paper_a/dva/README.md). Timing preference reversed while sensing still lost value. Matched comparisons did not establish synergy or a reliable critic gain.
+
 **[Paper A · Decision weighting and transfer rejection](hands-rl/paper_a/regret/paper.pdf)** · [Report](hands-rl/paper_a/regret/report.html) · [27 deep runs](hands-rl/paper_a/regret/README.md). Small positive drive effects missed the primary threshold and passed a separate follow-up. Static late sensing matched protected Fetch transfer.
 
 **[Paper A · Does predicting expiry improve control?](hands-rl/paper_a/expiry/paper.pdf)** · [Offline report](hands-rl/paper_a/expiry/report.html) · [Five-task results](hands-rl/paper_a/expiry/README.md). More accurate validity estimates did not establish a net gain. Joint sensing tied greedy at zero delay by design and missed the primary superiority criterion.

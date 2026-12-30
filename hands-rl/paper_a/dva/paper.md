@@ -1,0 +1,154 @@
+# When to sense and when to abstain in simulated control
+
+**DVA-RL · A159 | Research manuscript · simulation only**
+
+## Abstract
+
+A controller can delay an observation to reduce staleness, at the expense of time left to act. We investigate whether forecasting expiry, emphasizing difficult decisions and rejecting unreliable policies jointly improve a tuned sensing policy. Four switches yield 16 policies on common counterfactual trajectories. Across 60 independent fitting blocks the full policy gains 0.10134 net points over a static schedule but only 0.00034 over guarded greedy. The simultaneous lower bound for the latter is −0.00093. No protected interaction excludes zero. A separate shock sweep identifies a reversal in preferred timing while both observations still have negative mean value relative to skipping.
+
+We also evaluate a bounded critic reweighting rule in PPO, SAC and TD3 on three MuJoCo tasks. A promising Hopper result weakens in 12 new training pairs. Our evidence supports separating purchase, timing and policy acceptance when auditing active sensing. It does not establish a generally superior RL algorithm.
+
+## Questions and scope
+
+1. Can a change in dynamics reverse timing preferences without making a purchase worthwhile?
+2. Can combined decision weights and forecasts improve an equally screened competitor?
+3. Does critic weighting improve returns when tested independently of sensing?
+
+The first question is exploratory. The second uses a locked comparison family. The third includes an explicitly selected replication. All conclusions concern simulated systems with specified observations and costs.
+
+---
+
+## 1 · Decisions under stale information
+
+Let H denote the observable history including pending observations, their ages and residual budget. A motor policy maps the available information to control. At a sensing opportunity, m is zero or one. For finite horizon, a history-based recursion is
+
+```
+Q_t(H,m) = E[r_t + γ V_{t+1}(H′) | H,m] − c m
+V_t(H)   = max_m Q_t(H,m)
+Δ_t(H)   = Q_t(H,1) − Q_t(H,0).
+```
+
+With terminal utility and two opportunities, write Uᵢⱼ for outcomes before cost. Define conditional late advantage Lᵢ = E[Uᵢ₁ − Uᵢ₀ | H₂ⁱ] − c. For a fixed motor, optimal early advantage equals
+
+```
+E[U₁₀ − U₀₀ | H₁] − c
+ + E[max(0,L₁) − max(0,L₀) | H₁].
+```
+
+This follows by comparing the optimal second decision in each branch to skipping there. The conditional expectations integrate different second-stage histories. For terminated branches the extra option has value zero. Estimating continuation by an opposite-fold rule and shrinking it is an approximation.
+
+**Timing and purchase.** Let a and b be expected early-only and late-only gains over skipping, after equal cost. The best single purchase gains (a+b+|b−a|)/2. Hence b−a can change sign while this maximum stays negative. The second difference U₁₁−U₁₀−U₀₁+U₀₀ measures substitution between purchases. Its sign alone cannot determine the best schedule. We report all three quantities.
+
+---
+
+## 2 · Candidate construction
+
+A free warning is available throughout the comparison. Four binary switches in order I, B, R, S modify a fitted policy. Each candidate uses the same price and utility grid. Utility for fitting is W = Y + w success − τ max(0,0.35−Y). Evaluation always uses the actual charge.
+
+- **I.** Predict jump probability h and validity s. Add forecast features and a correction 0.05[1−h(1−s)]C to the early target. C contrasts realized late gains from opposite-fold decisions. This switch bundles features and continuation shrinkage. The warning also enters the forecast basis, so basis duplication can change ridge shrinkage.
+- **B.** Emphasize uncertain decisions with exp(−|m|/0.0015) for out-of-fold margin m.
+- **R.** Emphasize sign errors in that fit with capped magnitude 0.15 min(|target|/0.01,0.5). Combine enabled weights multiplicatively and normalize before ridge fitting with penalty 10.
+- **S.** On separate calibration data accept only if net advantage over tuned static exceeds 1.645 paired standard errors and success and tail satisfy their margins. Otherwise deploy static for that delay.
+
+**Why weighting may fail.** At a history x with positive mean weight, minimizing conditional weighted squared error targets E[L|x] + Cov(weight,L|x)/E[weight|x]. This follows by setting the derivative to zero. A target-dependent regret weight can move the decision boundary even with cross-fitting. A purely history-dependent positive weight leaves the population conditional mean unchanged in an unrestricted class. Neither property guarantees improvement for restricted ridge models.
+
+---
+
+## 3 · Experimental design
+
+Twenty sequential development rounds used three new blocks each. Rounds 17–20 repeated the final configuration. We froze the protocol in lock.json before drawing 60 further blocks. Each contains 49,152 training contexts, 24,576 tuning contexts, 24,576 calibration contexts and 73,728 test contexts. The 4,423,680 paired test contexts share frozen motors. Statistical units are fitting blocks.
+
+Plants 0–3 provide training, 4–5 tuning and independent calibration samples, and 6–8 testing. These are familiar plant families with fresh draws. The test shift includes mass and damping changes, noisier feedback and larger shocks. The simulated bias can jump at step 18 with probability 0.05 + 0.60 Z + 0.25 M for warning Z and a mechanical change indicator M. Measurements at steps 16 and 20 face delays 0, 4, 8 or 12. The first reading is labelled valid if its absolute discrepancy from the later bias is under 0.08. Future labels are withheld at action selection.
+
+Terminal energy is x² + 0.18v². Y = exp(−energy/0.06), success requires energy below 0.04. Net is 100(Y−0.01N) for N purchases. Tail is mean loss 100(1−Y) over the worst rounded-up tenth within each evaluation stratum.
+
+Two bases, two downside settings, three success weights and four prices yield 48 learned settings per arm, plus static options. Selection screens success and tail relative to early-only, allowing 0.5 percentage points and 0.5 loss points. Calibration compares against tuned static. This screening rule has no distribution-free safety guarantee. Synthetic counterfactual training exposes all four outcomes. A single logged trajectory would require additional identification assumptions.
+
+---
+
+## 4 · Matched controls narrow the gain
+
+The full policy scored 83.40869 net points, 88.6825% success, 16.134 purchases per 100 and 76.4316 tail loss. Differences below subtract each comparator from the full policy. Bounds use paired t statistics across 60 blocks, one-sided α = 0.05/12.
+
+| Comparator | Net difference | Lower bound | Wins / 60 |
+|---|---:|---:|---:|
+| Tuned static | +0.101339 | +0.098487 | 60 |
+| Greedy 0000 | +0.004752 | +0.002446 | 46 |
+| Guarded greedy 0001 | +0.000341 | −0.000931 | 30 |
+| Guarded expiry 1001 | +0.000829 | −0.000166 | 43 |
+
+All eight success and tail inequalities passed. Two of four net superiority inequalities failed. This is insufficient for superiority and does not establish equivalence. The full policy also bought 0.05565 more readings per 100 than guarded greedy. The highest sample mean came from 0011, selected retrospectively.
+
+## What the guard can hide
+
+For candidate j with acceptance Aⱼ and static utility U₀ the deployed utility is U₀ + Aⱼ(Uⱼ−U₀). With common acceptance, the contrast becomes A(U₁−U₂). With different acceptance an additional term (A₁−A₂)(U₂−U₀) enters. Consequently a difference in deployed utility can arise entirely from rejection. Full acceptance was universal at delays 0 and 4 and zero at 8 and 12. We retain pre-guard cells to separate these mechanisms. Calibration observations and simulation work are reported as sample costs and are not monetized in net utility.
+
+---
+
+## 5 · Factorial attribution
+
+Let f(S) denote a block's net score for an enabled subset S. Define the finite difference d(S) as the alternating sum of f(T) over subsets T of S with signs (−1) raised to |S|−|T|. Expansion gives
+
+```
+f(all) − Σᵢ f({i}) + 3f(∅) = Σ_{|S|≥2} d(S).
+```
+
+Indeed each singleton contributes once to the expansion of f(all), and the constant cancels. The left side is our global excess over adding isolated gains. Cancellation between positive and negative interactions is possible.
+
+![Simultaneous intervals for eight synergy contrasts](interaction.png)
+
+The global contrast is +0.000555 [−0.002011, +0.003122]. The four-way difference is −0.000354 [−0.001235, +0.000528]. All six pairwise contrasts averaged over remaining factors also cross zero. Two-sided intervals protect eight contrasts with Bonferroni correction. This family is separate from the primary endpoint family.
+
+The marginal guard effect (+0.00453) exceeds the exploratory regret effect (+0.00079). Comparing a full guarded method only to an unscreened baseline can overstate the contribution of the learned components. We make no synergy claim.
+
+---
+
+## 6 · A shock sweep separates two thresholds
+
+We varied shock scale across six values and delay across four, using 30 new blocks. This follow-up was motivated by the weak aggregate contribution of expiry. Shading shows pointwise uncertainty. High and low strata use the upper and lower quarters of the warning range.
+
+![Late minus early at two delays](timing.png)
+
+At zero delay the late-minus-early contrast rises from −0.542 at zero shock to −0.145 at 0.21 and +0.046 at 0.28. At 0.28, high warnings favor late by 0.339 while low warnings favor early by 0.270. Yet the average late purchase loses 0.264 relative to skipping and the two-purchase interaction is −0.232. Even in the high stratum late loses 0.048. At 0.35 the high stratum gains about 0.130 by buying late.
+
+The sign change is bracketed on a grid. No exact threshold or transferable cut-off is identified. An informative warning is built into this generator. Models with decoupled or reversed warnings, independent implementations and control tasks with genuine sensing dynamics are required before generalization.
+
+---
+
+## 7 · Motor-level intervention and transport
+
+We replaced the squared value loss in PPO and the two critic losses in SAC and TD3. For residual e, z = |e| / max(mean |e|, 10⁻⁶). Each squared residual receives detached weight proportional to 1 + 0.35 z exp(1−z), normalized to mean one. The unnormalized factor peaks at 1.35 for z = 1. It limits relative amplification but leaves the squared loss unbounded. Actor objectives retain their standard forms. This surrogate uses residuals, not observed sensing regret.
+
+Walker2d, Hopper and Ant v5 each used three training seeds per algorithm. The new 27 runs collected 16,200,576 transitions. PPO used 600,064 per fit. SAC and TD3 used 600,000 with one gradient step per 16 transitions, a low update ratio. We paired them with archived unweighted motors and evaluated 16 sensing policies on each. These policies reuse motors. There were no 16 independent end-to-end retrainings per motor.
+
+We trained on clean environments and evaluated bias reversals with orders at 0 and 16 under delays 0 and 8. No late fee applies after termination. Other tasks train and calibrate each held-task sensor using distinct cyclic motor seeds. Two panels of 64 contexts per motor change evaluation states, not training seeds.
+
+For eight of nine new task–algorithm cells the full policy tied guarded greedy on both panels. Walker–SAC lost 0.066 and 0.394 points. Only 3/54 motor-delay choices accepted the full candidate on the first panel. Reanalysis of 20 previously evaluated Fetch motors gave 29.96% success under static fallback, with no adaptive gain. These tests cannot establish universal transport or parity with high-update baselines.
+
+---
+
+## 8 · Replicating the selected Hopper result
+
+In the initial screen, clean Hopper–PPO mean return rose from 2,504 to 3,253. Walker–PPO fell from 2,962 to 2,798. We selected Hopper after inspecting nine task–algorithm cells. A second experiment trained both losses from scratch with seeds 38110–38121. Each pair ran on the same host with equal transition budgets. Outcomes average 64 clean evaluations per fit.
+
+![Paired clean return changes](paired.png)
+
+Plain and weighted means were 1,883.94 and 2,043.05. Eight of twelve pairs improved. The mean difference was +159.12 with a paired 95% t interval [−781.17, +1099.41]. Enumerating 4,096 sign patterns gave two-sided p = 0.715 under sign symmetry. Horizon completion averaged 22.66% and 34.51%. The latter is descriptive. We keep these 14,401,536 transitions separate from the pilot.
+
+The effect remains imprecise and highly seed-sensitive. An independent benchmark should lock a meaningful return margin, estimate sample size from between-seed variation, and match optimization work as well as transitions. The current experiment cannot distinguish a useful gain from substantial harm.
+
+---
+
+## 9 · Interpretation and relation to prior work
+
+[Act-Then-Measure](https://arxiv.org/abs/2303.08271) studies costly observations. [Age versus value](https://arxiv.org/abs/2403.11926) motivates separating freshness from decision utility. Our comparison explicitly decomposes a timing contrast, a skip option and substitution within a controlled simulator.
+
+[Classification-based policy iteration](https://ewrl.wordpress.com/wp-content/uploads/2011/12/capi-ewrl2012.pdf) and [action-gap analysis](https://papers.nips.cc/paper_files/paper/2011/file/013d407166ec4fa56eb1e1f8cbe183b9-Paper.pdf) provide context for decision-sensitive learning. Our boundary emphasis and target-dependent weighting need separate analysis. [Baseline bootstrapping](https://proceedings.mlr.press/v97/laroche19a.html) addresses safe improvement. Our empirical rejection screen does not inherit its guarantees.
+
+### Limits on interpretation
+
+The historical sequence involved repeated exploration in related simulators. A locked local file describes the final split and tests but is not an externally registered protocol. Independent blocks establish within-generator precision only. Stronger evidence would require a new generator, matched high-update motor baselines, a prospective replication of both timing and purchase reversals and a test of guard power under known improvements.
+
+### Reproducibility
+
+The A159 directory contains the frozen configuration, development ledger, per-block outcomes, training traces, saved policy parameters and normalization statistics, analysis scripts and the historical file inventory. The historical datasets overlap and are not pooled. Our main result is a limit on attribution under matched controls, with evidence for a conditional timing reversal. General algorithmic superiority remains unresolved.

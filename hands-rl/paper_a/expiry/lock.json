@@ -1,0 +1,22 @@
+{
+  "cfg": [
+    1,
+    10,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0.25,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0.1,
+    1
+  ],
+  "review": "R19 and R20 do not replicate a positive effect. Keep R14/19/20. No further selection.",
+  "primary": "30 paired fits on plants 6-8, 27800000 +12*i. Joint minus equally tuned greedy. Require one-sided Bonferroni t bounds at .05/3 net>0, success>-.005, CVaR<.005. Zero branch structural tie. Additional contrasts exploratory.",
+  "external": "Per task held motor seed i, validation i+1 and i+2 mod 10, train other seven, two latency strata. Exploratory. No cross-family transfer claim."
+}

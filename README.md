@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Does predicting expiry improve control?](hands-rl/paper_a/expiry/paper.pdf)** · [Offline report](hands-rl/paper_a/expiry/report.html) · [Five-task results](hands-rl/paper_a/expiry/README.md). More accurate validity estimates did not establish a net gain. Joint sensing tied greedy at zero delay by design and missed the primary superiority criterion.
+
 **[Paper A · When does waiting pay?](hands-rl/paper_a/timing/paper.pdf)** · [Report](hands-rl/paper_a/timing/report.html) · [Data](hands-rl/paper_a/timing/README.md). A bias shock reversed preferred sensing time. Joint scheduling saved 83.31% of reads versus early sensing and trailed tuned greedy by 0.0128 net points.
 
 **[Paper A · Does a critic need to adapt?](hands-rl/paper_a/evidence/paper.pdf)** · [Offline archive](hands-rl/paper_a/evidence/report.html) · [Paired results](hands-rl/paper_a/evidence/README.md). The selected estimator improved on the historical fixed fit but did not beat a matched fixed penalty. Walker PPO success averaged 87.27% adaptive and 88.91% fixed over 20 seeds.

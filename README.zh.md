@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 读数有效期预测更准，控制就更好吗？](hands-rl/paper_a/expiry/paper.pdf)** · [离线汇报](hands-rl/paper_a/expiry/report.html) · [20 轮复审与五任务结果](hands-rl/paper_a/expiry/README.md)。有效性预测改善，主检验未超过同预算贪心。Walker 短程迁移有正增益，Fetch 出现负迁移，ORCA 六角盖仍未成功。
+
 **[论文 A · 何时值得等一等？](hands-rl/paper_a/timing/paper.pdf)** · [离线汇报](hands-rl/paper_a/timing/report.html) · [20 轮复审与数据](hands-rl/paper_a/timing/README.md)。附加偏置突变使早晚测量的优先顺序反转。联合策略比固定早测节省 83.31% 的读数，净分仍比同预算贪心低 0.0128 分。
 
 **[论文 A · 自适应是否超过固定增强？](hands-rl/paper_a/evidence/paper.pdf)** · [中文离线汇报](hands-rl/paper_a/evidence/report.html) · [逐种子复验](hands-rl/paper_a/evidence/README.md)。动态正则未胜过同配置固定拟合。Walker PPO 20 对种子平均成功率分别为 87.27% 和 88.91%。

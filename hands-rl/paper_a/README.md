@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**固定增强与动态正则** [离线汇报](evidence/report.html) · [论文](evidence/paper.pdf) · [264 次原生训练与控制实验](evidence/README.md)。同配置固定对照吸收了大部分收益，Walker 的优势未获确认。
+
 **价值基线和跨任务验证** [离线完整汇报](substitute/report.html) · [论文](substitute/paper.pdf) · [复验](substitute/README.md)。组合方案优于普通岭回归，但自适应权重没有胜过固定增强拟合。
 
 **反馈与算法贡献** [12 页论文](paired/paper.pdf) · [逐轮复审、消融与跨任务验证](paired/README.md)。同一校准流上通过 13 → 21 组，PPO 1/8、A2C 4/8、TRPO 0/8。价值基线与测量策略分开验证。

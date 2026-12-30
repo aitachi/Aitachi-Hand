@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Does a critic need to adapt?](hands-rl/paper_a/evidence/paper.pdf)** · [Offline archive](hands-rl/paper_a/evidence/report.html) · [Paired results](hands-rl/paper_a/evidence/README.md). The selected estimator improved on the historical fixed fit but did not beat a matched fixed penalty. Walker PPO success averaged 87.27% adaptive and 88.91% fixed over 20 seeds.
+
 **[Paper A · Which part of an adaptive critic helps?](hands-rl/paper_a/substitute/paper.pdf)** · [Offline research archive](hands-rl/paper_a/substitute/report.html) · [Evidence](hands-rl/paper_a/substitute/README.md). Across 24 paired seeds, the enriched approach gained 0.219 terminal score points over ridge. Adaptive interpolation did not outperform the fixed enhanced predictor.
 
 **[Paper A · Learning when to pay for sensing](hands-rl/paper_a/paired/paper.pdf)** · [Paired experiments](hands-rl/paper_a/paired/README.md). Feedback candidates qualified in 21/40 cells, up from 13. Screened policies saved 17.81% of additional readings. Exact gradient integration had no clear advantage. TRPO and hexagonal rotation remain unresolved.

@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 自适应是否超过固定增强？](hands-rl/paper_a/evidence/paper.pdf)** · [中文离线汇报](hands-rl/paper_a/evidence/report.html) · [逐种子复验](hands-rl/paper_a/evidence/README.md)。动态正则未胜过同配置固定拟合。Walker PPO 20 对种子平均成功率分别为 87.27% 和 88.91%。
+
 **[论文 A · 价值基线改进来自哪里？](hands-rl/paper_a/substitute/paper.pdf)** · [单文件中文研究汇报](hands-rl/paper_a/substitute/report.html) · [实验复现](hands-rl/paper_a/substitute/README.md)。24 对种子相对岭回归平均提高 0.219 分，自适应插值未胜过固定增强拟合。
 
 **[论文 A · 反馈、调度与强化学习的贡献](hands-rl/paper_a/paired/paper.pdf)** · [20 轮复审、配对实验与底层算法消融](hands-rl/paper_a/paired/README.md)。更换候选后通过 21/40 组，原为 13 组。筛选后少买 17.81% 的额外读数。精确梯度未显示明确优势，TRPO 和六角盖仍未解决。

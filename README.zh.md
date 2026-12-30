@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 动作后悔值和迁移拒绝](hands-rl/paper_a/regret/paper.pdf)** · [离线报告](hands-rl/paper_a/regret/report.html) · [27 次深度训练和历史发现评估](hands-rl/paper_a/regret/README.md)。驱动仿真首批未通过优越性检验，独立复验达到微小正收益。Fetch 回退与固定晚测持平。
+
 **[论文 A · 读数有效期预测更准，控制就更好吗？](hands-rl/paper_a/expiry/paper.pdf)** · [离线汇报](hands-rl/paper_a/expiry/report.html) · [20 轮复审与五任务结果](hands-rl/paper_a/expiry/README.md)。有效性预测改善，主检验未超过同预算贪心。Walker 短程迁移有正增益，Fetch 出现负迁移，ORCA 六角盖仍未成功。
 
 **[论文 A · 何时值得等一等？](hands-rl/paper_a/timing/paper.pdf)** · [离线汇报](hands-rl/paper_a/timing/report.html) · [20 轮复审与数据](hands-rl/paper_a/timing/README.md)。附加偏置突变使早晚测量的优先顺序反转。联合策略比固定早测节省 83.31% 的读数，净分仍比同预算贪心低 0.0128 分。

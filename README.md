@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Decision weighting and transfer rejection](hands-rl/paper_a/regret/paper.pdf)** · [Report](hands-rl/paper_a/regret/report.html) · [27 deep runs](hands-rl/paper_a/regret/README.md). Small positive drive effects missed the primary threshold and passed a separate follow-up. Static late sensing matched protected Fetch transfer.
+
 **[Paper A · Does predicting expiry improve control?](hands-rl/paper_a/expiry/paper.pdf)** · [Offline report](hands-rl/paper_a/expiry/report.html) · [Five-task results](hands-rl/paper_a/expiry/README.md). More accurate validity estimates did not establish a net gain. Joint sensing tied greedy at zero delay by design and missed the primary superiority criterion.
 
 **[Paper A · When does waiting pay?](hands-rl/paper_a/timing/paper.pdf)** · [Report](hands-rl/paper_a/timing/report.html) · [Data](hands-rl/paper_a/timing/README.md). A bias shock reversed preferred sensing time. Joint scheduling saved 83.31% of reads versus early sensing and trailed tuned greedy by 0.0128 net points.

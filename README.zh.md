@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 A · 何时值得等一等？](hands-rl/paper_a/timing/paper.pdf)** · [离线汇报](hands-rl/paper_a/timing/report.html) · [20 轮复审与数据](hands-rl/paper_a/timing/README.md)。附加偏置突变使早晚测量的优先顺序反转。联合策略比固定早测节省 83.31% 的读数，净分仍比同预算贪心低 0.0128 分。
+
 **[论文 A · 自适应是否超过固定增强？](hands-rl/paper_a/evidence/paper.pdf)** · [中文离线汇报](hands-rl/paper_a/evidence/report.html) · [逐种子复验](hands-rl/paper_a/evidence/README.md)。动态正则未胜过同配置固定拟合。Walker PPO 20 对种子平均成功率分别为 87.27% 和 88.91%。
 
 **[论文 A · 价值基线改进来自哪里？](hands-rl/paper_a/substitute/paper.pdf)** · [单文件中文研究汇报](hands-rl/paper_a/substitute/report.html) · [实验复现](hands-rl/paper_a/substitute/README.md)。24 对种子相对岭回归平均提高 0.219 分，自适应插值未胜过固定增强拟合。

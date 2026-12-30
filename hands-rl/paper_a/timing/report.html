@@ -1,0 +1,345 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A156 · 测量时机与信息替代</title><style>*{box-sizing:border-box}body{margin:auto;max-width:900px;background:#eef3f5;color:#182e40;font:16px/1.62 'Microsoft YaHei',sans-serif}section{background:white;padding:5%;margin:18px auto;border-top:5px solid #00766d}h1,h2{line-height:1.25;color:#113d57}h1{font-size:30px}h3,small,a{color:#00766d}small{font-weight:bold;letter-spacing:1px}table{border-collapse:collapse;font:14px/1.6 Consolas,monospace;width:100%}td,th{padding:5px;text-align:right;border-bottom:1px solid #dae3e7}td:first-child,th:first-child{text-align:left}th{background:#163e56;color:white}tr:nth-child(even){background:#f2f7f9}blockquote{border-left:4px solid #00a58a;padding:10px;margin:0;background:#effaf7}blockquote p{margin:0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;background:#eff5f7}div{overflow:auto}a{overflow-wrap:anywhere}@page{size:A4;margin:15mm 16mm}@media print{body{background:white;font-size:14px}section{padding:10px 0;margin:0;break-after:page}section:last-child{break-after:auto}table{font-size:13px}h1{font-size:27px}}</style><section><h1>A156 ｜ 读数会过期，等待何时更有价值？</h1>
+<p><a href="paper.pdf">论文 PDF</a> · <a href="paper.md">英文稿</a> · <a href="report.html">离线 HTML</a> · <a href="../evidence/report.html">上一阶段 A145–A155 历史汇报</a></p>
+<p><strong>结论</strong>　延后测量的价值会随突变强度反转。联合决策胜过固定早测，未超过同等调优的贪心策略。现有证据支持一个限定条件下的仿真发现，尚不支持通用算法突破或一区 Top 成熟度。</p>
+<div><table>
+<thead>
+<tr>
+<th>主验证</th>
+<th style="text-align: right;">净分 ↑</th>
+<th style="text-align: right;">成功率</th>
+<th style="text-align: right;">每百回合读数</th>
+<th style="text-align: right;">最差 10% 平均损失 ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不购买</td>
+<td style="text-align: right;">83.5110</td>
+<td style="text-align: right;">88.6040%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">76.5577</td>
+</tr>
+<tr>
+<td>每次早测</td>
+<td style="text-align: right;">82.8423</td>
+<td style="text-align: right;">88.7626%</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">76.2848</td>
+</tr>
+<tr>
+<td>同预算贪心</td>
+<td style="text-align: right;">83.5846</td>
+<td style="text-align: right;">88.8128%</td>
+<td style="text-align: right;">17.55</td>
+<td style="text-align: right;">76.1786</td>
+</tr>
+<tr>
+<td>风险约束联合决策</td>
+<td style="text-align: right;">83.5717</td>
+<td style="text-align: right;">88.8057%</td>
+<td style="text-align: right;">16.69</td>
+<td style="text-align: right;">76.1818</td>
+</tr>
+</tbody>
+</table></div>
+<h3>A1　测量之间是否存在替代关系</h3>
+<p>同一回合共享扰动，比较跳过、晚测、早测和两次测量。用两次测量的增益减去两次单测的增益之和，负值表示平均边际收益递减。在第 18 步切换动力学且反馈噪声较大的回合，附加偏置冲击尺度从 0 升到 0.24，晚测相对早测由 −0.238 分变为 +0.274 分，配对变化 +0.5116 分。交互项仍为负。即使此时，固定晚测仍比跳过低 0.4674 分。</p>
+<h3>A3　提前下单是否值得</h3>
+<p>以第 16 步早测的即时收益为基础，加入早测与跳过后第 20 步可获得的后续收益差，用两折交叉拟合降低同样本选择偏差，再用分歧和价格限制修正幅度。训练只更新测量价值函数，沿用九个冻结电机策略。两组各有 48 个参数组合和一个固定早测回退项。验证时成功率最多降 0.5 个百分点，尾部损失最多增 0.5 分。主检验要求相对两个对照的净分、成功率和尾部风险六项同时过关。</p>
+<p><strong>通过 5/6 项。</strong> 与早测相比少买 83.31% 读数，成功率增加 0.0431 个百分点。与贪心相比净分低 0.0128，成功率低 0.0071 个百分点。延迟 8、12 步时相对早测成功率也分别下降 0.0675、0.0425 个百分点。三类留出对象均未胜过贪心。后续应优先核验零延迟时被修正项改变的决策，并扩展独立任务族和外部强基线。</p>
+<h3>数据与审计</h3>
+<ul>
+<li>20 轮逐轮训练，每轮 3 个新拟合种子。第 20 轮独立复验第 19 轮。每轮动机、参数、净分差异、样本标准差和分延迟统计见 <a href="review.csv">review.csv</a>。r01 至 r20 的 JSON 保留各轮分组指标，下一轮 reason 记录上轮复审。开发集复用，不能用作独立推断。</li>
+<li><a href="lock.json">锁定方案</a> 和 <a href="summary.csv">主验证</a> 使用 30 个新种子。独立测试上下文共 2,211,840 个。四分支配对，不按四倍计数。另取 30 个新种子做<a href="factor.csv">事后双因素实验</a>，四个条件共享随机流。test 和 factor 文件按种子保存汇总，不包含逐帧轨迹。编号 0–9 在本机，10–19 在 wen01，20–29 在 wen03。wen02 满载未使用。</li>
+<li>表中各分数均乘 100。summary 中 delta 均为 safe_joint 减去该行，low 为单侧下界，high 为上界。仅 all 中 early 与 safe_greedy 两行属于锁定主检验。JSON 的每个策略先存选择索引，再按总体、延迟 0/4/8/12、硬接触、非对称、载荷、18 步切换、其他顺序保存指标。开发文件只含两类验证对象。指标依次为净收益、成功率、次数、短缺损失、质量、早测率、晚测率、尾部风险，原始单位未乘 100。</li>
+<li>参数依次是特征编号、岭系数、短缺权重、晚测缩放、早测附加价、续期缩放、价格上限倍数、分歧系数。前 10 轮直接拟合总目标，现版拆成线性两项，浮点结果可能微变。训练与验证来自不同对象。留出只针对测量器，电机已见过相关对象。单一联动系统的变化无法代替跨任务族复验。</li>
+</ul>
+<h3>复算</h3>
+<p>CUDA PyTorch、NumPy 用于训练，SciPy 用于统计，Markdown、Playwright 和 Edge 用于排版。复训请在独立副本中运行以避免覆盖原始记录。主验证单种子示例为 <code>python trial.py 0</code>，双因素示例为 <code>python factor.py 0</code>。开发使用交互式 run 单次调用，复审后再决定下一组配置。</p>
+<pre><code class="language-bash">python invariants.py
+python analyze.py
+python diagnose.py
+python build.py
+</code></pre>
+<p>历史对照使用 <a href="../evidence/README.md">A155</a> 的控制器库与一步驱动方程。当前模拟器还统一了早测分支的反馈噪声抽样。完整模型、误差界、局限和文献见英文稿。</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 01 / 08</small><h1>When does waiting pay? Measurement substitution after a dynamics switch</h1>
+<h3>A paired simulation study of paid sensing under delayed feedback</h3>
+<p><strong>Abstract.</strong> A second observation can replace an early one, yet a controller must order the first before knowing whether a disturbance will occur. We isolate this timing problem by replaying four sensing schedules with common disturbances and a frozen feedback controller. A fitted two-stage policy backs up the incremental value of a later order. Its comparator estimates the same local contrasts and omits the continuation adjustment. Both choose among 48 settings and an early fallback under empirical success and tail constraints.</p>
+<blockquote>
+<p>Across 30 independently fitted sensing policies on three held-out plant types, joint scheduling saved 83.31% of orders versus one early read. It lost 0.0128 net points to tuned greedy scheduling. Five of six directional criteria passed. The joint superiority claim failed.</p>
+</blockquote>
+<p>A separate paired factorial study located a reversal in the value of timing. In episodes with a step-18 mechanical transition and noisy feedback, increasing bias-shock scale from zero to 0.24 moved late minus early from −0.238 to +0.274 points. The interaction between orders stayed negative. This combination identifies an opportunity for conditional scheduling without establishing that the learned correction captures it.</p>
+<h3>Research questions</h3>
+<ol>
+<li><strong>Substitution.</strong> Does an early read reduce the average incremental value of a later one? Can the preferred timing reverse while the interaction remains negative?</li>
+<li><strong>Control.</strong> Does a fitted continuation term beat a myopic policy with equal information, calibration data and tuning opportunities?</li>
+<li><strong>Transfer.</strong> How do delay, bias shocks and degraded feedback affect those comparisons under changed mechanics?</li>
+</ol>
+<p>All scores, loss and risk differences below use a 100-point scale. Success differences use percentage points. The experimental unit is an independently sampled fit and evaluation stream conditional on the motor bank. This study makes no hardware or general deep-RL performance claim.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 02 / 08</small><h2>1　A paired model of information value</h2>
+<p>Let e,l ∈ {0,1} denote paid orders at steps 16 and 20. Let Yₑₗ be terminal quality under that schedule, S its success indicator and N=e+l. Price c=0.01 per read gives U=Y−cN. The primary risk measure is the mean loss 1−Y in the worst 10% of episodes, computed within each fit. The implementation uses the largest ceil(0.1n) losses.</p>
+<h3>A1　Separate timing from substitutability</h3>
+<pre><code>T = E[Y01 − Y10]                  late versus early
+I = E[Y11 − Y10 − Y01 + Y00]      interaction
+</code></pre>
+<p>Additive charges cancel in both estimands. A negative I means the expected gain of ordering late falls after ordering early. It says nothing about the sign of T. To see this, write the four conditional means as b + ae + dl + iel. Then T=d−a and I=i. Keeping i fixed while exchanging a and d reverses T. This is an elementary factorial identity. The empirical question is whether the two quantities move differently in a physical simulation.</p>
+<h3>A3　The continuation correction</h3>
+<p>For a fixed trained late rule π, define W=Y+wS−τ(0.35−Y)₊ and Lₑ=Wₑ₁−Wₑ₀. Given initial observations X and later history Hₑ, the early advantage for this rule is</p>
+<pre><code>B(X) = E[W10 − W00 | X] − p
+C(X) = E[π(H1)(L1−p) − π(H0)(L0−p) | X]
+A(X) = B(X) + C(X).
+</code></pre>
+<p>This follows by expanding the two expected returns for e=1 and e=0. Greedy uses B. Joint uses B+C. The fitted price p is a calibration parameter. Evaluation always uses c. I alone cannot recover C because the later decision can depend on its history. Even large schedule interactions need not imply a valuable policy correction.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 03 / 08</small><h2>2　Estimation, constraints and error</h2>
+<p>We regress paired late gains separately for both early actions, using ridge regression within a delay-specific feature block. The late rule orders when the estimated gain exceeds p and an order can arrive before termination. Alternating trajectory indices form two folds. A late rule fitted on the opposite fold scores each training observation to form continuation labels. The deployed late rule is refitted on all training trajectories.</p>
+<pre><code>R(F,y) = (FᵀF + λId)⁻¹ Fᵀy
+D = difference of two half-sample continuation predictors
+C* = clip(sign(Ĉ) (|Ĉ| − 0.25 |D|)₊, −p, p)
+early order = 1{ B̂ + C* &gt; 0 }
+</code></pre>
+<p>The folds share nuisance fits. D is a stability heuristic without a coverage guarantee. The price cap can suppress real option value. With a fixed continuation rule and a conditional bound |B̂−B|≤b, |C<em>−C|≤r, regret from the early sign choice is bounded by (b+r) times the indicator |A|≤b+r. Indeed, a sign error requires |A|≤|A−B̂−C</em>|≤b+r and costs |A|. In particular |B̂|&gt;p rules out a changed decision from the capped correction. These deterministic facts supply no learned bound on b or r and no guarantee for the refitted late rule.</p>
+<h3>Validation problem</h3>
+<p>Maximize mean U on validation subject to success at least early minus 0.005 and CVaR loss at most early plus 0.005. Both arms include early, four feature/risk combinations, w ∈ {0, 0.25, 1} and p ∈ {0.002, 0.006, 0.01, 0.02}. The feature choices are linear plus squares with λ=10, or with additional clipped signed squares and the same λ. Each is crossed with τ ∈ {0,2}. Intercepts are penalized. The shortfall surrogate differs from CVaR. Validation enforces empirical feasibility only.</p>
+<p>The primary comparator has identical action rights and shares the late estimator. Its continuation label is zero. Equal data and search sizes do not equalize arithmetic cost. Development targeted the joint arm. A separately tuned greedy family could be stronger.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 04 / 08</small><h2>3　Simulation and evaluation protocol</h2>
+<p>The normalized drive follows semi-implicit updates with step 0.08, velocity clipped to ±4 and position to ±3. Input is a frozen tanh controller over x, v, x|x| and v|v| plus residual bias after compensation. Saturated drive force balances viscous damping, linear and cubic springs, and unilateral contact. A switch at step 11, 18 or never changes mass, damping, clearance and contact stiffness with equal sampling probabilities. See servo.py for the nine parameter tuples.</p>
+<p>At step 16 the bias may reverse. A noisy pilot observation supplies free compensation. Purchased reads carry Gaussian noise of scale 0.045 and arrive after 0, 4, 8 or 12 steps. The late history uses feedback innovations and the correction actually available. A second bias perturbation occurs only in step-18 switch episodes. From step 20, the same 85% feedback and 15% sensor blend applies to every schedule. This fixed blend can attenuate differences. For energy E=x²+0.18v² after 32 steps, Y=exp(−E/0.06), S=1{E&lt;0.04}.</p>
+<h3>Split and audit</h3>
+<ul>
+<li>Training plants 0–3, validation 4–5, evaluation 6–8 (hard, asymmetric, payload). Three existing motor variants per plant, reassigned by index modulo three. The evaluation motors were previously trained on these plant types. Transfer concerns the sensing policy only.</li>
+<li>Twenty sequential development rounds, three fresh fits each. Validation plant types also served development evaluation with independent samples. Round 20 repeated round 19. No development estimates enter primary inference.</li>
+<li>Thirty new seeds, each with 49,152 training, 24,576 validation and 73,728 evaluation episodes. All schedules share disturbances. The 2,211,840 primary episodes are paired contexts. They do not constitute independent training repetitions.</li>
+<li>Evaluation scales mass by 1.22 and damping by 0.75, increases bias-shock scale from 0.14 to 0.24, doubles feedback noise ratio and adds velocity noise of 0.004. Test labels, plant IDs and event times are excluded from action inputs. Controller coefficients and delay are visible.</li>
+</ul></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 05 / 08</small><h2>4　The strong baseline changes the answer</h2>
+<div><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Net ↑</th>
+<th style="text-align: right;">Success %</th>
+<th style="text-align: right;">Reads / 100</th>
+<th style="text-align: right;">CVaR ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skip</td>
+<td style="text-align: right;">83.5110</td>
+<td style="text-align: right;">88.6040</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">76.5577</td>
+</tr>
+<tr>
+<td>Early</td>
+<td style="text-align: right;">82.8423</td>
+<td style="text-align: right;">88.7626</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">76.2848</td>
+</tr>
+<tr>
+<td>Late</td>
+<td style="text-align: right;">82.7944</td>
+<td style="text-align: right;">88.7373</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">76.3217</td>
+</tr>
+<tr>
+<td>Both</td>
+<td style="text-align: right;">81.9945</td>
+<td style="text-align: right;">88.8272</td>
+<td style="text-align: right;">200.00</td>
+<td style="text-align: right;">76.1748</td>
+</tr>
+<tr>
+<td>Delay-specific static</td>
+<td style="text-align: right;">83.5092</td>
+<td style="text-align: right;">88.6063</td>
+<td style="text-align: right;">0.83</td>
+<td style="text-align: right;">76.5529</td>
+</tr>
+<tr>
+<td>Development greedy</td>
+<td style="text-align: right;">83.5874</td>
+<td style="text-align: right;">88.8049</td>
+<td style="text-align: right;">16.55</td>
+<td style="text-align: right;">76.1980</td>
+</tr>
+<tr>
+<td>Constrained greedy</td>
+<td style="text-align: right;">83.5846</td>
+<td style="text-align: right;">88.8128</td>
+<td style="text-align: right;">17.55</td>
+<td style="text-align: right;">76.1786</td>
+</tr>
+<tr>
+<td>Constrained joint</td>
+<td style="text-align: right;">83.5717</td>
+<td style="text-align: right;">88.8057</td>
+<td style="text-align: right;">16.69</td>
+<td style="text-align: right;">76.1818</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Locked primary comparisons</h3>
+<p>For each of two comparators, require positive net difference, success difference above −0.5 and CVaR difference below +0.5. Use one-sided paired t bounds with 29 degrees of freedom at 1−0.05/6. Values are joint minus comparator. The familywise interpretation depends on valid marginal t approximations. No distribution-free conditional guarantee follows.</p>
+<div><table>
+<thead>
+<tr>
+<th>Comparator</th>
+<th style="text-align: right;">Net lower</th>
+<th style="text-align: right;">Success lower</th>
+<th style="text-align: right;">CVaR upper</th>
+<th style="text-align: right;">Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early</td>
+<td style="text-align: right;">+0.7246</td>
+<td style="text-align: right;">+0.0324</td>
+<td style="text-align: right;">−0.0875</td>
+<td style="text-align: right;">3/3</td>
+</tr>
+<tr>
+<td>Constrained greedy</td>
+<td style="text-align: right;">−0.0158</td>
+<td style="text-align: right;">−0.0131</td>
+<td style="text-align: right;">+0.0179</td>
+<td style="text-align: right;">2/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The mean difference versus constrained greedy was −0.0128 points. Saving another 0.86 orders per hundred episodes did not offset lost terminal quality. The margins allow a small deterioration. They cannot certify exactly unchanged performance.</p>
+<h3>Component checks</h3>
+<p>With the narrower 12-setting development selector, joint scored 83.5685, its matched greedy 83.5781, unshrunk backup 83.5683 and no downside term 83.5756. Removing downside protection increased tail loss from 76.1730 to 76.2246. These secondary comparisons use a soft validation penalty. Their differences cannot be attributed solely to the final constrained selector.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 06 / 08</small><h2>5　Delay and cross-plant transfer</h2>
+<div><table>
+<thead>
+<tr>
+<th>Stratum</th>
+<th style="text-align: right;">Reads / 100</th>
+<th style="text-align: right;">Success %</th>
+<th style="text-align: right;">Δnet vs greedy</th>
+<th style="text-align: right;">Δnet vs early</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 steps</td>
+<td style="text-align: right;">39.62</td>
+<td style="text-align: right;">89.264</td>
+<td style="text-align: right;">−0.0394</td>
+<td style="text-align: right;">+0.5780</td>
+</tr>
+<tr>
+<td>4 steps</td>
+<td style="text-align: right;">19.97</td>
+<td style="text-align: right;">88.788</td>
+<td style="text-align: right;">−0.0070</td>
+<td style="text-align: right;">+0.6667</td>
+</tr>
+<tr>
+<td>8 steps</td>
+<td style="text-align: right;">7.16</td>
+<td style="text-align: right;">88.572</td>
+<td style="text-align: right;">−0.0050</td>
+<td style="text-align: right;">+0.7534</td>
+</tr>
+<tr>
+<td>12 steps</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">88.599</td>
+<td style="text-align: right;">≈0</td>
+<td style="text-align: right;">+0.9199</td>
+</tr>
+</tbody>
+</table></div>
+<p>The large saving at long latency reflects low actionability. At delay 12 a late order cannot arrive during the episode. Relative to early, success fell 0.0675 and 0.0425 percentage points at delays 8 and 12. A favorable average hides these declines. Roughly three quarters of the mean net deficit against constrained greedy came from the zero-delay group.</p>
+<div><table>
+<thead>
+<tr>
+<th>Plant</th>
+<th style="text-align: right;">Joint net</th>
+<th style="text-align: right;">Success %</th>
+<th style="text-align: right;">Δnet vs greedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hard contact</td>
+<td style="text-align: right;">88.3725</td>
+<td style="text-align: right;">93.925</td>
+<td style="text-align: right;">−0.0126</td>
+</tr>
+<tr>
+<td>Asymmetric contact</td>
+<td style="text-align: right;">76.9706</td>
+<td style="text-align: right;">80.408</td>
+<td style="text-align: right;">−0.0027</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td style="text-align: right;">85.3721</td>
+<td style="text-align: right;">92.084</td>
+<td style="text-align: right;">−0.0231</td>
+</tr>
+</tbody>
+</table></div>
+<p>On step-18 transitions, joint scored 82.1420 with 88.051% success versus 84.2882 and 89.184% in other episodes. The corresponding net differences against greedy were −0.0072 and −0.0157. Event groups are post hoc diagnostics and are unavailable at the early decision.</p>
+<h3>Interpretation</h3>
+<p>Cross-fitting addresses a particular source of optimistic backup bias. It does not remove model approximation error or guarantee that the policy selected at validation transfers. The joint correction is a difference of two learned continuation payoffs. A useful late measurement may coexist with a small difference between those payoffs. This explains why timing reversals alone are insufficient evidence for an advantage from recursion. Measuring decision disagreements and independently estimating their conditional regret would directly test that explanation.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 07 / 08</small><h2>6　A timing reversal under added disturbance</h2>
+<p>After the primary comparison, we ran a two-by-two diagnostic using 30 new paired streams and 36,864 evaluation contexts per cell per stream. Mass and damping shifts stayed fixed. We varied the scale of the additional bias disturbance and jointly toggled feedback and velocity noise. Zero bias shock leaves the mechanical switch intact. We held the training and validation streams constant across cells.</p>
+<h3>Episodes switching mechanically at step 18</h3>
+<div><table>
+<thead>
+<tr>
+<th>Bias scale</th>
+<th>Feedback noise</th>
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">I</th>
+<th style="text-align: right;">Joint − greedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>nominal</td>
+<td style="text-align: right;">−0.232</td>
+<td style="text-align: right;">−0.147</td>
+<td style="text-align: right;">−0.0197</td>
+</tr>
+<tr>
+<td>0.24</td>
+<td>nominal</td>
+<td style="text-align: right;">+0.284</td>
+<td style="text-align: right;">−0.091</td>
+<td style="text-align: right;">−0.0051</td>
+</tr>
+<tr>
+<td>0</td>
+<td>elevated</td>
+<td style="text-align: right;">−0.238</td>
+<td style="text-align: right;">−0.148</td>
+<td style="text-align: right;">−0.0204</td>
+</tr>
+<tr>
+<td>0.24</td>
+<td>elevated</td>
+<td style="text-align: right;">+0.274</td>
+<td style="text-align: right;">−0.094</td>
+<td style="text-align: right;">−0.0058</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under elevated noise the paired change in T was +0.5116 points (pointwise 95% t interval +0.5037 to +0.5195). The interaction moved +0.0543 (+0.0512 to +0.0574) and stayed negative. At nominal noise the changes were +0.5154 and +0.0555. These exploratory intervals do not adjust for selecting the diagnostic after primary evaluation.</p>
+<p>Even in the elevated-noise shock cell, late alone trailed skipping by 0.4674 points within the switch group. Waiting became preferable to ordering early, yet buying routinely remained costly. Across all episodes in the four cells, joint trailed constrained greedy by 0.0117–0.0173 points.</p>
+<h3>Implications for information value</h3>
+<p>The mechanical switch and the additional bias disturbance play different roles. Under this simulator, the early reading can become stale while the later one observes the changed bias. A policy must forecast that risk before the shock, then distinguish actual changes from feedback noise. The factorial intervention identifies the effect of altering the bias distribution within this model. It does not establish the effect of arbitrary dynamics changes or prove a general causal law.</p></section><section><small>AITACHI  /  A156  　 · 　 SIMULATION STUDIES　　 08 / 08</small><h2>7　Positioning and limits</h2>
+<p>Active measurement is an established decision problem. Act-Then-Measure separates control and sensing in a partially observable setting [1]. Here the motor is fixed, paid sensing is noisy and the four potential schedules can be simulated together. Our comparator is an internal myopic regression policy. It is not a reproduction of ATM. CVaR-based decision making also has established theory [2]. We use a finite validation screen on empirical terminal losses. This falls short of solving a general risk-sensitive MDP.</p>
+<p>The contribution supported here is a controlled separation of schedule interaction, preferred timing and incremental policy value. The validation screen and capped backup are candidate mechanisms. Neither establishes a generally superior RL algorithm. A paired design and full seed records reduce ambiguity about the size of the negative result [3].</p>
+<h3>What would change the conclusion?</h3>
+<ol>
+<li>Freeze a new diagnostic prediction before collecting data. Vary the probability and timing of changes independently of mechanical switching. Test whether the timing reversal survives different motor banks and feedback blends.</li>
+<li>Compare with a tuned belief-state filter, a delayed-observation planner and a learned recurrent policy at matched sensing and calibration costs. Estimate regret on actions changed by the continuation term.</li>
+<li>Replicate on distinct task families with newly trained motors. The three plants share equations. No result in this installment transfers automatically to Walker, ORCA or a physical system.</li>
+<li>Test risk on independent plant families. The present 30 seeds quantify conditional sampling variability, with hardware and seed blocks confounded. Model selection was documented locally before confirmation, without external preregistration.</li>
+</ol>
+<h3>References</h3>
+<p>[1] <a href="https://arxiv.org/abs/2303.08271">Act-Then-Measure: Reinforcement Learning for Partially Observable Environments with Active Measuring</a>, 2023.</p>
+<p>[2] <a href="https://papers.nips.cc/paper_files/paper/2015/file/64223ccf70bbb65a3a4aceac37e21016-Paper.pdf">Risk-Sensitive and Robust Decision-Making: A CVaR Optimization Approach</a>, NeurIPS 2015.</p>
+<p>[3] <a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/f514cec81cb148559cf475e7426eed5e-Paper.pdf">Deep Reinforcement Learning at the Edge of the Statistical Precipice</a>, NeurIPS 2021.</p></section><section><h2>review.csv</h2><div><div><table><tr><th>round</th><th>configuration</th><th>rationale</th><th>net</th><th>success</th><th>reads</th><th>tail</th><th>sd_net</th><th>d0</th><th>d4</th><th>d8</th><th>d12</th></tr><tr><td>1.0</td><td>[1, 10, 0, 1, 0]</td><td>Initial matched greedy comparison</td><td>-0.00539</td><td>-0.03255</td><td>-1.29937</td><td>0.05184</td><td>0.00493</td><td>-0.02423</td><td>0.00234</td><td>0.00033</td><td>0.0</td></tr><tr><td>2.0</td><td>[1, 10, 0.5, 1, 0]</td><td>R1 zero-delay deficit and higher CVaR: add downside penalty</td><td>-0.00582</td><td>-0.01899</td><td>-0.74056</td><td>0.02187</td><td>0.00239</td><td>-0.02073</td><td>-0.00205</td><td>-0.00049</td><td>0.0</td></tr><tr><td>3.0</td><td>[1, 10, 2, 1, 0]</td><td>R2 halved tail gap but utility still down; stress stronger protection</td><td>-0.00592</td><td>0.02713</td><td>0.7704</td><td>-0.04587</td><td>0.01143</td><td>-0.01074</td><td>-0.0134</td><td>0.00052</td><td>-9e-05</td></tr><tr><td>4.0</td><td>[1, 10, 2, 0.7, 0]</td><td>R3 safer but overspends; shrink late marginal value</td><td>-0.00646</td><td>-0.01628</td><td>-1.37804</td><td>0.02126</td><td>0.00373</td><td>-0.01367</td><td>-0.01168</td><td>0.00064</td><td>-0.00114</td></tr><tr><td>5.0</td><td>[1, 100, 2, 1, 0]</td><td>R4 lost safety gain; restore late branch and raise ridge</td><td>-0.00445</td><td>0.01899</td><td>-0.82194</td><td>-0.02361</td><td>0.00855</td><td>-0.00932</td><td>-0.0126</td><td>0.0041</td><td>0.0</td></tr><tr><td>6.0</td><td>[1, 1, 2, 1, 0]</td><td>R5 tail better than greedy but weaker than early; test low ridge</td><td>-0.0051</td><td>-0.01628</td><td>1.40516</td><td>-0.02458</td><td>0.0078</td><td>-0.01638</td><td>-0.002</td><td>-0.00193</td><td>-0.0001</td></tr><tr><td>7.0</td><td>[0, 10, 2, 1, 0]</td><td>R6 spent more yet lost success; test linear approximation</td><td>-0.00485</td><td>-0.00271</td><td>-1.59234</td><td>0.00432</td><td>0.01121</td><td>-0.01961</td><td>-0.00225</td><td>0.00246</td><td>-1e-05</td></tr><tr><td>8.0</td><td>[2, 10, 2, 1, 0]</td><td>R7 linear saved reads but not utility; add signed curvature</td><td>-0.00082</td><td>0.03255</td><td>1.18273</td><td>-0.01897</td><td>0.00369</td><td>0.00548</td><td>-0.01096</td><td>0.00222</td><td>0.0</td></tr><tr><td>9.0</td><td>[3, 10, 2, 1, 0]</td><td>R8 fixed immediate deficit but not delay four; use neighbor interactions</td><td>-0.00334</td><td>-0.00271</td><td>2.6123</td><td>-0.04276</td><td>0.00338</td><td>-0.00081</td><td>-0.00883</td><td>-0.00298</td><td>-0.00075</td></tr><tr><td>10.0</td><td>[2, 10, 2, 1, 0.002]</td><td>R9 interactions overspent; return to R8 and charge extra for early order</td><td>-0.0086</td><td>0.01627</td><td>2.70725</td><td>-0.06027</td><td>0.00894</td><td>-0.01311</td><td>-0.01106</td><td>-0.00972</td><td>-0.0005</td></tr><tr><td>11.0</td><td>[2, 10, 2, 1, 0, 0.5, 1]</td><td>R10 fixed fee raised total spending; bound continuation correction by half a price</td><td>-0.00576</td><td>0.02713</td><td>1.07151</td><td>-0.03757</td><td>0.00286</td><td>-0.01736</td><td>-0.00642</td><td>0.0008</td><td>-5e-05</td></tr><tr><td>12.0</td><td>[2, 10, 0, 1, 0, 0.5, 1]</td><td>R11 lower tail risk but utility gap persists; remove downside term</td><td>-0.00079</td><td>0.01356</td><td>-1.13661</td><td>0.04955</td><td>0.0037</td><td>-0.00325</td><td>-0.00059</td><td>0.00066</td><td>0.0</td></tr><tr><td>13.0</td><td>[2, 10, 0.6, 1, 0, 0.5, 1]</td><td>R12 saved reads yet tail worsened; restore moderate downside weight</td><td>-0.00561</td><td>0.01356</td><td>0.72971</td><td>-0.02854</td><td>0.00918</td><td>-0.02328</td><td>0.0033</td><td>-0.00237</td><td>-0.0001</td></tr><tr><td>14.0</td><td>[2, 30, 0.6, 1, 0, 1, 0.25]</td><td>R13 immediate regret remains; tighten cap and regularize both heads</td><td>-0.00415</td><td>-0.00271</td><td>-0.47201</td><td>0.00372</td><td>0.00331</td><td>-0.0082</td><td>-0.00887</td><td>0.00047</td><td>0.0</td></tr><tr><td>15.0</td><td>[2, 3, 0.6, 1, 0, 1, 0.25]</td><td>R14 heavier ridge harms both success and utility; relax ridge by 10x</td><td>-0.006</td><td>0.01085</td><td>-0.52897</td><td>0.03887</td><td>0.00324</td><td>-0.02557</td><td>9e-05</td><td>0.0015</td><td>1e-05</td></tr><tr><td>16.0</td><td>[1, 10, 0, 1, 0, 1, 1, 0.5]</td><td>R15 unstable immediate gain; shrink continuation by half split disagreement in matched basis</td><td>-0.00738</td><td>-0.01628</td><td>-2.12402</td><td>0.05915</td><td>0.0074</td><td>-0.03058</td><td>0.00077</td><td>0.00029</td><td>0.0</td></tr><tr><td>17.0</td><td>[1, 10, 0, 1, 0, 1, 1, 2]</td><td>R16 lower read count at expense of tails; increase disagreement shrinkage</td><td>-0.00613</td><td>-0.0217</td><td>-1.82834</td><td>0.05302</td><td>0.00743</td><td>-0.02079</td><td>-0.00252</td><td>-0.00119</td><td>0.0</td></tr><tr><td>18.0</td><td>[2, 10, 2, 1, 0, 1, 1, 2]</td><td>R17 still worse tail and success; combine with R8 protection</td><td>-0.00658</td><td>-0.00543</td><td>1.69813</td><td>-0.03838</td><td>0.00142</td><td>-0.01358</td><td>-0.01122</td><td>-0.00143</td><td>-7e-05</td></tr><tr><td>19.0</td><td>[2, 10, 2, 1, 0, 1, 1, 0.25]</td><td>R18 tail recovered but expensive; retain more option value</td><td>-0.00222</td><td>0.02713</td><td>1.18273</td><td>-0.05363</td><td>0.0087</td><td>0.00149</td><td>-0.01045</td><td>-7e-05</td><td>0.00011</td></tr><tr><td>20.0</td><td>[2, 10, 2, 1, 0, 1, 1, 0.25]</td><td>R19 success and tail favorable yet utility negative; independently replicate without retuning</td><td>-0.00598</td><td>0.0217</td><td>1.69813</td><td>-0.0411</td><td>0.00797</td><td>-0.01484</td><td>-0.009</td><td>-8e-05</td><td>0.0</td></tr></table></div></div></section><section><h2>summary.csv</h2><div><div><table><tr><th>group</th><th>arm</th><th>net</th><th>success</th><th>reads</th><th>shortfall</th><th>score</th><th>early</th><th>late</th><th>cvar</th><th>delta_net</th><th>delta_success</th><th>delta_tail</th><th>low_net</th><th>low_success</th><th>high_tail</th></tr><tr><td>all</td><td>skip</td><td>83.511</td><td>88.60397</td><td>0.0</td><td>1.35229</td><td>83.511</td><td>0.0</td><td>0.0</td><td>76.55767</td><td>0.06074</td><td>0.20169</td><td>-0.37584</td><td>0.0565</td><td>0.19235</td><td>-0.35929</td></tr><tr><td>d0</td><td>skip</td><td>83.58735</td><td>88.67875</td><td>0.0</td><td>1.34307</td><td>83.58735</td><td>0.0</td><td>0.0</td><td>76.38695</td><td>0.33172</td><td>0.58485</td><td>-1.10512</td><td>0.31634</td><td>0.55472</td><td>-1.06404</td></tr><tr><td>d4</td><td>skip</td><td>83.50234</td><td>88.60026</td><td>0.0</td><td>1.34948</td><td>83.50234</td><td>0.0</td><td>0.0</td><td>76.51838</td><td>-0.03653</td><td>0.18754</td><td>-0.36675</td><td>-0.0415</td><td>0.16665</td><td>-0.34786</td></tr><tr><td>d8</td><td>skip</td><td>83.45993</td><td>88.53787</td><td>0.0</td><td>1.35403</td><td>83.45993</td><td>0.0</td><td>0.0</td><td>76.59909</td><td>-0.05215</td><td>0.03436</td><td>-0.06968</td><td>-0.05649</td><td>0.02618</td><td>-0.05896</td></tr><tr><td>d12</td><td>skip</td><td>83.49438</td><td>88.59899</td><td>0.0</td><td>1.36257</td><td>83.49438</td><td>0.0</td><td>0.0</td><td>76.6671</td><td>-6e-05</td><td>0.0</td><td>-4e-05</td><td>-0.00013</td><td>0.0</td><td>5e-05</td></tr><tr><td>hard</td><td>skip</td><td>88.4197</td><td>93.83016</td><td>0.0</td><td>0.31831</td><td>88.4197</td><td>0.0</td><td>0.0</td><td>56.33092</td><td>-0.04719</td><td>0.09494</td><td>-0.38594</td><td>-0.05502</td><td>0.08365</td><td>-0.36535</td></tr><tr><td>asymmetric</td><td>skip</td><td>76.84429</td><td>80.07338</td><td>0.0</td><td>2.75082</td><td>76.84429</td><td>0.0</td><td>0.0</td><td>91.38886</td><td>0.12631</td><td>0.3342</td><td>-0.21418</td><td>0.12099</td><td>0.31427</td><td>-0.20216</td></tr><tr><td>payload</td><td>skip</td><td>85.26901</td><td>91.90837</td><td>0.0</td><td>0.98773</td><td>85.26901</td><td>0.0</td><td>0.0</td><td>68.10061</td><td>0.10311</td><td>0.17592</td><td>-0.44985</td><td>0.09628</td><td>0.16133</td><td>-0.42281</td></tr><tr><td>jump</td><td>skip</td><td>82.03192</td><td>87.76171</td><td>0.0</td><td>1.25708</td><td>82.03192</td><td>0.0</td><td>0.0</td><td>75.94585</td><td>0.11007</td><td>0.28904</td><td>-0.50296</td><td>0.10362</td><td>0.27655</td><td>-0.47752</td></tr><tr><td>other</td><td>skip</td><td>84.25215</td><td>89.02601</td><td>0.0</td><td>1.39999</td><td>84.25215</td><td>0.0</td><td>0.0</td><td>76.81733</td><td>0.03603</td><td>0.15791</td><td>-0.30583</td><td>0.03168</td><td>0.1472</td><td>-0.28985</td></tr><tr><td>all</td><td>late</td><td>82.79441</td><td>88.73725</td><td>100.0</td><td>1.34024</td><td>83.79441</td><td>0.0</td><td>100.0</td><td>76.32172</td><td>0.77733</td><td>0.0684</td><td>-0.13989</td><td>0.77315</td><td>0.06083</td><td>-0.12596</td></tr><tr><td>d0</td><td>late</td><td>83.1579</td><td>88.93338</td><td>100.0</td><td>1.31852</td><td>84.1579</td><td>0.0</td><td>100.0</td><td>75.89967</td><td>0.76116</td><td>0.33022</td><td>-0.61783</td><td>0.74761</td><td>0.29584</td><td>-0.58319</td></tr><tr><td>d4</td><td>late</td><td>82.88916</td><td>88.78273</td><td>100.0</td><td>1.33315</td><td>83.88916</td><td>0.0</td><td>100.0</td><td>76.19987</td><td>0.57665</td><td>0.00506</td><td>-0.04825</td><td>0.57095</td><td>-0.01372</td><td>-0.03249</td></tr><tr><td>d8</td><td>late</td><td>82.63622</td><td>88.6339</td><td>100.0</td><td>1.34672</td><td>83.63622</td><td>0.0</td><td>100.0</td><td>76.45349</td><td>0.77157</td><td>-0.06167</td><td>0.07591</td><td>0.7667</td><td>-0.07238</td><td>0.08612</td></tr><tr><td>d12</td><td>late</td><td>82.49438</td><td>88.59899</td><td>100.0</td><td>1.36257</td><td>83.49438</td><td>0.0</td><td>100.0</td><td>76.6671</td><td>0.99994</td><td>0.0</td><td>-4e-05</td><td>0.99987</td><td>0.0</td><td>5e-05</td></tr><tr><td>hard</td><td>late</td><td>87.75333</td><td>93.95996</td><td>100.0</td><td>0.31017</td><td>88.75333</td><td>0.0</td><td>100.0</td><td>55.81058</td><td>0.61918</td><td>-0.03486</td><td>0.13439</td><td>0.61185</td><td>-0.04473</td><td>0.14823</td></tr><tr><td>asymmetric</td><td>late</td><td>75.99666</td><td>80.16778</td><td>100.0</td><td>2.7305</td><td>76.99666</td><td>0.0</td><td>100.0</td><td>91.27353</td><td>0.97394</td><td>0.2398</td><td>-0.09885</td><td>0.96903</td><td>0.22543</td><td>-0.08853</td></tr><tr><td>payload</td><td>late</td><td>84.63325</td><td>92.08401</td><td>100.0</td><td>0.98005</td><td>85.63325</td><td>0.0</td><td>100.0</td><td>67.69268</td><td>0.73887</td><td>0.00027</td><td>-0.04192</td><td>0.73239</td><td>-0.01307</td><td>-0.01599</td></tr><tr><td>jump</td><td>late</td><td>81.56668</td><td>88.00489</td><td>100.0</td><td>1.23591</td><td>82.56668</td><td>0.0</td><td>100.0</td><td>75.56059</td><td>0.5753</td><td>0.04586</td><td>-0.1177</td><td>0.56943</td><td>0.02725</td><td>-0.10049</td></tr><tr><td>other</td><td>late</td><td>83.40963</td><td>89.10425</td><td>100.0</td><td>1.39252</td><td>84.40963</td><td>0.0</td><td>100.0</td><td>76.66563</td><td>0.87855</td><td>0.07967</td><td>-0.15414</td><td>0.87416</td><td>0.06905</td><td>-0.13914</td></tr><tr><td>all</td><td>early</td><td>82.84226</td><td>88.76257</td><td>100.0</td><td>1.33827</td><td>83.84226</td><td>100.0</td><td>0.0</td><td>76.28483</td><td>0.72948</td><td>0.04309</td><td>-0.103</td><td>0.72457</td><td>0.03243</td><td>-0.08748</td></tr><tr><td>d0</td><td>early</td><td>83.34108</td><td>89.01277</td><td>100.0</td><td>1.31481</td><td>84.34108</td><td>100.0</td><td>0.0</td><td>75.82717</td><td>0.57798</td><td>0.25083</td><td>-0.54533</td><td>0.56185</td><td>0.21189</td><td>-0.50034</td></tr><tr><td>d4</td><td>early</td><td>82.79913</td><td>88.75633</td><td>100.0</td><td>1.33573</td><td>83.79914</td><td>100.0</td><td>0.0</td><td>76.24657</td><td>0.66667</td><td>0.03147</td><td>-0.09495</td><td>0.66086</td><td>0.00455</td><td>-0.07596</td></tr><tr><td>d8</td><td>early</td><td>82.65437</td><td>88.63969</td><td>100.0</td><td>1.34421</td><td>83.65437</td><td>100.0</td><td>0.0</td><td>76.40899</td><td>0.75341</td><td>-0.06746</td><td>0.12042</td><td>0.74752</td><td>-0.08515</td><td>0.13326</td></tr><tr><td>d12</td><td>early</td><td>82.57445</td><td>88.64149</td><td>100.0</td><td>1.35832</td><td>83.57445</td><td>100.0</td><td>0.0</td><td>76.58644</td><td>0.91987</td><td>-0.0425</td><td>0.08061</td><td>0.91818</td><td>-0.05291</td><td>0.08494</td></tr><tr><td>hard</td><td>early</td><td>87.75879</td><td>93.9521</td><td>100.0</td><td>0.30862</td><td>88.75879</td><td>100.0</td><td>0.0</td><td>55.81184</td><td>0.61373</td><td>-0.02699</td><td>0.13314</td><td>0.60508</td><td>-0.04044</td><td>0.1514</td></tr><tr><td>asymmetric</td><td>early</td><td>75.99374</td><td>80.19884</td><td>100.0</td><td>2.72878</td><td>76.99374</td><td>100.0</td><td>0.0</td><td>91.26441</td><td>0.97686</td><td>0.20874</td><td>-0.08973</td><td>0.96955</td><td>0.18104</td><td>-0.07579</td></tr><tr><td>payload</td><td>early</td><td>84.77426</td><td>92.13677</td><td>100.0</td><td>0.97741</td><td>85.77426</td><td>100.0</td><td>0.0</td><td>67.57331</td><td>0.59786</td><td>-0.05249</td><td>0.07745</td><td>0.58848</td><td>-0.07475</td><td>0.11094</td></tr><tr><td>jump</td><td>early</td><td>81.29664</td><td>87.90885</td><td>100.0</td><td>1.24546</td><td>82.29664</td><td>100.0</td><td>0.0</td><td>75.74013</td><td>0.84535</td><td>0.1419</td><td>-0.29724</td><td>0.83724</td><td>0.12154</td><td>-0.27551</td></tr><tr><td>other</td><td>early</td><td>83.61675</td><td>89.19036</td><td>100.0</td><td>1.38477</td><td>84.61675</td><td>100.0</td><td>0.0</td><td>76.50629</td><td>0.67143</td><td>-0.00644</td><td>0.0052</td><td>0.66693</td><td>-0.01872</td><td>0.02177</td></tr><tr><td>all</td><td>both</td><td>81.99451</td><td>88.82722</td><td>200.0</td><td>1.33281</td><td>83.99451</td><td>100.0</td><td>100.0</td><td>76.17483</td><td>1.57724</td><td>-0.02157</td><td>0.007</td><td>1.57205</td><td>-0.03042</td><td>0.02173</td></tr><tr><td>d0</td><td>both</td><td>82.65679</td><td>89.14225</td><td>200.0</td><td>1.30315</td><td>84.65679</td><td>100.0</td><td>100.0</td><td>75.57834</td><td>1.26227</td><td>0.12135</td><td>-0.29651</td><td>1.24591</td><td>0.08608</td><td>-0.25284</td></tr><tr><td>d4</td><td>both</td><td>81.99453</td><td>88.83843</td><td>200.0</td><td>1.32875</td><td>83.99453</td><td>100.0</td><td>100.0</td><td>76.11238</td><td>1.47128</td><td>-0.05064</td><td>0.03925</td><td>1.465</td><td>-0.0706</td><td>0.0564</td></tr><tr><td>d8</td><td>both</td><td>81.75226</td><td>88.6867</td><td>200.0</td><td>1.34104</td><td>83.75225</td><td>100.0</td><td>100.0</td><td>76.34479</td><td>1.65553</td><td>-0.11447</td><td>0.18462</td><td>1.6496</td><td>-0.13193</td><td>0.19765</td></tr><tr><td>d12</td><td>both</td><td>81.57445</td><td>88.64149</td><td>200.0</td><td>1.35832</td><td>83.57445</td><td>100.0</td><td>100.0</td><td>76.58644</td><td>1.91987</td><td>-0.0425</td><td>0.08061</td><td>1.91818</td><td>-0.05291</td><td>0.08494</td></tr><tr><td>hard</td><td>both</td><td>86.96086</td><td>94.0271</td><td>200.0</td><td>0.30473</td><td>88.96086</td><td>100.0</td><td>100.0</td><td>55.52268</td><td>1.41165</td><td>-0.102</td><td>0.4223</td><td>1.40257</td><td>-0.11508</td><td>0.44036</td></tr><tr><td>asymmetric</td><td>both</td><td>75.06574</td><td>80.22882</td><td>200.0</td><td>2.71989</td><td>77.06574</td><td>100.0</td><td>100.0</td><td>91.21445</td><td>1.90485</td><td>0.17876</td><td>-0.03977</td><td>1.89772</td><td>0.15466</td><td>-0.0258</td></tr><tr><td>payload</td><td>both</td><td>83.95693</td><td>92.22575</td><td>200.0</td><td>0.97383</td><td>85.95692</td><td>100.0</td><td>100.0</td><td>67.36235</td><td>1.4152</td><td>-0.14147</td><td>0.28841</td><td>1.40576</td><td>-0.16138</td><td>0.32197</td></tr><tr><td>jump</td><td>both</td><td>80.73741</td><td>88.09944</td><td>200.0</td><td>1.22976</td><td>82.7374</td><td>100.0</td><td>100.0</td><td>75.44777</td><td>1.40458</td><td>-0.04869</td><td>-0.00488</td><td>1.39606</td><td>-0.07072</td><td>0.01218</td></tr><tr><td>other</td><td>both</td><td>82.62443</td><td>89.19193</td><td>200.0</td><td>1.38445</td><td>84.62443</td><td>100.0</td><td>100.0</td><td>76.50016</td><td>1.66375</td><td>-0.008</td><td>0.01134</td><td>1.65918</td><td>-0.02092</td><td>0.02783</td></tr><tr><td>all</td><td>static</td><td>83.50921</td><td>88.60632</td><td>0.83333</td><td>1.35207</td><td>83.51755</td><td>0.83333</td><td>0.0</td><td>76.5529</td><td>0.06253</td><td>0.19934</td><td>-0.37108</td><td>0.05598</td><td>0.18866</td><td>-0.35386</td></tr><tr><td>d0</td><td>static</td><td>83.5802</td><td>88.68815</td><td>3.33333</td><td>1.3422</td><td>83.61353</td><td>3.33333</td><td>0.0</td><td>76.36883</td><td>0.33886</td><td>0.57545</td><td>-1.087</td><td>0.31306</td><td>0.54178</td><td>-1.03402</td></tr><tr><td>d4</td><td>static</td><td>83.50234</td><td>88.60026</td><td>0.0</td><td>1.34948</td><td>83.50234</td><td>0.0</td><td>0.0</td><td>76.51838</td><td>-0.03653</td><td>0.18754</td><td>-0.36675</td><td>-0.0415</td><td>0.16665</td><td>-0.34786</td></tr><tr><td>d8</td><td>static</td><td>83.45993</td><td>88.53787</td><td>0.0</td><td>1.35403</td><td>83.45993</td><td>0.0</td><td>0.0</td><td>76.59909</td><td>-0.05215</td><td>0.03436</td><td>-0.06968</td><td>-0.05649</td><td>0.02618</td><td>-0.05896</td></tr><tr><td>d12</td><td>static</td><td>83.49438</td><td>88.59899</td><td>0.0</td><td>1.36257</td><td>83.49438</td><td>0.0</td><td>0.0</td><td>76.6671</td><td>-6e-05</td><td>0.0</td><td>-4e-05</td><td>-0.00013</td><td>0.0</td><td>5e-05</td></tr><tr><td>hard</td><td>static</td><td>88.41882</td><td>93.8322</td><td>0.83333</td><td>0.31814</td><td>88.42715</td><td>0.83333</td><td>0.0</td><td>56.31943</td><td>-0.0463</td><td>0.09291</td><td>-0.37445</td><td>-0.05443</td><td>0.08014</td><td>-0.3444</td></tr><tr><td>asymmetric</td><td>static</td><td>76.83763</td><td>80.07474</td><td>0.83333</td><td>2.75051</td><td>76.84597</td><td>0.83333</td><td>0.0</td><td>91.38695</td><td>0.13296</td><td>0.33284</td><td>-0.21227</td><td>0.11574</td><td>0.31261</td><td>-0.20032</td></tr><tr><td>payload</td><td>static</td><td>85.27119</td><td>91.91203</td><td>0.83333</td><td>0.98756</td><td>85.27952</td><td>0.83333</td><td>0.0</td><td>68.09094</td><td>0.10093</td><td>0.17226</td><td>-0.44018</td><td>0.09351</td><td>0.15673</td><td>-0.4084</td></tr><tr><td>jump</td><td>static</td><td>82.02921</td><td>87.76345</td><td>0.83906</td><td>1.25692</td><td>82.03761</td><td>0.83906</td><td>0.0</td><td>75.94316</td><td>0.11277</td><td>0.2873</td><td>-0.50027</td><td>0.10298</td><td>0.2736</td><td>-0.47557</td></tr><tr><td>other</td><td>static</td><td>84.25083</td><td>89.02867</td><td>0.83042</td><td>1.39974</td><td>84.25914</td><td>0.83042</td><td>0.0</td><td>76.81142</td><td>0.03735</td><td>0.15525</td><td>-0.29992</td><td>0.03162</td><td>0.14357</td><td>-0.28145</td></tr><tr><td>all</td><td>greedy</td><td>83.58741</td><td>88.80489</td><td>16.55233</td><td>1.3343</td><td>83.75294</td><td>6.52687</td><td>10.02545</td><td>76.19799</td><td>-0.01567</td><td>0.00077</td><td>-0.01616</td><td>-0.01822</td><td>-0.00432</td><td>-0.00487</td></tr><tr><td>d0</td><td>greedy</td><td>83.95698</td><td>89.26993</td><td>41.72273</td><td>1.29021</td><td>84.37421</td><td>22.24844</td><td>19.47428</td><td>75.2924</td><td>-0.03792</td><td>-0.00633</td><td>-0.01057</td><td>-0.04474</td><td>-0.01823</td><td>0.01046</td></tr><tr><td>d4</td><td>greedy</td><td>83.48033</td><td>88.78454</td><td>18.87117</td><td>1.33251</td><td>83.66904</td><td>3.33966</td><td>15.5315</td><td>76.17601</td><td>-0.01452</td><td>0.00325</td><td>-0.02438</td><td>-0.01852</td><td>-0.00523</td><td>-0.00743</td></tr><tr><td>d8</td><td>greedy</td><td>83.41801</td><td>88.56608</td><td>5.61126</td><td>1.3519</td><td>83.47412</td><td>0.51523</td><td>5.09603</td><td>76.55732</td><td>-0.01022</td><td>0.00615</td><td>-0.02792</td><td>-0.01442</td><td>-0.00071</td><td>-0.01601</td></tr><tr><td>d12</td><td>greedy</td><td>83.49434</td><td>88.59899</td><td>0.00416</td><td>1.36257</td><td>83.49438</td><td>0.00416</td><td>0.0</td><td>76.66707</td><td>-3e-05</td><td>0.0</td><td>-1e-05</td><td>-6e-05</td><td>0.0</td><td>0.00011</td></tr><tr><td>hard</td><td>greedy</td><td>88.39038</td><td>93.92605</td><td>20.4914</td><td>0.31123</td><td>88.59529</td><td>6.03787</td><td>14.45353</td><td>55.94234</td><td>-0.01786</td><td>-0.00095</td><td>0.00264</td><td>-0.02278</td><td>-0.00699</td><td>0.01129</td></tr><tr><td>asymmetric</td><td>greedy</td><td>76.97925</td><td>80.405</td><td>15.22095</td><td>2.71465</td><td>77.13146</td><td>6.9557</td><td>8.26525</td><td>91.18965</td><td>-0.00866</td><td>0.00258</td><td>-0.01497</td><td>-0.01216</td><td>-0.00553</td><td>-0.00722</td></tr><tr><td>payload</td><td>greedy</td><td>85.39262</td><td>92.08361</td><td>13.94463</td><td>0.97701</td><td>85.53207</td><td>6.58705</td><td>7.35758</td><td>67.6611</td><td>-0.02049</td><td>0.00068</td><td>-0.01034</td><td>-0.02391</td><td>-0.00738</td><td>0.00767</td></tr><tr><td>jump</td><td>greedy</td><td>82.15357</td><td>88.04601</td><td>17.7561</td><td>1.23129</td><td>82.33113</td><td>6.49756</td><td>11.25853</td><td>75.46618</td><td>-0.01158</td><td>0.00474</td><td>-0.02328</td><td>-0.01522</td><td>-0.0043</td><td>-0.00933</td></tr><tr><td>other</td><td>greedy</td><td>84.30591</td><td>89.18515</td><td>15.94904</td><td>1.38591</td><td>84.4654</td><td>6.54148</td><td>9.40756</td><td>76.52407</td><td>-0.01772</td><td>-0.00123</td><td>-0.01257</td><td>-0.02026</td><td>-0.00626</td><td>-0.00239</td></tr><tr><td>all</td><td>joint</td><td>83.56853</td><td>88.81144</td><td>17.32119</td><td>1.33299</td><td>83.74174</td><td>6.39002</td><td>10.93117</td><td>76.17299</td><td>0.00322</td><td>-0.00579</td><td>0.00884</td><td>0.00093</td><td>-0.01047</td><td>0.01788</td></tr><tr><td>d0</td><td>joint</td><td>83.90982</td><td>89.25926</td><td>40.03979</td><td>1.29035</td><td>84.31022</td><td>19.54174</td><td>20.49805</td><td>75.2936</td><td>0.00924</td><td>0.00434</td><td>-0.01177</td><td>0.00332</td><td>-0.00578</td><td>0.0072</td></tr><tr><td>d4</td><td>joint</td><td>83.46557</td><td>88.80462</td><td>21.07151</td><td>1.33012</td><td>83.67628</td><td>4.11422</td><td>16.95728</td><td>76.13068</td><td>0.00024</td><td>-0.01682</td><td>0.02095</td><td>-0.00379</td><td>-0.02608</td><td>0.03487</td></tr><tr><td>d8</td><td>joint</td><td>83.40449</td><td>88.58308</td><td>8.15773</td><td>1.34895</td><td>83.48607</td><td>1.88838</td><td>6.26935</td><td>76.50367</td><td>0.0033</td><td>-0.01085</td><td>0.02573</td><td>-0.00084</td><td>-0.01812</td><td>0.03633</td></tr><tr><td>d12</td><td>joint</td><td>83.49423</td><td>88.59881</td><td>0.01573</td><td>1.36256</td><td>83.49438</td><td>0.01573</td><td>0.0</td><td>76.66702</td><td>9e-05</td><td>0.00018</td><td>3e-05</td><td>-2e-05</td><td>-0.00028</td><td>0.00015</td></tr><tr><td>hard</td><td>joint</td><td>88.3756</td><td>93.92212</td><td>20.10837</td><td>0.31232</td><td>88.57668</td><td>6.08643</td><td>14.02195</td><td>55.96179</td><td>-0.00308</td><td>0.00298</td><td>-0.01681</td><td>-0.00825</td><td>-0.00187</td><td>-0.00825</td></tr><tr><td>asymmetric</td><td>joint</td><td>76.96387</td><td>80.42019</td><td>17.27987</td><td>2.71082</td><td>77.13667</td><td>7.03993</td><td>10.23994</td><td>91.16454</td><td>0.00672</td><td>-0.01261</td><td>0.01014</td><td>0.00383</td><td>-0.02102</td><td>0.01733</td></tr><tr><td>payload</td><td>joint</td><td>85.36612</td><td>92.09202</td><td>14.57533</td><td>0.97584</td><td>85.51187</td><td>6.0437</td><td>8.53163</td><td>67.63086</td><td>0.00601</td><td>-0.00773</td><td>0.01989</td><td>0.00272</td><td>-0.01494</td><td>0.03489</td></tr><tr><td>jump</td><td>joint</td><td>82.13716</td><td>88.05564</td><td>18.66375</td><td>1.2299</td><td>82.32379</td><td>6.27459</td><td>12.38916</td><td>75.43885</td><td>0.00483</td><td>-0.00489</td><td>0.00405</td><td>0.0016</td><td>-0.01146</td><td>0.01615</td></tr><tr><td>other</td><td>joint</td><td>84.28578</td><td>89.19016</td><td>16.64855</td><td>1.38465</td><td>84.45226</td><td>6.4478</td><td>10.20075</td><td>76.50018</td><td>0.00241</td><td>-0.00624</td><td>0.01132</td><td>0.00023</td><td>-0.01101</td><td>0.01915</td></tr><tr><td>all</td><td>matched</td><td>83.57812</td><td>88.82076</td><td>18.46987</td><td>1.33251</td><td>83.76282</td><td>8.14991</td><td>10.31996</td><td>76.1618</td><td>-0.00638</td><td>-0.0151</td><td>0.02003</td><td>-0.00924</td><td>-0.02124</td><td>0.03251</td></tr><tr><td>d0</td><td>matched</td><td>83.94421</td><td>89.28856</td><td>44.1012</td><td>1.28846</td><td>84.38522</td><td>24.81626</td><td>19.28494</td><td>75.24703</td><td>-0.02515</td><td>-0.02496</td><td>0.03481</td><td>-0.03507</td><td>-0.03963</td><td>0.05974</td></tr><tr><td>d4</td><td>matched</td><td>83.46695</td><td>88.81366</td><td>22.01063</td><td>1.32977</td><td>83.68705</td><td>6.08634</td><td>15.9243</td><td>76.12257</td><td>-0.00114</td><td>-0.02586</td><td>0.02906</td><td>-0.00517</td><td>-0.03845</td><td>0.04848</td></tr><tr><td>d8</td><td>matched</td><td>83.40714</td><td>88.582</td><td>7.7492</td><td>1.34926</td><td>83.48463</td><td>1.6786</td><td>6.0706</td><td>76.50921</td><td>0.00065</td><td>-0.00977</td><td>0.02019</td><td>-0.00378</td><td>-0.01819</td><td>0.03277</td></tr><tr><td>d12</td><td>matched</td><td>83.4942</td><td>88.59881</td><td>0.01845</td><td>1.36256</td><td>83.49438</td><td>0.01845</td><td>0.0</td><td>76.66702</td><td>0.00012</td><td>0.00018</td><td>3e-05</td><td>-2e-05</td><td>-0.00028</td><td>0.00015</td></tr><tr><td>hard</td><td>matched</td><td>88.3841</td><td>93.92389</td><td>20.95378</td><td>0.31216</td><td>88.59363</td><td>7.49091</td><td>13.46286</td><td>55.95556</td><td>-0.01158</td><td>0.00122</td><td>-0.01058</td><td>-0.01704</td><td>-0.00372</td><td>0.00103</td></tr><tr><td>asymmetric</td><td>matched</td><td>76.9628</td><td>80.42915</td><td>18.17885</td><td>2.71027</td><td>77.14459</td><td>8.7401</td><td>9.43875</td><td>91.16265</td><td>0.00779</td><td>-0.02157</td><td>0.01203</td><td>0.00408</td><td>-0.03289</td><td>0.02188</td></tr><tr><td>payload</td><td>matched</td><td>85.38747</td><td>92.10924</td><td>16.27699</td><td>0.97511</td><td>85.55024</td><td>8.21872</td><td>8.05827</td><td>67.59253</td><td>-0.01535</td><td>-0.02496</td><td>0.05823</td><td>-0.02051</td><td>-0.03432</td><td>0.07894</td></tr><tr><td>jump</td><td>matched</td><td>82.14077</td><td>88.062</td><td>19.80933</td><td>1.22962</td><td>82.33886</td><td>8.00171</td><td>11.80762</td><td>75.43129</td><td>0.00122</td><td>-0.01125</td><td>0.01161</td><td>-0.00329</td><td>-0.02033</td><td>0.02862</td></tr><tr><td>other</td><td>matched</td><td>84.29837</td><td>89.20096</td><td>17.79855</td><td>1.38407</td><td>84.47636</td><td>8.22398</td><td>9.57457</td><td>76.48717</td><td>-0.01019</td><td>-0.01703</td><td>0.02432</td><td>-0.01272</td><td>-0.02337</td><td>0.03527</td></tr><tr><td>all</td><td>raw</td><td>83.56829</td><td>88.81072</td><td>17.1573</td><td>1.33304</td><td>83.73986</td><td>6.23359</td><td>10.92371</td><td>76.17402</td><td>0.00345</td><td>-0.00506</td><td>0.00781</td><td>0.0012</td><td>-0.00999</td><td>0.01665</td></tr><tr><td>d0</td><td>raw</td><td>83.90771</td><td>89.25709</td><td>39.66182</td><td>1.29042</td><td>84.30433</td><td>19.12164</td><td>20.54018</td><td>75.29514</td><td>0.01135</td><td>0.00651</td><td>-0.01331</td><td>0.00528</td><td>-0.00568</td><td>0.00574</td></tr><tr><td>d4</td><td>raw</td><td>83.46646</td><td>88.80389</td><td>20.84798</td><td>1.3302</td><td>83.67494</td><td>3.90227</td><td>16.94571</td><td>76.1327</td><td>-0.00066</td><td>-0.0161</td><td>0.01893</td><td>-0.00458</td><td>-0.025</td><td>0.03228</td></tr><tr><td>d8</td><td>raw</td><td>83.40475</td><td>88.58308</td><td>8.1042</td><td>1.34896</td><td>83.48579</td><td>1.89525</td><td>6.20895</td><td>76.50438</td><td>0.00304</td><td>-0.01085</td><td>0.02502</td><td>-0.00115</td><td>-0.01815</td><td>0.03518</td></tr><tr><td>d12</td><td>raw</td><td>83.49424</td><td>88.59881</td><td>0.01519</td><td>1.36256</td><td>83.49439</td><td>0.01519</td><td>0.0</td><td>76.66702</td><td>8e-05</td><td>0.00018</td><td>3e-05</td><td>-3e-05</td><td>-0.00028</td><td>0.00015</td></tr><tr><td>hard</td><td>raw</td><td>88.37591</td><td>93.92063</td><td>19.91862</td><td>0.31233</td><td>88.57509</td><td>5.91512</td><td>14.0035</td><td>55.96247</td><td>-0.00339</td><td>0.00448</td><td>-0.01749</td><td>-0.00841</td><td>-0.00059</td><td>-0.00882</td></tr><tr><td>asymmetric</td><td>raw</td><td>76.96415</td><td>80.42006</td><td>17.14695</td><td>2.7109</td><td>77.13562</td><td>6.90362</td><td>10.24333</td><td>91.16511</td><td>0.00644</td><td>-0.01248</td><td>0.00958</td><td>0.0037</td><td>-0.02135</td><td>0.01655</td></tr><tr><td>payload</td><td>raw</td><td>85.3648</td><td>92.09147</td><td>14.40633</td><td>0.97589</td><td>85.50887</td><td>5.88203</td><td>8.52431</td><td>67.63332</td><td>0.00732</td><td>-0.00719</td><td>0.01743</td><td>0.00398</td><td>-0.01438</td><td>0.03258</td></tr><tr><td>jump</td><td>raw</td><td>82.13736</td><td>88.05442</td><td>18.49336</td><td>1.22989</td><td>82.3223</td><td>6.12449</td><td>12.36887</td><td>75.43877</td><td>0.00462</td><td>-0.00367</td><td>0.00412</td><td>0.00124</td><td>-0.01005</td><td>0.01596</td></tr><tr><td>other</td><td>raw</td><td>84.28531</td><td>89.18969</td><td>16.48793</td><td>1.38472</td><td>84.45019</td><td>6.28821</td><td>10.19972</td><td>76.50187</td><td>0.00287</td><td>-0.00576</td><td>0.00963</td><td>0.0008</td><td>-0.01078</td><td>0.0173</td></tr><tr><td>all</td><td>noTail</td><td>83.57561</td><td>88.79648</td><td>15.04557</td><td>1.3359</td><td>83.72606</td><td>5.12519</td><td>9.92038</td><td>76.22463</td><td>-0.00387</td><td>0.00918</td><td>-0.04281</td><td>-0.00656</td><td>0.00429</td><td>-0.03126</td></tr><tr><td>d0</td><td>noTail</td><td>83.90993</td><td>89.23195</td><td>36.66848</td><td>1.29412</td><td>84.27662</td><td>17.47197</td><td>19.19651</td><td>75.36727</td><td>0.00913</td><td>0.03165</td><td>-0.08544</td><td>0.0033</td><td>0.0172</td><td>-0.06357</td></tr><tr><td>d4</td><td>noTail</td><td>83.48214</td><td>88.78454</td><td>17.69278</td><td>1.33474</td><td>83.65907</td><td>2.42151</td><td>15.27127</td><td>76.209</td><td>-0.01633</td><td>0.00325</td><td>-0.05737</td><td>-0.02118</td><td>-0.00486</td><td>-0.03968</td></tr><tr><td>d8</td><td>noTail</td><td>83.41602</td><td>88.57042</td><td>5.81688</td><td>1.35218</td><td>83.47419</td><td>0.60312</td><td>5.21376</td><td>76.55993</td><td>-0.00823</td><td>0.00181</td><td>-0.03052</td><td>-0.01346</td><td>-0.00315</td><td>-0.01876</td></tr><tr><td>d12</td><td>noTail</td><td>83.49435</td><td>88.59899</td><td>0.00416</td><td>1.36257</td><td>83.49439</td><td>0.00416</td><td>0.0</td><td>76.66707</td><td>-3e-05</td><td>0.0</td><td>-1e-05</td><td>-0.00012</td><td>0.0</td><td>0.00011</td></tr><tr><td>hard</td><td>noTail</td><td>88.38869</td><td>93.92321</td><td>18.08689</td><td>0.31306</td><td>88.56956</td><td>4.97993</td><td>13.10696</td><td>55.97459</td><td>-0.01618</td><td>0.0019</td><td>-0.02961</td><td>-0.02258</td><td>-0.00535</td><td>-0.01839</td></tr><tr><td>asymmetric</td><td>noTail</td><td>76.97281</td><td>80.39944</td><td>14.56638</td><td>2.71677</td><td>77.11847</td><td>5.48109</td><td>9.08529</td><td>91.19879</td><td>-0.00222</td><td>0.00814</td><td>-0.02411</td><td>-0.0051</td><td>-0.00014</td><td>-0.01567</td></tr><tr><td>payload</td><td>noTail</td><td>85.36533</td><td>92.06679</td><td>12.48345</td><td>0.97788</td><td>85.49016</td><td>4.91455</td><td>7.5689</td><td>67.70124</td><td>0.00679</td><td>0.0175</td><td>-0.05049</td><td>0.00366</td><td>0.00941</td><td>-0.0341</td></tr><tr><td>jump</td><td>noTail</td><td>82.14589</td><td>88.04007</td><td>16.17663</td><td>1.23359</td><td>82.30765</td><td>5.08941</td><td>11.08722</td><td>75.49949</td><td>-0.0039</td><td>0.01067</td><td>-0.05659</td><td>-0.00715</td><td>0.00185</td><td>-0.04142</td></tr><tr><td>other</td><td>noTail</td><td>84.29203</td><td>89.17551</td><td>14.4789</td><td>1.38717</td><td>84.43682</td><td>5.14314</td><td>9.33575</td><td>76.54763</td><td>-0.00385</td><td>0.00841</td><td>-0.03613</td><td>-0.00655</td><td>0.0035</td><td>-0.02587</td></tr><tr><td>all</td><td>safe_greedy</td><td>83.58457</td><td>88.8128</td><td>17.54693</td><td>1.33321</td><td>83.76004</td><td>7.30731</td><td>10.23962</td><td>76.17863</td><td>-0.01282</td><td>-0.00714</td><td>0.0032</td><td>-0.01577</td><td>-0.0131</td><td>0.01785</td></tr><tr><td>d0</td><td>safe_greedy</td><td>83.95842</td><td>89.28603</td><td>43.43153</td><td>1.28828</td><td>84.39273</td><td>23.7679</td><td>19.66363</td><td>75.2546</td><td>-0.03936</td><td>-0.02242</td><td>0.02723</td><td>-0.04554</td><td>-0.03695</td><td>0.05554</td></tr><tr><td>d4</td><td>safe_greedy</td><td>83.47278</td><td>88.79521</td><td>20.34053</td><td>1.33103</td><td>83.67619</td><td>4.53758</td><td>15.80295</td><td>76.14959</td><td>-0.00697</td><td>-0.00742</td><td>0.00204</td><td>-0.01246</td><td>-0.01767</td><td>0.02263</td></tr><tr><td>d8</td><td>safe_greedy</td><td>83.41279</td><td>88.57096</td><td>6.40535</td><td>1.35098</td><td>83.47684</td><td>0.91345</td><td>5.4919</td><td>76.54186</td><td>-0.005</td><td>0.00127</td><td>-0.01245</td><td>-0.00995</td><td>-0.00417</td><td>0.00167</td></tr><tr><td>d12</td><td>safe_greedy</td><td>83.49428</td><td>88.59899</td><td>0.01031</td><td>1.36257</td><td>83.49439</td><td>0.01031</td><td>0.0</td><td>76.66703</td><td>3e-05</td><td>0.0</td><td>2e-05</td><td>-3e-05</td><td>0.0</td><td>6e-05</td></tr><tr><td>hard</td><td>safe_greedy</td><td>88.38516</td><td>93.92931</td><td>21.25909</td><td>0.31097</td><td>88.59775</td><td>6.8042</td><td>14.45489</td><td>55.93385</td><td>-0.01265</td><td>-0.0042</td><td>0.01113</td><td>-0.0189</td><td>-0.0074</td><td>0.0204</td></tr><tr><td>asymmetric</td><td>safe_greedy</td><td>76.97331</td><td>80.41246</td><td>16.41819</td><td>2.71257</td><td>77.13749</td><td>7.76679</td><td>8.65139</td><td>91.17601</td><td>-0.00272</td><td>-0.00488</td><td>-0.00133</td><td>-0.00699</td><td>-0.01496</td><td>0.00871</td></tr><tr><td>payload</td><td>safe_greedy</td><td>85.39524</td><td>92.09663</td><td>14.96351</td><td>0.9761</td><td>85.54487</td><td>7.35094</td><td>7.61258</td><td>67.62897</td><td>-0.02311</td><td>-0.01234</td><td>0.02178</td><td>-0.02651</td><td>-0.0227</td><td>0.04483</td></tr><tr><td>jump</td><td>safe_greedy</td><td>82.14916</td><td>88.05322</td><td>18.78384</td><td>1.23015</td><td>82.337</td><td>7.20316</td><td>11.58068</td><td>75.44638</td><td>-0.00717</td><td>-0.00247</td><td>-0.00349</td><td>-0.01104</td><td>-0.01158</td><td>0.01312</td></tr><tr><td>other</td><td>safe_greedy</td><td>84.30384</td><td>89.19342</td><td>16.92722</td><td>1.38486</td><td>84.47311</td><td>7.35932</td><td>9.56789</td><td>76.5048</td><td>-0.01566</td><td>-0.0095</td><td>0.0067</td><td>-0.01847</td><td>-0.01526</td><td>0.02043</td></tr><tr><td>all</td><td>safe_joint</td><td>83.57174</td><td>88.80566</td><td>16.68959</td><td>1.33324</td><td>83.73864</td><td>5.73685</td><td>10.95274</td><td>76.18183</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>d0</td><td>safe_joint</td><td>83.91906</td><td>89.2636</td><td>39.62167</td><td>1.28935</td><td>84.31528</td><td>18.63733</td><td>20.98434</td><td>75.28183</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>d4</td><td>safe_joint</td><td>83.46581</td><td>88.7878</td><td>19.97233</td><td>1.33077</td><td>83.66553</td><td>3.11252</td><td>16.85981</td><td>76.15163</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>d8</td><td>safe_joint</td><td>83.40779</td><td>88.57223</td><td>7.15784</td><td>1.35026</td><td>83.47936</td><td>1.19104</td><td>5.9668</td><td>76.5294</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>d12</td><td>safe_joint</td><td>83.49432</td><td>88.59899</td><td>0.00651</td><td>1.36257</td><td>83.49438</td><td>0.00651</td><td>0.0</td><td>76.66705</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>hard</td><td>safe_joint</td><td>88.37252</td><td>93.92511</td><td>20.53792</td><td>0.31107</td><td>88.57789</td><td>5.40066</td><td>15.13726</td><td>55.94498</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>asymmetric</td><td>safe_joint</td><td>76.97059</td><td>80.40758</td><td>15.91838</td><td>2.71237</td><td>77.12978</td><td>6.35118</td><td>9.56719</td><td>91.17468</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>payload</td><td>safe_joint</td><td>85.37212</td><td>92.08429</td><td>13.61247</td><td>0.97627</td><td>85.50825</td><td>5.45871</td><td>8.15375</td><td>67.65076</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>jump</td><td>safe_joint</td><td>82.14199</td><td>88.05075</td><td>17.94384</td><td>1.22974</td><td>82.32143</td><td>5.67471</td><td>12.26913</td><td>75.44289</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>other</td><td>safe_joint</td><td>84.28818</td><td>89.18393</td><td>16.06106</td><td>1.3851</td><td>84.44879</td><td>5.76789</td><td>10.29317</td><td>76.5115</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></table></div></div></section><section><h2>factor.csv</h2><div><div><table><tr><th>cell</th><th>stratum</th><th>joint-greedy</th><th>joint-early</th><th>joint-skip</th><th>both-early-late+skip</th><th>lower95_interaction</th><th>upper95_interaction</th><th>early-skip</th><th>late-skip</th></tr><tr><td>(0, 0)</td><td>all</td><td>-0.01654</td><td>0.67471</td><td>0.04882</td><td>-0.14974</td><td>-0.15145</td><td>-0.14803</td><td>-0.62589</td><td>-0.84213</td></tr><tr><td>(0, 0)</td><td>jump</td><td>-0.01969</td><td>0.65881</td><td>0.0456</td><td>-0.14672</td><td>-0.1497</td><td>-0.14374</td><td>-0.61322</td><td>-0.84507</td></tr><tr><td>(0, 0)</td><td>other</td><td>-0.01497</td><td>0.68268</td><td>0.05044</td><td>-0.15126</td><td>-0.15319</td><td>-0.14933</td><td>-0.63224</td><td>-0.84066</td></tr><tr><td>(0, 0)</td><td>d0</td><td>-0.05344</td><td>0.43931</td><td>0.30628</td><td>-0.29821</td><td>-0.30254</td><td>-0.29388</td><td>-0.13303</td><td>-0.67261</td></tr><tr><td>(0, 1)</td><td>all</td><td>-0.01735</td><td>0.65648</td><td>0.0375</td><td>-0.15141</td><td>-0.15327</td><td>-0.14956</td><td>-0.61898</td><td>-0.84066</td></tr><tr><td>(0, 1)</td><td>jump</td><td>-0.02041</td><td>0.64086</td><td>0.03485</td><td>-0.14823</td><td>-0.15143</td><td>-0.14503</td><td>-0.60601</td><td>-0.84391</td></tr><tr><td>(0, 1)</td><td>other</td><td>-0.01582</td><td>0.66431</td><td>0.03883</td><td>-0.15302</td><td>-0.15514</td><td>-0.1509</td><td>-0.62548</td><td>-0.83902</td></tr><tr><td>(0, 1)</td><td>d0</td><td>-0.055</td><td>0.38924</td><td>0.27728</td><td>-0.30065</td><td>-0.30541</td><td>-0.29589</td><td>-0.11196</td><td>-0.6709</td></tr><tr><td>(0.24, 0)</td><td>all</td><td>-0.01168</td><td>0.74013</td><td>0.06823</td><td>-0.13119</td><td>-0.13284</td><td>-0.12954</td><td>-0.6719</td><td>-0.7159</td></tr><tr><td>(0.24, 0)</td><td>jump</td><td>-0.00513</td><td>0.85456</td><td>0.10367</td><td>-0.0912</td><td>-0.09502</td><td>-0.08738</td><td>-0.75089</td><td>-0.46735</td></tr><tr><td>(0.24, 0)</td><td>other</td><td>-0.01497</td><td>0.68268</td><td>0.05044</td><td>-0.15126</td><td>-0.15319</td><td>-0.14933</td><td>-0.63224</td><td>-0.84066</td></tr><tr><td>(0.24, 0)</td><td>d0</td><td>-0.0368</td><td>0.60085</td><td>0.34124</td><td>-0.25362</td><td>-0.25805</td><td>-0.24919</td><td>-0.25961</td><td>-0.42711</td></tr><tr><td>(0.24, 1)</td><td>all</td><td>-0.01246</td><td>0.72292</td><td>0.05878</td><td>-0.13326</td><td>-0.13501</td><td>-0.13151</td><td>-0.66414</td><td>-0.71484</td></tr><tr><td>(0.24, 1)</td><td>jump</td><td>-0.00579</td><td>0.83967</td><td>0.09852</td><td>-0.09391</td><td>-0.09769</td><td>-0.09012</td><td>-0.74115</td><td>-0.46745</td></tr><tr><td>(0.24, 1)</td><td>other</td><td>-0.01582</td><td>0.66431</td><td>0.03883</td><td>-0.15302</td><td>-0.15514</td><td>-0.1509</td><td>-0.62548</td><td>-0.83902</td></tr><tr><td>(0.24, 1)</td><td>d0</td><td>-0.03828</td><td>0.55391</td><td>0.3174</td><td>-0.25689</td><td>-0.26165</td><td>-0.25214</td><td>-0.23651</td><td>-0.42621</td></tr></table></div></div></section>

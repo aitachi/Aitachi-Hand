@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**[论文 A · 何时值得等一等？](timing/paper.pdf)** · [离线汇报](timing/report.html) · [20 轮复审与数据](timing/README.md)。附加偏置突变使早晚测量的优先顺序反转。联合策略比固定早测节省 83.31% 的读数，净分仍比同预算贪心低 0.0128 分。
+
 **固定增强与动态正则** [离线汇报](evidence/report.html) · [论文](evidence/paper.pdf) · [264 次原生训练与控制实验](evidence/README.md)。同配置固定对照吸收了大部分收益，Walker 的优势未获确认。
 
 **价值基线和跨任务验证** [离线完整汇报](substitute/report.html) · [论文](substitute/paper.pdf) · [复验](substitute/README.md)。组合方案优于普通岭回归，但自适应权重没有胜过固定增强拟合。

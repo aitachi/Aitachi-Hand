@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper A · Learning when to pay for sensing](hands-rl/paper_a/paired/paper.pdf)** · [Paired experiments](hands-rl/paper_a/paired/README.md). Feedback candidates qualified in 21/40 cells, up from 13. Screened policies saved 17.81% of additional readings. Exact gradient integration had no clear advantage. TRPO and hexagonal rotation remain unresolved.
+
 **[Paper A · When is one measurement enough?](hands-rl/paper_a/frontier/paper.pdf)** · [20 reviews and paired data](hands-rl/paper_a/frontier/README.md). At eight actions of delay, the screened one-order rule saved 7.85% for SAC and 9.44% for TD3 against one early order. Overall 13/40 groups qualified. Hexagonal caps still failed the full rotation test.
 
 **[Paper A · When sensors arrive late](hands-rl/paper_a/triage/paper.pdf)** · [Joint risk bounds, 20 reviews and replication](hands-rl/paper_a/triage/README.md). The raw policy recovered positive net gain at long delays, but success still fell at 12 steps. The joint screen enabled 3 of 40 groups. An independent SAC follow-up saved 6.75–7.02% of readings at 8 steps by limiting purchases to one. Hexagonal caps remain unsolved.

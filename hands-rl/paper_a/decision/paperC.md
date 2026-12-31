@@ -8,6 +8,8 @@ We examine how distinct choices of comparator change the interpretation of a cri
 
 In the seven development environments, the proposed policy gained 0.05830 in raw mean return over a conventional fixed penalty. It trailed a per-task fixed penalty selected on prior data by 0.00406. On two new equations, a positive pooled result against the global fixed winner coexisted with worse average return than the conventional fixed penalty. The difference illustrates the need to specify reference selection before examining final data.
 
+In a new four-candidate comparison we separate validation spending from candidate replacement. We also show how a calibration gate can win five selected contrasts yet lose on average against one fixed comparator.
+
 ## Research question
 
 What part of the apparent gain can be attributed to the decision rule when candidate generation, training transitions and tuning privileges are made explicit? This report audits [A159](https://github.com/aitachi/Aitachi-Hand/tree/main/hands-rl/paper_a/dva) and the new A160 experiment. Its estimates reuse Papers A and B. They are not additional independent samples.
@@ -49,3 +51,35 @@ For the seven development environments the proposed rule beat penalty 0.002 by 0
 The first comparison asks whether a policy improves upon a convention. The second asks whether replacing prediction selection adds value. The third asks whether learning a selector beats investing in task-specific tuning. All are legitimate but support different claims. Only the protected intervals in primary.csv receive confirmatory interpretation conditional on these tasks.
 
 We make no claim that tuning allowances are identical for every arm. Fixed controls use development outcomes, whereas validation selectors use current training samples. A more stringent benchmark would tune selector hyperparameters and fixed penalties within identical outer training budgets on several new task families. We recommend publishing all selection rules, per-task results and return scales, following [prior work on statistical uncertainty](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html).
+
+---
+
+## What the archive actually contains
+
+We enumerated all tracked files under hands-rl at 7bce5c6 and the Reinforcement-Learning-Policy repository at a4c9d3c. The two snapshots contain 7,657 entries, including scripts and redundant views of experiments. The archive script reads Git objects rather than local working files. It checks CSV row widths, parses JSON and JSONL, tests NPZ archive CRCs, indexes Markdown headings and compares stored checksums. The CSV scan counted 305,278 nonempty rows after headers. There were 1,144 NPZ archives and 321 Markdown files. These are not replication counts or a semantic validation of every result.
+
+Of 2,895 prior checksum entries, 2,863 matched Git bytes directly. Twenty-three matched a conversion to CRLF and nine matched a final-line CRLF conversion. No unresolved content mismatch remained under these explicit transformations. The original manifests remain unchanged.
+
+### An invariant caught an accounting defect
+
+In an initial lag diagnostic in A161, the never-buy policy appeared to gain approximately .00225 when observation delivery was delayed. With shared noise and no orders its trajectory and fees must be unchanged. The delayed evaluator had charged squared state after clipping, whereas the instantaneous evaluator used squared state before clipping. We now charge the original transition score with its built-in price set to zero and charge the current order separately.
+
+Recomputing the identical seed set restored exact no-purchase equality. All 1,408 zero-delay records were unchanged. We retain the rejected table as invalid_delay.csv. No corrected lag outcome entered the six zero-delay primary tests. This check supplements, rather than replaces, verification of the historical termination billing fix.
+
+---
+
+## Comparator choice and task removal
+
+A161 allocates 75% of training transitions to fitting and 25% to closed-loop validation, compared to a direct learner using all transitions for fitting. Both selection menus contain three fixed candidates and share the same validation cost. Replacing the fourth candidate alone changed the two new tasks' average return by −.000003 [−.000023, +.000017]. Changing the entire budget allocation relative to direct MSE gave +.001444 [+.001188, +.001700]. These quantities address different questions. In tracking, neither menu chose its adaptive slot.
+
+The direct contrast on the familiar set was −.000285. A paired percentile bootstrap across 10,000 draws gave a pointwise interval of approximately [−.000592, −.000006], while the protected t interval crossed zero. Both resampling method and multiplicity differ. We retain the protected result for inference. The sign of the budget change on the new pair reverses when tracking is omitted. Resampling seeds cannot address that source of uncertainty.
+
+Paper A's calibration screen offers another example. Five prespecified comparisons passed against a baseline that changed with noise scale. The gate lost .00106 on average to the same always-recalibrate comparator across all scales. A conditional success claim and a portfolio-level comparison must not be interchanged.
+
+### Audit limits
+
+[Online evaluation budgets](https://proceedings.mlr.press/v162/kurenkov22a.html) and [statistical reporting](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html) motivate these checks. We do not claim a new statistical test. Our archival summaries reuse experiments reported in A and B. A standalone audit paper would need independent implementations and a prospective benchmark beyond this project.
+
+### Proposed independent test (not yet run)
+
+Freeze comparator menus, search budgets and environment weights before any new test. Repeat the analysis in two independent codebases. Report paired seed differences within tasks and resample task families separately. Compare fixed-reference results with conditional contrasts and publish all exclusions. With too few task families, report task-specific estimates without claiming population transfer.

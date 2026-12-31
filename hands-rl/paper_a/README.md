@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**[A161–A164 · 延迟测量和等预算补验](decision/supplement/README.md)** · [可检索报告](decision/report.html) · 到达时刻预测在单一模型中提高平均收益。11 个任务的等预算对照未证实替换候选有稳定收益。
+
 **[论文 B · 面向动作决策的价值学习](decision/paperB.pdf)** · [A · 主动感知](decision/paperA.pdf) · [C · 公平性审计](decision/paperC.pdf) · [20 轮复审](decision/README.md) · [离线汇报](decision/report.html)。六项预设比较两项正向。新增任务对 MSE 的收益来自排队控制，开发任务输给分任务调好的固定模型。
 
 **[论文 A · DVA-RL](dva/paper.pdf)** · [离线汇报](dva/report.html) · [历史成果分级](dva/history.md) · [16 组消融和 51 次新训练](dva/README.md)。测量时机偏好反转时，购买仍可能亏损。配平后未证实协同收益，Hopper 追加复验未确认优势。

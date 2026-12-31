@@ -1,12 +1,14 @@
 # Can decision-aware critic selection outperform prediction-based tuning?
 
-**Paper B · Research manuscript · simulation · A160**
+**Paper B · Research manuscript · simulation · A160–A164**
 
 ### Abstract
 
 An estimated action contrast can become more accurate without improving decisions. We examine two responses. First, a projected critic loss suppresses predictable state-only residuals in PPO, SAC and TD3. A 36-fit pilot on Pendulum and Hopper finds mixed effects. Second, a fitted control procedure takes a prediction-selected critic as reference, scores alternative decisions using held-out randomized feedback and restricts replacement when prediction error deteriorates.
 
 Across 96 new training replicates per task, average return on seven development environments differed from validation MSE by −0.000351. A task-tuned fixed critic beat our procedure by 0.004058. On two new environments, our procedure gained 0.000252 against MSE. All of this gain arose on the queue task. Harvest made identical decisions. The procedure did not establish superiority to hard replacement. Two of six protected contrasts support positive effects.
+
+An equal-budget follow-up on eleven tasks isolates the contribution of one candidate. Neither task group shows a clear benefit from replacing that candidate. On tracking, validation improves returns without ever choosing our proposed rule.
 
 **Interpretation.** A prediction check prevented many unsupported changes but often reproduced the baseline. The sensitivity to the comparator and task mix is more reproducible than a general benefit of adaptive selection. We propose a testable estimator and publish failures alongside successes. The fitted procedure was not transplanted into the three neural optimizers.
 
@@ -149,3 +151,38 @@ The proposal to test further is a specific combination of paired directional sco
 We follow the emphasis on uncertainty in [Agarwal et al.](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html). The reported intervals condition on the chosen simulators. There are only two new task equations, and no inference over a task population. We did not run a full sweep of high-update neural algorithms. We report no hardware result or journal ranking.
 
 **Reproducibility.** The decision directory includes per-seed returns and traces, solver snapshots, the local lock, development reviews, the six primary contrasts, and scripts for verification. Papers A and C reuse the A160 results for mechanism and audit analyses. They are companion studies without independent replication credit.
+
+---
+
+## Follow-up · separating evaluation access from algorithm choice
+
+The R20 analysis used two styles of fixed tuning. A161 instead gives two selectors equal access to closed-loop calibration trajectories. [Kurenkov and Kolesnikov](https://proceedings.mlr.press/v162/kurenkov22a.html) motivate making policy-selection budgets explicit. [Xie and Jiang](https://proceedings.mlr.press/v139/xie21d.html) discuss model selection with batch value functions. Our test uses a simulator with fresh rollouts and does not implement their offline algorithms.
+
+**Design.** Both selectors fit 6,144 randomized transitions per stage for 12 stages. Their menus contain the same three fixed ridge policies. Slot four is either validation MSE or the A160 veto rule. Each candidate receives 512 validation paths of length 12. Select the largest mean validation return with fixed candidates winning ties. A separate, equally costly reference fits 8,192 transitions per stage without policy validation. Training plus selection costs 98,304 transitions per arm. Computational effort and access type still differ. Validation paths within a menu are coupled by common innovations.
+
+**Evaluation.** Freeze choices before evaluating 2,048 new paths per seed. We used 128 independent replicate indices for each of eleven tasks. The nine earlier tasks are familiar. The two new equations model reference tracking and energy storage. In tracking, the action shifts error while a stochastic target velocity perturbs it. In storage, two bids trade stored energy against exogenous price fluctuations. Both share the binary-action interface and feature family. Their novelty does not make them independent physical engines.
+
+We prespecified three contrasts within each task set. Menu changes one slot. Budget replaces full MSE with the veto menu and also changes validation access. Direct compares full veto against full MSE. Costs exclude the common final evaluation. The new family does not supersede R20.
+
+---
+
+## Follow-up results · attribution under held-out rollouts
+
+![Task-specific sensitivity](menus.png)
+
+| Task set | Contrast | Net change | Simultaneous interval |
+|---|---|---:|---:|
+| Familiar | Menu | −.000017 | [−.000172, +.000137] |
+| Familiar | Budget | +.005529 | [−.002067, +.013125] |
+| Familiar | Direct | −.000285 | [−.000685, +.000116] |
+| New | Menu | −.000003 | [−.000023, +.000017] |
+| New | Budget | +.001444 | [+.001188, +.001700] |
+| New | Direct | +.000251 | [+.000186, +.000317] |
+
+Two-sided paired t intervals protect six contrasts at family error .05. No family of contrasts passed in both task sets. In tracking, the budget contrast gained .003386 and the direct contrast gained .000549. In storage both were negative (−.000498 and −.000047). The new-task mean reverses when tracking is removed. The two menus had identical aggregate test return in 100 of 128 new-task pairs.
+
+The veto slot was never selected on tracking, yet the budget comparison improved there. Allocating part of the simulator budget to validation can explain gains even when the proposed selector is unused. This is the clearest counterexample to attributing every gain to the decision score. A claim of a transferable selector would require repeated gains over the matched menu, independent codebases and a broader task sample.
+
+### Proposed independent test (not yet run)
+
+On Walker2d, Hopper and Ant, run a factorial comparison of critic loss and validation allocation within each of PPO, SAC and TD3. Match interaction budgets including tuning and hold out one task family for transfer. Start with 30 paired training seeds per cell, then determine confirmatory sample size using independent pilot variance. Log action changes, selection frequencies, wall time and return curves. Estimate the interaction before attributing gains to the loss.

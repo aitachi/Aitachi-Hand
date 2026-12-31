@@ -8,9 +8,9 @@ def md(s):
     return markdown.markdown(s, extensions=["tables", "fenced_code"])
 
 
-css = """summary{cursor:pointer;padding:12px;color:#165769;font-weight:bold}details{border-bottom:1px solid #cadae2}img{max-width:100%}*{box-sizing:border-box}body{margin:auto;max-width:900px;background:#eef3f5;color:#182e40;font:16px/1.62 'Microsoft YaHei',sans-serif}section{background:white;padding:5%;margin:18px auto;border-top:5px solid #00766d}h1,h2{line-height:1.25;color:#113d57}h1{font-size:30px}h3,small,a{color:#00766d}small{font-weight:bold;letter-spacing:1px}table{border-collapse:collapse;font:14px/1.6 Consolas,monospace;width:100%}td,th{padding:5px;text-align:right;border-bottom:1px solid #dae3e7}td:first-child,th:first-child{text-align:left}th{background:#163e56;color:white}tr:nth-child(even){background:#f2f7f9}blockquote{border-left:4px solid #00a58a;padding:10px;margin:0;background:#effaf7}blockquote p{margin:0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;background:#eff5f7}div{overflow:auto}a{overflow-wrap:anywhere}@page{size:A4;margin:15mm 16mm}@media print{body{background:white;font-size:14px}section{padding:10px 0;margin:0;break-after:page}section:last-child{break-after:auto}table{font-size:13px}h1{font-size:27px}}"""
+css = """summary{cursor:pointer;padding:12px;color:#165769;font-weight:bold}details{border-bottom:1px solid #cadae2}img{max-width:100%}*{box-sizing:border-box}body{margin:auto;max-width:900px;background:#eef3f5;color:#182e40;font:16px/1.62 'Microsoft YaHei',sans-serif}section{background:white;padding:5%;margin:18px auto;border-top:5px solid #00766d}h1,h2{line-height:1.25;color:#113d57}h1{font-size:30px}h3,small,a{color:#00766d}small{font-weight:bold;letter-spacing:1px}table{border-collapse:collapse;font:14px/1.6 Consolas,monospace;width:100%}td,th{padding:5px;text-align:right;border-bottom:1px solid #dae3e7}td:first-child,th:first-child{text-align:left}th{background:#163e56;color:white}tr:nth-child(even){background:#f2f7f9}blockquote{border-left:4px solid #00a58a;padding:10px;margin:0;background:#effaf7}blockquote p{margin:0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;background:#eff5f7}div{overflow:auto}a,p,li{overflow-wrap:anywhere}@page{size:A4;margin:15mm 16mm}@media print{body{background:white;font-size:14px}section:has(img){line-height:1.44}section{padding:10px 0;margin:0;break-after:page}section:last-child{break-after:auto}table{font-size:13px}h1{font-size:27px}}"""
 head = (
-    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A160 · 价值估计与控制决策</title><style>'
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A160–164 · 价值估计与控制决策</title><style>'
     + css
     + "</style>"
 )
@@ -19,7 +19,7 @@ head = (
 def doc(file, tag):
     pages = Path(file).read_text(encoding="utf8").split("\n---\n")
     v = "".join(
-        f"<section><small>A160　/　{tag}　　 {j:02} / {len(pages):02}</small>"
+        f"<section><small>A160–164　/　{tag}　　 {j:02} / {len(pages):02}</small>"
         + md(page)
         + "</section>"
         for j, page in enumerate(pages, 1)
@@ -82,6 +82,28 @@ with open("review.csv", "w", encoding="utf8", newline="") as f:
             + "</details>"
         )
 page += "</section>"
+
+page += re.sub(r'href="([\w.-]+)"', r'href="supplement/\1"', doc("supplement/README.md","补充实验"))
+for key,title in [('primary','等预算主检验'),('tasks','逐任务对照'),('delay','延迟压力测试'),('lag_tests','到达时刻预测'),('stress','尺度偏移'),('gate','校准门控')]:
+    page += '<section><h2>'+title+'</h2>'+table('supplement/'+key+'.csv')+'</section>'
+with open('supplement/files.csv', encoding='utf8') as stream:
+    records = [[r['repo'],r['revision'],r['file']] for r in csv.DictReader(stream)]
+page += """<section><h2>历史文件检索</h2><label>仓库或路径 <input id="search" type="search" placeholder="例如 decision/r20.json"></label>
+<p id="total"></p><ol id="hits"></ol></section><script>const records=""" + json.dumps(records,ensure_ascii=False).replace('<',r'\u003c') + """;
+const query=document.getElementById('search'), hits=document.getElementById('hits');
+function render(){
+ const term=query.value.trim().toLowerCase();
+ const matches=records.filter(([repo,rev,file])=>(repo+'/'+file).toLowerCase().includes(term));
+ document.getElementById('total').textContent=matches.length+' / '+records.length+' 项，最多显示前 50 项。点击在线查看固定版本。';
+ hits.replaceChildren();
+ for(const [repo,rev,file] of matches.slice(0,50)){
+  const row=document.createElement('li'),link=document.createElement('a');
+  link.href='https://github.com/aitachi/'+repo+'/blob/'+rev+'/'+file.split('/').map(encodeURIComponent).join('/');
+  link.textContent=repo+'/'+file;row.append(link);hits.append(row);
+ }
+}
+query.addEventListener('input',render);render();</script>"""
+
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="msedge")
     pg = browser.new_page()
@@ -104,6 +126,8 @@ with sync_playwright() as p:
         pg.set_viewport_size(dict(width=width, height=800))
         assert pg.evaluate("document.documentElement.scrollWidth") <= width
     assert pg.evaluate("Array.from(document.images).every(i=>i.naturalWidth>0)")
+    pg.fill('#search','decision/r20.json')
+    assert pg.locator('#hits a').count()==1
     browser.close()
 import pymupdf
 

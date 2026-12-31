@@ -1,0 +1,1 @@
+{"round":16,"tasks":["brake","stock","sense","swing","heat"],"target":"paired","refit":true,"host":"local","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":8192,"eta":1.5,"reference":"mse","eval":1024,"reason":"冻结参数，将每阶段样本和评估轨迹翻倍，比较预测基线、固定混合与整步替换，保留分任务负值。"}

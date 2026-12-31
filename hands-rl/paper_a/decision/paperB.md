@@ -1,0 +1,151 @@
+# Can decision-aware critic selection outperform prediction-based tuning?
+
+**Paper B · Research manuscript · simulation · A160**
+
+### Abstract
+
+An estimated action contrast can become more accurate without improving decisions. We examine two responses. First, a projected critic loss suppresses predictable state-only residuals in PPO, SAC and TD3. A 36-fit pilot on Pendulum and Hopper finds mixed effects. Second, a fitted control procedure takes a prediction-selected critic as reference, scores alternative decisions using held-out randomized feedback and restricts replacement when prediction error deteriorates.
+
+Across 96 new training replicates per task, average return on seven development environments differed from validation MSE by −0.000351. A task-tuned fixed critic beat our procedure by 0.004058. On two new environments, our procedure gained 0.000252 against MSE. All of this gain arose on the queue task. Harvest made identical decisions. The procedure did not establish superiority to hard replacement. Two of six protected contrasts support positive effects.
+
+**Interpretation.** A prediction check prevented many unsupported changes but often reproduced the baseline. The sensitivity to the comparator and task mix is more reproducible than a general benefit of adaptive selection. We propose a testable estimator and publish failures alongside successes. The fitted procedure was not transplanted into the three neural optimizers.
+
+### Motivation
+
+The earlier A159 paid-pilot experiment reduced contrast MSE by 67.2% through cross-fitting. Net improvement over unadjusted greedy remained uncertain. That result concerns pilot estimation. This paper asks whether changing the critic or selecting its action component improves simulated control. It uses new simulations and makes no hardware claim.
+
+---
+
+## Projection in the deep critic
+
+Let e be the vector of current prediction errors with bootstrapped targets treated as constants. Stack standardized minibatch states and an intercept into X. The pilot changes the squared loss to
+
+```
+P = X (XᵀX + 0.05 n I)⁻¹ Xᵀ
+L = eᵀ (I − 0.65 P) e / n.
+```
+
+By the singular value decomposition all eigenvalues of P lie in [0,1). Hence 0.35 MSE ≤ L ≤ MSE. Holding X fixed, the gradient with respect to predictions is 2(I−0.65P)e/n. The implementation detaches Pe and differentiates a linear surrogate with the same value and first derivative. This does not preserve the Hessian. We tested the first derivative against the explicit matrix form.
+
+A state-only error cancels in action contrasts at a fixed state. Reducing the influence of predictable residual components is therefore plausible. In a replay buffer actions correlate with states, so a state projection can suppress useful action differences as well. A PPO value baseline does not represent an action gap. Its intervention is a separate control for the specificity of the mechanism.
+
+---
+
+## A local decision criterion with one observed action
+
+Let Y be a reward plus discounted common continuation, with two possible actions A ∈ {−1,+1} randomized uniformly. Define g(x) as half the difference between conditional target means. For b estimated outside a validation sample, Z = A(Y−b(X)) satisfies E[Z|X] = g(X). Expanding conditional expectations gives
+
+```
+E[h² − 2hZ | X] = (h−g)² − g²
+E[−s sign(h) Z | X] = −s |g| + 2s |g| 1{wrong}.
+```
+
+Here s is a positive scale computed on training data. For a tie take sign(0)=−1 in deployment. The displayed identity assumes no ties or consistent tie breaking. A convex mixture with coefficient λ thus scores squared contrast error and cost-weighted decision mistakes on comparable scales. This argument holds for a fixed candidate before selection. It says nothing about post-selection unbiasedness.
+
+For two candidates, only sign disagreements contribute to the second loss difference. With common state and innovation, a policy improvement can depend on a small subset of contexts. For any fixed g, expected one-step regret is bounded by twice the square root of expected squared gap error by Cauchy–Schwarz. A tighter upper bound need not improve the realized decision.
+
+---
+
+## What can carry across time?
+
+Let V* denote an optimal finite-horizon value and let Ṽ be the common continuation used to train gap scores. If the next-stage sup norm error is at most ε, the gap error introduced by replacing V* with Ṽ is at most γε, since the gap is half a difference of two expectations.
+
+For the policy induced by h, telescope optimal one-step losses along its own occupancy. Writing dᵗ for this occupancy and μᵗ for the sampling distribution, if the density ratio dᵗ/μᵗ exists and is bounded by Cᵗ then
+
+```
+J* − J(h) ≤ 2 Σₜ γᵗ [
+  sqrt(Cᵗ E_{μᵗ}[(hₜ − g̃ₜ)²]) + γ εₜ₊₁ ].
+```
+
+Indeed, a wrong sign incurs twice the absolute optimal half-gap, which cannot exceed twice the absolute prediction error relative to the optimal half-gap on those cases. Apply the triangle inequality, then change measure in the squared term. Terminal continuation error is zero.
+
+This is a conditional diagnostic bound. Our generative sampler covers the interior of a square. Clipping and closed-loop dynamics may create boundary mass or leave that square, violating coverage. We do not estimate the constants or claim a global guarantee. An estimator may improve on held-out one-step samples yet induce worse future states.
+
+---
+
+## Decision-aware replacement with a prediction check
+
+Use the rich fixed critic at the next stage for a common Bellman target. On one half of the current data, fit three ridge models with identical 16 state features and 16 action interactions. Let h be the vector of half-gap estimates. The baseline j minimizes validation squared prediction error, and b is the state component of the reference-penalty fit. For each candidate k define a validation loss
+
+```
+Lₖ = (hₖ² − 2 hₖ Z)/2 − s sign(hₖ) Z/2
+Dₖ = Lₖ − Lⱼ
+Rₖ = mean(Dₖ) + 0.5 SE(Dₖ).
+```
+
+Take the lowest R, retaining j unless its challenger k has R below −10⁻¹⁰. Define B = max(0, −min R). Define the step by
+
+```
+β = B / [B + 0.1 mean((hₖ − hⱼ)²) + 10⁻¹⁰].
+```
+
+If the paired validation MSE increase of k exceeds twice its estimated standard error, set β to zero. Refit on all samples. Deploy the sign of (1−β)hⱼ + βhₖ. The hard control takes a full step whenever allowed. The unprotected ablation omits the prediction check. A fixed blend averages the MSE winner with the unpenalized mixed-loss winner.
+
+The design couples the movement size to a paired decision score. This is a research proposal. Both selection and screening reuse validation cases. The standard errors are tuning heuristics, not confidence guarantees. Refitting can change the sign pattern used to select the move. The main comparison therefore measures test rollouts, independently of training and validation scores.
+
+---
+
+## Experiment 1 · State projection in deep control
+
+SB3 2.9.2 ran Pendulum-v1 and Hopper-v5 with two 128-unit hidden layers and observation normalization. Each of the six cells used three fresh matched training seeds. PPO collected 600,064 steps per fit in 16 environments with 128-step rollouts and six epochs. SAC and TD3 collected 600,000 steps per fit and updated once per 16 transitions after warm-up. Total collection was 21,600,768 steps. Each fit used 32 evaluation episodes.
+
+![Deep pilot](motors.png)
+
+The projected loss was applied to the PPO value baseline or both off-policy critics. Actor losses retained their standard definitions. Pendulum mean changes were −3.85, −0.61 and −1.36 for PPO, SAC and TD3. Hopper changes were −180.44, +434.00 and +163.66. All six descriptive 95% paired t intervals include zero. For Hopper–SAC one pair gained 1,449 while another lost 259.
+
+Small samples, a low update-to-data ratio and distinct task hosts constrain this pilot. We retain the raw traces and policy weights. Neither a positive Hopper mean nor a larger number of fitted-control seeds resolves the uncertainty in a neural algorithm.
+
+---
+
+## Experiment 2 · Fitted control and frozen comparisons
+
+We use finite-horizon fitted Q iteration with twelve stages, discount 0.97 and binary actions. State components are independent error-function transforms of standard Gaussian draws during training. A generative simulator returns one realized outcome for each randomized query. Evaluation starts from the same sampling law and then follows closed-loop dynamics. All policies share noise streams. Different stage samples are independent.
+
+For each stage, ridge regression uses the state basis in world.py and its interactions with the action sign. The continuation always uses all training data at penalty 0.002. Candidates vary the current half-gap fit. Final penalties are 0.02, 0.00002 and 0.002. A selector fits on half the data, scores on the rest, then refits. The fixed critic uses the full data.
+
+Development included braking, inventory, paid sensing, swing control, heating, switching and a short binary-torque pendulum. The pendulum step matched Gymnasium on 300 sampled inputs, but horizon, initial states and action set differ from the neural benchmark. Two new equations model replenishing biomass and service queues. Each is trained from scratch. This tests transfer of a rule, not zero-shot transfer of learned policies.
+
+R20 uses 8,192 transitions per stage and 1,024 test rollouts per task-seed. There are 96 seeds per task. Multiple readouts on the same transitions, including redundant fixed references, are not independent fits. The primary comparisons use two-sided paired t intervals with family error 0.05 across six contrasts. Our lock file was local. Task means have different scales and equal weights. Individual task contrasts are descriptive.
+
+---
+
+## Results · Fixed tuning is a demanding baseline
+
+![Protected contrasts](primary.png)
+
+| Task set | Comparator | Change | Simultaneous interval |
+|---|---|---:|---:|
+| Development | Validation MSE | −.000351 | [−.000997, +.000296] |
+| Development | Fixed | −.004058 | [−.004727, −.003390] |
+| Development | Hard | +.000045 | [−.000069, +.000159] |
+| New | Validation MSE | +.000252 | [+.000140, +.000365] |
+| New | Fixed | +.000728 | [+.000567, +.000889] |
+| New | Hard | −.000021 | [−.000056, +.000013] |
+
+Fixed means a different penalty for each familiar task chosen on R19. For the two new tasks we used the globally best R19 fixed setting. These have different tuning privileges. Fixed is not an oracle reselected from R20.
+
+Across all nine tasks the proposed procedure beat the conventional 0.002 reference by 0.04275 on average but trailed validation MSE by 0.00022. Baseline choice changes the narrative. Positive findings on two pooled new tasks do not establish broadly reliable improvement.
+
+---
+
+## Attribution and failure analysis
+
+![Changes and replacement frequencies](tasks.png)
+
+The unprotected proposal lost 0.367 on the binary pendulum in R17 relative to MSE. All 48 training pairs lost. This task subsequently informed design. The prediction check reduced movement to about 1.04% of seed-stage combinations on that task in R20. Relative to MSE the final gap was still −0.00443. The contrasts involve different rounds and cannot alone establish causality. The matched ablation is available in r20_stats.csv under paired.
+
+On harvest the procedure always kept the MSE coefficients. It trailed the standard 0.002 penalty by 0.02375. On queue it gained 0.000505 over MSE but trailed standard 0.002 by 0.001541. The positive protected contrast on the new pair therefore depends on which frozen comparator was specified.
+
+The strongest rival on a development task can be a static penalty adapted to its geometry. On heating our method gained 0.00145 over validation MSE but lost 0.01872 to a task-tuned fixed penalty. These reversals motivate reporting reference selection and decision movement jointly.
+
+---
+
+## Positioning, limitations and next tests
+
+[Action-gap operators](https://arxiv.org/abs/1512.04860) address imperfect value approximation. [Action-centered contextual bandits](https://pmc.ncbi.nlm.nih.gov/articles/PMC5719505/) and [semiparametric bandits](https://arxiv.org/abs/1803.04204) motivate removing nuisance baselines. [Smart Predict, then Optimize](https://arxiv.org/abs/1710.08005) separates prediction error and decision cost. The component ideas have precedents. We do not claim priority for residualization, shrinkage, or the regret identity.
+
+The proposal to test further is a specific combination of paired directional scoring, a step based on improvement relative to movement and a prediction check. The hard-step comparison has not isolated a gain from shrinkage. A natural next study would randomize the regularization grid on independent task families and separate the candidate selection sample from the check. The decision rule also needs testing inside a continuous-action actor update, where a uniform binary action contrast cannot be assumed.
+
+We follow the emphasis on uncertainty in [Agarwal et al.](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html). The reported intervals condition on the chosen simulators. There are only two new task equations, and no inference over a task population. We did not run a full sweep of high-update neural algorithms. We report no hardware result or journal ranking.
+
+**Reproducibility.** The decision directory includes per-seed returns and traces, solver snapshots, the local lock, development reviews, the six primary contrasts, and scripts for verification. Papers A and C reuse the A160 results for mechanism and audit analyses. They are companion studies without independent replication credit.

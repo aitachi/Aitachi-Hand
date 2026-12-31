@@ -1,0 +1,1 @@
+{"round":18,"tasks":["brake","stock","sense","swing","heat","relay","pendulum"],"target":"veto","refit":true,"host":"local","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":8192,"eta":1.5,"reference":"mse","eval":1024,"reason":"若候选预测误差比 MSE 优胜者高出一个配对标准误则拒绝更新。摆杆已转为开发任务。"}

@@ -1,0 +1,1 @@
+{"round":15,"tasks":["brake","stock","sense","swing","heat"],"target":"paired","refit":true,"host":"local","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":4096,"eta":1.5,"reference":"mse","reason":"以预测误差优胜者为锚，对每个候选扣配对标准误，按净改进与差值移动的比例缩小替换幅度。"}

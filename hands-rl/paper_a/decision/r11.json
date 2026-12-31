@@ -1,0 +1,1 @@
+{"round":11,"tasks":["brake","stock","sense","swing","heat"],"target":"path","refit":true,"host":"local","frac":0.5,"seeds":32,"eta":1.5,"reason":"用中等惩罚并将10%的调整代价加入目标，同时增加训练样本，检查强模型变好后是否仍有收益。","cost":0.1,"n":4096}

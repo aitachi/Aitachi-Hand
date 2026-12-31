@@ -1,0 +1,1 @@
+{"round":12,"tasks":["brake","stock","sense","swing","heat"],"target":"path","refit":true,"host":"local","frac":0.5,"seeds":32,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":4096,"eta":1.5,"cost":0.1,"reason":"保留16维差值特征，比较不同正则强度。允许在原模型与弱正则间按动作改变的证据选择。"}

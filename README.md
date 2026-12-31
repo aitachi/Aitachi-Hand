@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper B · Decision-aware critic selection](hands-rl/paper_a/decision/paperB.pdf)** · [A · Sensing](hands-rl/paper_a/decision/paperA.pdf) · [C · Baseline audit](hands-rl/paper_a/decision/paperC.pdf) · [20 rounds](hands-rl/paper_a/decision/README.md) · [Report](hands-rl/paper_a/decision/report.html). Two of six contrasts favored the proposal. The gain over MSE on new tasks came entirely from queue control. Task-tuned fixed critics won on the development set.
+
 **[Paper A · DVA-RL](hands-rl/paper_a/dva/paper.pdf)** · [Report](hands-rl/paper_a/dva/report.html) · [Evidence ledger](hands-rl/paper_a/dva/history.md) · [16 ablations and 51 new motor fits](hands-rl/paper_a/dva/README.md). Timing preference reversed while sensing still lost value. Matched comparisons did not establish synergy or a reliable critic gain.
 
 **[Paper A · Decision weighting and transfer rejection](hands-rl/paper_a/regret/paper.pdf)** · [Report](hands-rl/paper_a/regret/report.html) · [27 deep runs](hands-rl/paper_a/regret/README.md). Small positive drive effects missed the primary threshold and passed a separate follow-up. Static late sensing matched protected Fetch transfer.

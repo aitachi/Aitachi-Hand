@@ -1,0 +1,1 @@
+{"round":10,"tasks":["brake","stock","sense","swing","heat"],"target":"path","refit":true,"host":"local","frac":0.5,"seeds":32,"reason":"把惩罚从一个标准误加至两个，检查是改善决策还是退回固定策略。","eta":2,"reference":"switch"}

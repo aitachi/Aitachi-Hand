@@ -1,0 +1,1 @@
+{"round":4,"tasks":["brake","stock","sense"],"target":"guard","refit":true,"host":"local","reason":"对相对丰富模型的验证损失差加一个配对标准误，检验减少不必要更换的代价。","reference":"blend","seeds":32}

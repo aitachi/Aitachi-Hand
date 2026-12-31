@@ -1,0 +1,1 @@
+{"round":14,"tasks":["brake","stock","sense","swing","heat"],"target":"blend","refit":true,"host":"local","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":4096,"eta":1.5,"reference":"mse","reason":"用同时包含强、中、弱正则的三候选集测试等权差值与动作损失，对照相同候选的验证 MSE。"}

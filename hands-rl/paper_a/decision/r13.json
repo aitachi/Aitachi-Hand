@@ -1,0 +1,1 @@
+{"round":13,"tasks":["brake","stock","sense","swing","heat"],"target":"path","refit":true,"host":"local","frac":0.5,"seeds":32,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":4096,"eta":0.25,"cost":0.1,"reference":"mse","reason":"只放宽标准误惩罚至四分之一，验证摆动是否因拒绝过多而损失。"}

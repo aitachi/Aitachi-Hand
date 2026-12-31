@@ -1,0 +1,1 @@
+{"round":2,"tasks":["brake","stock","sense"],"target":"blend","host":"local","reason":"在独立制动、库存、付费感知环境，比较差值误差与决策方向混合选择，保留全样本强对照。"}

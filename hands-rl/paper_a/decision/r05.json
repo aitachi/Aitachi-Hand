@@ -1,0 +1,1 @@
+{"round":5,"tasks":["brake","stock","sense"],"target":"blend","refit":true,"host":"local","reason":"感知上单独按符号选择表现较好，将符号损失占比从一半升为八成，检查库存的取舍。","lam":0.8,"seeds":32,"reference":"mse"}

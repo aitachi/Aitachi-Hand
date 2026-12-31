@@ -1,0 +1,1 @@
+{"round":9,"tasks":["brake","stock","sense","swing","heat"],"target":"path","refit":true,"host":"local","frac":0.5,"seeds":32,"reason":"引入九点路径，只计入改变动作的样本。对收益减去一个标准误和归一化移动代价，检查五任务负迁移。"}

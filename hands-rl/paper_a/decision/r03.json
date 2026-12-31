@@ -1,0 +1,1 @@
+{"round":3,"tasks":["brake","stock","sense"],"target":"blend","refit":true,"host":"local","reason":"保持验证选择规则不变，选完后全样本重新拟合全部候选，检查与固定模型差距。"}

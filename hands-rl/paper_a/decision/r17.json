@@ -1,0 +1,1 @@
+{"round":17,"tasks":["relay","pendulum"],"target":"paired","refit":true,"host":"wen03","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":8192,"eta":1.5,"reference":"mse","eval":1024,"reason":"冻结方法，首次在带切换代价的继电控制和二值扭矩短时摆杆上验证；不得与连续 Gym 任务合并。"}

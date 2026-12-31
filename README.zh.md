@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[论文 B · 面向动作决策的价值学习](hands-rl/paper_a/decision/paperB.pdf)** · [A · 主动感知](hands-rl/paper_a/decision/paperA.pdf) · [C · 公平性审计](hands-rl/paper_a/decision/paperC.pdf) · [20 轮复审](hands-rl/paper_a/decision/README.md) · [离线汇报](hands-rl/paper_a/decision/report.html)。六项预设比较两项正向。新增任务对 MSE 的收益来自排队控制，开发任务输给分任务调好的固定模型。
+
 **[论文 A · DVA-RL](hands-rl/paper_a/dva/paper.pdf)** · [离线汇报](hands-rl/paper_a/dva/report.html) · [历史成果分级](hands-rl/paper_a/dva/history.md) · [16 组消融和 51 次新训练](hands-rl/paper_a/dva/README.md)。测量时机偏好反转时，购买仍可能亏损。配平后未证实协同收益，Hopper 追加复验未确认优势。
 
 **[论文 A · 动作后悔值和迁移拒绝](hands-rl/paper_a/regret/paper.pdf)** · [离线报告](hands-rl/paper_a/regret/report.html) · [27 次深度训练和历史发现评估](hands-rl/paper_a/regret/README.md)。驱动仿真首批未通过优越性检验，独立复验达到微小正收益。Fetch 回退与固定晚测持平。

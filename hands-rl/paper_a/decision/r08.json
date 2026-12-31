@@ -1,0 +1,1 @@
+{"round":8,"tasks":["swing","heat"],"target":"adaptive","refit":true,"host":"wen01","reason":"冻结上一轮比例，在未参加调整的摆动和热控方程检查迁移，分别对比全量模型与验证基线。","seeds":32,"frac":0.5}

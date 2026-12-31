@@ -1,0 +1,1 @@
+{"round":20,"tasks":["brake","stock","sense","swing","heat","relay","pendulum","harvest","queue"],"target":"veto","refit":true,"host":"local","frac":0.5,"seeds":96,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":8192,"eta":1.5,"reference":"mse","eval":1024,"tol":2,"reason":"按 lock20.md 独立复验，增加从未调参的生物量采收与排队控制。六项同时检验，不根据结果调整。"}

@@ -1,0 +1,1 @@
+{"round":19,"tasks":["brake","stock","sense","swing","heat","relay","pendulum"],"target":"veto","refit":true,"host":"local","frac":0.5,"seeds":48,"width":[16,16,16],"ridges":[0.02,0.00002,0.002],"n":8192,"eta":1.5,"reference":"mse","eval":1024,"tol":2,"reason":"放宽预测误差容限至两个标准误，统计真正替换率。仅用本轮三档固定正则的回报为最终复验选出每任务固定对照。"}

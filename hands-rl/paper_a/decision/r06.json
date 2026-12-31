@@ -1,0 +1,1 @@
+{"round":6,"tasks":["brake","stock","sense"],"target":"adaptive","refit":true,"host":"local","reason":"验证集估计从16维到6维动作差值的最优插值，在改进的一阶项扣除半个标准误。","seeds":32}

@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A168 · seven sequential simulation studies**
+**Research manuscript · A169 · nine sequential simulation studies**
 
 ### Abstract
 
@@ -10,9 +10,11 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending.
+
 ### Contribution and limits
 
-We link three questions formerly studied separately: the effective lifetime of a reading, its influence on learning, and the interpretation of comparator-dependent gains. The main result is a testable distinction between learning a useful value of information and beating a particular reference. The final threshold policies use stage-wise regression, not neural SAC. All results are from simulation. This is a working paper without external replication or peer review.
+We link three questions formerly studied separately: the effective lifetime of a reading, its influence on learning, and the interpretation of comparator-dependent gains. The main result is a testable distinction between learning a useful value of information and beating a particular reference. We distinguish threshold learning from neural sensor training. All results are from simulation. This is a working paper without external replication or peer review.
 
 ---
 
@@ -230,3 +232,138 @@ Networks have two 32-unit SiLU layers. [PPO](https://arxiv.org/abs/1707.06347) u
 [Active measuring with delayed negative effects](https://arxiv.org/abs/2510.14315) considers consequences of measurements on future outcomes. The [April 2026 preprint on intermittent information](https://arxiv.org/abs/2604.13255) addresses dynamic regret under limited updates. [A December 2026 Sensors study](https://doi.org/10.3390/s26247806) separates sensor requests from reconstruction quality. Our focus is the price support of reference rules and the gap between delivery, control and net utility. We do not establish novelty by the size of the evaluation.
 
 See [Agarwal et al.](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html) for uncertainty in RL evaluation. Reproduction instructions, data tables, all exclusions and held-out comparisons accompany the manuscript in the synthesis directory.
+
+---
+
+## A169 · Pricing a measurement in the loss tail
+
+An increase in average return need not protect bad trajectories. For episode loss L and tail mass β=.10, use the upper tail of losses, equivalently the negative lower tail of returns. Our objective mixes mean loss and static CVaR with weight λ.
+
+```
+Jλ(π) = minη E[(1−λ)L + λ{η + (L−η)₊ / β}].
+Φη(z) = (1−λ)z + λ(z−η)₊ / β.
+```
+
+### A finite-horizon Bellman identity
+
+For fixed η, let z track cumulative undiscounted loss and h the observation history. Put V_H(h,z)=0 and write ℓ for the next loss, including billed delivery. Then
+
+```
+V_t(h,z) = min_a E[ Φη(z+ℓ) − Φη(z)
+                    + V_{t+1}(h′,z+ℓ) | h,z,a ].
+```
+
+Summing increments recovers Φη(L)−Φη(0). For a controller observing the augmented history the initial objective adds back Φη(0)+λη before minimization over η. Under partial observability the recursion requires a sufficient history or belief. Static CVaR is not obtained by applying a new CVaR to every one-step target. In particular, this identity is not a guarantee about an unaugmented neural critic.
+
+### Relation to recent work
+
+[Muni et al., ICML 2026](https://proceedings.mlr.press/v306/muni26a.html) develop a dense, contractive operator for static CVaR. [Predictive CVaR Q-learning, ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a42c1a3dfbd802c699ab04322249b495-Abstract-Conference.html) derives a predictive tail recursion. Our finite-horizon telescoping argument is elementary. We use it to isolate how paying for a reading moves an episode across a loss threshold. We do not reproduce either paper's optimality guarantees.
+
+---
+
+## The fee can move a path into the tail
+
+Let X₀ and X₁ denote total losses under no receipt and receipt, removing only the current fee. Both include the past and later charges. Hold future behavior and η fixed. The current quote c is independent of potential losses before the order. Define B = E[X₀−X₁], A = E[(X₀−η)₊−(X₁−η)₊]/β. The savings from delivery are
+
+```
+Gλ(c) = (1−λ)(B−c) + λ(A−Kη(c))
+Kη(c) = E[(X₁+c−η)₊−(X₁−η)₊]/β
+      = ∫₀ᶜ Pr(X₁ > η−s) ds / β.
+```
+
+The last equality integrates a hinge derivative, including mass at the boundary via one-sided derivatives. K is convex, nondecreasing and 1/β-Lipschitz. The risk charge includes paths newly crossing η, which a fixed surcharge based on initial tail membership misses. For λ<1 the gain decreases at least as fast as 1−λ. If gain estimates are uniformly accurate to ε, any clipped zero-crossing threshold differs from the true threshold by at most ε/(1−λ) on a shared price interval. This follows by comparing the sign at points farther than that distance. We have not certified ε for the fitted policies.
+
+### Estimation and limitations
+
+We estimate B and A using (p−D)/[p(1−p)] times centered outcomes with delivery probability p and indicator D. Estimate K from delivered trajectories weighted by D/p on 55 equally spaced prices from 0 to .54. Linear interpolation of an exact convex curve overestimates it; population interpolation error is at most .01/(4β) by the hinge form. This bound does not cover sampling error. Use the first 4,096 paths of the last 80 collections for η and centering, then 16,384 for effects. Coefficients pool stages separately over a changing training policy. The deployment rule is a surrogate, not a solution of the augmented Bellman equation.
+
+---
+
+## Three MuJoCo locomotion systems
+
+We use Gymnasium 1.2.3 and MuJoCo 3.3.7 models for Hopper-v5, Walker2d-v5 and Ant-v5. Twenty-seven fixed motor controllers come from A159, one per system, algorithm and seed (38100–38102). We train 27 new sensor policies. The motor weights do not change. No transfer of actors across systems is tested.
+
+### Information and action contract
+
+A purchase reveals current velocities to the motor network, otherwise their normalized values are zero. Ant contact inputs are fixed at physical zero. Positions are always available. The measurement network receives the first two position features after removing root translations, their vector norm and mean absolute value, squared first coordinate, price and remaining horizon fraction. It does not see velocity. The actor issues effort u in [0,1] with receipt probability .1+.8u. A receipt, not a request, triggers the fee. Prices are uniform on [.01,.18] during training.
+
+Each decision advances four physics frames on Hopper and Walker2d, five on Ant. All 16 decisions advance physics even in unhealthy states. Utility is a quarter of forward speed clipped to [−4,4], less .01 times mean squared motor action, .5 per unhealthy state and the realized fee. Thus this short sensor benchmark differs from the standard return and termination rules. It does not measure learned gait quality. We verified 270 one-step transitions against the corresponding Gymnasium systems from matched states and actions.
+
+### Collection
+
+Each fresh sensor actor gets 602,112 decisions (147 batches of 256 trajectories), with three matched draws per system and algorithm. The actor and critic networks use two 32-unit SiLU layers. Learning rate is .002. PPO uses 441 full-batch passes. SAC has 588 actor updates; TD3 has 294. Standard neural learners optimize discounted reward (.97). A separate stage calibration uses complete undiscounted episodes. This is a deployment test on the same trained actors, not a separate risk-sensitive motor optimizer.
+
+---
+
+## What the risk comparison holds fixed
+
+At each stage, mix 25% neural effort and 75% binary recommendation before the common probability map. The mean recommendation uses B>c. The risk recommendation uses positive G with λ=.5 and β=.1. Both use the same historical training paths, with stage-specific but state-marginal estimates. Quantile and threshold do not adapt during testing. No policy receives a free current velocity. We retain the original actor as a descriptive check.
+
+### Comparators and uncertainty
+
+For each trained pair, a rule family chooses never, always, first eight decisions or price below .095 on 200 nominal validation paths. Selection maximizes the average of the mean and the lower-decile mean. The rule receives additional validation choices. Fixed rule recommendations are subject to the same probability map. Draw 400 common episodes each at original, double and triple price, report mean and the average of the lowest 40 returns separately in each regime, then average these numbers. The resulting tail statistic differs from the CVaR of the pooled mixture.
+
+Two-sided paired t intervals use three draws per cell and a Bonferroni family of 36 contrasts. A cell wins only if both endpoints improve over both the mean hybrid and the selected rule. Episode-level resampling cannot manufacture new training seeds. With two degrees of freedom the intervals are extremely sensitive to the assumptions. A directional count is not a claim of statistical superiority.
+
+### Why price shift matters
+
+A training-time cap and an unlimited purchase rule can be observationally identical up to the training ceiling. We keep fee inputs untruncated during deployment. The later grid experiment also decouples grid design from price support. This diagnostic differs from [Shen et al., ICML 2026](https://proceedings.mlr.press/v306/shen26m.html), which addresses out-of-distribution action evaluation in offline learning. The [December 2026 GIRO preprint](https://arxiv.org/abs/2612.31814) studies uncertainty in learned transitions. Our price shifts leave simulator equations fixed.
+
+---
+
+## Locomotion results · a mixed tail response
+
+![Paired return changes in nine cells](locomotion.png)
+
+Each bar is a point estimate across three paired fits. Against the mean hybrid, both endpoints rose for Hopper PPO, Hopper TD3 and Walker2d PPO. Both fell for Hopper SAC, Walker2d SAC and Walker2d TD3. In Ant the tail improved at a mean cost for all three algorithms. Against the selected rule, Ant TD3 gained .0186 mean but lost .0861 in the tail.
+
+### What the intervals allow
+
+None of 36 adjusted lower bounds exceeded zero. For Hopper PPO the apparent mean advantage of .1001 over the mean hybrid came from just one positive pair and the simultaneous interval was [−2.659, 2.859]. Its tail advantage was positive for all three pairs, yet the interval was [−5.816, 6.276]. The 16,257,024 training steps increase exposure within runs. They cannot resolve between-controller uncertainty.
+
+These results motivate a separate high-replication experiment on smaller systems. It isolates a stage estimator and a comparator design choice. It does not validate transfer of the trained neural policies.
+
+---
+
+## Separating grid resolution from price exposure
+
+We returned to the two modified paid-velocity systems with 30 new draws per system and paired training prices [.01,.10] and [.01,.20]. A fixed grid always had the same maximum .20. We crossed 16 time cutoffs with 8 or 16 positive gates, using 294 or 147 episodes per schedule. A finer grid therefore trades precision for coverage. Two searches ranked schedules by mean or mean plus half the lower-decile return. Extending the highest gate to infinity must leave primary predictions unchanged. We checked this identity before interpreting triple-price results.
+
+### Policy update
+
+At each stage choose delivery with probability ε or 1−ε according to the threshold, ε in {.15,.30}. Estimate a separate threshold for each λ in {0,.10,.25,.50}. Remove the immediate fee, subtract a past-loss hinge from the tail term and center outcomes with the other half batch. Divide weighted sums by the live count plus three. Invert the empirical charge with nine bisections on [0,.6]. Average thresholds with step 1/min(batch,24) and past empirical loss quantiles with step 1/min(batch,10), indexing from one. A moving quantile and changing future policy can bias the fitted crossing.
+
+Each of 960 threshold fits uses 602,112 slots including absorbing steps. Per draw each family selects between two options by mean plus half the lower-decile return on 2,000 nominal validation paths. Use 2,000 fresh common paths per regime. Average endpoints equally over nominal, double-price and faster starts. Triple price and one-step stale velocities are separate diagnostics. Compare λ=.25 to zero and to the fine grid using 16 Bonferroni-adjusted paired t intervals, 29 degrees of freedom. Test weights were fixed before training.
+
+---
+
+## Conditional gains and a failed generalization
+
+![Mean and lower-decile changes with simultaneous intervals](charge.png)
+
+Differences favor λ=.25 to the right of zero. Only narrow-price CartPole passed all four contrasts. Versus zero weight its mean rose .00518 [.00281,.00755] and its lower decile rose .10065 [.08866,.11264]. Against the fine grid the changes were .01395 [.00965,.01825] and .06255 [.03743,.08767]. The fee rose from .12656 to .19125 against zero weight. Positive net returns relative to a comparator need not imply lower spending.
+
+With broader training, CartPole gained .02326 in the tail but lost .02701 on average against zero weight. Under one-step stale readings in the narrow setting, the mean contrast was −.00757 despite a .11170 tail gain. The latter contrast is descriptive and uses different evaluation paths from nominal.
+
+Pendulum lost on both endpoints against both references in both settings. In narrow training, fees rose from .42408 to .94734 versus zero weight. The .52326 increase exceeded the .49666 drop in net mean. This accounting identifies excess spending relative to physical benefit, without identifying the estimator error responsible.
+
+---
+
+## What changed when the benchmark changed?
+
+For agent A and grid G let D = A − G in each regime. The change in advantage when widening training support is ΔD = ΔA − ΔG. The decomposition below fixes the fine grid and uses the average over the three primary profiles. Values are rounded after differencing.
+
+| System and endpoint | Δ agent | Δ grid | Δ advantage |
+|---|---:|---:|---:|
+| Pendulum mean | −.0073 | +.0451 | −.0524 |
+| Pendulum tail | −.0069 | +.3340 | −.3409 |
+| CartPole mean | −.0359 | −.0335 | −.0024 |
+| CartPole tail | −.0195 | +.0147 | −.0341 |
+
+In Pendulum, the large change in relative tail performance is mostly a grid effect even with a fixed price ceiling. By comparison, replacing the narrow coarse grid with the fine grid changed its mean from −1.66058 to −1.65478. Matched simulator slots do not match the variance of schedule selection. Neither decomposition identifies a unique causal mechanism.
+
+### Implications for the combined paper
+
+The evidence supports reporting the information contract, extrapolation rule, cost and tail together. A uniform risk penalty has no demonstrated cross-task advantage. The Bellman identity explains how a fee can change tail membership, but the experiments learn pooled time thresholds, omit cumulative loss at deployment and do not optimize the full belief state. There is no finite-sample safety guarantee.
+
+A decisive replication should freeze the continuation policy during calibration, separate quantile drift from threshold error, match spending, include a never-buy option in both grids and jointly train long-horizon motor and measurement policies. Power the replication from independent controller draws and reserve unseen dynamics for confirmation.

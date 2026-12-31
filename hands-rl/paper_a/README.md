@@ -1,6 +1,6 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
-**[A168 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [七轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 时间阈值在两项改造任务中提高平均回报，最差一成回报下降。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [九轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，九组运动任务尚未通过联合检验。
 
 **[A167 · SAC 信号先验复验](decision/prior_sac/README.md)** · [论文 B](decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

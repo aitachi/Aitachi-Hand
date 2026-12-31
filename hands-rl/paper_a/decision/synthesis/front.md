@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · nine sequential simulation studies**
+**Research manuscript · A169 · ten sequential simulation studies**
 
 ### Abstract
 

@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · nine sequential simulation studies**
+**Research manuscript · A169 · ten sequential simulation studies**
 
 ### Abstract
 
@@ -367,3 +367,36 @@ In Pendulum, the large change in relative tail performance is mostly a grid effe
 The evidence supports reporting the information contract, extrapolation rule, cost and tail together. A uniform risk penalty has no demonstrated cross-task advantage. The Bellman identity explains how a fee can change tail membership, but the experiments learn pooled time thresholds, omit cumulative loss at deployment and do not optimize the full belief state. There is no finite-sample safety guarantee.
 
 A decisive replication should freeze the continuation policy during calibration, separate quantile drift from threshold error, match spending, include a never-buy option in both grids and jointly train long-horizon motor and measurement policies. Power the replication from independent controller draws and reserve unseen dynamics for confirmation.
+
+---
+
+## A169.3 · Can timing help at exactly matched expenditure?
+
+Recent peer-reviewed work studies delayed adverse effects of measuring [Gao et al., AISTATS, May 2026](https://proceedings.mlr.press/v300/gao26d.html) and model-based policies for random observation delays [Karamzade et al., L4DC, June 2026](https://proceedings.mlr.press/v331/karamzade26a.html). We isolate the effect of reordering purchases. We assume known fixed latency and do not estimate a latent dynamics model.
+
+### Coupling argument
+
+Remove the state-dependent neural component in all arms. At stage j the A169.1 risk table maps quote C to a delivery probability pⱼ(C) of .1 or .9. For independent uniform coins U, let Dⱼ = 1[Uⱼ < pⱼ(Cⱼ)]. Rotate the schedule and its paired quote and coin by k positions. Using i = (j−k) mod 16 gives
+
+```
+D′ⱼ = 1[Uᵢ < pᵢ(Cᵢ)] = Dᵢ
+Σⱼ C′ⱼ D′ⱼ = Σᵢ Cᵢ Dᵢ.
+```
+
+Validation picks k independently of the test stream. Exchangeability preserves the quote and coin law. Every paired difference in mean net return is therefore a physical utility difference. Lower-tail memberships can still change across policies, so the same cancellation need not hold for the difference of tail means. The coupling fails for endogenous prices, early stopping or purchases conditioned on physical history.
+
+### Sensor delay
+
+Each purchase costs its current price. At one-step delay the motor uses current positions and the previous reading if available. The first decision has no reading and a final order is wasted. For fixed continuation and nonnegative fees a terminal order has no physical benefit, so an unrestricted optimal policy would minimize its probability. Rotation alone cannot generally eliminate this waste.
+
+---
+
+## Phase correction under one-step delay
+
+For each frozen controller and latency, maximize mean plus bottom-decile mean on 100 nominal episodes per offset. Compare the chosen offset with the original and a uniformly random offset on 400 new paths at each of two prices (nominal and doubled). Average regime-specific endpoints. Each dot represents a controller and diamonds show three-controller averages.
+
+![Selected versus original under delay](phase.png)
+
+Both point estimates improved in nine of nine cells against random timing but only six against the original schedule. Hopper SAC and Ant PPO lost on both against the original. Ant SAC lost .0271 mean while gaining .2290 in the tail. All three Ant TD3 controllers selected offset 15, equivalent to advancing one step with wraparound. Mean contrasts were −.0572, +.1950 and +.4965. One controller also lost .2069 in the tail.
+
+No lower bound among 18 simultaneous paired t intervals exceeded zero (family .05, df=2). Selection uses extra validation simulations. Across 216,000 validation and test trajectories, paired counts agreed exactly and bills differed by at most 4.77e−7. A separate queue replay matched both nominal latency conditions. This is a timing diagnostic on reused controllers. It does not establish an improvement in the learning algorithms.

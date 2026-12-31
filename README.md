@@ -6,7 +6,7 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A169 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [Nine studies](hands-rl/paper_a/decision/synthesis/README.md) · Risk weighting improved both endpoints in one of four stabilizer settings. No joint win across nine locomotion comparisons.
+**[A169 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [Ten studies](hands-rl/paper_a/decision/synthesis/README.md) · Risk weighting improved both endpoints in one of four stabilizer settings. At matched spend, delay-aware timing improved both estimates in six of nine cells without a confirmed joint win.
 
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.
 

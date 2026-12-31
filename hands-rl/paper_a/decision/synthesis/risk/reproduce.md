@@ -19,3 +19,9 @@ Run from the parent synthesis directory in an isolated copy. Keep the first-roun
 ## Deployment constraints
 
 Training and test schedules are independent and adaptive across studies. No enterprise or journal review has been performed. The data enable conditional verification, not an assertion of journal ranking. Run the next trial from fresh seeds after reviewing failure modes, never overwriting the archived outputs.
+
+## Matched timing audit
+
+In synthesis/risk, run python phase_stats.py with SciPy. Use the CUDA and MuJoCo environment for python phase_replay.py to check all nine nominal cells against an alternative one-slot queue on the same physics implementation. To reproduce from scratch in a separate copy, retain data/ and omit phase/. Run python phase.py and then phase_stats.py. The local pre-evaluation lock was generated on Windows under code page 936. The UTF-8 plan text was decoded as cp936 for hashing and re-encoded as UTF-8. The audit explicitly reproduces that legacy transformation for phase.md only. On a UTF-8 system use the same explicit encoding in the sha helper for that plan during a fresh run and expect a new script digest. The original locked sources remain unchanged.
+
+Axes for y are latency, nominal/double, motor, original/selected/uniform phase, path, and net return/bill/count. Validation omits the price axis and compares all 16 offsets. One controller is one paired observation, irrespective of the number of simulator calls.

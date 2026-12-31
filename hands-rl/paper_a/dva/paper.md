@@ -213,3 +213,22 @@ We crossed five source and five deployment reliabilities on 128 new blocks using
 For a block let Aᵢ be the decision to enable high-warning purchases at calibration level i, and Gⱼ the test gain of following high at level j. The recovery is (Aⱼ−Aᵢ)Gⱼ. Summing over all ordered unequal pairs and dividing by K(K−1) yields the sample covariance of A and G across K levels. This identity explains why average recovery can be positive even when replacement hurts in some cells.
 
 Average recovery was +0.00954 [0.00781, 0.01127] for declines and +0.00728 [0.00565, 0.00891] for increases. Matched linear beat skipping by 0.00511 [0.00370, 0.00651] but its difference from matched greedy was 0.00077 [−0.00026, 0.00180]. Intervals protect four paired tests at family error 0.05. Thus calibration transport loss replicated in both directions. Superiority over both controls failed. Calibration labels were free in this simulation.
+
+---
+
+## 13 · Paying for calibration with one outcome per trial
+
+A simulator can score buying and skipping for the same case. A deployed learner usually sees one outcome. We used 160 fresh blocks at shock 0.35 and zero delay. Each block averaged the 20 unequal source–target reliability pairs. The old linear gate used 1,152 historical paired draws. Refresh randomized half the high warnings (rounded down) among 1,152 current pilot contexts to buy late. The remaining 9,216 contexts used the selected gate. Every purchase cost one point. Scores include pilot outcomes. The historical log was a common sunk resource.
+
+Greedy opened when the difference of observed arm means exceeded one point. Guard additionally required a margin of 1.645 standard errors. A privileged diagnostic instead used both potential outcomes on the same high-warning cases. All three shared pilot actions and charges.
+
+| Greedy minus reference | Difference | Simultaneous interval |
+|---|---:|---:|
+| Old linear gate | +0.00117 | [−0.00037, +0.00270] |
+| Always skip | −0.00289 | [−0.00461, −0.00118] |
+| Guard | −0.00223 | [−0.00379, −0.00067] |
+| Privileged greedy | −0.00609 | [−0.00782, −0.00436] |
+
+Two-sided paired block intervals protect four contrasts at family error 0.05. Practical recovery failed. The pilot averaged 143.41 purchases and −5.53 total points relative to skipping. Deployment alone averaged −0.00266 per context. Removing pilot accounting alone cannot explain the loss.
+
+Let D be test gain from always following high, and A and P the observed and privileged binary gates. The total difference per context equals (8/9)(A−P)D because pilot terms cancel. Thus the information penalty here measures changed decisions, holding charges fixed. It does not establish that every single-outcome estimator must lose. Results concern frozen motors, one pilot budget and one feedback design.

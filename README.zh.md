@@ -6,7 +6,7 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，等支出调整时机后九组运动任务中六组点估计双升，未通过联合检验。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十一轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，迁移到 12 个留出的 Hopper PPO 控制器时，调时策略全部落后于两种调优对照。
 
 **[A167 · SAC 信号先验复验](hands-rl/paper_a/decision/prior_sac/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

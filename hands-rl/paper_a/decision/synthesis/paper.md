@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · ten sequential simulation studies**
+**Research manuscript · A169 · eleven sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors.
 
 ### Contribution and limits
 
@@ -400,3 +400,41 @@ For each frozen controller and latency, maximize mean plus bottom-decile mean on
 Both point estimates improved in nine of nine cells against random timing but only six against the original schedule. Hopper SAC and Ant PPO lost on both against the original. Ant SAC lost .0271 mean while gaining .2290 in the tail. All three Ant TD3 controllers selected offset 15, equivalent to advancing one step with wraparound. Mean contrasts were −.0572, +.1950 and +.4965. One controller also lost .2069 in the tail.
 
 No lower bound among 18 simultaneous paired t intervals exceeded zero (family .05, df=2). Selection uses extra validation simulations. Across 216,000 validation and test trajectories, paired counts agreed exactly and bills differed by at most 4.77e−7. A separate queue replay matched both nominal latency conditions. This is a timing diagnostic on reused controllers. It does not establish an improvement in the learning algorithms.
+
+---
+
+## A169.4 · The purchase deadline
+
+Suppose a paid reading ordered at stage t arrives after d decisions, with t+d ≥ H. Suppose it cannot affect actions or physical outcomes before termination and has no residual value. Couple two policies using the same uniform coin and all earlier actions. Let one replace the last purchase probability p by the admissible floor p₀. For nonnegative price c, the paired return increment is
+
+```
+R′ − R = c 1{p₀ ≤ U < p} ≥ 0.
+E[R′ − R | c,p] = c(p−p₀).
+```
+
+Both expected return and lower-tail mean are monotone under this ordering. Equivalently, the terminal Bellman continuation is independent of the receipt and the hinge-adjusted loss is nondecreasing in the bill. This proves weak dominance for a known deadline only. Same-step utility, carryover to another episode or a terminal estimation bonus can invalidate the coupling.
+
+### Why test transfer separately?
+
+[Laouar et al., April 1, 2026 preprint](https://arxiv.org/abs/2604.01434) use information value to economize on planning branches. [Zaccaria et al., October 15, 2026 preprint](https://arxiv.org/abs/2610.21548) analyze constrained partially observed learning with finite memory. Our calculation concerns a paid physical observation with fixed latency. It supplies no general learning guarantee.
+
+We average the three Hopper PPO risk tables before transfer to 12 different archived DVA motors (38110–38121). These were held out from A169.1–3, but used in earlier work. No neural weights change. For each motor choose separately among 16 table rotations, 16 prefix lengths or 16 price ceilings by mean plus lower-decile return on 100 common nominal paths per option. Each family caps the terminal probability at .1. Search slots match. Prior learning costs and realized bills differ.
+
+---
+
+## A deadline correction does not rescue transfer
+
+Test each frozen option on 500 common paths per motor and price. Average the nominal and double-price statistics equally. Tail denotes the average of the worst 50 returns per profile. All values below refer to the same one-step delay.
+
+| Schedule | Mean | Tail | Bill | Orders |
+|---|---:|---:|---:|---:|
+| Selected rotation | .4822 | −.3668 | .5612 | 6.59 |
+| Selected prefix | .8931 | .3704 | .5686 | 4.01 |
+| Selected price ceiling | .7970 | .0367 | .4208 | 3.82 |
+| Unshifted | .4363 | −.4128 | .5914 | 6.92 |
+| Advance by one | .4463 | −.4055 | .5683 | 6.62 |
+| Rotation without terminal cap | .4505 | −.4024 | .5929 | 7.00 |
+
+The cap removed 5,814 orders over 18,000 paired paths including triple price, leaving every physical return unchanged. Its primary mean gain of .0317 equals its fee saving. Yet all 12 motors lost to each tuned control on both primary endpoints. The rotation minus prefix mean was −.4110 [−.6347, −.1872] and tail −.7372 [−1.4476, −.0267]. Against the ceiling these were −.3148 [−.4632, −.1664] and −.4035 [−.7018, −.1052]. Intervals use paired t statistics with 11 degrees of freedom and Bonferroni family .05. The two-sided exact sign test gives 2/4096 per endpoint under independent fair signs.
+
+The prefix earned .4184 more physical utility at .0074 extra cost. Triple-price net means also favored the prefix (.3154) over rotation (−.0255). Eight motors selected a zero-length prefix, retaining the .1 floor. A mismatch in purchase volume is plausible. The next test should vary volume independently of timing and include rejection of the pooled prior. These results concern one archived motor family and a short custom horizon.

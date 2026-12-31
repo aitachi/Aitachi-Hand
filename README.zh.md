@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[A166 · SAC 四组消融](hands-rl/paper_a/decision/factorial/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 策略惩罚提高 0.10948，追加奖励修正提高 0.00864，未证实超加性协同。
+
 **[A165 · 未知动力学下的主动测量](hands-rl/paper_a/decision/paperA.pdf)** · [20 轮复审与复算](hands-rl/paper_a/decision/joint/README.md) · PPO、SAC、TD3 的平均与尾部回报均优于各自神经网络基线，仍低于标称解析规则。
 
 **[A161–A164 · 延迟测量和等预算补验](hands-rl/paper_a/decision/supplement/README.md)** · [可检索报告](hands-rl/paper_a/decision/report.html) · 到达时刻预测在单一模型中提高平均收益。11 个任务的等预算对照未证实替换候选有稳定收益。

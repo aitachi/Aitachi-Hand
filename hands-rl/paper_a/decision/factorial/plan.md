@@ -1,0 +1,7 @@
+# A166 · local plan before execution · 2026-12-31 18:24 +08
+
+One SAC experiment only. A165 could not separate the actor regret loss from correction of the critic reward. Hypothesis: at fixed learning rate .002 the actor term improves return even without correction. Test whether correction adds to that term and whether the two interact positively. No assumption of synergy.
+
+Reuse A165 R20 code and seven known regimes, no outcomes or weights. Fresh CPU generator seed 3166911, 10 distinct draws for network initialization, noise and replay per arm in one vectorized stream, matched across four cells. Final evaluation generator seeds 4166911 + 10000 j with j=1 through 7 (j=0 validation ignored). 4,000 episodes each. CPU two threads because all four GPUs busy. 602,112 transitions, 588 actor updates per fit, 40 fits. No learning-rate search or early stopping. Same domain randomization, guard and clipping. Order cells 00, 01, 10, 11 where first bit is reward correction and second is actor regret.
+
+Equal-weight seven regimes within pair. Four two-sided paired t intervals at family .05 Bonferroni on net return: 01−00, 10−00, 11−01, interaction 11−01−10+00. Require positive lower bound for any positive claim. No evidence of difference does not establish equivalence. Report lower-decile mean and fees, pair wins and per-regime changes descriptively, including all losses. Additional sign-flip sensitivity. No independent task transfer or tuning superiority claim.

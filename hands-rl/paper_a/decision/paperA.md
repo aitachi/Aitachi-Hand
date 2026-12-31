@@ -237,3 +237,5 @@ A policy can reduce fees and improve its own lower tail while still allocating i
 ### Reproducibility
 
 See the joint directory for the local plan, per-round sources, validation picks, paired metrics, actor weights and checks. Training was local on a laptop RTX 3070 using PyTorch 2.5.1. Paired networks occupy separate slices of a batch with a shared generator seed per algorithm and distinct random draws per slice. These are not 30 separate processes. Only aggregate episode statistics were retained. No robot or MuJoCo transfer is claimed.
+
+**Follow-up A166.** With SAC at one fixed learning rate, the combined policy saved .11693 in non-fee cost against a validation-selected signal rule but spent .35275 more. Under degraded signals both costs rose. This exploratory check uses new paths on the same equations. See Paper B for the four-cell experiment.

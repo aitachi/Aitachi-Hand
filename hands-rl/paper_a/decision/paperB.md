@@ -1,6 +1,6 @@
 # Can decision-aware critic selection outperform prediction-based tuning?
 
-**Paper B · Research manuscript · simulation · A160–A164**
+**Paper B · Research manuscript · simulation · A160–A166**
 
 ### Abstract
 
@@ -9,6 +9,8 @@ An estimated action contrast can become more accurate without improving decision
 Across 96 new training replicates per task, average return on seven development environments differed from validation MSE by −0.000351. A task-tuned fixed critic beat our procedure by 0.004058. On two new environments, our procedure gained 0.000252 against MSE. All of this gain arose on the queue task. Harvest made identical decisions. The procedure did not establish superiority to hard replacement. Two of six protected contrasts support positive effects.
 
 An equal-budget follow-up on eleven tasks isolates the contribution of one candidate. Neither task group shows a clear benefit from replacing that candidate. On tracking, validation improves returns without ever choosing our proposed rule.
+
+In a separate SAC factorial experiment the actor penalty alone gained .10948. Reward correction added .00864. The interaction interval included zero and a simple sensing rule still led on mean return.
 
 **Interpretation.** A prediction check prevented many unsupported changes but often reproduced the baseline. The sensitivity to the comparator and task mix is more reproducible than a general benefit of adaptive selection. We propose a testable estimator and publish failures alongside successes. The fitted procedure was not transplanted into the three neural optimizers.
 
@@ -186,3 +188,49 @@ The veto slot was never selected on tracking, yet the budget comparison improved
 ### Proposed independent test (not yet run)
 
 On Walker2d, Hopper and Ant, run a factorial comparison of critic loss and validation allocation within each of PPO, SAC and TD3. Match interaction budgets including tuning and hold out one task family for transfer. Start with 30 paired training seeds per cell, then determine confirmatory sample size using independent pilot variance. Log action changes, selection frequencies, wall time and return curves. Estimate the interaction before attributing gains to the loss.
+
+---
+
+## A166 · Does the SAC actor need reward correction?
+
+The previous sensing experiment combined two interventions. To distinguish them, we reran the same four-stage simulator on fresh training draws. The action buys a fraction u of a noisy reading for a fixed disturbance controller. The observation includes the system state, volatility proxy, warning, price and previous effort. We evaluate net return after fees.
+
+### Mechanism
+
+Fit q(u) = A + Bu + Cu² from logged transitions using ridge regression on state and action features. Let E denote a running mean absolute error. The reward intervention adds .4 clip(loss − q(u), −4, 4)/(1 + 3E) to the training reward using previous coefficients. The actor intervention adds a local regret penalty to the SAC actor loss at the deterministic mean action, using the latest coefficients.
+
+```
+b = clip(−B / (2C), 0, 1)  for C > .01
+penalty = .5 clip(q(u) − q(b), 0, 1) / (1 + E)
+```
+
+Outside the curvature gate the penalty is zero. With an interior minimum the unclipped gap is C(u−b)². At a boundary it also contains (B+2Cb)(u−b). This penalty favors consequential changes in effort. A local quadratic need not capture the delayed value of sensing.
+
+### Matched factorial experiment
+
+Cross both switches at a fixed learning rate .002. Each arm fits the local model to its own experience. The switches govern its use. Ten matched initializations share external noise, initial parameters and replay indices within each block. Each fit gets 602,112 steps and 588 actor updates. Both critics use a shared target with entropy coefficient .04. We use all final actors without validation selection. The earlier two-rate comparison remains separate.
+
+The CPU run used two threads because four GPUs were occupied. This is one vectorized run with distinct draws from generator seed 3166911. All seven regimes are reused. No original policies, trajectories or test outcomes enter the estimates.
+
+---
+
+## The actor term improves SAC on its own
+
+Each actor was evaluated on 4,000 fresh paths per regime. First average seven regime scores within a training draw. Then compute differences between cells. Four two-sided paired t intervals use a Bonferroni family error of .05. The ten training blocks, rather than individual episodes, are the units of analysis.
+
+| Contrast | Return difference | Adjusted interval | Positive pairs |
+|---|---:|---:|---:|
+| Actor only vs base | +.10948 | [.06385, .15511] | 10/10 |
+| Reward only vs base | +.01386 | [.00422, .02350] | 9/10 |
+| Both vs actor only | +.00864 | [.00269, .01459] | 9/10 |
+| Interaction | −.00522 | [−.01222, .00177] | 3/10 |
+
+The interaction subtracts the reward effect without the actor intervention from the reward effect with it. The combined intervention improved over actor-only training, yet the interval for superadditivity crossed zero. Neither equivalence nor antagonism is established. The actor-only contrast also increased mean lower-decile return by .34728 and reduced spending by .06126 descriptively.
+
+### A failure against a simple policy
+
+On the same paths, a post hoc policy used clip(k |v| w, 0, 1), choosing k from {.5, 1} on validation. Its return was −2.18099 versus −2.41681 for the combined policy. The neural policy reduced mean non-fee cost by .11693 but increased spending by .35275. Under degraded signals it lost .68796 in return, with higher costs in both components. The rule received a validation choice and the neural cells had fixed hyperparameters. This is a diagnostic, outside the four primary tests.
+
+### Interpretation
+
+The clearest improvement within SAC comes from penalizing costly actions. This separate experiment does not rescue the earlier fitted critic selector. All four cells used the same simulator and update density. The data cannot establish a result for another optimizer, a separate physical system or a wider hyperparameter search.

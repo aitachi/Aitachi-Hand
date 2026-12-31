@@ -83,3 +83,5 @@ Paper A's calibration screen offers another example. Five prespecified compariso
 ### Proposed independent test (not yet run)
 
 Freeze comparator menus, search budgets and environment weights before any new test. Repeat the analysis in two independent codebases. Report paired seed differences within tasks and resample task families separately. Compare fixed-reference results with conditional contrasts and publish all exclusions. With too few task families, report task-specific estimates without claiming population transfer.
+
+**A166 audit.** Four fixed-rate SAC arms shared ten new draws. Reward correction added .00864 to actor-only training but the interaction interval [−.01222, .00177] included zero. Superiority to one component alone does not establish synergy. The additional signal rule had a validation choice and is excluded from the four-test family.

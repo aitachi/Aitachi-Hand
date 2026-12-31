@@ -1,6 +1,12 @@
-# A160–A165 ｜ 价值估计更准，控制决策就会更好吗？
+# A160–A166 ｜ 价值估计更准，控制决策就会更好吗？
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
+
+## A166 ｜ SAC 的增益来自哪里？
+
+[四组消融与失败案例](factorial/README.md) · [配对统计](factorial/tests.csv) · [复算数据](factorial/paired.csv)
+
+仅策略惩罚 +0.10948，追加奖励修正 +0.00864。交互效应区间跨零，不能确认协同。联合方案在事后对照中仍比简单信号规则低 0.23582。10 组新配对复用七个工况，未新增独立任务。
 
 ## A165 ｜ 20 轮主动测量实验
 

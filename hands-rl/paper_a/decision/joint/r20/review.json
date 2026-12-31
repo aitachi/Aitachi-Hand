@@ -1,0 +1,1 @@
+{"decision":"Stop after round 20. Neural mean and lower tail improved within all three optimizers. All three remain below nominal structural control. Reversal harms PPO. SAC and TD3 trail fixed effort in the post hoc check.","next":null}

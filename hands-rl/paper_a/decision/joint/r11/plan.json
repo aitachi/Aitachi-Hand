@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"SAC won four pairs but reversal lost. Add shared reversal and volatility randomization to both arms; isolate replay indices per seed. Start PPO.","algs":["ppo"],"blend":0.4,"guard":3,"robust":0.2}

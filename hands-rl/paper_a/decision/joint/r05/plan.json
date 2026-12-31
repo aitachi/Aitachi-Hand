@@ -1,0 +1,1 @@
+{"risk":0.1,"cut":1,"reason":"TD3 loses on all four tasks. Complete the weak penalty screen with SAC.","algs":["sac"]}

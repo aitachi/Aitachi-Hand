@@ -1,0 +1,153 @@
+"""One round only. Independent batched MLPs, common paths across arms."""
+import torch as t, math, json,time,sys,copy,csv,hashlib
+from pathlib import Path
+D="cuda"
+t.set_num_threads(1)
+t.backends.cuda.matmul.allow_tf32=True
+r=int(sys.argv[1])
+out=Path(f"r{r:02}")
+if r>1:
+ prev=json.loads(Path(f"r{r-1:02}/review.json").read_text())
+ assert prev["next"]==sys.argv[2]
+out.mkdir()
+cfg=json.loads(sys.argv[2])
+(out/"plan.json").write_text(sys.argv[2])
+(out/"source.txt").write_text(hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+S=cfg.get("seeds",4)
+K=S*4
+H=4
+B=1024
+N=147
+F=7
+def rand(n):return t.randn(S,n,1,device=D).repeat(4,1,1)
+def uni(n):return t.rand(S,n,1,device=D).repeat(4,1,1)
+def arms(vals):return t.tensor(vals,device=D).repeat_interleave(S)[:,None,None]
+treat=arms([0.,0.,1.,1.])
+lr=arms([.0007,.002,.0007,.002])
+class Net(t.nn.Module):
+ def __init__(self,f):
+  super().__init__()
+  self.p=t.nn.ParameterList()
+  for i,j in [(f,32),(32,32),(32,1)]:
+   self.p.extend([t.nn.Parameter((t.randn(S,i,j,device=D)*math.sqrt(1.6/i)).repeat(4,1,1)),t.nn.Parameter(t.zeros(K,1,j,device=D))])
+ def forward(self,x):
+  for i in (0,2,4):
+   x=t.bmm(x,self.p[i])+self.p[i+1]
+   if i<4:x=t.nn.functional.silu(x)
+  return x
+class Adam:
+ def __init__(self,*nets):
+  self.p=[p for net in nets for p in net.parameters()]
+  self.m=[t.zeros_like(p) for p in self.p];self.v=[t.zeros_like(p) for p in self.p];self.i=0
+ def step(self,loss):
+  self.i+=1
+  gs=t.autograd.grad(loss,self.p)
+  with t.no_grad():
+   for p,m,v,g in zip(self.p,self.m,self.v,gs):
+    m.lerp_(g,.1);v.lerp_(g.square(),.001)
+    p.sub_(lr*(math.sqrt(1-.999**self.i)/(1-.9**self.i))*m/(v.sqrt()+1e-8))
+def act(x,det=False):
+ mu=pi(x)
+ if det:return mu.tanh()
+ logstd=(mu*0-.65) if alg=="ppo" else log_sigma(x).clamp(-3,1)-.6
+ e=rand(mu.shape[1])
+ z=mu+e*logstd.exp()
+ a=z.tanh()
+ return a,(-.5*e.square()-logstd-(1-a.square()+1e-6).log())
+def q(net,x,a):return net(t.cat((x,a),2))
+@t.no_grad()
+def rollout(n,task,rule=None):
+ x=.4*rand(n);v=rand(n);prev=x*0
+ data=[];cost=0;total=0
+ for j in range(H):
+  # k is hidden, warning partially predicts delivery quality
+  w=uni(n);price=.09+.28*uni(n)
+  if task=="mix":w=w*(1-treat*cfg.get("shift",0)*uni(n))
+  if task=="delay":w=w*.35
+  if task=="shock":w=w*.8
+  state=t.cat([x,x.abs(),v,v.abs(),w,price,prev],2)
+  lp=None
+  if rule is None:
+   if alg=="td3":a=(act(state,True)+.2*rand(n)).clamp(-1,1);lp=a*0
+   else:a,lp=act(state)
+  elif rule=="net":a=act(state,True)
+  else:a=rule(state)*2-1
+  u=(1+a)*.5
+  k=1.+(task=="shock")*(j>=2)*1.2
+  sig=(.12+.48*v.abs())*k
+  rho=(.2+.8*w)
+  if task=="reverse":rho=1.2-rho
+  if task=="delay":rho=rho*.4
+  shock=rand(n); reading=rho*shock+(1-rho.square()).clamp_min(0).sqrt()*rand(n)
+  x=(.65*x+sig*(shock-u*reading)).clamp(-4,4)
+  v=.7*v+.65*rand(n)
+  prev=u
+  loss=x.square()+price*u
+  cost=cost+price*u;total=total-loss
+  data.append((state,a,-loss,lp))
+ return data,total,cost
+def mean(z):return z.mean((1,2)).sum()
+def optimize(data,idx):
+ x,a,re,lp=[t.cat(z,1) for z in zip(*data)]
+ loss=-re
+ rew=re-treat*cfg["risk"]*(loss-cfg["cut"]).relu()
+ mask=t.ones_like(rew);mask[:,-B:]=0
+ xp=x.roll(-B,1)
+ if alg=="ppo":
+  with t.no_grad():
+   v=qa(x);delta=rew+.97*mask*v.roll(-B,1)-v
+   g=0;adv=[]
+   for d in reversed(delta.chunk(H,1)):
+    g=d+.97*.95*g;adv.insert(0,g)
+   adv=t.cat(adv,1);target=v+adv
+   adv=(adv-adv.mean(1,True))/(adv.std(1,keepdim=True)+1e-6)
+  for _ in range(3):
+   logp=-.5*((a.clamp(-.999999,.999999).atanh()-pi(x))*math.exp(.65)).square()+.65-(1-a.square()+1e-6).log()
+   ratio=(logp-lp).exp()
+   op.step(-mean(t.minimum(ratio*adv,ratio.clamp(.8,1.2)*adv)))
+   oq.step(mean((qa(x)-target).square()))
+  return
+ buffer[:,idx%16]=t.cat([x,a,rew,mask,xp],2)
+ for h in range(4):
+  batch=buffer.flatten(1,2)[:,t.randint(min(idx+1,16)*H*B,(2048,),device=D)]
+  xx,aa,rr,mm,yy=batch.split([F,1,1,1,F],2)
+  with t.no_grad():
+   if alg=="sac":ac,entropy=act(yy)
+   else:ac=(pt(yy).tanh()+(.2*rand(aa.shape[1])).clamp(-.5,.5)).clamp(-1,1);entropy=0
+   target=rr+.97*mm*(t.minimum(q(ta,yy,ac),q(tb,yy,ac))-.04*entropy)
+  oq.step(mean((q(qa,xx,aa)-target).square()+(q(qb,xx,aa)-target).square()))
+  if alg=="td3" and h%2==0:continue
+  if alg=="sac":
+   ac,entropy=act(xx)
+   op.step(mean(.04*entropy-t.minimum(q(qa,xx,ac),q(qb,xx,ac))))
+  else:op.step(-mean(q(qa,xx,act(xx,True))))
+  with t.no_grad():
+   for targetnet,net in [(ta,qa),(tb,qb),(pt,pi)]:
+    for p,b in zip(targetnet.parameters(),net.parameters()):p.lerp_(b,.025)
+def stats(ret,cost):
+ return t.stack((ret.mean(1),ret.topk(ret.shape[1]//10,1,largest=False).values.mean(1),cost.mean(1)),2).squeeze(1)
+for ai,alg in enumerate(cfg.get("algs",["ppo","sac","td3"])):
+ seed=830000+r*100+["ppo","sac","td3"].index(alg)
+ t.manual_seed(seed)
+ start=time.time()
+ pi=Net(F);log_sigma=Net(F);qa=Net(F+(alg!="ppo"));qb=Net(F+1)
+ ta,tb,pt=map(copy.deepcopy,(qa,qb,pi))
+ op=Adam(pi,log_sigma) if alg=="sac" else Adam(pi)
+ oq=Adam(qa) if alg=="ppo" else Adam(qa,qb)
+ buffer=t.empty(K,16,H*B,2*F+3,device=D)
+ trace=[]
+ for i in range(N):
+  data,y,c=rollout(B,"mix")
+  optimize(data,i)
+  if i%20==0 or i==N-1:trace.append([i,stats(y,c).cpu().tolist()])
+ t.cuda.synchronize()
+ elapsed=time.time()-start
+ rows={}
+ for j,task in enumerate(["valid","source","shock","delay","reverse"]):
+  t.manual_seed(seed+1000000+j*10000)
+  _,y,c=rollout(4000,task,"net")
+  rows[task]=stats(y,c).cpu().tolist()
+ assert all(math.isfinite(v) for a in rows.values() for b in a for v in b)
+ t.save(pi.state_dict(),out/(alg+".pt"))
+ (out/(alg+".json")).write_text(json.dumps(dict(seed=seed,seconds=elapsed,steps=N*B*H,trace=trace,eval=rows,updates=op.i)))
+ print(alg,round(elapsed,2),flush=True)

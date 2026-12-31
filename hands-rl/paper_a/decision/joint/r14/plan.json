@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"Positive SAC screen. Add an actual one-step execution queue and a nominal model comparator. Check TD3 transfer.","algs":["td3"],"blend":0.4,"guard":3,"robust":0.2}

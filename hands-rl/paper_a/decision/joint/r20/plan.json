@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"TD3 gain uncertain with negative reversal and lag. Freeze shared coefficient 0.5 across optimizers and include two unseen equations; require positive net and tail plus structural comparison.","seeds":30,"blend":0.4,"guard":3,"robust":0.2,"lag":0.25,"aux":0.5}

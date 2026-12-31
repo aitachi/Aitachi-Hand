@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[A165 · Learning sensing effort under hidden drift](hands-rl/paper_a/decision/paperA.pdf)** · [20 reviews and tests](hands-rl/paper_a/decision/joint/README.md) · PPO, SAC and TD3 improved against matched neural baselines but trailed a nominal model rule.
+
 **[A161–A164 · Delayed sensing and matched-budget tests](hands-rl/paper_a/decision/supplement/README.md)** · [Searchable report](hands-rl/paper_a/decision/report.html) · Delivery forecasts improve mean return in one model. Candidate replacement shows no clear gain across eleven tasks.
 
 **[Paper B · Decision-aware critic selection](hands-rl/paper_a/decision/paperB.pdf)** · [A · Sensing](hands-rl/paper_a/decision/paperA.pdf) · [C · Baseline audit](hands-rl/paper_a/decision/paperC.pdf) · [20 rounds](hands-rl/paper_a/decision/README.md) · [Report](hands-rl/paper_a/decision/report.html). Two of six contrasts favored the proposal. The gain over MSE on new tasks came entirely from queue control. Task-tuned fixed critics won on the development set.

@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"SAC penalty also lost. Fit a lagged quadratic effort model on logged data, blend 40 percent on PPO.","algs":["ppo"],"blend":0.4}

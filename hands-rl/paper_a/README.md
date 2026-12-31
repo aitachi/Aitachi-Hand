@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**[A165 · 未知动力学下的主动测量](decision/paperA.pdf)** · [20 轮复审与复算](decision/joint/README.md) · PPO、SAC、TD3 的平均与尾部回报均优于各自神经网络基线，仍低于标称解析规则。
+
 **[A161–A164 · 延迟测量和等预算补验](decision/supplement/README.md)** · [可检索报告](decision/report.html) · 到达时刻预测在单一模型中提高平均收益。11 个任务的等预算对照未证实替换候选有稳定收益。
 
 **[论文 B · 面向动作决策的价值学习](decision/paperB.pdf)** · [A · 主动感知](decision/paperA.pdf) · [C · 公平性审计](decision/paperC.pdf) · [20 轮复审](decision/README.md) · [离线汇报](decision/report.html)。六项预设比较两项正向。新增任务对 MSE 的收益来自排队控制，开发任务输给分任务调好的固定模型。

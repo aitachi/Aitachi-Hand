@@ -1,0 +1,5 @@
+# Round 20 local lock
+
+30 new paired initializations per algorithm. 602112 steps per fit and two learning rates per method. Pick per seed by validation mean + 0.1 times lower decile mean over 4000 episodes. Evaluate on 4000 fresh paired paths per regime. Equal weights over source, shock, degraded signal, reversed reliability, one-step lag and two unseen stress equations (high persistence, asymmetric stock). Simulated regime draws, not independent benchmarks. Keep both held-out results separate too.
+
+Nine two-sided paired Student intervals (Bonferroni family .05): net and lower decile difference versus tuned base per algorithm plus net versus the nominal quadratic reference per algorithm. Claim joint improvement only when both endpoints vs base have lower bounds above zero and the reference is beaten. No tuning after viewing R20. Report fees, individual regimes and 95% bootstrap sensitivity descriptively. No family-level generalization inference. Earlier rounds were exploratory. A single CUDA generator provides distinct per-network draws, replay indices independent across replicas since R11.

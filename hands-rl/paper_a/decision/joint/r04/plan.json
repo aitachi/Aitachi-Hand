@@ -1,0 +1,1 @@
+{"risk":0.1,"cut":1,"reason":"Small PPO shock gain with delay loss. Test same penalty on TD3 without changing the reward scale.","algs":["td3"]}

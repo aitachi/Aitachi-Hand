@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"Combined shaping failed on PPO. Remove penalty and check SAC under matched domain randomization.","algs":["sac"],"blend":0.4,"guard":3,"robust":0.2}

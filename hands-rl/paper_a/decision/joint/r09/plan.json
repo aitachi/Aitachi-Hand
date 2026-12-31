@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"Guard helped three PPO settings but reversal still loses. Test guarded pooling on TD3.","algs":["td3"],"blend":0.4,"guard":3}

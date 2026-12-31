@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"PPO saving came with reversal losses. Check whether SAC retains the prior randomized gain with hidden lag.","algs":["sac"],"blend":0.4,"guard":3,"robust":0.2,"lag":0.25}

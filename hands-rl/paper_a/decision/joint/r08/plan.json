@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"Tight cap lost every seed, especially reversal. Restore cap 4 and attenuate by prior batch absolute error.","algs":["ppo"],"blend":0.4,"guard":3}

@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"TD3 lost on queued sensing. Train both PPO arms with 25 percent unknown episode-level lag.","algs":["ppo"],"blend":0.4,"guard":3,"robust":0.2,"lag":0.25}

@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"PPO regret term over-saved and harmed tails. Reduce actor coefficient to 0.5 for SAC.","algs":["sac"],"blend":0.4,"guard":3,"robust":0.2,"lag":0.25,"aux":0.5}

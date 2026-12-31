@@ -1,0 +1,1 @@
+{"risk":0,"cut":1,"reason":"PPO improved pooled tail but lost source and delay. Clip residual corrections to 0.5.","algs":["ppo"],"blend":0.4,"cap":0.5}

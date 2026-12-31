@@ -1,0 +1,1 @@
+{"risk":0.035,"cut":0.9,"reason":"Residual PPO reversal cost remains. Combine weak tail shaping with the guarded estimator and shared randomization.","algs":["ppo"],"blend":0.4,"guard":3,"robust":0.2}

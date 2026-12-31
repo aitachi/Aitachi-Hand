@@ -10,7 +10,7 @@ def md(s):
 
 css = """summary{cursor:pointer;padding:12px;color:#165769;font-weight:bold}details{border-bottom:1px solid #cadae2}img{max-width:100%}*{box-sizing:border-box}body{margin:auto;max-width:900px;background:#eef3f5;color:#182e40;font:16px/1.62 'Microsoft YaHei',sans-serif}section{background:white;padding:5%;margin:18px auto;border-top:5px solid #00766d}h1,h2{line-height:1.25;color:#113d57}h1{font-size:30px}h3,small,a{color:#00766d}small{font-weight:bold;letter-spacing:1px}table{border-collapse:collapse;font:14px/1.6 Consolas,monospace;width:100%}td,th{padding:5px;text-align:right;border-bottom:1px solid #dae3e7}td:first-child,th:first-child{text-align:left}th{background:#163e56;color:white}tr:nth-child(even){background:#f2f7f9}blockquote{border-left:4px solid #00a58a;padding:10px;margin:0;background:#effaf7}blockquote p{margin:0}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}pre{padding:12px;background:#eff5f7}div{overflow:auto}a,p,li{overflow-wrap:anywhere}@page{size:A4;margin:15mm 16mm}@media print{body{background:white;font-size:14px}section:has(img){line-height:1.44}section{padding:10px 0;margin:0;break-after:page}section:last-child{break-after:auto}table{font-size:13px}h1{font-size:27px}}"""
 head = (
-    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A160–166 · 价值估计与控制决策</title><style>'
+    '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A160–167 · 价值估计与控制决策</title><style>'
     + css
     + "</style>"
 )
@@ -19,7 +19,7 @@ head = (
 def doc(file, tag):
     pages = Path(file).read_text(encoding="utf8").split("\n---\n")
     v = "".join(
-        f"<section><small>A160–166　/　{tag}　　 {j:02} / {len(pages):02}</small>"
+        f"<section><small>A160–167　/　{tag}　　 {j:02} / {len(pages):02}</small>"
         + md(page)
         + "</section>"
         for j, page in enumerate(pages, 1)
@@ -56,6 +56,12 @@ def table(path):
 
 
 page = head + doc("README.md", "中文实验报告")
+extra = doc("prior_sac/README.md","A167 · SAC 先验").replace('href="../paperB.pdf"', 'href="paperB.pdf"')
+extra = re.sub(r'href="(plan.md|tests.csv|pairs.csv|cells.csv)"',r'href="prior_sac/\1"',extra)
+extra = extra.replace('src="../priorfees.png"','src="data:image/png;base64,'+base64.b64encode(Path('priorfees.png').read_bytes()).decode()+'"')
+page += extra
+for key in ["tests","cells","pairs"]:
+    page += '<section><h2>A167 · '+key+'</h2>'+table('prior_sac/'+key+'.csv')+'</section>'
 page += doc("factorial/README.md","A166 · SAC 消融").replace('href="../paperB.pdf"', 'href="paperB.pdf"')
 page = re.sub(r'href="(plan.md|tests.csv|paired.csv|cells.csv|effects.csv|rule.csv)"',r'href="factorial/\1"',page)
 for key in ["tests","effects","cells","rule"]:

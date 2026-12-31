@@ -2,6 +2,8 @@
 
 **Paper C · Reproducibility and audit report**
 
+**A167 audit.** Two validation choices per method gave a positive penalty-by-prior interaction (.05232). The combined policy still lost to the signal rule in every paired average. An interaction contrast does not test policy superiority.
+
 ## Abstract
 
 We examine how distinct choices of comparator change the interpretation of a critic-selection experiment. The comparison uses common trajectories, three ridge penalties, a prediction-based selector, a paired decision rule and a fixed reference chosen on earlier replicates. The same final observations support a gain over one reference and a loss against another. We report the provenance and inferential limits of these contrasts, including reuse of earlier motor policies and the difference between simulation draws and training seeds.

@@ -1,6 +1,12 @@
-# A160–A166 ｜ 价值估计更准，控制决策就会更好吗？
+# A160–A167 ｜ 价值估计更准，控制决策就会更好吗？
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
+
+## A167 ｜ 信号先验能否减少过度测量？
+
+[20 组新配对与反例](prior_sac/README.md) · [六项检验](prior_sac/tests.csv) · [各工况](prior_sac/cells.csv)
+
+策略惩罚在加入先验后多改善 0.05232，但联合策略仍比信号规则低 0.24184，20 组均落后。信号退化时，测量费和非费用损失同时上升。
 
 ## A166 ｜ SAC 的增益来自哪里？
 

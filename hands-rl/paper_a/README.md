@@ -1,5 +1,7 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
+**[A167 · SAC 信号先验复验](decision/prior_sac/README.md)** · [论文 B](decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
+
 **[A166 · SAC 四组消融](decision/factorial/README.md)** · [论文 B](decision/paperB.pdf) · 策略惩罚提高 0.10948，追加奖励修正提高 0.00864，未证实超加性协同。
 
 **[A165 · 未知动力学下的主动测量](decision/paperA.pdf)** · [20 轮复审与复算](decision/joint/README.md) · PPO、SAC、TD3 的平均与尾部回报均优于各自神经网络基线，仍低于标称解析规则。

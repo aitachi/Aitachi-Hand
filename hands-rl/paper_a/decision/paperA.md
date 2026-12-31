@@ -1,8 +1,8 @@
 # The value of sensing under calibration drift
 
-**Paper A · A165 · From delayed orders to learned sensing effort**
+**Paper A · A165–A167 · From delayed orders to learned sensing effort**
 
-**New result.** In 30 paired fits per optimizer and learning rate, the combined intervention improved mean and lower-decile returns over matched PPO, SAC and TD3 baselines. All three trailed nominal model control. See pages 9–13.
+**New result.** In 30 paired fits per optimizer and learning rate, the combined intervention improved mean and lower-decile returns over matched PPO, SAC and TD3 baselines. All three trailed nominal model control. See pages 9–13. In A167, adding a signal offset to SAC still left a .24184 deficit to the signal rule. On degraded signals, both fee and non-fee losses increased (Paper B, pp. 15–16).
 
 ## Abstract
 

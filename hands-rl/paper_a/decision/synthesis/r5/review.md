@@ -1,0 +1,1 @@
+TS vs T was −.04608 on Pendulum and +.00598 on Cart. Time-only beat each strongest R4 schedule on mean net return, but the Pendulum margin was just .01106 with lower-tail change −.10016. A two-rule menu may understate schedule performance. Give a joint time and price search the full simulator budget and test new training draws.

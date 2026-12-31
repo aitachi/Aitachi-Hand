@@ -2,6 +2,8 @@
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
 
+**[A168 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [七轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 时间阈值在两项改造任务中提高平均回报，最差一成回报下降。
+
 ## A167 ｜ 信号先验能否减少过度测量？
 
 [20 组新配对与反例](prior_sac/README.md) · [六项检验](prior_sac/tests.csv) · [各工况](prior_sac/cells.csv)

@@ -6,6 +6,8 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[A168 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [七轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 时间阈值在两项改造任务中提高平均回报，最差一成回报下降。
+
 **[A167 · SAC 信号先验复验](hands-rl/paper_a/decision/prior_sac/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 
 **[A166 · SAC 四组消融](hands-rl/paper_a/decision/factorial/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 策略惩罚提高 0.10948，追加奖励修正提高 0.00864，未证实超加性协同。

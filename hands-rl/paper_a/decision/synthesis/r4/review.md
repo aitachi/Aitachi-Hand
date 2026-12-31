@@ -1,0 +1,1 @@
+Both replications beat SAC and placebo in 30/30. Pendulum loses 30/30 to early buying (-.42761), Cart loses 30/30 to cheap buying (-.09259). The fee alone cannot recover early information needs. R5 should directly learn a time-indexed willingness to pay using randomized receipts. Compare to both fixed schedules, time-only ablation and frozen R4 SAC on fresh evaluation data.

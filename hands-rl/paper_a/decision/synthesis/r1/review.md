@@ -1,0 +1,1 @@
+Review before R2. Alpha .04 vs .005 at 4 and 12 updates showed no corrected fee increase. At .04 increasing density improved mean net return by .15104 [.06006,.24203] with 10/10 positive pairs. None of the 16 sample means beat the simple rule. Keep .04 and the higher update budget. Test explicit fee subtraction within the critic, not an additional reward deduction.

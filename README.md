@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[A168 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [Seven studies](hands-rl/paper_a/decision/synthesis/README.md) · Time-dependent purchase thresholds improved mean returns on two modified control tasks, while lower-tail returns declined.
+
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.
 
 **[A166 · SAC factorial test](hands-rl/paper_a/decision/factorial/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The actor penalty gained 0.10948. Reward correction added 0.00864. No clear synergy.

@@ -6,7 +6,7 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十二轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，允许调整测量次数后平均回报超过循环调时，尚未同时超过调优对照的均值和尾部。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十三轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，跨任务验证中风险排序与均值排序在 27 个控制器中有 19 个选出相同策略。
 
 **[A167 · SAC 信号先验复验](hands-rl/paper_a/decision/prior_sac/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

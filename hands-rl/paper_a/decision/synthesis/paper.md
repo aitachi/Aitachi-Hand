@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · twelve sequential simulation studies**
+**Research manuscript · A169 · thirteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Tuning volume improved mean over rotation without a joint win.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Cross-task risk and mean rankings selected identical schedules for 19 of 27 motors.
 
 ### Contribution and limits
 
@@ -480,3 +480,46 @@ No joint win. Ranking buys 3.52 readings versus 6.60 for rotation and 3.79 for p
 The screen required strictly better mean and tail at both prices. Three motors passed, but one used k=0 for both families. Eight of twelve selected pairs had identical probability maps. Permuting iid coins preserves the law while producing finite paired differences even for identical maps. A post hoc identity check sets those differences to zero. Only two distinct switches remain, contributing +.023 mean and +.028 tail averaged over all twelve motors. The analogous price screen had raw changes of +.003 and +.001. Neither is a confirmed improvement.
 
 The next independent comparison should collapse duplicate policies before selection, preserve shared coins on identical actions and test the ordering on other motor families.
+
+---
+
+## A169.6 · When risk adjustment leaves decisions unchanged
+
+We exclude the target system from the sensor tables. For each optimizer we average the six tables from the other two systems. The 27 motor controllers are reused from A169.1. Target data select the number of promoted stages, so this is transfer with calibration. Each family offers 16 counts, from zero to all 15 useful stages. We compare transferred risk and mean rankings with chronological and midpoint-first orders.
+
+### A boundary for fixed-count decisions
+
+Write the score of stage i as bᵢ + w dᵢ. Here b is mean benefit less average price, d is tail benefit less average hinge charge, and w=1 gives the tested risk ranking. Let S contain the k highest b values. For strict initial ranks the first possible exchange occurs at
+
+```
+w* = min (bᵢ − bⱼ)/(dⱼ − dᵢ)
+     over i in S, j outside S with dⱼ > dᵢ.
+```
+
+An empty minimum is infinite. Below this boundary all selected stages still outrank all excluded stages by pairwise comparison. Above it at least one pair reverses. Equality requires tie handling. In a post hoc check, 69 of 126 interior count choices had w* above one. No equality at one occurred. This describes fixed scores, not the Bellman-optimal controller.
+
+### Coupling and cost
+
+We encode the entire schedule by its high-probability stages. Identical codes share one simulation, including at selection. All schedules share stage-indexed quotes and coins. This avoids the duplicate-policy noise seen in A169.5. [Sakib, September 21, 2026 preprint](https://arxiv.org/abs/2609.24144) studies event pairing in language agents. [Muni et al., ICML, July 2026](https://proceedings.mlr.press/v306/muni26a.html) study static CVaR Bellman operators. Our diagnostic concerns action equivalence after ranking.
+
+---
+
+## Transfer across locomotion systems
+
+Each distinct option uses 80 nominal paths per motor. Selection maximizes mean plus lower-decile return. Test on 500 new paths per distinct schedule. Reprice the same paths because purchase decisions and physical dynamics ignore fees. The mean is affine in the price multiplier. The empirical lower-decile mean is concave as the minimum over subset means of 50 paths. Neither fact guarantees a constant ordering across tariffs.
+
+| Risk minus tuned prefix | Mean | Lower decile |
+|---|---:|---:|
+| Hopper PPO | −.0610 | −.0739 |
+| Hopper SAC | +.0284 | +.0061 |
+| Hopper TD3 | +.1419 | +.1026 |
+| Walker2d PPO | +.0332 | −.0240 |
+| Walker2d SAC | −.0350 | −.1608 |
+| Walker2d TD3 | −.0103 | −.0842 |
+| Ant PPO | +.2041 | +.3283 |
+| Ant SAC | +.2341 | −.0113 |
+| Ant TD3 | +.1208 | +.0455 |
+
+Equal averages over nominal and doubled prices show four joint directional gains and three joint declines. None of 18 Bonferroni paired intervals excluded zero (family .05, df=2). Against the mean ranking, 19 of 27 selected schedules were identical. Four cells tied throughout, three lost on both endpoints and two traded mean for tail. No cell improved both. All Ant TD3 risk schedules selected zero promoted stages, so their gain over prefix cannot demonstrate useful ordering.
+
+We counted 102,480 validation and 81,000 test trajectories, excluding 9,000 batch padding slots. A direct triple-price replay of the selected risk arm agreed within 2e−7. Next, isolate decisions near the crossing on independent controllers, with a fixed calibration budget and uncertainty estimates for the score gaps.

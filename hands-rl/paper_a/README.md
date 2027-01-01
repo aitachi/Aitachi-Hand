@@ -1,6 +1,6 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [十八轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，三次新训练的 Ant PPO 运动表现不稳定，屏蔽接触力的影响随种子改变。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [十九轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，Ant PPO 的测量决策保持不变时，仅更换测试轨迹就让尾部优势转负。
 
 **[A167 · SAC 信号先验复验](decision/prior_sac/README.md)** · [论文 B](decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

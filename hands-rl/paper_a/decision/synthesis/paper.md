@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · eighteen sequential simulation studies**
+**Research manuscript · A169 · nineteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. The variance correction showed no reliable gain at a matched floor. Three new Ant PPO fits revealed fragile locomotion.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. The variance correction showed no reliable gain at a matched floor. An Ant PPO tail gain reversed on fresh test paths with unchanged calibration decisions.
 
 ### Contribution and limits
 
@@ -857,3 +857,78 @@ Against uniform, all three lower-decile differences were positive. Dropping any 
 ### Interpretation
 
 The positive direction against uniform did not establish a separate benefit of jackknife variance. The deployment contract changes both velocity access and contact input. Its effect cannot be attributed to contact removal alone. The next controlled test should train for the intended information set, retaining a full-input baseline and separating stochastic dropout from deterministic masking. Checkpoint selection must remain independent of the held-out calibration study.
+
+---
+
+## A169.12 · Training for missing contact inputs
+
+The preceding evaluation removed 78 contact-force entries from an Ant policy trained with full observations. This changed both the information available and its match to training. We now train three additional PPO controllers with these entries fixed at physical zero before normalization, preserving all 105 dimensions, rewards and action permissions. Contact forces still affect physics and reward. The fixed mask applies to both actor and critic. A constant zero feature contributes no first-layer weight gradient. Training can therefore change the optimization path as well as deployment sensitivity.
+
+### Comparisons
+
+For seeds 48210–48212 we reuse A169.11 full-input final networks and train a paired masked network for 600,064 steps each using the same PPO settings. Every evaluation uses new starts. Full/full denotes original training and test input. Full/masked tests those same weights without contact readings. Masked/masked evaluates training adapted to that deployment. We also stress both masked deployments with a one-step delay on velocity, replacing the first reading with its training mean. All conditions use standard rewards and termination on 100 paired starts per seed.
+
+[Gymnasium's Ant specification](https://gymnasium.farama.org/environments/mujoco/ant/) describes the contact observation and reward. [Stahlhofen et al., September 14, 2026 preprint](https://arxiv.org/abs/2609.15297) study adversarial missing features. [Liu et al., September 27, 2026 preprint revision](https://arxiv.org/abs/2603.18257) study intervention-based feature selection. We impose one known mask. The experiment cannot establish that contacts are irrelevant.
+
+---
+
+## Separating deployment loss from training adaptation
+
+Let R_ab be return with training input a and test input b, using F for full and M for masked. Let T denote mean return or the lower-decile mean. At identical start distributions,
+
+```
+T(R_MM) − T(R_FF)
+= [T(R_FM) − T(R_FF)] + [T(R_MM) − T(R_FM)].
+```
+
+The first bracket changes the test input only. The second changes training at the same deployment input. This arithmetic decomposition applies to separate tail functionals. Taking the worst tenth of paired differences estimates a different quantity.
+
+For a finite sample, average the paired change over the new policy's bottom set to obtain a lower bound on the difference of lower-tail means. The average over the old policy's bottom set is an upper bound. Each bottom set minimizes the subset mean of its own outcomes, which gives both inequalities. Hence evaluating only the worst episodes of the original policy can overstate improvement.
+
+### Does training alter the allocation effect?
+
+On the 16-step paid task keep contacts masked and the delivery delay fixed. For calibration control C, compute the interaction
+
+```
+[J30 − C] under masked training − [J30 − C] under full training.
+```
+
+Use H30 and uniform as C. The 14 first exchanges, four calibration streams and two test streams are paired across training conditions. Each schedule pair pays identical fees with equal counts. We use the A169.11 estimator on 40,320 new calibration and 67,200 new test trajectories. Three training seeds remain the units of inference. The two standard contrasts and twelve sensing contrasts form one family of 14 paired intervals.
+
+---
+
+## Standard Ant results · different worst episodes
+
+![Paired Ant training and deployment profiles](antmask.png)
+
+Across 300 starts per condition, mean return was 47.35 with full input, 37.44 after masking at deployment and 42.32 with masking throughout. Training adaptation recovered 4.89 of the 9.91 mean drop. The corresponding lower-decile means were −4.06, −2.87 and −.43. With both deployments masked, mean episode length fell from 53.09 to 39.32 steps after retraining. Only five of 300 matched-training episodes reached step 1,000.
+
+Seed 48210 illustrates a selection trap. On the ten worst starts for the old masked deployment, adaptation gained 131.76 on average. Recomputing each policy's bottom ten instead gives a change of −1.63. The new policy's own worst starts gave a paired change of −28.35. Neither selected subset alone estimates the difference in tail means.
+
+Training required 1,800,192 additional steps and 937 seconds of learning time. This conditional mean recovery is imprecise. The adjusted interval for the standard mean is [−245.67, 255.44] and for the tail [−44.72, 49.61].
+
+---
+
+## The sensing gain changed sign on new test paths
+
+Short-task J30 minus comparator, in net return units. The two motor families use identical random streams in this round.
+
+| Training | Comparator | Mean | Lower decile |
+|---|---|---:|---:|
+| Full | Uniform | −.00215 | −.01177 |
+| Masked | Uniform | −.00483 | −.01961 |
+| Full | H30 | −.00155 | −.00672 |
+| Masked | H30 | −.00361 | −.01229 |
+
+Training adaptation did not rescue the point estimates. All 14 Bonferroni intervals included zero (family .05, df=2). The additional velocity delay in standard evaluation also gave mixed individual results. No general reliability claim follows.
+
+### Exploratory recombination
+
+We kept the full-input weights fixed and crossed A169.11 and A169.12 calibration decisions with both independent test banks. Reported entries are J30 minus uniform lower-decile return.
+
+| Calibration | Earlier test | Fresh test |
+|---|---:|---:|
+| Earlier | +.01067 | −.00067 |
+| Fresh | +.01375 | −.01177 |
+
+For these two calibration sets the sign followed the test bank. Even with unchanged recommendations, replacing test paths reversed the earlier result. This retrospective diagnostic adds no new independent data. The comparison cannot identify a population effect of test randomness from two banks. Prioritize independent test banks, separate calibration and evaluation uncertainty, and comparison against stronger motor controllers before any claim of robust positive transfer.

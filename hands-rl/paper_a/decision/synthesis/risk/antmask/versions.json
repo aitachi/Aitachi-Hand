@@ -1,0 +1,1 @@
+{"torch": "2.5.1+cu121", "sb3": "2.9.2", "gym": "1.2.3", "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU"}

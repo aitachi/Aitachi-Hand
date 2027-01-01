@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · seventeen sequential simulation studies**
+**Research manuscript · A169 · eighteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. The delete-one variance correction showed no reliable gain at a matched calibration floor in 12 Hopper PPO seed pairs.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. The variance correction showed no reliable gain at a matched floor. Three new Ant PPO fits revealed fragile locomotion.
 
 ### Contribution and limits
 
@@ -790,3 +790,70 @@ Paired t intervals use 11 degrees of freedom with Bonferroni family .05. All eig
 An estimator can change the allocation without changing the final policy. When switches are sparse, gains depend on accurately identifying the few cases where extra samples matter. Positive estimates against uniform do not establish a benefit of the variance correction. The earlier nine-cell study and this one have different motors, tasks and test streams. Their raw results should remain separate.
 
 We verified equal fees, all consumed prefixes, historical training metadata and paired motor identities. An alternate linear-layer replay of one exchange per motor agreed within 1.1 × 10⁻⁶ on physical utility. It shares MuJoCo physics. Replication beyond Hopper PPO still requires further independent motor seeds. Prioritize Ant PPO, where the earlier tail sign changed across streams.
+
+---
+
+## A169.11 · Independent Ant PPO training
+
+We train three standard Ant-v5 controllers from scratch on seeds 48210–48212. Stable-Baselines3 PPO collects 16 environments × 128 steps per batch, with two 128-unit hidden layers, minibatches of 512, six epochs, target KL .03, and observation and reward normalization. Each fit takes 293 whole batches (600,064 steps). MuJoCo runs on the CPU and PyTorch runs the policy on an RTX 3070 Laptop GPU. We use final weights without checkpoint selection.
+
+### Two different evaluation contracts
+
+First evaluate 32 fresh matched starts per motor under standard termination, rewards and time limit. Test the full 105-dimensional observation and an ablation setting all 78 external contact-force entries to physical zero before normalization. Both retain current velocity. For the full trajectory also recompute the deterministic action at each visited observation after this ablation, without applying it. Report the root mean square action change with equal episode weight.
+
+Then freeze each network for the 16-step paid-velocity problem. As in A169.1, contact inputs remain at physical zero. A delivered velocity is delayed one decision. A missing reading is replaced by its training mean. The short task has its own clipped utility. Contact masking is a diagnostic of an input change, not a correction factor for the short task.
+
+[Vogt-Lowell et al., March 23, 2026 preprint revision](https://arxiv.org/abs/2603.04648) study persistent sensor failures using temporal policies. Our experiment holds the feed-forward policy fixed at deployment. The contact ablation does not simulate stochastic drift.
+
+---
+
+## How local action sensitivity relates to return
+
+Let π use all observations and π₀ mask measured contact forces. Define a finite-horizon action value under continuation π₀ with remaining time included in the state and zero value after termination. With the same start distribution and undiscounted returns, a telescoping identity gives
+
+```
+J(π) − J(π₀) =
+Σₜ Eπ [ Qₜ⁰(sₜ,π(sₜ)) − Qₜ⁰(sₜ,π₀(sₜ)) ].
+```
+
+The second term equals the masked value at the current state. The first equals expected immediate reward plus the next masked value. Taking expectations along the full controller cancels successive values. Thus an action perturbation can change return in either direction, depending on which actions have positive advantage. Small root mean square action changes alone cannot certify small performance loss without a regularity bound on the action values. We do not estimate those counterfactual values or claim a new performance-difference theorem.
+
+### Independent calibration replication
+
+Use the 14 first-exchange pairs transferred from Hopper and Walker2d, with the same six calibration methods as A169.9. Each motor receives four calibration streams and two independent test streams. Compute the mean and worst-decile mean separately per price and test stream. Average over nominal and doubled tariffs, streams, blocks and counts before paired inference across the three motors. Triple-price stress reuses trajectories. Primary comparisons are J30 against H30, uniform and variance-only. Require positive lower bounds on both endpoints against all three. No end-to-end optimization of sensing and motor actions is tested.
+
+---
+
+## Full-budget training produced fragile locomotion
+
+![Ant training histories and paired contact ablations](antfresh.png)
+
+The three fits took 940 seconds in total, excluding evaluation. The GPU handled the networks while the serial environment wrapper limited utilization. Training curves show stochastic episode returns. Diamonds on the right are means over deterministic matched evaluation starts.
+
+| Seed | Full return | Masked return | Full length | Masked length |
+|---|---:|---:|---:|---:|
+| 48210 | 17.81 | 56.58 | 18.69 | 85.34 |
+| 48211 | 93.52 | 28.65 | 152.81 | 24.44 |
+| 48212 | 15.10 | 18.30 | 49.16 | 19.22 |
+
+Only five of 96 full-input episodes reached step 1,000. The matched mask effect averaged −7.63 return, despite positive median paired differences for each motor. On seed 48211, four paired losses exceeded 480. The action sensitivity was similar across motors (.245–.252 RMS), while mean return changes ranged from −64.87 to +38.78. This post hoc observation is sensitive to rare long episodes.
+
+A full interaction budget did not yield consistently strong locomotion. No seed was discarded. Short-task results therefore concern sensing on these fragile controllers, not strong standard Ant performance.
+
+---
+
+## Ant transfer under one-step delay
+
+In the short task, 20,160 calibration and 33,600 test trajectories support a paired comparison over three new motor seeds. We reused the source ranking, one-step delay and two independent test streams. All six two-sided t intervals include zero (Bonferroni family .05, df=2).
+
+| J30 minus control | Mean [interval] | Lower decile [interval] |
+|---|---:|---:|
+| H30 | .00100 [−.00621, .00822] | −.00039 [−.06455, .06378] |
+| Uniform | .00083 [−.02958, .03123] | .01067 [−.02346, .04479] |
+| Variance only | .00668 [−.04391, .05727] | .02307 [−.02208, .06822] |
+
+Against uniform, all three lower-decile differences were positive. Dropping any one motor gives a tail difference between .00767 and .01296. The mean changes sign when a motor is dropped. Against H30, removing one motor gives tail changes between −.00455 and .00531. Only ten of 168 recommendations changed relative to H30, with five improving and five worsening the sum of endpoints. Six of ten changes had the same direction on both test streams.
+
+### Interpretation
+
+The positive direction against uniform did not establish a separate benefit of jackknife variance. The deployment contract changes both velocity access and contact input. Its effect cannot be attributed to contact removal alone. The next controlled test should train for the intended information set, retaining a full-input baseline and separating stochastic dropout from deterministic masking. Checkpoint selection must remain independent of the held-out calibration study.

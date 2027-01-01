@@ -6,7 +6,7 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十七轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，固定校准下限后，12 对 Hopper PPO 训练种子未证实逐一删除估计的独立收益。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [十八轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，三次新训练的 Ant PPO 运动表现不稳定，屏蔽接触力的影响随种子改变。
 
 **[A167 · SAC 信号先验复验](hands-rl/paper_a/decision/prior_sac/README.md)** · [论文 B](hands-rl/paper_a/decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

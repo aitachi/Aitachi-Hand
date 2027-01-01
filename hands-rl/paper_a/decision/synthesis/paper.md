@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · fifteen sequential simulation studies**
+**Research manuscript · A169 · sixteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Adaptive calibration increased mean but reduced tail return at equal budget.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. A revised calibration rule improved both estimates in seven of nine cells without a confirmed joint win.
 
 ### Contribution and limits
 
@@ -662,3 +662,76 @@ EVSI gained .00179 in mean but lost .00359 in the lower decile relative to unifo
 ### Numerical checks and next experiment
 
 The fitted allocation objective exceeded that of sequential greedy allocation by more than 1e−10 in 17 of 108 motor-block combinations. The largest difference was .00498 in summed surrogate units. Numerical quadrature and a second optimization implementation checked the formula and objective. This does not validate the normal model. A useful next comparison is a variance floor with a minimum tail sample requirement, tested against both uniform and variance allocation on fresh streams. The use of only two pilot tail observations is a plausible failure mode, not an established explanation.
+
+---
+
+## A169.9 · A boundary correction for pilot variance
+
+With 20 pilot paths only two returns determine the lower decile. A169.8 used a hinge at the second order statistic to allocate samples. Its strict deficit then depends on at most one return. We examine a delete-one alternative without changing the empirical policy objective.
+
+### Exact centered pseudovalues
+
+For n divisible by ten, write k=n/10 and let r₍ₗ₎ denote sorted returns. Let T be their mean plus the mean of the bottom k. After deleting a return, the lower tail covers k−0.1 observations. Give weight .9 to the last included order statistic. For pseudovalue Pᵢ=nT−(n−1)T₋ᵢ define
+
+```
+c = 0.1 r₍ₖ₎ + 0.9 r₍ₖ₊₁₎
+zᵢ = rᵢ + 10 min(0, rᵢ − c)
+Pᵢ − average(P) = zᵢ − average(z).
+```
+
+Deleting outside the bottom k leaves the tail numerator equal to its original sum less 0.1 r₍ₖ₎. Deleting inside instead removes rᵢ and adds 0.9 r₍ₖ₊₁₎. The numerator difference is c−rᵢ. Multiplying by (n−1)/(k−0.1)=10 and centering gives the identity, including ties. The sample variance of z divided by n is thus the delete-one variance estimate. For paired schedules and two tariffs, take the paired differences and average over tariffs before computing variance.
+
+This concerns the variance proxy, not bias correction of the empirical tail. [Pérez Mendoza and Godin, October 24, 2026 preprint](https://arxiv.org/abs/2610.27214) model extreme losses using a tail distribution. Here no extrapolation beyond the sample is attempted.
+
+---
+
+## A spacing bound and a factorial test
+
+Let H be the original contribution with hinge at r₍ₖ₎, and let J use c. For a single schedule at one price, the uncentered change is bounded by nine times the gap between r₍ₖ₊₁₎ and r₍ₖ₎ and affects at most k entries. Centering is an orthogonal projection. The reverse triangle inequality therefore gives
+
+```
+|sd(J) − sd(H)| ≤ 9 (r₍ₖ₊₁₎ − r₍ₖ₎) √[k/(n−1)].
+```
+
+For paired effects, sum the bounds over the two schedules and average over the tariffs. The correction vanishes at a tied boundary. Its effect on paired variance need not be positive because the covariance also changes. Direct deletion checked the identity and bound on 5,000 paired arrays, including rounded values, constants and identical schedules.
+
+### What is held fixed?
+
+A fresh simulation bank uses 27 frozen motors, 95 stage exchanges, four pilot streams and one independent test stream. The pilot remains 20 pairs. H20 and J20 allow a final allocation of 20 to 60 pairs. H30 and J30 raise the minimum to 30. The minimum raises the smallest final tail count to three but leaves pilot precision unchanged. The A169.8 normal objective and dynamic program are unchanged apart from the allowed allocations and the variance input.
+
+Uniform and variance-only controls use the same budget of 40 pairs on average within each motor. All policies choose using empirical means and lower deciles from their allocated prefixes. For each of nine cells compare J30 against uniform, variance-only and H20. Average nominal and doubled-price effects over counts and calibration blocks within motor before inference. Triple price is diagnostic. No trajectories from A169.8 are used for this comparison.
+
+---
+
+## Improved directions, uncertain effects
+
+![Pilot variance diagnostics and J30 differences](jack.png)
+
+Seven cells improved both point estimates versus uniform. Hopper TD3 made identical choices. Walker2d PPO gained tail at a mean cost. J30 improved both endpoints in five cells against variance allocation but only three against H20. None of 54 Bonferroni paired intervals excluded zero (family .05, df=2). Three motor pairs per cell remain a major limitation.
+
+Across 285 motor–exchange combinations, the average sample variance of calibration gaps from four pilots was .1610. H and J predicted .1165 and .2048. Their mean absolute discrepancies were .1034 and .1287. Four repeats give a noisy reference. The closed form is exact for deletion, yet we have no evidence that it improves variance estimation here.
+
+### Concentration
+
+Averaging nine cells equally, J30 gained .000482 mean and .002957 tail over uniform. Excluding Ant PPO in a post hoc sensitivity check leaves +.000304 and +.000445. Against H20, the average tail difference changes from +.000242 to −.000635 after this exclusion.
+
+---
+
+## What changed in the decisions?
+
+| Method | Test disagreements | Shortfall | Triple-price shortfall |
+|---|---:|---:|---:|
+| J30 | 165 | .01913 | .01923 |
+| Uniform | 177 | .02337 | .02328 |
+| Variance only | 185 | .02401 | .02396 |
+| H20 | 170 | .01986 | .01999 |
+| J20 | 177 | .02142 | .02141 |
+| H30 | 169 | .02032 | .02042 |
+
+These descriptive summaries weight each of 1,140 block–motor–exchange decisions equally. Shortfall is the better observed test utility minus the chosen test utility. It is sensitive to test noise. Compared with uniform, J30 changed 1,058 allocations but only 52 decisions, improving 32 and worsening 20. Compared with H30, switching to the jackknife changed only 20 decisions, with 12 gains and eight losses. The apparent improvement depends on the allocation floor.
+
+### The earlier Ant failure persists on replay
+
+For Ant PPO, J30 versus uniform gained .02306 in the lower decile on the fresh bank. The adjusted interval was [−.57509, .62120]. A retrospective replay on A169.8 recovered .02247 of H20's .04036 deficit but still lost .01790 against uniform. The older results motivated the design and cannot serve as independent confirmation.
+
+This study generated 136,800 calibration and 171,000 test trajectories. Calibration blocks share test paths. Direct deletion, independent budget optimization and order accounting were checked. The priority for replication is more independent controllers and fresh calibration streams, with a comparison of J30 and H30 that fixes the minimum as well as total cost.

@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · sixteen sequential simulation studies**
+**Research manuscript · A169 · seventeen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. A revised calibration rule improved both estimates in seven of nine cells without a confirmed joint win.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. The delete-one variance correction showed no reliable gain at a matched calibration floor in 12 Hopper PPO seed pairs.
 
 ### Contribution and limits
 
@@ -735,3 +735,58 @@ These descriptive summaries weight each of 1,140 block–motor–exchange decisi
 For Ant PPO, J30 versus uniform gained .02306 in the lower decile on the fresh bank. The adjusted interval was [−.57509, .62120]. A retrospective replay on A169.8 recovered .02247 of H20's .04036 deficit but still lost .01790 against uniform. The older results motivated the design and cannot serve as independent confirmation.
 
 This study generated 136,800 calibration and 171,000 test trajectories. Calibration blocks share test paths. Direct deletion, independent budget optimization and order accounting were checked. The priority for replication is more independent controllers and fresh calibration streams, with a comparison of J30 and H30 that fixes the minimum as well as total cost.
+
+---
+
+## A169.10 · Does the variance correction replicate?
+
+The apparent advantage of J30 in A169.9 combined a change in pilot variance estimation with a higher minimum. To isolate the variance input, we compare J30 with H30. Both require 30 to 60 paired paths per stage count and exactly 40 on average within each motor. We also retain uniform and variance-only controls.
+
+### Matched controllers
+
+We use archived DVA Hopper PPO training seeds 38110–38121, disjoint from the three used for Hopper in A169.9. These checkpoints had prior research uses. Each seed supplies a plain motor and a motor trained with a reweighted critic loss. The latter normalizes weights proportional to 1 + .35 z exp(1−z), where z is absolute error divided by its batch average. We verify 600,064 historical steps per motor and 7,032 loss-adapter calls in each weighted run. No weights are updated here.
+
+We reuse 14 first exchanges from Walker2d and Ant source tables. Every pair has equal measured costs on each path. Both motor variants see the same new initial conditions, coins and prices. Four calibration blocks of 60 pairs and two independent test streams of 200 pairs per count yield 161,280 calibration and 268,800 test trajectories. Repricing adds no independent trajectories. Average profile-specific lower deciles separately for each test stream.
+
+### Replication unit
+
+A seed is one cluster. Average the two variants within seed and use the paired difference of effects to examine interaction. Never count 24 motors or 1,344 calibration choices as independent training seeds. [Li et al., October 6, 2026 preprint](https://arxiv.org/abs/2610.09218) use staged evaluation during algorithm search. Our rule is fixed before replication. [Sakib, September 21, 2026 preprint](https://arxiv.org/abs/2609.24144) studies noise pairing in language agents. Here we pair simulator randomness to isolate decision differences.
+
+---
+
+## The jackknife advantage did not replicate at a fixed floor
+
+![Seed-level differences under plain and weighted training](replica.png)
+
+Each line connects two motors trained with the same seed. Effects are changes in net return relative to H30. Against this matched control, J30 lost .000068 in mean and .000103 in lower-decile return. The plain variant changed by −.000009 and +.000021 respectively. The weighted variant changed by −.000127 and −.000228. There is no reliable evidence of an interaction.
+
+### Why did the changes stay small?
+
+Let D be the difference of binary recommendations, and G the measured return difference between exchange and original for one endpoint. Under paired evaluation,
+
+```
+E[DG] = Pr(D ≠ 0) E[DG | D ≠ 0].
+```
+
+Out of 1,344 block–motor–count cases, 321 allocations changed but only 32 recommendations changed. Conditional on a switch, mean and tail differences averaged −.00286 and −.00435. The switch rate was just 2.38%. Using the sum of endpoints, 12 changes helped and 20 hurt. The two independent test streams agreed in direction on 24 of those 32 changes. Cases share controllers and paths. The conditional effects are descriptive.
+
+---
+
+## Controller-level uncertainty
+
+All changes are J30 minus comparator. The interaction is the weighted minus plain change relative to H30. Values and simultaneous intervals are in thousandths of a net return unit.
+
+| Contrast | Mean [interval] | Lower decile [interval] |
+|---|---:|---:|
+| H30 | −.068 [−.438, .302] | −.103 [−.749, .542] |
+| Uniform | .146 [−.513, .804] | .289 [−.661, 1.239] |
+| Variance only | .106 [−.499, .710] | 1.489 [−2.969, 5.947] |
+| Interaction | −.117 [−.600, .365] | −.249 [−.962, .464] |
+
+Paired t intervals use 11 degrees of freedom with Bonferroni family .05. All eight include zero. Exhaustive sign flips over 4,096 assignments give unadjusted two-sided probabilities of .551 and .607 against H30, assuming symmetric seed differences. No equivalence margin was specified.
+
+### Implications for the paper
+
+An estimator can change the allocation without changing the final policy. When switches are sparse, gains depend on accurately identifying the few cases where extra samples matter. Positive estimates against uniform do not establish a benefit of the variance correction. The earlier nine-cell study and this one have different motors, tasks and test streams. Their raw results should remain separate.
+
+We verified equal fees, all consumed prefixes, historical training metadata and paired motor identities. An alternate linear-layer replay of one exchange per motor agreed within 1.1 × 10⁻⁶ on physical utility. It shares MuJoCo physics. Replication beyond Hopper PPO still requires further independent motor seeds. Prioritize Ant PPO, where the earlier tail sign changed across streams.

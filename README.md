@@ -6,7 +6,7 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A169 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [Sixteen studies](hands-rl/paper_a/decision/synthesis/README.md) · Risk weighting improved both endpoints in one of four stabilizer settings. Seven of nine cells improved both point estimates with a calibration floor and delete-one variance, without a confirmed joint win.
+**[A169 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [Seventeen studies](hands-rl/paper_a/decision/synthesis/README.md) · Risk weighting improved both endpoints in one of four stabilizer settings. At a matched calibration floor, the delete-one correction showed no reliable gain on 12 paired Hopper PPO seeds.
 
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.
 

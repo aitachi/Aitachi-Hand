@@ -2,7 +2,7 @@
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [十六轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，加入校准样本下限和逐一删除方差估计后，九组中七组点估计双升，尚未通过联合检验。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [十七轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，固定校准下限后，12 对 Hopper PPO 训练种子未证实逐一删除估计的独立收益。
 
 ## A167 ｜ 信号先验能否减少过度测量？
 

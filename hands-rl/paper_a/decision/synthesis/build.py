@@ -21,7 +21,7 @@ head = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=
 *{box-sizing:border-box}body{font:16px/1.65 'Microsoft YaHei',sans-serif;margin:auto;color:#193246;background:#eff4f6;max-width:930px}section{background:white;margin:18px auto;border-top:5px solid #10736b;padding:5%;overflow-wrap:anywhere}small{letter-spacing:1px;font-weight:bold;color:#14746e}h1,h2,h3{line-height:1.23;color:#103e59}h1{font-size:29px}img{max-width:100%}pre{background:#eff5f6;padding:10px;white-space:pre-wrap}a,summary{color:#006d68}summary{padding:12px;cursor:pointer;font-weight:bold}table{border-collapse:collapse;font:14px/1.45 Arial;width:100%}td,th{padding:6px;text-align:left;border-bottom:1px solid #d9e0e6}th{background:#193e55;color:white}tr:nth-child(even){background:#f1f6f6}div{overflow:auto}details table{min-width:650px}details{border-bottom:1px solid #dae4e9}@page{size:A4;margin:15mm 16mm}@media print{body{background:white;font:15px/1.59 Arial}section{break-after:page;padding:12px 0;margin:0}section:last-child{break-after:auto}h1{font-size:30px}table{font-size:13px}a{text-decoration:none}}</style>"""
 s = "\n\n---\n\n".join(
     Path(f + ".md").read_text(encoding="utf8").strip()
-    for f in ["front", "core", "results", "end", "risk/model", "risk/design", "risk/outcome","risk/phase_method","risk/phase/review","risk/deadline_method","risk/deadline/review","risk/volume_method","risk/volume/review","risk/canonical_method","risk/canonical/review"]
+    for f in ["front", "core", "results", "end", "risk/model", "risk/design", "risk/outcome","risk/phase_method","risk/phase/review","risk/deadline_method","risk/deadline/review","risk/volume_method","risk/volume/review","risk/canonical_method","risk/canonical/review","risk/exchange_method","risk/exchange/review"]
 )
 Path("paper.md").write_text(s + "\n", newline="\n", encoding="utf8")
 pages = s.split("\n---\n")
@@ -37,10 +37,10 @@ report = (
     + md(Path("README.md").read_text(encoding="utf8"))
     + "</section><section><h2>逐轮方案、统计和复审</h2>"
 )
-for dataset,label in [("risk/canonical","A169.6 · 跨任务排序与策略去重"),("risk/volume","A169.5 · 购买次数与时机分解"),("risk/deadline","A169.4 · 末步限购边界与控制器留出"),("risk/phase","A169.3 · 等支出测量时机与延迟"),("risk","A169.1 · MuJoCo 速度付费观测"),("risk/pricing","A169.2 · 固定网格和尾部费用")]:
+for dataset,label in [("risk/exchange","A169.7 · 临界交换与跨任务负迁移"),("risk/canonical","A169.6 · 跨任务排序与策略去重"),("risk/volume","A169.5 · 购买次数与时机分解"),("risk/deadline","A169.4 · 末步限购边界与控制器留出"),("risk/phase","A169.3 · 等支出测量时机与延迟"),("risk","A169.1 · MuJoCo 速度付费观测"),("risk/pricing","A169.2 · 固定网格和尾部费用")]:
     folder=Path(dataset)
     report+='<details><summary>'+label+'</summary>'
-    for file in (["canonical.md","canonical/review.md"] if dataset=="risk/canonical" else ["volume.md","volume/review.md"] if dataset=="risk/volume" else ["deadline.md","deadline/review.md"] if dataset=="risk/deadline" else ["plan.md","evaluation.md","review.md"] if dataset=="risk" else ["phase.md","phase/review.md"] if dataset=="risk/phase" else ["second.md","pricing/review.md"]):
+    for file in (["exchange.md","exchange/review.md"] if dataset=="risk/exchange" else ["canonical.md","canonical/review.md"] if dataset=="risk/canonical" else ["volume.md","volume/review.md"] if dataset=="risk/volume" else ["deadline.md","deadline/review.md"] if dataset=="risk/deadline" else ["plan.md","evaluation.md","review.md"] if dataset=="risk" else ["phase.md","phase/review.md"] if dataset=="risk/phase" else ["second.md","pricing/review.md"]):
         report+=md((Path("risk")/file).read_text(encoding="utf8"))
     for file in sorted(folder.glob("*.csv")):
         report+=f'<p><a href="{file.as_posix()}">{file.name}</a></p>'
@@ -90,7 +90,7 @@ with sync_playwright() as w:
     pg.set_content(head + article)
     pg.pdf(path="paper.pdf", print_background=True, prefer_css_page_size=True)
     pg.goto(Path("report.html").resolve().as_uri())
-    assert pg.locator("details").count() == 13
+    assert pg.locator("details").count() == 14
     pg.locator("summary").first.click()
     pg.locator("summary").nth(1).click()
     pg.locator("summary").last.click()

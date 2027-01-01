@@ -1,6 +1,6 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [十三轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，跨任务验证中风险排序与均值排序在 27 个控制器中有 19 个选出相同策略。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [十四轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，按来源稳定性改写目标环境的选择时，20 次改动中有 19 次降低了测试综合收益。
 
 **[A167 · SAC 信号先验复验](decision/prior_sac/README.md)** · [论文 B](decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

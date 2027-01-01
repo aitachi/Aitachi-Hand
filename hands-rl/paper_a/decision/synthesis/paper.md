@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · thirteen sequential simulation studies**
+**Research manuscript · A169 · fourteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Cross-task risk and mean rankings selected identical schedules for 19 of 27 motors.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Stable source scores overrode local choices 20 times, reducing test utility in 19 cases.
 
 ### Contribution and limits
 
@@ -523,3 +523,63 @@ Each distinct option uses 80 nominal paths per motor. Selection maximizes mean p
 Equal averages over nominal and doubled prices show four joint directional gains and three joint declines. None of 18 Bonferroni paired intervals excluded zero (family .05, df=2). Against the mean ranking, 19 of 27 selected schedules were identical. Four cells tied throughout, three lost on both endpoints and two traded mean for tail. No cell improved both. All Ant TD3 risk schedules selected zero promoted stages, so their gain over prefix cannot demonstrate useful ordering.
 
 We counted 102,480 validation and 81,000 test trajectories, excluding 9,000 batch padding slots. A direct triple-price replay of the selected risk arm agreed within 2e−7. Next, isolate decisions near the crossing on independent controllers, with a fixed calibration budget and uncertainty estimates for the score gaps.
+
+---
+
+## A169.7 · Does a stable ranking predict a useful exchange?
+
+At each finite first crossing from A169.6, take only the two schedules adjacent to the crossing. Replace leaving stage i with entering stage j. This is one swap even if several exchanges would occur before weight one. For source table r let gᵣ = bᵣⱼ + dᵣⱼ − bᵣᵢ − dᵣᵢ. The source rule A makes the exchange when its six-table average g is positive.
+
+### Sensitivity to a missing source
+
+For n tables, deleting r moves g by (g−gᵣ)/(n−1). For g ≠ 0 all deletion means retain its strict sign precisely when
+
+```
+n |g| > maxᵣ sign(g) gᵣ.
+```
+
+This is an algebraic test of a fixed pair, with no probabilistic coverage. Even unanimous sources can have the wrong target sign if the motor responds differently to delayed readings. A local rule B chooses the higher sum of mean and lower-decile return on 100 nominal validation paths. The hybrid H follows A on deletion-stable pairs and B elsewhere. Unlike checkpoint selection in [Echevarrieta et al., November 25, 2026 preprint revision](https://arxiv.org/abs/2610.34501), this compares two frozen observation schedules.
+
+### Paired experiment
+
+Transpose only the two quotes and coins corresponding to the swapped stages. The iid stream retains its law and total orders and fees match exactly. Every other stage uses identical randomness. All 27 target motors and source tables are reused. A new test set of 300 paths per schedule is repriced at double and triple cost. Only nominal and double prices enter the primary average. This experiment isolates timing at fixed volume. It does not evaluate the choice of volume.
+
+---
+
+## Stable source signs can fail on the target
+
+Of 126 stage counts across nine cells, 95 had a finite crossing. Of these, 15 retained their sign under every single-table deletion. None of 41 crossings in [0.5,2] was stable. This sensitivity concerns the same stage pair, without reselecting a crossing.
+
+![Source disagreements under transfer](exchange.png)
+
+S marks deletion stability. Grey indicates no finite crossing. Colors count disagreements with the better test sum of mean and lower-decile utility among three target motors. The comparison uses fresh trajectories but reuses motors and source tables.
+
+| Rule | Disagreements / 285 | Average hindsight shortfall |
+|---|---:|---:|
+| Source A | 143 | .12607 |
+| Local B | 38 | .01239 |
+| Hybrid H | 56 | .03186 |
+
+Among 20 overrides of B, 19 changed a test-preferred choice to the other option and one did the reverse. These are dependent contrasts over counts and motors. Hindsight shortfall uses the noisy better test option and can overstate population regret. The source rule also lacks target calibration, so the more informative comparison is H against B on the same data.
+
+---
+
+## The local override failed its primary test
+
+The table reports hybrid minus local after averaging first across nominal and double-price endpoints, then across eligible counts within each motor. Both arms observe the same calibration paths. No new actor was trained.
+
+| Cell | Mean | Lower decile |
+|---|---:|---:|
+| Hopper PPO | −.00137 | −.00030 |
+| Walker2d PPO | −.00064 | −.00069 |
+| Walker2d SAC | −.02827 | −.04706 |
+| Walker2d TD3 | −.01992 | −.02772 |
+| Ant PPO | −.01316 | −.01593 |
+
+Hopper SAC, Hopper TD3, Ant SAC and Ant TD3 were ties. All 18 paired intervals included zero (Bonferroni family .05, df=2). Exact ties do not establish population equivalence. The triple-price diagnostic yielded 145, 38 and 56 disagreements for A, B and H. Repricing the same paths adds no independent observations.
+
+### Interpretation
+
+Deletion stability addresses variability within a fixed pool. It places no bound on the shift to a new target. For example, six unit source gains pass every deletion check even if the target gain is negative. Under stochastic purchases, shifting one measurement from early to late may have opposite effects on different controllers despite equal costs. Exact cost coupling removes one confounder while leaving this dependence intact.
+
+[Chen et al., August 25, 2026 preprint](https://arxiv.org/abs/2608.24146) optimize collection policies for robust evaluation. Here we only change the rule for selecting a schedule. Next compare local calibration at several sample budgets with a source-informed allocation of calibration samples, keeping total simulator cost identical. A policy that uses disagreement to request evidence should be evaluated separately from one that overrides local evidence.

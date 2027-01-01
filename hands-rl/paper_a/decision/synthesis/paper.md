@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · fourteen sequential simulation studies**
+**Research manuscript · A169 · fifteen sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Stable source scores overrode local choices 20 times, reducing test utility in 19 cases.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Adaptive calibration increased mean but reduced tail return at equal budget.
 
 ### Contribution and limits
 
@@ -583,3 +583,82 @@ Hopper SAC, Hopper TD3, Ant SAC and Ant TD3 were ties. All 18 paired intervals i
 Deletion stability addresses variability within a fixed pool. It places no bound on the shift to a new target. For example, six unit source gains pass every deletion check even if the target gain is negative. Under stochastic purchases, shifting one measurement from early to late may have opposite effects on different controllers despite equal costs. Exact cost coupling removes one confounder while leaving this dependence intact.
 
 [Chen et al., August 25, 2026 preprint](https://arxiv.org/abs/2608.24146) optimize collection policies for robust evaluation. Here we only change the rule for selecting a schedule. Next compare local calibration at several sample budgets with a source-informed allocation of calibration samples, keeping total simulator cost identical. A policy that uses disagreement to request evidence should be evaluated separately from one that overrides local evidence.
+
+---
+
+## A169.8 · Buying calibration data before selecting a schedule
+
+A169.7 found that source stability could override useful local evidence. We now use the same finite exchanges and freeze the same 27 motors. For each exchange we need a binary decision on the target. The objective is the sum of mean and lower-decile net returns, averaged over nominal and doubled prices. An independent pilot supplies n=20 paired paths per exchange. The total per motor permits 40 pairs per exchange on average. Which comparisons should receive the remaining paths?
+
+### Value of additional paired paths
+
+Write g for the estimated objective difference between exchange and original. Approximate each path's contribution using its return plus the lower-tail hinge at the pilot quantile. Average that contribution over both prices before taking paired differences. Let σ denote the sample standard deviation of those differences. Under an auxiliary normal model with fixed variance and a flat prior, the posterior mean after m additional observations has predictive distribution N(g,s²) with
+
+```
+s² = σ² [1/n − 1/(n+m)].
+V(m) = E[max(0,g+sZ)] − max(0,g)
+     = s φ(|g|/s) − |g| Φ(−|g|/s).
+```
+
+Here Z is standard normal, φ its density and Φ its distribution function. Set V=0 at s=0. Integrating over the half-line where the recommendation reverses gives this expression. Its use for empirical tails is a plug-in approximation. With only two observations in the pilot tail, variance and quantile estimates can be unreliable. The working model also omits cross-count information sharing.
+
+### Why not rank by variance alone?
+
+The same variance can have little decision value when the pilot gap is large. For positive s and σ, V′(m)=φ(|g|/s)σ²/[2s(n+m)²]. Differentiating again gives positive curvature precisely when (g/s)² exceeds 1+4m/n. Marginal gains need not decrease.
+
+---
+
+## A finite allocation problem
+
+Let K count the eligible exchanges for one motor. With blocks of ten paths, set the budget to 2K blocks after the pilot. For each comparison j choose zero to four additional blocks. For remaining capacity b, use the recursion
+
+```
+F(j,b) = max over 0 ≤ a ≤ min(4,b) of
+         Vⱼ(10a) + F(j−1,b−a).
+```
+
+Set F(0,0)=0 and F(0,b)=−∞ for b>0. This solves the separable fitted objective exactly. It gives no optimality guarantee for simulator utility. The curvature diagnostic was added after locking the experiment. It uses no test labels.
+
+### Controls and replication
+
+Uniform sampling uses 40 pairs for every exchange. The variance control minimizes the sum of estimated variances of sample means. Source voting gives extra paths to disagreements among six source tables. The ablation removes the tail contribution only from σ. All five methods receive 40K pairs. Pilot-only and full-bank references consume 20K and 60K. Each method makes its final choice using only its allocated prefix. The simulation bank permits counterfactual replay of these allocations.
+
+Four new calibration streams share one independent 300-pair test stream. The 95 exchanges each involve three target motors. In total we generated 136,800 calibration and 171,000 test trajectories. They reuse initial states across counts and deterministic repricing across profiles. Blocks and counts are averaged before inference over three motors per cell.
+
+[Kato, July 25, 2026 preprint revision](https://arxiv.org/abs/2506.24007) analyzes pilot-based allocation for best-arm identification. [Goldberger, July 13, 2026 preprint](https://arxiv.org/abs/2607.11635) studies limits of fixed-budget identification. Here the budget is split across many paired decisions with a tail-sensitive endpoint. Neither reference provides guarantees for this estimator.
+
+---
+
+## Sparse changes and an adverse tail response
+
+![EVSI minus uniform by cell and allocation histogram](allocation.png)
+
+Six cells had positive point changes on both endpoints. Hopper PPO lost on both. Walker2d TD3 lost mean and gained tail. Ant PPO gained .00316 mean and lost .04036 in the tail. All 18 paired intervals contained zero (Bonferroni family .05, df=2). Cell-level results are descriptive.
+
+Despite a highly polarized allocation, the final choice changed in only 113 of 1,140 block–motor–count comparisons. Of these, 51 improved test utility and 62 worsened it. These observations share motors and test paths. They are not independent training runs.
+
+### What failed on Ant PPO?
+
+Of 168 comparisons, 81 stopped after 20 pairs and 80 received 60. Relative to uniform allocation their respective contributions to the overall tail change were −.01906 and −.02131. Intermediate allocations did not change any decisions here. The loss occurred at both ends of the budget range. This is an accounting decomposition after selection. It does not establish that giving a comparison more samples causes harm.
+
+---
+
+## A better surrogate optimum need not improve decisions
+
+The following descriptive averages give one vote per block, motor and eligible count. Hindsight shortfall is the better test utility minus the chosen test utility. It uses noisy test estimates and can overstate population regret. Costs are paired paths per count on average.
+
+| Allocation | Pairs | Disagreements | Shortfall | Triple price |
+|---|---:|---:|---:|---:|
+| EVSI | 40 | 170 | .02714 | .02727 |
+| Uniform | 40 | 159 | .02535 | .02553 |
+| Variance only | 40 | 164 | .02408 | .02440 |
+| Source disagreement | 40 | 183 | .02934 | .02941 |
+| No tail variance | 40 | 170 | .02821 | .02829 |
+| Pilot only | 20 | 205 | .03300 | .03281 |
+| Full bank | 60 | 163 | .02551 | .02565 |
+
+EVSI gained .00179 in mean but lost .00359 in the lower decile relative to uniform. Variance allocation made more disagreements than uniform but had a smaller average shortfall. These rankings were not tested for superiority. The full bank result is a finite-sample observation, not evidence against the value of additional observations.
+
+### Numerical checks and next experiment
+
+The fitted allocation objective exceeded that of sequential greedy allocation by more than 1e−10 in 17 of 108 motor-block combinations. The largest difference was .00498 in summed surrogate units. Numerical quadrature and a second optimization implementation checked the formula and objective. This does not validate the normal model. A useful next comparison is a variance floor with a minimum tail sample requirement, tested against both uniform and variance allocation on fresh streams. The use of only two pilot tail observations is a plausible failure mode, not an established explanation.

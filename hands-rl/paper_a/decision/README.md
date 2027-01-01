@@ -2,7 +2,7 @@
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
 
-**[A169 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [十一轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，迁移到 12 个留出的 Hopper PPO 控制器时，调时策略全部落后于两种调优对照。
+**[A169 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [十二轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 风险阈值在四组简化控制中仅一组同时改善均值与尾部，允许调整测量次数后平均回报超过循环调时，尚未同时超过调优对照的均值和尾部。
 
 ## A167 ｜ 信号先验能否减少过度测量？
 

@@ -2,7 +2,7 @@
 
 ## Decision-Aware Policy Optimization under Uncertain Dynamics
 
-**Research manuscript · A169 · eleven sequential simulation studies**
+**Research manuscript · A169 · twelve sequential simulation studies**
 
 ### Abstract
 
@@ -10,7 +10,7 @@ A sensor can improve physical control while reducing net return. We test how muc
 
 In fractional disturbance cancellation, increasing update density helped SAC, whereas the tested temperature contrast did not establish higher spending. Explicit fee subtraction aided one TD3 comparison but did not close the gap to a simple rule. On two paid-velocity stabilizers, a delivery-based actor penalty repeatedly beat standard SAC but lost to different elementary schedules. A stage-specific price threshold learned from randomized receipts improved mean net return over a budget-matched time and price search on both systems. The improvement depended on the extension of the comparator beyond training prices. On Pendulum, one observationally equivalent continuation accounted for about 78% of the apparent gain. The remaining differences were positive on both systems, but lower-decile returns were worse.
 
-Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors.
+Across nine locomotion comparisons, no hybrid established a joint mean and tail win. With fixed grid support, one of four stabilizer settings passed both endpoints against both controls, at higher spending. After capping futile final purchases, transferred timing lost on both endpoints to two tuned rules on all 12 held-out Hopper PPO motors. Tuning volume improved mean over rotation without a joint win.
 
 ### Contribution and limits
 
@@ -438,3 +438,45 @@ Test each frozen option on 500 common paths per motor and price. Average the nom
 The cap removed 5,814 orders over 18,000 paired paths including triple price, leaving every physical return unchanged. Its primary mean gain of .0317 equals its fee saving. Yet all 12 motors lost to each tuned control on both primary endpoints. The rotation minus prefix mean was −.4110 [−.6347, −.1872] and tail −.7372 [−1.4476, −.0267]. Against the ceiling these were −.3148 [−.4632, −.1664] and −.4035 [−.7018, −.1052]. Intervals use paired t statistics with 11 degrees of freedom and Bonferroni family .05. The two-sided exact sign test gives 2/4096 per endpoint under independent fair signs.
 
 The prefix earned .4184 more physical utility at .0074 extra cost. Triple-price net means also favored the prefix (.3154) over rotation (−.0255). Eight motors selected a zero-length prefix, retaining the .1 floor. A mismatch in purchase volume is plausible. The next test should vary volume independently of timing and include rejection of the pooled prior. These results concern one archived motor family and a short custom horizon.
+
+---
+
+## A169.5 · Transferring an ordering instead of a schedule
+
+For a nominal price C let sⱼ = E[Bⱼ + Aⱼ − C − Kⱼ(C)] using the pooled A169.4 table. For the 15 useful stages, choose the k largest scores. This solves the linear surrogate max Σ xⱼsⱼ with binary x and Σ xⱼ = k, by exchanging any lower-scoring inclusion with a higher-scoring exclusion. It need not solve the Bellman recursion. Earlier readings affect later states and the return quantile.
+
+### Testing the surrogate
+
+Use .9 probability for promoted stages and .1 elsewhere. The expected order count is 1.6 + .8k. The early prefix promotes the first k stages. Couple iid quotes and coins by priority position so that both schedules at equal k have exactly the same orders in total and the same total bill. For either endpoint F and independently tuned counts r and p,
+
+```
+F(rank,r) − F(prefix,p)
+= [F(rank,r) − F(prefix,r)] + [F(prefix,r) − F(prefix,p)].
+```
+
+The alternative path changes volume along the ranking first. Different timing effects imply interaction. Neither decomposition attributes the full difference from the price-dependent rotation to volume alone.
+
+### Scope of prior rejection
+
+[Yan et al., February 5, 2026 preprint](https://arxiv.org/abs/2602.05776) adapt transitions across domains. [Galesloot et al., May 11, 2026 preprint](https://arxiv.org/abs/2605.10293) study shielding for offline improvement. Here a separate validation screen can reject an entire transferred schedule. It provides no probability guarantee. We reuse 12 motors but draw fresh trajectories. All four families receive 16 choices with 100 nominal paths each. The screen uses 400 additional paths at each of two prices per candidate and motor.
+
+---
+
+## Volume control helps against a weak comparator
+
+Average nominal and doubled-price endpoints equally, with 500 test paths per profile and motor. Triple prices are diagnostic. Each row shows the ranked schedule minus a comparator with simultaneous paired t intervals (12 motors, 11 df, Bonferroni family .05 over eight contrasts).
+
+| Comparator | Mean change [interval] | Tail change [interval] |
+|---|---|---|
+| Cyclic rotation | .431 [.176, .686] | .744 [−.060, 1.548] |
+| Tuned prefix | .025 [−.030, .079] | .023 [−.060, .106] |
+| Price ceiling | .140 [−.113, .394] | .409 [−.349, 1.166] |
+| Prefix at ranked k | .102 [−.110, .314] | .136 [−.131, .403] |
+
+No joint win. Ranking buys 3.52 readings versus 6.60 for rotation and 3.79 for prefix. At the ranked k, timing contributes +.102 mean and changing volume along the prefix contributes −.077. At the prefix k the timing contrast is −.010. At fixed k=6 the exploratory mean contrast is +.244. The sign depends on the chosen volume.
+
+### When a screen accepts the same policy
+
+The screen required strictly better mean and tail at both prices. Three motors passed, but one used k=0 for both families. Eight of twelve selected pairs had identical probability maps. Permuting iid coins preserves the law while producing finite paired differences even for identical maps. A post hoc identity check sets those differences to zero. Only two distinct switches remain, contributing +.023 mean and +.028 tail averaged over all twelve motors. The analogous price screen had raw changes of +.003 and +.001. Neither is a confirmed improvement.
+
+The next independent comparison should collapse duplicate policies before selection, preserve shared coins on identical actions and test the ordering on other motor families.

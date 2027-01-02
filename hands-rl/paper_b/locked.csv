@@ -1,0 +1,10 @@
+task,algo,fixed,dynamic,tuning_difference
+pendulum,ppo,mid,veto,0.002534243333333297
+pendulum,a2c,score,veto,0.0017729516666666334
+pendulum,trpo,mid,variance,0.00047299166666667225
+cart,ppo,trajectory,variance,-3.6083333333492007e-06
+cart,a2c,trajectory,variance,-1.1156666666733983e-05
+cart,trpo,trajectory,direction,1.741666666554842e-06
+servo,ppo,mid,shrink,-1.1664333333327725e-05
+servo,a2c,mid,direction,-3.0428333333346047e-06
+servo,trpo,mid,shrink,-1.1437666666662405e-05

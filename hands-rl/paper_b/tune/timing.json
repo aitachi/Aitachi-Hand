@@ -1,0 +1,23 @@
+[
+  {
+    "task": "pendulum",
+    "start": 2100,
+    "count": 6,
+    "seconds": 5.52,
+    "gpu_MB": 314
+  },
+  {
+    "task": "cart",
+    "start": 2100,
+    "count": 6,
+    "seconds": 5.658,
+    "gpu_MB": 322
+  },
+  {
+    "task": "servo",
+    "start": 2100,
+    "count": 6,
+    "seconds": 5.177,
+    "gpu_MB": 331
+  }
+]

@@ -1,0 +1,5 @@
+band,loss_loss,loss_inside,loss_win,inside_loss,inside_inside,inside_win,win_loss,win_inside,win_win,opposite,one_inside
+0.0,355,6,58,13,12,6,69,8,276,127,33
+1e-06,286,6,42,9,158,10,59,7,226,101,32
+0.0001,102,24,8,25,525,14,21,16,68,29,79
+0.001,22,4,3,12,754,2,1,1,4,4,19

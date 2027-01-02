@@ -1,0 +1,7 @@
+task,algo,fixed,aware,tuning_delta
+pendulum,ppo,mse,adam,-0.0004418383333333886
+pendulum,a2c,mse,shrink,-0.00043589500000001946
+servo,ppo,score,adam,1.2508333333410837e-06
+servo,a2c,score,adam,2.0041666666734126e-06
+wheel,ppo,mse,adam,-0.00020340074999999902
+wheel,a2c,mse,shrink,-0.0001765074166666658

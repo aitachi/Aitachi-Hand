@@ -1,0 +1,16 @@
+[
+  {
+    "task": "pendulum",
+    "start": 9200,
+    "n": 6,
+    "seconds": 7.866,
+    "gpu_mb": 332
+  },
+  {
+    "task": "servo",
+    "start": 9200,
+    "n": 6,
+    "seconds": 7.7,
+    "gpu_mb": 339
+  }
+]

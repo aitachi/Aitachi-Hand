@@ -1,3 +1,11 @@
+# A171.1 · Shared-observer Hopper trial
+
+From synthesis/risk, python hopper_stats.py rebuilds independent budget checks, masks, source validation choices, pathwise accounting and paired intervals using NumPy and SciPy. Run python hopper_plot.py for the new figure, and python build.py in synthesis to render the 14-page manuscript and the 31-study HTML. The two additional paper sources are handoff.md and handoff_results.md.
+
+Use the same CUDA runtime as A170 for hopper_replay.py. It reruns one block of three target motors per condition after replacing unpurchased measurements, with bytewise equality required for the arrays. The recorded local run used MuJoCo CPU physics and CUDA for motor inference. In a separate copy without the generated risk/hopper directory run python hopper.py from risk to fit the observers, score regressions and quota policies. Retain world.py, deadline.py, data, the 21 motor archives under paper_a/dva, and innovation/review.md. No network weights are updated. Preserve the original ledgers for comparison. A171 uses its own source lock and the parent decision manifest.
+
+The four conditions each contain 9 × (320 + 120) teacher trajectories, 9 × 100 × 16 validation trajectories and 21 × 300 × 8 test trajectories. Distinct paths share starts across competitors. Price changes reuse the same decisions. See [protocol](risk/hopper.md), [code](risk/hopper.py), [review](risk/hopper/review.md) and [intervals](risk/hopper/tests.csv). The archived SAC-TR scores flagged by Reinforcement-Learning-Policy were not used. Here SAC denotes the original SAC motor on three source seeds.
+
 # A170 · Reproduction and audit guide
 
 All reported A170 outputs were created on local Windows with PyTorch 2.5.1+cu121 and an RTX 3070 Laptop GPU. The short MuJoCo physics runs are CPU bound and use CUDA motor inference. The paired control runs use batched CUDA. We did not attain sustained 95% GPU occupancy. No remote GPU time is counted. These studies use local design files and source hashes, not an external preregistration. The repeat seed slices of a batch are independent pseudo-random draws with common random numbers between arms. The 60 training draws in the main replication are two disjoint 30-draw blocks. Evaluation blocks in A170.11 estimate simulator uncertainty only.

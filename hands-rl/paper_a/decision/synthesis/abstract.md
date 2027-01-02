@@ -2,7 +2,7 @@
 
 ## Decision-aware measurement under uncertain dynamics
 
-**Research manuscript · A170 · Simulation study**
+**Research manuscript · A171 · Simulation study**
 
 ### Abstract
 
@@ -16,4 +16,4 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
 
-This is a working paper. Sections 2–5 report learning, 6–7 address evaluation, and 8–11 examine failed remedies and the information interface. The companion archive contains the 19 preceding studies. The primary learning experiments use simulator-based policy improvement with fixed motors, with no claim of an optimizer change to all three locomotion algorithms.
+This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–13). Our Hopper extension trains measurement rules over frozen motors. The companion archive retains 19 previous studies.

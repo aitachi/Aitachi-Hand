@@ -2,7 +2,7 @@
 
 ## Decision-aware measurement under uncertain dynamics
 
-**Research manuscript · A170 · Simulation study**
+**Research manuscript · A171 · Simulation study**
 
 ### Abstract
 
@@ -16,7 +16,7 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
 
-This is a working paper. Sections 2–5 report learning, 6–7 address evaluation, and 8–11 examine failed remedies and the information interface. The companion archive contains the 19 preceding studies. The primary learning experiments use simulator-based policy improvement with fixed motors, with no claim of an optimizer change to all three locomotion algorithms.
+This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–13). Our Hopper extension trains measurement rules over frozen motors. The companion archive retains 19 previous studies.
 
 ---
 
@@ -217,7 +217,47 @@ These are fixed-policy Monte Carlo intervals. The spread concerns simulation sam
 
 ---
 
-## 12  Interpretation and relation to prior work
+## 12  A budget test with a shared observer
+
+A171.1 takes the preceding counterexample into Hopper-v5 physics. The frozen motor sees five free positions, omitting horizontal root position. We learn a ridge predictor of six clipped velocities from current and previous positions, their differences, previous command and a first-stage flag. A second predictor may also use a paid velocity from one stage earlier. Immediate delivery reveals velocity directly. Every schedule has these same rights. At each new stage we optionally perturb three leg velocities after integration with independent Gaussian noise of standard deviation .20 rad/s. Rewards follow Section 6. This 16-step protocol differs from the standard benchmark.
+
+### What is a remaining reading worth?
+
+Let a(q,v) be the fixed motor, v the true clipped velocity, and u and w the free and paid estimates. Predict the reduction in squared motor error
+
+```
+Z = ‖a(q,u) − a(q,v)‖² − ‖a(q,w) − a(q,v)‖².
+```
+
+For a lag, evaluate this label at the next teacher step, but predict it from pre-order features only. Fit by ridge with feature magnitudes and stage indicators. The ablation substitutes squared velocity error. For k remaining readings and stage-specific score distribution Sₜ, set Wₜ(0)=0 and
+
+```
+Wₜ(k) = E max{ Wₜ₊₁(k), Sₜ + Wₜ₊₁(k−1) }.
+```
+
+Force an order if all remaining eligible slots are needed. Otherwise buy when the predicted gain exceeds the continuation difference. This recursion is exact for independent exogenous scores and additive rewards. Real purchases change future states, and action fidelity is a surrogate. If the approximated difference between ordering and waiting is uniformly within ε of the true optimal action gap on a sufficient history including the quota, a wrong choice loses at most ε in one-step optimal value. Telescoping over the horizon gives at most 16ε expected loss. We have no estimate of this ε or corresponding tail certificate.
+
+Nine source policies span PPO, SAC and TD3. Per motor use 320 training starts for imputation, 120 for action labels and 100 for grid validation per condition. The teacher randomly uses full or zero velocity. Fit each condition separately. Baselines additionally evaluate 16 schedules per validation start. Twelve previously archived PPO motors are excluded from all fitting and selection. They have appeared in earlier work. No motor is retrained.
+
+---
+
+## 13  Does timing beat the right to decline?
+
+The held-out evaluation uses 300 common starts per motor in each cell. We select the best of eight fixed four-order schedules and separately the best of eight evenly spaced counts by validation mean plus lower-decile return. We also compare the velocity score recursion and the four largest mean action-score stages. Nominal price is .055. The four-order bill is .22. The flexible grid chose zero in every condition.
+
+![Action-aware scheduling and the refusal option on held-out Hopper motors](hopper_budget.png)
+
+All 24 intervals against the three matched-quota references span zero. All eight against flexible counts favor the reference after Bonferroni adjustment over 32 paired comparisons. Against refreshing at every eligible stage, the adaptive rule gains .606 to .664 in mean. Against the flexible grid it loses .222 to .232. After removing the bill the latter mean differences range from −.0118 to −.0023, with adjusted intervals crossing zero.
+
+For a fixed count k and price c, a return endpoint that shifts with deterministic cash satisfies ΔR(c) = ΔR(0) − kc against no purchase. This applies to the mean and worst-decile mean separately. Repricing to .165 reduces both contrasts by exactly .44 for four orders and leaves equal-count contrasts unchanged. This identity need not hold after retraining or for state-dependent invoices.
+
+The same offline estimator is available to all, including the zero-cost gate. Calibration is shared and not free. Replacing withheld velocities with a sentinel left 28,800 held-out replay trajectories unchanged. Historical controllers, one observer fit per condition, short horizons and a surrogate action score limit generalization. This study cannot establish that velocity is unnecessary.
+
+Related scheduling work includes [Bellinger et al., 2023 workshop code](https://github.com/cbellinger27/Learning-when-to-observe) and [Kang and Yun, 9 December 2026 preprint](https://arxiv.org/abs/2612.14359) on cooperative sensing. Our test isolates an abstention option under common imputation rights.
+
+---
+
+## 14  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
@@ -225,7 +265,7 @@ The empirical contribution is a sequence of falsifiable distinctions. A reductio
 
 ### Reproducibility and limitations
 
-Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. There are only two stabilizers and three archived motors per original locomotion cell. No hardware or cross-engine claim is made.
+Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 adds 12 archived PPO motors for transfer. No hardware or cross-engine claim is made.
 
 Further confirmation requires a separately specified partially observed task, matched observers, latent process noise, a learned recurrent baseline, a compute and data ledger and an untouched evaluation site. Testing another weight on the current tasks would add development evidence only.
 

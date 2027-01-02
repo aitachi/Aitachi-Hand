@@ -1,4 +1,4 @@
-## 12  Interpretation and relation to prior work
+## 14  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
@@ -6,7 +6,7 @@ The empirical contribution is a sequence of falsifiable distinctions. A reductio
 
 ### Reproducibility and limitations
 
-Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. There are only two stabilizers and three archived motors per original locomotion cell. No hardware or cross-engine claim is made.
+Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 adds 12 archived PPO motors for transfer. No hardware or cross-engine claim is made.
 
 Further confirmation requires a separately specified partially observed task, matched observers, latent process noise, a learned recurrent baseline, a compute and data ledger and an untouched evaluation site. Testing another weight on the current tasks would add development evidence only.
 

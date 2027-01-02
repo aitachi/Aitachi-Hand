@@ -2,7 +2,7 @@
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
 
-**[A170 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [三十轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 四组各 60 次独立训练，角度分层策略相对网格改善均值和尾部。允许用位置历史恢复速度后，简单观测器在四组中均超过学习策略。
+**[A171 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [31 轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · 12 个留出 Hopper PPO 控制器共享速度估计器。动态测量四次优于持续刷新，但落后于允许拒绝购买的基线。
 
 ## A167 ｜ 信号先验能否减少过度测量？
 

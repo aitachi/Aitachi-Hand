@@ -6,7 +6,7 @@
 
 ### Abstract
 
-Knowing the value of a reading requires specifying what the controller can infer without buying it. We study two distinct decisions. Within a fixed motor interface we learn when to pay for velocity. Outside that interface we ask how much a controller can reconstruct from free observations.
+A measurement is valuable only relative to what a controller can infer for free. We learn when to pay for velocity and test whether free observations can replace it.
 
 We estimate a price-dependent action advantage by forcing both decisions on matched simulator draws. A terminal hinge accounts for fees that move trajectories into the worst decile. We average the advantage curves before solving for the purchase threshold. A local error bound connects estimation accuracy to excess loss. On two short stabilizers, at two delivery delays and 60 independent training draws per cell, the angle-aware version improves both mean and worst-decile net return over a calibrated cutoff grid. All 16 lower-decile comparisons with four references pass simultaneous inference. The grid comparison costs more in fees, and the improvement over risk-neutral learning can reverse in the mean.
 
@@ -14,9 +14,9 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 ### 1  Questions and scope
 
-For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
+For net return R = −L − C with physical loss L and bill C, define overpayment relative to a reference as a higher expected bill and lower expected net return. We test how much protection risk weighting supplies against strong alternatives.
 
-We separate learning (Sections 2–5), evaluation (6–7), and interface tests (8–17). On frozen Ant motors, local calibration improves both online endpoints over source transfer in three of four cells but fails to repay its cost over 200 starts. Holding tail membership fixed reverses six of twelve estimated signs.
+We separate learning (Sections 2–5), evaluation (6–7), and interface tests (8–19). On frozen Ant motors, local calibration improves both online endpoints over source transfer in three of four cells but fails to repay its cost over 200 starts. Holding tail membership fixed reverses six of twelve estimated signs. With three other PPO motors, reserving confirmation samples reduces orders, yet no adjusted comparison establishes an improvement over free refusal.
 
 ---
 
@@ -328,11 +328,49 @@ All eight billed contrasts against refusal have negative upper limits. All eight
 
 ---
 
-## 18  Interpretation and relation to prior work
+## 18  Which calibration risks reach deployment?
+
+Suppose a laboratory draws a calibration sample P, chooses a sensing rule and uses it for 200 starts. Let B(P) count calibration orders, N count online orders, and U denote physical return. A randomly selected deployment episode has score Y = U − cZ with Z = N + B(P)/200. Conditional risk answers a question about a particular calibration. A user assigned a system before calibration faces the mixture.
+
+### Two orders of aggregation
+
+For a fixed motor, write hₚ(q) = q − 10 E[(q−Y)₊ | P=p]. The best q is a conditional lower decile. Let q* be a lower decile of the mixture. The gap between averaging the conditional tails and taking the tail after mixing is
+
+```
+E[max hₚ(q)] − max E[hₚ(q)] = E[max hₚ(q) − hₚ(q*)] ≥ 0.
+```
+
+Equality requires a shared maximizing threshold almost surely. Two equally likely calibrations giving constant returns 0 and 2 have average conditional tail 1 and mixture tail 0. This elementary identity distinguishes the estimands. We use the same test starts for each panel so that random resets alone cannot create a gap for a constant policy and invoice.
+
+### A two-stage test
+
+Three archived PPO motors trained for 600,064 steps each were absent from Section 17. They are fragile in standard Ant (Study A169.11). We freeze both the motors and the A171.3 observer and score. For each motor and delay, draw 24 clean panels. At stages 0, 4, 8 and 12, simulate four orders separately on ten starts. These 40 labels suffice to compare refusal, four static times and four first-crossing rules on this grid. Nominate the rule with the largest smaller gain in mean and lower tenth against refusal. Retain a nonzero nominee only if both gains are strictly positive on 20 fresh starts. Bill all actual confirmation orders, including failures.
+
+One comparator spends 60 readings on 15 starts at all four times. Another uses the same two-stage rule with static times only. Both allow refusal. We also compare never measuring. A pilot tail uses only one observation, which can make both nomination and confirmation unstable.
+
+---
+
+## 19  Confirmation mostly suppresses orders
+
+Confirmation retained 6 of 35 immediate nominees and 7 of 35 delayed nominees. At price .055 the mean rose by .0101 to .0417 versus the single batch, while the clean delayed tail fell by .0199. Across the two delays and two shock settings, no primary interval was strictly positive. Three mean intervals against refusal were strictly negative.
+
+![Confirmation net of calibration and online charges versus three alternatives](panel_gain.png)
+
+Each motor contributes 24 calibration samples crossed with 200 evaluation starts per condition. We independently resample both axes with replacement, sharing indices across methods. Bars show 10,000-draw percentile intervals with a Bonferroni adjustment over 24 contrasts. These are approximate, conditional on the three motors. Dense pilot selection costs 160 or 150 readings. Against refusal with clean immediate delivery, its average conditional tail advantage of +.00751 becomes −.00191 after mixing.
+
+### Post-test diagnostics
+
+Hold the .055 decisions fixed. Against refusal, joint improvement requires both mean and lower-tail gains to exceed zero. For confirmation each decreases with c since Z ≥ .2. The tail is a minimum of affine functions of c by Section 16. Solving for the first zero and checking its active tail weights gives a price ceiling of .00878 for clean immediate delivery. In the other cells at least one physical gain is nonpositive at zero price.
+
+Randomly keeping the same number of nominees per motor with identical calibration bills narrows confirmation's mean advantage to .00047–.00205. The tail difference changes sign across cells. This comparison isolates which nominations survive, conditional on their number. It does not fix the online order rate.
+
+---
+
+## 20  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
-Separate action and sensing objectives also appear in cooperative agents [9]. A reduction in uncertainty about a calibration comparison need not improve a decision. A threshold that protects a bad trajectory can sacrifice mean return. The apparent need to buy a reading can disappear under a stronger observer. Independent innovations restore an information gap without guaranteeing that paying closes it profitably. Our local bounds and numerical counterexamples do not establish priority for a general reinforcement learning algorithm.
+Cooperative agents already separate actions and sensing [9]. Resource-constrained arm selection [10] and selection under drift [11] address different sampling models. Our calibration draws are stationary. Better calibration precision need not improve decisions. An observer can erase a reason to buy. Under innovations, receipt can help physical control yet fail to recover the bill. Our identities apply standard risk formulas to these comparisons. They do not establish a new general RL algorithm.
 
 ### Reproducibility and limitations
 
@@ -351,3 +389,5 @@ Further confirmation requires an untouched task with latent process noise, a mat
 7. [Owen. The pigeonhole bootstrap. Annals of Applied Statistics](https://doi.org/10.1214/07-AOAS122)
 8. [Agarwal et al. Deep Reinforcement Learning at the Edge of the Statistical Precipice. NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html)
 9. [Kang and Yun. Adaptive Sensing for Cooperative Multi-Agent Reinforcement Learning. Preprint, December 2026](https://arxiv.org/abs/2612.14359)
+10. [Li and Cheung. Best Arm Identification with Resource Constraints. AISTATS 2024](https://proceedings.mlr.press/v238/li24c.html)
+11. [Baby et al. Fixed-Budget Target-Time Best-Arm Identification in Temporally Evolving Bandits. arXiv, December 2026](https://arxiv.org/abs/2612.45596)

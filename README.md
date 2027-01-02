@@ -8,7 +8,7 @@ Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [�
 
 **[Paper B · When a better value fit fails to improve the policy](hands-rl/paper_b/paper.pdf)** · [19-page study and data](hands-rl/paper_b/README.md) · [New tests](hands-rl/paper_b/UPDATE.md) · [Chinese report](hands-rl/paper_b/report.html) · [A + C](hands-rl/paper_a/decision/synthesis/AC.md). An early update advantage faded after 15 further updates. A separate 72-seed neural replication found no reliable gain from constraining optimizer-aware weights.
 
-**[A171 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [33 studies](hands-rl/paper_a/decision/synthesis/README.md) · On frozen Ant controllers, local calibration improved both online metrics over source transfer in three of four conditions. The gains did not cover calibration over 200 starts. Recomputing the worst decile reversed six of twelve online comparisons.
+**[A171 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [34 studies](hands-rl/paper_a/decision/synthesis/README.md) · A second calibration batch cut Ant purchase rates from 48–51% to 8–10% on three frozen PPO controllers. Mean net returns still trailed refusal in all four conditions.
 
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.
 

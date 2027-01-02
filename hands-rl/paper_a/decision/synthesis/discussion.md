@@ -1,8 +1,8 @@
-## 18  Interpretation and relation to prior work
+## 20  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
-Separate action and sensing objectives also appear in cooperative agents [9]. A reduction in uncertainty about a calibration comparison need not improve a decision. A threshold that protects a bad trajectory can sacrifice mean return. The apparent need to buy a reading can disappear under a stronger observer. Independent innovations restore an information gap without guaranteeing that paying closes it profitably. Our local bounds and numerical counterexamples do not establish priority for a general reinforcement learning algorithm.
+Cooperative agents already separate actions and sensing [9]. Resource-constrained arm selection [10] and selection under drift [11] address different sampling models. Our calibration draws are stationary. Better calibration precision need not improve decisions. An observer can erase a reason to buy. Under innovations, receipt can help physical control yet fail to recover the bill. Our identities apply standard risk formulas to these comparisons. They do not establish a new general RL algorithm.
 
 ### Reproducibility and limitations
 
@@ -21,3 +21,5 @@ Further confirmation requires an untouched task with latent process noise, a mat
 7. [Owen. The pigeonhole bootstrap. Annals of Applied Statistics](https://doi.org/10.1214/07-AOAS122)
 8. [Agarwal et al. Deep Reinforcement Learning at the Edge of the Statistical Precipice. NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html)
 9. [Kang and Yun. Adaptive Sensing for Cooperative Multi-Agent Reinforcement Learning. Preprint, December 2026](https://arxiv.org/abs/2612.14359)
+10. [Li and Cheung. Best Arm Identification with Resource Constraints. AISTATS 2024](https://proceedings.mlr.press/v238/li24c.html)
+11. [Baby et al. Fixed-Budget Target-Time Best-Arm Identification in Temporally Evolving Bandits. arXiv, December 2026](https://arxiv.org/abs/2612.45596)

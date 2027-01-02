@@ -1,6 +1,6 @@
 # 论文 A ｜ 在相同测量预算下，应该测哪些回合？
 
-**[A171 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [33 轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · Ant 四组中三组的本地校准在线均值和尾部均高于来源规则，使用 200 次仍未收回校准费。重排最差一成轨迹后，12 个在线尾部比较中有 6 个由正转负。
+**[A171 · 强化学习何时会为环境信息支付过高成本？](decision/synthesis/paper.pdf)** · [34 轮研究](decision/synthesis/README.md) · [中文报告](decision/synthesis/report.html) · 三台冻结的 Ant PPO 控制器上，两批校准把在线购买率从 48%–51% 降至 8%–10%，四组平均净回报仍低于不买。
 
 **[A167 · SAC 信号先验复验](decision/prior_sac/README.md)** · [论文 B](decision/paperB.pdf) · 先验增强了策略惩罚的效果，联合方案在 20 组配对中仍全部落后于信号规则。
 

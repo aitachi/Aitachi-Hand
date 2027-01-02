@@ -6,7 +6,7 @@
 
 ### Abstract
 
-Knowing the value of a reading requires specifying what the controller can infer without buying it. We study two distinct decisions. Within a fixed motor interface we learn when to pay for velocity. Outside that interface we ask how much a controller can reconstruct from free observations.
+A measurement is valuable only relative to what a controller can infer for free. We learn when to pay for velocity and test whether free observations can replace it.
 
 We estimate a price-dependent action advantage by forcing both decisions on matched simulator draws. A terminal hinge accounts for fees that move trajectories into the worst decile. We average the advantage curves before solving for the purchase threshold. A local error bound connects estimation accuracy to excess loss. On two short stabilizers, at two delivery delays and 60 independent training draws per cell, the angle-aware version improves both mean and worst-decile net return over a calibrated cutoff grid. All 16 lower-decile comparisons with four references pass simultaneous inference. The grid comparison costs more in fees, and the improvement over risk-neutral learning can reverse in the mean.
 
@@ -14,6 +14,6 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 ### 1  Questions and scope
 
-For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
+For net return R = −L − C with physical loss L and bill C, define overpayment relative to a reference as a higher expected bill and lower expected net return. We test how much protection risk weighting supplies against strong alternatives.
 
-We separate learning (Sections 2–5), evaluation (6–7), and interface tests (8–17). On frozen Ant motors, local calibration improves both online endpoints over source transfer in three of four cells but fails to repay its cost over 200 starts. Holding tail membership fixed reverses six of twelve estimated signs.
+We separate learning (Sections 2–5), evaluation (6–7), and interface tests (8–19). On frozen Ant motors, local calibration improves both online endpoints over source transfer in three of four cells but fails to repay its cost over 200 starts. Holding tail membership fixed reverses six of twelve estimated signs. With three other PPO motors, reserving confirmation samples reduces orders, yet no adjusted comparison establishes an improvement over free refusal.

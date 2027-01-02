@@ -2,7 +2,7 @@
 
 [英文主稿](paper.pdf) · [主实验与逐项证据](README.md) · [历史公平性审计](../paperC.md) · [独立论文 B](../../../paper_b/README.md)
 
-本合稿将原 C 的审计问题纳入 A 的研究设计和解释。主稿第 16–17 节新增 Ant 校准费与尾部风险检验。[上一版 PDF](https://github.com/aitachi/Aitachi-Hand/blob/cb0e74f61e5f8bfe35eaa2df878f6cd7bcf49962/hands-rl/paper_a/decision/synthesis/paper.pdf)可通过 Git 历史查阅。历史 A、B、C 文件保留用于追溯。C 不另行计作一篇独立实证论文。
+本合稿将原 C 的审计问题纳入 A 的研究设计和解释。主稿第 16–19 节检验 Ant 校准费、少量追加确认和校准不确定性。[A171.2 PDF](https://github.com/aitachi/Aitachi-Hand/blob/cb0e74f61e5f8bfe35eaa2df878f6cd7bcf49962/hands-rl/paper_a/decision/synthesis/paper.pdf)可通过 Git 历史查阅。历史 A、B、C 文件保留用于追溯。C 不另行计作一篇独立实证论文。
 
 ## 可被推翻的主张
 
@@ -15,6 +15,7 @@
 | 强基线 | 同时报告贪心、完整时点网格与不购买 | [Walker2d](risk/walker/tests.csv)，相对贪心的方向随延迟反转，相对后两者的 16 项均落后 |
 | 标定费用 | 在目标控制器上试过的每个付费时点均计费 | [Ant 摊销](risk/antstop/volume.csv)，对来源策略三组双指标在线改善，部署 200 次均未收回费用 |
 | 尾部成员 | 同初态配对后各策略按净回报重新排序 | [Ant 尾部差额](risk/antstop/tail.csv)，沿用参照组最差一成成员会把 6 个负点估计误判为正 |
+| 校准不确定性 | 区分校准后给定策略的风险与校准前随机部署的风险 | [两批确认](risk/panel/review.md)，随机校准与测试初态交叉抽样，24 项主比较未显示优势 |
 | 选择 | 比较候选空间、调参量、解析对照与决策权限 | [C 历史审计](../paperC.md)，A167 的交互项为正，组合仍在所有配对平均中输给信号规则 |
 | 不确定性 | 分开仿真起点、控制器、训练种子和选择方差 | [交叉设计](risk/crossed/components.csv)，同一轨迹的多价格重计不能扩大训练样本量 |
 

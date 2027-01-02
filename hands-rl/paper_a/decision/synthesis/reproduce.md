@@ -1,6 +1,33 @@
+# A171.4 · Confirmation under random calibration
+
+The local protocol was committed as bc3554f, and selections and bills as 8b7e0c3 before generating the evaluation banks. The current PDF has 20 pages. The HTML includes 34 expandable studies. Source and test arrays are archived. Run the following in synthesis/risk with the A171.3 environment. NumPy suffices for the first three scripts.
+
+    python -B panel_check.py --bootstrap
+    python -B panel_stats.py
+    python -B panel_diagnose.py
+    python -B panel_plot.py
+
+The independent checker reconstructs selections from raw data, uses integer multiplicities for the crossed resamples, and verifies the shipping CSVs. The next command regenerates the primary analysis. The third computes the descriptive fixed-choice price ceilings and matched random retention comparisons. The plot uses Matplotlib. Use python build.py in synthesis to rebuild the paper and report. The report links additional files by paths relative to the checkout.
+
+For simulator replication use an isolated copy without the generated risk/panel directory. Retain risk/antfresh/motor4821*.npz, the historical observer and fit archives in risk/antstop, and the shared DVA dependencies of world.py. From risk run the following in order.
+
+    python -B panel.py calibrate
+    python -B panel_fit.py
+    python -B panel_check.py --calibration-only
+    python -B panel.py test
+    python -B panel.py probe
+    python -B panel_stats.py
+    python -B panel_check.py --bootstrap
+    python -B panel_diagnose.py
+    python -B panel_plot.py
+
+Banks follow bank{lag}{bank}.npz. Arm zero means refusal, positive codes are one plus the zero-indexed purchase time. The primary selection archives use motor, calibration price, method and panel axes. The score and velocity regressions are frozen. No historical target outcomes are used in selection. Calibration labels are simulated together, with payments defined by accessed orders. Test banks are disjoint from calibration banks. The 24 × 200 panel-by-start combinations within each motor are dependent. Only 200 simulated starts contribute to each such grid. Probe replays do not increase the sample size.
+
+[Plan](risk/panel.md) · [Review](risk/panel/review.md) · [Primary intervals](risk/panel/tests.csv) · [Per motor](risk/panel/motors.csv) · [Price ceiling](risk/panel/frontier.csv) · [Retention](risk/panel/retention.csv)
+
 # A171.3 · Ant stopping with paid local calibration
 
-The plan was recorded in 20092f4. The fitting code, source data, selections, pricing convention and interval estimator were committed in ed1a2fd before evaluation. Both are local Git checkpoints. The main PDF now has 18 pages. The standalone HTML includes 33 study panels. Use relative links from a full checkout.
+The plan was recorded in 20092f4. The fitting code, source data, selections, pricing convention and interval estimator were committed in ed1a2fd before evaluation. Both are local Git checkpoints. The A171.3 snapshot had 18 pages and 33 study panels. Use relative links from a full checkout.
 
 For the archive audit, run these commands in synthesis/risk.
 

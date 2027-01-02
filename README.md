@@ -6,7 +6,7 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[A171 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [31 studies](hands-rl/paper_a/decision/synthesis/README.md) · On 12 held-out Hopper PPO motors with a shared velocity estimator, buying four readings beat constant refresh but lost to a grid that could decline purchases.
+**[A171 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [32 studies](hands-rl/paper_a/decision/synthesis/README.md) · On Walker2d the learned gate bought on over 95% of starts despite a refusal option. Waiting beat greedy purchase only with immediate delivery. Both mean and tail trailed no purchase.
 
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.
 

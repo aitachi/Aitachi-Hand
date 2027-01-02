@@ -16,4 +16,4 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
 
-This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–13). Our Hopper extension trains measurement rules over frozen motors. The companion archive retains 19 previous studies.
+This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–15). Hopper and Walker2d use frozen motors. Walker2d still overpays with a refusal option. The companion archive retains 19 previous studies.

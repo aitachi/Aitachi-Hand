@@ -16,7 +16,7 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
 
-This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–13). Our Hopper extension trains measurement rules over frozen motors. The companion archive retains 19 previous studies.
+This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–15). Hopper and Walker2d use frozen motors. Walker2d still overpays with a refusal option. The companion archive retains 19 previous studies.
 
 ---
 
@@ -257,7 +257,43 @@ Related scheduling work includes [Bellinger et al., 2023 workshop code](https://
 
 ---
 
-## 14  Interpretation and relation to prior work
+## 14  Walker2d with a right to wait or decline
+
+Hopper raises a concern about ranking actions by imitation error. A171.2 replaces that score with the paired terminal return difference in Walker2d. We permit at most one measurement. The motor has eight free positions and no horizontal root position. It uses a ridge estimate of nine clipped velocities from two frames and the previous action. A receipt supplies either current velocity or, after one stage, a previous velocity to a second regressor. The custom horizon, physical utility and frozen feedback follow Section 6.
+
+### One common history before stopping
+
+On every start simulate refusal and all eligible single purchase times using common initial states and shocks. Until the gate stops, its observed history Hₜ agrees with the untreated trajectory. Let Uₜ and U∞ be physical episode returns when stopping at t and never stopping. For price c and a fixed lower quantile q, define
+
+```
+Fq(x) = .75x − 2.5 max(q−x,0)
+Yₜ = Fq(Uₜ − c) − Fq(U∞)
+Vₜ = max{ E[Yₜ | Hₜ], E[Vₜ₊₁ | Hₜ] },   Vterminal = 0.
+```
+
+Taking conditional expectations preserves the same subtracted baseline under either decision. Backward induction therefore solves the stopping problem at fixed q with complete histories. We fix q at each source motor’s untreated training decile. This maximizes neither the test decile nor the full joint objective over q and policy. A second purchase would invalidate the common untreated prefix for that later decision.
+
+Fit the difference between stopping now and the realized gain of the fitted continuation. A ridge regression with intercept gives fitted values p and diagonal leverage h. Excluding a response at fixed preprocessing yields (pᵢ−hᵢyᵢ)/(1−hᵢ). We apply this to update training actions backward. This removes direct self-influence within a regression only. It cannot remove recursive dependence or ensure stable extrapolation. We compare greedy stopping, uncorrected recursion, mean-only recursion, refusal and two fixed grids.
+
+[Leave-one-out Monte Carlo regression](https://arxiv.org/abs/1810.02071) predates this application. [Kang and Yun’s December 2026 preprint](https://arxiv.org/abs/2612.14359) also studies counterfactual sensing credit in cooperative tasks. Here the diagnostic is selection under common observer rights and a true refusal option.
+
+---
+
+## 15  The purchase rule did not transfer
+
+Nine DVA motors supplied calibration paths. For each of nine distinct earlier motors, exclude every source with the same training seed. Each fold uses two seeds from each of PPO, SAC and TD3. Use 240 randomized teacher starts per source to learn the observer. In each delay condition, use 120 starts per included motor for paired labels and 60 for selection. All learned rules choose between two ridge penalties using mean plus lower-decile return. The full grid selects a stage or refusal on those same starts. No target outcomes enter selection.
+
+![Walker2d conditional net returns by reference and delivery condition](walker_stop.png)
+
+At .055, with 400 new starts per motor and condition, immediate delivery beats greedy but one-step delay reverses the sign. The clean immediate mean differences are +.0417 for PPO, −.0152 for SAC and +.5539 for TD3. Only four individual motors improve, with three ties. Intervals use 20,000 paired resamples within each fixed motor with Bonferroni adjustment over 24 contrasts. They exclude uncertainty about learning new motors or fitting new observers.
+
+Both endpoints favor the full grid and refusal throughout. The rule buys on 95.4% to 99.3% of starts. In the clean immediate cell only 527 of 3,482 orders repay their price on matched paths. Source validation gives +.12006 over refusal but the target gives −.05892. This descriptive gap confounds model transfer with validation selection. At .005, refitting on the same bank still loses to refusal on every mean.
+
+Shock conditions add independent N(0,.40²) impulses to six joint velocities after each integration before the next decision. The result concerns the one-order interface. New motion policies were not trained.
+
+---
+
+## 16  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
@@ -265,7 +301,7 @@ The empirical contribution is a sequence of falsifiable distinctions. A reductio
 
 ### Reproducibility and limitations
 
-Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 adds 12 archived PPO motors for transfer. No hardware or cross-engine claim is made.
+Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 adds Hopper and Walker2d transfer checks. No hardware or cross-engine claim is made.
 
 Further confirmation requires a separately specified partially observed task, matched observers, latent process noise, a learned recurrent baseline, a compute and data ledger and an untouched evaluation site. Testing another weight on the current tasks would add development evidence only.
 

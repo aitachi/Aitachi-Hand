@@ -16,6 +16,7 @@ STAGES = {
     "tune": (9200, 6),
     "confirm": (9300, 24),
     "transfer": (9400, 24),
+    "repeat": (9600, 72),
 }
 WIDTH = 32
 ITER = 128

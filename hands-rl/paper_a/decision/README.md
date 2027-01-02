@@ -2,7 +2,7 @@
 
 [论文 B · 决策与价值学习](paperB.pdf) · [论文 A · 主动感知](paperA.pdf) · [论文 C · 公平性审计](paperC.pdf) · [离线 HTML](report.html) · [20 轮复审](review.csv) · [历史清单](history.csv) · [复现方法](reproduce.md)
 
-**[A171 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [32 轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · Walker2d 允许拒绝购买，实际购买率仍超过 95%。等待策略仅在即时送达时优于贪心，四组均值和尾部均落后于不买。
+**[A171 · 强化学习何时会为环境信息支付过高成本？](synthesis/paper.pdf)** · [33 轮研究](synthesis/README.md) · [中文报告](synthesis/report.html) · Ant 四组中三组的本地校准在线均值和尾部均高于来源规则，使用 200 次仍未收回校准费。重排最差一成轨迹后，12 个在线尾部比较中有 6 个由正转负。
 
 ## A167 ｜ 信号先验能否减少过度测量？
 

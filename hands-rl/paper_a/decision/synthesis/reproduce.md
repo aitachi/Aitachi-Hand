@@ -1,8 +1,42 @@
+# A171.3 · Ant stopping with paid local calibration
+
+The plan was recorded in 20092f4. The fitting code, source data, selections, pricing convention and interval estimator were committed in ed1a2fd before evaluation. Both are local Git checkpoints. The main PDF now has 18 pages. The standalone HTML includes 33 study panels. Use relative links from a full checkout.
+
+For the archive audit, run these commands in synthesis/risk.
+
+```bash
+python -B antstop_check.py --bootstrap
+python -B antstop_tail.py
+python -B antstop_plot.py
+```
+
+The first command needs only NumPy and does not import the simulator. It independently reconstructs reset positions, observer actions, direct-leverage regression, threshold selection, held-out actions, charges and intervals. antstop_stats.py regenerates the choices and primary tables. The diagnostic tail.csv compares the worst decile of paired differences with the difference of worst deciles and the fixed-membership estimate, all before calibration. Run python build.py from synthesis to embed figures and regenerate paper.md, paper.pdf and report.html using Python Markdown, PyMuPDF, Playwright and Edge.
+
+For a fresh simulation in a separate copy without the generated antstop folder, preserve the other files, including the DVA and A158 motor archives, and use this order.
+
+```bash
+python -B antstop.py source
+python -B antstop_fit.py
+python -B antstop_check.py --source-only
+python -B antstop.py target
+python -B antstop_stats.py
+python -B antstop.py probe
+python -B antstop_check.py --bootstrap
+python -B antstop_tail.py
+python -B antstop_plot.py
+```
+
+Windows, Python 3.12.12, NumPy 2.2.6, Gymnasium 1.2.3, MuJoCo 3.3.7 with four CPU rollout threads and PyTorch 2.5.1+cu121 on a local RTX 3070 Laptop GPU. Teacher velocities are randomly available to the archived source policy with probability .5 and otherwise zero. Learned estimates are clipped to [−10,10]. Immediate paid readings use the raw velocity. Lagged measurements condition the next estimate. The contact padding uses raw zeros before normalization. Source weights are immutable. Only observer and stopping regressions and finite choices are new.
+
+Each bank filename gives lag, bank, cyclic offset and algorithm. Arrays use fold, start and stage axes, with an extra branch axis before stage for physical utility. The teacher is regenerated from seeds. The ledgers include refusal positions and actions plus all branch utilities. They do not include all physics states. One deterministic probe block per cell overwrites unpurchased velocities. A complete replay requires the simulator. Different numerical backends can change action ties. Price transport and repricing reuse existing physical paths and charge the scenario price on local calibration in both cases.
+
+[Protocol](risk/antstop.md) · [Decisions](risk/antstop_fit.py) · [Independent checks](risk/antstop_check.py) · [Review](risk/antstop/review.md)
+
 # A171.2 · Walker2d stopping under common reconstruction
 
 Work from synthesis/risk with the A171.1 environments. In an isolated copy without the generated walker directory, use the CUDA Python for walker.py source. Use NumPy Python for walker_fit.py to lock the two regularizers, grid options and stopping rules at all prices. Only then use the CUDA interpreter for walker.py target. The inputs are the A159 dva/runs and A158 regret/weights Walker2d archives. Motor weights stay frozen. The libraries used were PyTorch 2.5.1+cu121 and MuJoCo on CPU with CUDA-batched inference. All sources and fitted policies are hashed in walker/lock.json and walker/fit_lock.json. The old SAC-TR rows in the separate policy benchmark are not part of this trial.
 
-For saved data run python walker_audit.py, python walker_stats.py, python walker_diagnosis.py and python walker_plot.py. Run walker.py probe using CUDA for the unpurchased input replay. The estimated uncertainty is conditional on fixed controllers and fitted gates. For the main manuscript use python build.py from synthesis. The two new sections are walker_method.md and walker_results.md. The rendered PDF has 16 pages and the HTML contains 32 studies. Relative data links require the checkout.
+For saved data run python walker_audit.py, python walker_stats.py, python walker_diagnosis.py and python walker_plot.py. Run walker.py probe using CUDA for the unpurchased input replay. The estimated uncertainty is conditional on fixed controllers and fitted gates. For the main manuscript use python build.py from synthesis. The two new sections are walker_method.md and walker_results.md. The A171.2 snapshot had 16 pages and 32 studies. Relative data links require the checkout.
 
 The experiment has 9 × 240 teacher paths, 2 × 9 × (120 + 60) × (17 + 16) source fitting and validation paths, and 2 × 9 × 400 × (17 + 16) target evaluation paths. The 17 and 16 branches include never buying. Price sweeps reuse the same physical outcomes. The study is one round with locked target choices, not multiple independent motor training experiments. [Protocol](risk/walker.md) · [intervals](risk/walker/tests.csv) · [controller table](risk/walker/motors.csv) · [review](risk/walker/review.md).
 

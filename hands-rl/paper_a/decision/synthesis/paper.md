@@ -16,7 +16,7 @@ Two challenges limit this result. Lower gravity reverses one tail gain. More fun
 
 For net return R = −L − C with physical loss L and bill C, call a policy an overpayer relative to a specified reference when its expected bill rises and its expected net return falls. A higher bill can instead finance a genuine performance gain. We ask when risk weighting protects bad outcomes, how much of this effect survives strong comparison policies, and when a measurement supplies genuinely new information.
 
-This working paper separates learning (Sections 2–5), evaluation (6–7), and interface tests (8–15). Hopper and Walker2d use frozen motors. Walker2d still overpays with a refusal option. The companion archive retains 19 previous studies.
+We separate learning (Sections 2–5), evaluation (6–7), and interface tests (8–17). On frozen Ant motors, local calibration improves both online endpoints over source transfer in three of four cells but fails to repay its cost over 200 starts. Holding tail membership fixed reverses six of twelve estimated signs.
 
 ---
 
@@ -293,17 +293,52 @@ Shock conditions add independent N(0,.40²) impulses to six joint velocities aft
 
 ---
 
-## 16  Interpretation and relation to prior work
+## 16  How much is local calibration worth?
+
+The Walker2d rule often purchased despite the right to refuse. A171.3 keeps the score in Section 14 and asks whether tuning the decision threshold on a new motor repays its own bill. Ant uses 13 free positions without horizontal root translations. Contact inputs are fixed at zero. An observer predicts 14 velocities from consecutive frames and the previous action. A single order replaces the estimate immediately or informs a predictor one stage later. Receipts expire after use. We use the 16-stage score in Section 6, with optional independent Gaussian shocks of standard deviation .40 on eight hinge rates before stages 1–15.
+
+### Selection and the cost of changing the tail
+
+Let X be net return without an order and G the matched gain of a rule. For integrable returns define C as the lower tenth mean. The risk envelope gives
+
+```
+C(X) = min E[wX]  over  0 ≤ w ≤ 10, E[w] = 1.
+C(G) ≤ C(X+G) − C(X) ≤ E[wₓ G],  wₓ minimizes E[wX].
+```
+
+The first inequality minimizes the two terms separately. The second evaluates the new policy at the old minimizer. With Y = X+G and lower quantile q of Y, the overstatement equals E[(wₓ−wᵧ)(Y−q)] since both weights integrate to one. Only changes in tail membership matter away from ties. For groups of mass .1, .1 and .8 take X = (0,1,10) and G = (2,−3,0). The old tail suggests +2, yet its replacement gives −2. We therefore rerank complete returns for each candidate, maximizing the smaller of mean and tail improvement over refusal. Refusal wins ties at zero. This is finite selection over policies proposed by a surrogate Bellman recursion. It does not solve dynamic CVaR control.
+
+### A testable deployment boundary
+
+For m = 16 or 15 eligible times, compare m first-crossing thresholds plus refusal with m fixed times plus refusal. Thresholds are zero and the m−1 interior quantiles at multiples of 1/m of the maximum predicted advantage per source path. Both menus use the same 60 local calibration starts with all counterfactual orders. Against a rule with no local cost, let d be the smaller online endpoint gain. Charging c for each order shifts both gains by exactly −60mc/V at deployment volume V. Strict joint benefit requires d > 0 and V > 60mc/d. The charge cancels against an equally billed grid. This boundary holds for a fixed rule and an additive, uniformly amortized bill. It excludes compute and source data costs.
+
+---
+
+## 17  Calibration rarely pays for itself on Ant
+
+We fit on six of nine DVA motors per fold, excluding the target seed across PPO, SAC and TD3. Per included motor we use 160 teacher starts, 80 paired starts to fit the score and 40 to choose the source threshold. Nine other archived motors supplied 60 local starts each per lag, then 200 new starts per condition. The gate orders at the first strict crossing. The grid chooses one purchase time or refusal. We froze all choices before testing. Bars are paired percentile intervals from 20,000 within-motor resamples, Bonferroni adjusted over 24 comparisons. They condition on the fitted policies.
+
+![Conditional mean and tail gains with and without amortized calibration fees](ant_bill.png)
+
+At price .055 the local rule buys on 21–43% of starts. Against source transfer both online point estimates rise in three cells. The estimated volumes needed to recover local bills are 1,393 starts for immediate delivery with shocks, 926 for clean delayed delivery and 2,131 for delayed delivery with shocks. In the remaining cell both online gains are negative. These are point estimates, without uncertainty guarantees.
+
+All eight billed contrasts against refusal have negative upper limits. All eight grid intervals include zero. Even without the local bill, mean return trails refusal in every cell. Reselecting both menus at .005 and .165 preserves that last result. Local selection beats shuffled labels on both endpoints in three cells but loses on both with clean immediate delivery. Dropping odd stages from the grid does not change either delayed result.
+
+**Tail substitution.** Holding each reference's tail fixed flips six of twelve online point estimates. For clean immediate delivery against the grid, 32.2% of tail starts change. The apparent +.351 becomes −.201. The identity in Section 16 accounts for the entire .552 gap. This diagnostic uses the same paths as the primary test.
+
+---
+
+## 18  Interpretation and relation to prior work
 
 Active sensing with paid observations and a state estimator predates this study [1]. Delayed consequences have a formal treatment in active measuring [2]. Our delivery lag differs from a generic delayed negative effect. Rollout action comparisons [3], static CVaR Bellman methods [4] and product-form estimators [5] are established. Recent work on tail-influence sampling [6] addresses evaluation of a fixed policy. Our distinction is the surrounding calibration decision, which may itself change when the simulated paths change.
 
-The empirical contribution is a sequence of falsifiable distinctions. A reduction in uncertainty about a calibration comparison need not improve a decision. A threshold that protects a bad trajectory can sacrifice mean return. The apparent need to buy a reading can disappear under a stronger observer. Independent innovations restore an information gap without guaranteeing that paying closes it profitably. Our local bounds and numerical counterexamples do not establish priority for a general reinforcement learning algorithm.
+Separate action and sensing objectives also appear in cooperative agents [9]. A reduction in uncertainty about a calibration comparison need not improve a decision. A threshold that protects a bad trajectory can sacrifice mean return. The apparent need to buy a reading can disappear under a stronger observer. Independent innovations restore an information gap without guaranteeing that paying closes it profitably. Our local bounds and numerical counterexamples do not establish priority for a general reinforcement learning algorithm.
 
 ### Reproducibility and limitations
 
-Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 adds Hopper and Walker2d transfer checks. No hardware or cross-engine claim is made.
+Plans were recorded locally, not externally preregistered. The accompanying report includes plans, outcomes, corrections, contrasts and exclusions. Crossed bootstrap intervals are descriptive [7]. Following the caution of [8], we distinguish streams, training draws and matched starts. In the main training studies draws are vectorized random slices. All methods share the simulator within a comparison. Two stabilizers and three motors per original locomotion cell limit inference. A171 tests transfer on Hopper, Walker2d and Ant. No hardware or cross-engine claim is made.
 
-Further confirmation requires a separately specified partially observed task, matched observers, latent process noise, a learned recurrent baseline, a compute and data ledger and an untouched evaluation site. Testing another weight on the current tasks would add development evidence only.
+Further confirmation requires an untouched task with latent process noise, a matched recurrent baseline, new controllers and independent calibration repeats.
 
 ### Selected references
 
@@ -315,3 +350,4 @@ Further confirmation requires a separately specified partially observed task, ma
 6. [Tail-Influence Sampling for CVaR Policy Evaluation. Preprint, 2026](https://arxiv.org/abs/2609.38096)
 7. [Owen. The pigeonhole bootstrap. Annals of Applied Statistics](https://doi.org/10.1214/07-AOAS122)
 8. [Agarwal et al. Deep Reinforcement Learning at the Edge of the Statistical Precipice. NeurIPS 2021](https://proceedings.neurips.cc/paper_files/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html)
+9. [Kang and Yun. Adaptive Sensing for Cooperative Multi-Agent Reinforcement Learning. Preprint, December 2026](https://arxiv.org/abs/2612.14359)

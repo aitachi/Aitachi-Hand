@@ -1,0 +1,5 @@
+## A170.5 review | Repeated tail gains and a mean penalty
+
+Eight independent blocks passed seed, saved-policy, original-latency, grid and transfer replay checks. All 16 simultaneous lower bounds for tail differences vs time, roots, neutral and fine were positive. Both endpoints passed against the fine grid in all four task–lag cells. Bills vs fine rose by .01919, .01232, .03554 and .02374 in Pendulum 0/1 and CartPole 0/1. The primary claim of global superiority fails. Relative to neutral the CartPole delayed mean fell .00604 [−.00839, −.00370], with tail +.04139. The paired alternatives isolate changes within the same reset access, while grid vs paired also changes information access and expressivity. Mismatched delivery remains risky. Training CartPole for one-step lag improves the deployed delayed mean by about .055 versus transferring the immediate policy, a descriptive unpaired difference.
+
+Next target a bounded departure from a neutral single-stage decision. Compare to just reducing risk preference using fresh paired training, demand an explicit noninferiority margin, and report how much tail performance the bound sacrifices.

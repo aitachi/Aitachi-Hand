@@ -1,3 +1,39 @@
+# A170 · Reproduction and audit guide
+
+All reported A170 outputs were created on local Windows with PyTorch 2.5.1+cu121 and an RTX 3070 Laptop GPU. The short MuJoCo physics runs are CPU bound and use CUDA motor inference. The paired control runs use batched CUDA. We did not attain sustained 95% GPU occupancy. No remote GPU time is counted. These studies use local design files and source hashes, not an external preregistration. The repeat seed slices of a batch are independent pseudo-random draws with common random numbers between arms. The 60 training draws in the main replication are two disjoint 30-draw blocks. Evaluation blocks in A170.11 estimate simulator uncertainty only.
+
+The parent directory for commands is hands-rl/paper_a/decision/synthesis. Use Python with UTF-8 mode. Saved-data analysis in risk uses NumPy and SciPy. For CUDA commands install the prior Gymnasium/MuJoCo environment and use the same PyTorch runtime for replay. Keep the archived motor files and A165 joint training code available. All simulation paths are custom finite-horizon returns. A fixed number of slots includes post-failure padding. Do not add trajectories, grid options, calibration streams or replay calls to the independent training sample size.
+
+## Sequence
+
+Each row has an independent plan, results and a review under risk. Run only a selected study. Read and assess its output before deciding on another. Training entry points generally refuse to replace an existing result. Reproduce in a separate copy without the target result directory and preserve upstream inputs. Python module names below are executed with python -m from synthesis unless the base is explicitly risk. The source locks refer to the original paths. Use a byte-preserving checkout for the NPZ files.
+
+| Round | Base | Generate | Verify or recompute |
+|---|---|---|---|
+| 1 | risk | crossed.py with CUDA | crossed_stats.py |
+| 2 | risk | split.py with CUDA | split_stats.py with CUDA libraries |
+| 3 | synthesis | risk.branch | risk.branch_audit and branch_stats.py from risk |
+| 4 | synthesis | risk.angle | risk.angle_audit and risk.streams, then angle_stats.py from risk |
+| 5 | synthesis | risk.latency | risk.latency_audit and latency_stats.py from risk |
+| 6 | synthesis | risk.parity then risk.guard | risk.guard_audit and latency_stats.py --guard from risk |
+| 7 | synthesis | risk.gravity | gravity_stats.py from risk |
+| 8 | synthesis | risk.domain | risk.domain_audit and domain_stats.py from risk |
+| 9 | synthesis | risk.memory | per-path ledgers and risk/evidence.py |
+| 10 | synthesis | risk.observer | observer_stats.py from risk |
+| 11 | synthesis | risk.innovation | 30-block ledger and risk/evidence.py |
+
+For saved-data verification run python evidence.py followed by python policy_plots.py from risk. Then run python build.py from synthesis. This rebuilds paper.md, paper.pdf and report.html. The manuscript uses abstract, theory, findings, crossing, boundary and discussion Markdown sources. The previous A169 PDF is preserved byte-for-byte as supplement.pdf. The prior source is regenerated as supplement.md. The HTML includes summary tables for 30 rounds. Full draw ledgers and NPZ files are accessible by relative link in a complete checkout. A standalone HTML retains text, plots and summary tables, while relative attachments need the repository.
+
+## Exclusions and controls
+
+The original fourth-round seed was reused across batches. The first sixth-round implementation left the hinge quantile fixed. The angle_invalid and guard_invalid folders preserve excluded outputs and snapshots for forensics. Do not execute their source snapshots against live output directories. The corrected fourth round checks distinct training summaries and branch identity. Sixth-round parity verifies exact traces and levels against delayed CartPole before the fresh independent comparison. No failed-run contrasts enter formal results.
+
+In the calibration study both policies pay exactly the same bill under paired permutations. In the angle study policies share exogenous paths but may pay different amounts. Training with paired resets has a privilege relative to a learner restricted to online samples. The grid receives the same interaction budget per option. In A170.9 and .10 the observer can inject a replacement velocity. Only A170.11 controls for this privilege in both arms. There is no common performance scale that permits pooling these study types.
+
+## Primary archives
+
+[Calibration contrast](risk/crossed/components.csv) · [Resource split](risk/split/results.csv) · [Paired roots](risk/branch/tests.csv) · [Conditioning](risk/angle/tests.csv) · [Delay](risk/latency/tests.csv) · [Projection](risk/guard/tests.csv) · [Gravity](risk/gravity/tests.csv) · [Domains](risk/domain/tests.csv) · [Reconstruction](risk/memory/summary.csv) · [Observer](risk/observer/tests.csv) · [Innovations](risk/innovation/tests.csv)
+
 # A168 · reproduction and provenance
 
 The parent directory is hands-rl/paper_a/decision. The simulator dependency is [A165 train.py](../joint/train.py). The seven local plans precede the corresponding training calls. Each lock.json contains normalized SHA-256 hashes of key source and design files. Plans are not an external registration. Only the requested single stage is started by a training script. It refuses to replace its output directory.

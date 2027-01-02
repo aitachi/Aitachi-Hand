@@ -1,0 +1,5 @@
+## A170.11 review | The value of refreshing depends on dynamics, delay and endpoint
+
+All 600,000 matched starts passed the innovation identity and net accounting. At zero innovation the physical loss agrees on every path. At σ=.60 the Pendulum immediate mean and worst-decile gains were +.56759 and +3.04541. With the same disturbance scale CartPole lost .14616 in mean while gaining .58871 in tail. With one-stage delay and σ=1.20 CartPole lost .08318 in mean and .10798 in tail. Each of these intervals excludes zero after correction. Repeated purchases are not a monotone prescription for high noise. The 30 blocks per cell measure simulator sampling error, not model-training uncertainty.
+
+Stop before tuning another candidate here. These are two constructed systems, their information contract has been examined repeatedly and no new hidden task remains in this test family. An independent benchmark with a causal observer, latent innovations and equal imputation rights should be specified before another algorithm is compared. We have no evidence of a general-purpose improvement to PPO, SAC or TD3.

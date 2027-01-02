@@ -1,0 +1,5 @@
+## A170.1 review | Test variation alone did not explain instability
+
+All 24 streams passed the seed, charge, count, schedule, independent dynamic program and variance checks. 262,080 simulated paths. The J30 minus uniform tail contrast was +0.002853 (77 positive and 67 negative cells). Conditional crossed bootstrap limits were −0.006220 and +0.012567. The observed row, column and interaction fractions were 40.19%, 2.78% and 57.04%. Column minus row variance had descriptive limits [−0.000515, +0.000004]. The moment-corrected column estimate is negative, so these fractions must stay empirical. All six seed intervals contain zero. The variance-only comparator even leads J30 on all three tail point estimates. Keep all baselines.
+
+Decision. Reject a prescription to enlarge only the final test bank. The high interaction motivates complete crossing and checking if an estimated variance-optimal budget split can beat the equal-cost split on untouched paths. Three frozen controllers cannot resolve a population claim.

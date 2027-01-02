@@ -1,0 +1,5 @@
+## A170.7 review | A concrete shift reverses the tail benefit
+
+Unperturbed replay matched all eight A170.5 score blocks. Rebuilt grid decisions agree pathwise in summary with the cutoff evaluator. The altered transition equations and standard rollouts passed numerical checks. All eight mean differences against the fine grid were positive after correction. Only six of eight tail differences passed. At .8 gravity and immediate delivery Pendulum gained .01304 mean [+.01063,+.01544] and lost .00927 tail [−.01293,−.00561]. Only 3 of 60 tail differences were positive. Five tail contrasts passed vs roots and seven vs neutral. This is a matched-cost-accounting counterexample to uniform robustness. The learned policy also spends .03617 more than fine search here.
+
+Next ask whether training on distinct domains and separately tracking each domain's tail can protect this easier condition. Freeze the counterexample as development evidence. Use fresh independent training and testing streams, a new interior low-gravity target and a matched mixed-domain grid.

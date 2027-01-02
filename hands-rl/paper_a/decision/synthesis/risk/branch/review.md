@@ -1,0 +1,5 @@
+## A170.3 review | Curve smoothing protects the tail more reliably than the mean
+
+All forced-pair factual reconstructions were exact on audit draws. Interpolation, monotonicity, frozen evaluation, and grid choice checks passed. Against averaging roots, the tail gains were +.004254 on Pendulum and +.032126 on CartPole, both passing correction. Only CartPole also passed on mean (+.013005). Against the fine grid the Pendulum gains were +.036376 and +.028619. On CartPole the tail passed (+.111432), but the mean interval [−.003474, +.028853] did not. Three of 16 lower limits did not exceed zero.
+
+The neutral paired policy also performs well. The .25 versus inverse-propensity comparison mixes access, exploration and update changes. Pendulum fee savings of .7321 vs IPW exceed the mean gain of .6619. Against the fine grid fees were higher by .0153 and .0455. Under one-step delay Pendulum lost .0153 mean and .0181 tail vs fine. Do not claim cheaper measurements, general superiority or delay robustness. Next try conditioning on the already observed angle and match the policy class in the ablations. Freeze all tests.

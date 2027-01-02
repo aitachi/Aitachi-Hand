@@ -2,7 +2,6 @@
 
 import torch as t
 import train as tr
-from pathlib import Path
 from analyze import np, pd, locked, inference
 
 

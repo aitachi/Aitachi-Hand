@@ -180,7 +180,6 @@ def critic(z, e, r, arm):
         ],
         -1,
     )
-    k = f.size(-1)
     s = z * (e / SIG)[..., None]
     wt = s.square().sum(-1)
 

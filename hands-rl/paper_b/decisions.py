@@ -1,6 +1,6 @@
 """Descriptive selector audit. Each comparison clusters all branches by training seed."""
 
-from analyze import pd, np, locked, inference
+from analyze import pd, locked, inference
 
 
 def main():

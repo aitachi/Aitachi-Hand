@@ -6,6 +6,8 @@
 
 Language: **English** | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
+**[Paper B · When a better value fit fails to improve the policy](hands-rl/paper_b/paper.pdf)** · [Protocol and data](hands-rl/paper_b/README.md) · [Chinese report](hands-rl/paper_b/report.html) · [Paper A + C](hands-rl/paper_a/decision/synthesis/AC.md). Across 803 updates with lower prediction error, 340 improved return. In 24 paired seed blocks, longer fixed training beat spending the same simulation budget on early probes.
+
 **[A171 · When Does Reinforcement Learning Overpay for Information?](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [32 studies](hands-rl/paper_a/decision/synthesis/README.md) · On Walker2d the learned gate bought on over 95% of starts despite a refusal option. Waiting beat greedy purchase only with immediate delivery. Both mean and tail trailed no purchase.
 
 **[A167 · SAC with a signal prior](hands-rl/paper_a/decision/prior_sac/README.md)** · [Paper B](hands-rl/paper_a/decision/paperB.pdf) · The prior increased the benefit of the actor penalty, yet the combined policy lost to the signal rule in all 20 pairs.

@@ -1,5 +1,5 @@
 from lock import select
-from train import TASKS, ARMS, ALG, STAGES
+from train import TASKS, STAGES
 import sys
 from pathlib import Path
 import numpy as np

@@ -3,7 +3,6 @@
 import time
 import torch as t
 import numpy as np
-import pandas as pd
 import train as tr
 from analyze import locked
 

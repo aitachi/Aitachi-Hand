@@ -559,8 +559,8 @@ def render(lang: str, summary, n_runs: int) -> str:
     zh = lang == "zh"
     out = [L["title"], "", L["intro"], "", L["nav"], ""]
     paper_b = {
-        'en': '**[Paper B · When a better value fit fails to improve the policy](hands-rl/paper_b/paper.pdf)** · [Protocol and data](hands-rl/paper_b/README.md) · [Chinese report](hands-rl/paper_b/report.html) · [Paper A + C](hands-rl/paper_a/decision/synthesis/AC.md). Across 803 updates with lower prediction error, 340 improved return. In 24 paired seed blocks, longer fixed training beat spending the same simulation budget on early probes.',
-        'zh': '**[论文 B · 价值预测更准，为什么策略没有更好？](hands-rl/paper_b/paper.pdf)** · [方案与数据](hands-rl/paper_b/README.md) · [中文离线报告](hands-rl/paper_b/report.html) · [论文 A + C 合稿说明](hands-rl/paper_a/decision/synthesis/AC.md)。803 次预测误差更低的更新中，340 次回报更高。等预算下，继续训练的固定方法在 24 个配对种子块中均优于早期试跑。',
+        'en': '**[Paper B · When a better value fit fails to improve the policy](hands-rl/paper_b/paper.pdf)** · [19-page study and data](hands-rl/paper_b/README.md) · [New tests](hands-rl/paper_b/UPDATE.md) · [Chinese report](hands-rl/paper_b/report.html) · [A + C](hands-rl/paper_a/decision/synthesis/AC.md). An early update advantage faded after 15 further updates. A separate 72-seed neural replication found no reliable gain from constraining optimizer-aware weights.',
+        'zh': '**[论文 B · 价值预测更准，为什么策略没有更好？](hands-rl/paper_b/paper.pdf)** · [19 页论文与数据](hands-rl/paper_b/README.md) · [补验结论](hands-rl/paper_b/UPDATE.md) · [中文报告](hands-rl/paper_b/report.html) · [A+C 合稿说明](hands-rl/paper_a/decision/synthesis/AC.md)。一次选出的更新在继续训练 15 次后未保持平均优势。72 个新种子的独立复验未证实优化器感知权重收缩带来稳定提升。',
     }
     if lang in paper_b:
         out += [paper_b[lang], ""]

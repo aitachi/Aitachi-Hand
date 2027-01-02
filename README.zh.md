@@ -6,7 +6,7 @@
 
 语言：[English](README.md) | **中文** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-**[论文 B · 价值预测更准，为什么策略没有更好？](hands-rl/paper_b/paper.pdf)** · [方案与数据](hands-rl/paper_b/README.md) · [中文离线报告](hands-rl/paper_b/report.html) · [论文 A + C 合稿说明](hands-rl/paper_a/decision/synthesis/AC.md)。803 次预测误差更低的更新中，340 次回报更高。等预算下，继续训练的固定方法在 24 个配对种子块中均优于早期试跑。
+**[论文 B · 价值预测更准，为什么策略没有更好？](hands-rl/paper_b/paper.pdf)** · [19 页论文与数据](hands-rl/paper_b/README.md) · [补验结论](hands-rl/paper_b/UPDATE.md) · [中文报告](hands-rl/paper_b/report.html) · [A+C 合稿说明](hands-rl/paper_a/decision/synthesis/AC.md)。一次选出的更新在继续训练 15 次后未保持平均优势。72 个新种子的独立复验未证实优化器感知权重收缩带来稳定提升。
 
 **[A171 · 强化学习何时会为环境信息支付过高成本？](hands-rl/paper_a/decision/synthesis/paper.pdf)** · [32 轮研究](hands-rl/paper_a/decision/synthesis/README.md) · [中文报告](hands-rl/paper_a/decision/synthesis/report.html) · Walker2d 允许拒绝购买，实际购买率仍超过 95%。等待策略仅在即时送达时优于贪心，四组均值和尾部均落后于不买。
 

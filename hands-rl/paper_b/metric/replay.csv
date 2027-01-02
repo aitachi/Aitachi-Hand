@@ -1,0 +1,3 @@
+task,n_seed,bitwise,max_error
+pendulum,24,True,0.0
+servo,24,True,0.0

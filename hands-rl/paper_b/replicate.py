@@ -33,6 +33,7 @@ def summarize():
         ("shrink", "score"),
         ("shrink", "fixed"),
         ("aware", "fixed"),
+        ("adam", "score"),  # post hoc diagnostic for the B19 weight forecast
     ]:
         x = tab[a] - tab[b]
         for (task, algo), v in [(("all", "all"), x.groupby("seed").mean())] + list(

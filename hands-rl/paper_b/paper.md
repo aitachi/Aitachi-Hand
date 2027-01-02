@@ -2,13 +2,13 @@
 
 ## Paired optimizer updates and the cost of choosing a baseline
 
-Research manuscript | Paper B | Controlled simulation | Independent study B1–B9
+Research manuscript | Paper B | Controlled simulation | Independent study B1–B19
 
 ### Abstract
 
 A critic is often evaluated by how well it predicts returns. An actor uses it to choose an update. We compare these objectives by branching the same actor, trajectory batch and optimizer state into eight candidate updates. Across 864 decision points, ordinary regression beat score-weighted regression on held-out return prediction at 803 points. Within those 803, its update won on fresh policy evaluation at 340, lost at 437 and tied at 26. These counts describe repeated measurements along 216 trajectories of training.
 
-We compare four fixed and four adaptive baseline rules with matched search budgets in three finite-horizon systems under PPO, full-return A2C and TRPO. An internally locked test of 24 seed blocks finds an adaptive-minus-fixed final reward difference of −0.000287 per step (95% interval −0.000684 to +0.000083). The same choices transferred to changed dynamics and retrained from scratch lose 0.000561 on average. Independent simulator selection improves one-step performance. When a cheaper version spends part of a fixed interaction budget on early probes, it trails longer ordinary training in all 24 new seed blocks. A delayed selector that reuses on-policy trajectories does not establish an advantage.
+We compare four fixed and four adaptive baseline rules with matched search budgets in three finite-horizon systems under PPO, full-return A2C and TRPO. An internally locked test of 24 seed blocks finds an adaptive-minus-fixed final reward difference of −0.000287 per step (95% interval −0.000684 to +0.000083). An initial loss under changed dynamics does not replicate on new evaluation seeds. Twelve independent tuning panels also give mixed results. Independent simulator selection improves one-step performance. When a cheaper version spends part of a fixed interaction budget on early probes, it trails longer ordinary training in all 24 new seed blocks. The one-step advantage fades after 15 further updates in a matched follow-up driven by early interventions. A neural variant forecasts the sensitivity of an Adam step. A promising exploratory gain from regularizing its weights fails a separate 72-seed replication.
 
 ### What this study identifies
 
@@ -16,7 +16,7 @@ We separate four decisions. What predicts returns? What reduces sampling noise i
 
 ### Scope
 
-The main study uses low-dimensional, nonlinear control systems, eight actor coefficients and a linear critic on engineered features. The extension checks 200-step Pendulum against Gymnasium. The work concerns simulator learning, with no claims about robot deployment, deep networks or off-policy critics.
+The main study uses low-dimensional, nonlinear control systems, eight actor coefficients and a linear critic on engineered features. Extensions check 200-step Pendulum against Gymnasium and train small neural policies and critics on two source tasks and a held-out reaction-wheel simulator. The work concerns simulator learning, with no claims about robot deployment, deep networks or off-policy critics.
 
 ---
 
@@ -209,19 +209,167 @@ Table 3. Stochastic 200-step raw total return, 24 seed blocks and 512 episodes p
 
 ---
 
-## 10. Interpretation and reproducibility
+## 10. Are the one-step gains durable?
+
+The first study changed both the number of probes and the frequency of intervention between the one-step and budgeted experiments. A matched follow-up keeps selection fixed. At archived updates 1, 16 and 64, we choose once using the original 512-rollout selection panel. Each branch carries forward its own actor parameters and optimizer moments. All then train for 15 more updates using the same locked fixed baseline rule and matched exogenous noise. States and actions can diverge. We do not reselect. Update 128 is excluded because it lies at the end of training.
+
+![Figure 5. The originally selected update followed forward from 648 matched starting points. Intervals are paired across 24 seed blocks. The second panel removes a different intervention time in each row.](durability.png)
+
+### A time-dependent difference
+
+The 5,184 branches reproduce their archived one-step scores. Reference trajectories also reproduce the optimizer state. The advantage of testing candidates falls from +0.000244 at the first update to −0.000009 [−0.000118, 0.000101] at the sixteenth. The paired change is −0.000252 [−0.000423, −0.000109], Holm p = 0.00286 across two endpoints. It is not monotone. The eighth-update estimate exceeds that at four updates.
+
+Removing the intervention at initialization leaves a change of −0.000049 [−0.000139, 0.000038]. This narrows the evidence to a pronounced early effect. Independent simulation may be selecting initial progress that later training recovers on other branches. We cannot distinguish rapid catch-up from a reversal of the selected branch using only endpoint differences.
+
+### Two panels as a check on sign counts
+
+Among 803 points with lower ordinary regression error, both panels favor ordinary on 276, both favor score on 355, and 172 include a tie or disagreement. Under a ±0.0001 dead band, only 68 and 102 respectively clear that threshold on both panels. The mean conditional difference on the evaluation panel is −0.000088 [−0.000143, −0.000031] with whole-seed resampling. Conditioning on a realized error ordering is descriptive.
+
+---
+
+## 11. Optimizer-sensitive regression
+
+We test a mechanism suggested by Section 1. Under Adam [9], an identical score perturbation can produce different parameter changes along coordinates with different moment histories. Freeze the previous moments m and v, and evaluate the next step at a forecast z equal to the bias-corrected first moment. For one coordinate let a = 0.9m + 0.1z, b = sqrt(0.999v + 0.001z²) and c = b + 10⁻⁶ sqrt(1 − 0.999ⁿ), where n is the incoming optimizer step. Dropping factors common to all coordinates gives the following derivative.
+
+> D = 0.1 / c − 0.001 z a / (b c²).
+
+At initialization use identity. Normalize D² by its coordinate mean and clip to [0.05, 20] to obtain a diagonal matrix M. For the score s of each latent Gaussian action, use sᵀMs as the regression weight. This expression follows by differentiating a / c. It is a local forecast of sensitivity, not the Jacobian of four PPO epochs. The identity metric recovers score weighting. We rotate the diagonal by half the parameter vector as a control that preserves its spectrum but changes the alignment, including between layers.
+
+### Regularizing weight displacement
+
+Let p and r be the projected and ordinary score weights, each scaled to mean one within a fitting fold. Constrain the root mean square displacement from r to R. The closest feasible point to p is
+
+> w = r + min(1, R / RMS(p − r)) (p − r).
+
+For equal weights take w = r. In the other cases radial projection onto the Euclidean ball minimizes squared distance by Cauchy–Schwarz. The segment preserves nonnegativity and mean one. For fixed per-sample critic loss gradients h_i, the difference of the two weighted averages has norm at most R times the root mean square norm of h_i minus their mean. Indeed, the weight differences sum to zero, so centering is exact and the bound follows by another Cauchy–Schwarz step.
+
+The bound concerns a single critic gradient evaluated at common parameters. Successive Adam steps can amplify differences. We do not infer an actor performance bound from it. The initial R = 0.35 yielded identical development scores for projected and constrained arms. We fixed R = 0.015 before tuning, between the two pilot median distances of 0.0317 and 0.0083. The initial two seeds were excluded from subsequent inference.
+
+---
+
+## 12. A neural test with a held-out actuator
+
+We replace both linear approximators. The Gaussian actor has 288 trainable coefficients and a 32-unit tanh hidden layer. Each of two critics has 320 coefficients, a 32-unit tanh hidden layer and an additional time input. The two critics start identically. Each trains for four Adam steps at 0.005 on its own 64-episode half, predicting the other half. Targets are return divided by 64 and residuals are restored to reward units. Critics retain separate histories. The actor observes neither the forecast nor the true return at deployment.
+
+PPO uses step size 0.002 with four full-batch epochs and A2C uses 0.006 with one. Each fit uses 1,048,576 interaction steps. We checked the derivative, layerwise projected norm and actor steps against automatic differentiation and tested fold isolation by changing one half's rewards.
+
+### Search on two sources and evaluation on a third task
+
+The fixed pair contains ordinary and score regression. The alternative pair contains projected and constrained regression. Six tuning seeds select within each pair by source task and algorithm. A separate arm rotates the metric. Transfer uses the source-average choices per algorithm. No target scores enter selection. Fresh policies are trained from scratch on a simulated reaction wheel. In normalized units the body and wheel have inertias 1 and 0.18. With internal torque τ = 5u − 0.06(ω_w − ω_b), body acceleration is 5 sin θ − 0.08ω_b − τ and wheel acceleration is τ / 0.18. The per-step cost is (θ² + 0.12ω_b² + 0.002ω_w² + 0.02u²) / 10.
+
+| Test | Change × 1,000 | 95% interval × 1,000 | Holm p |
+|---|---:|---:|---:|
+| Two sources | +0.460 | [−0.568, 1.944] | 0.710 |
+| New actuator | −0.220 | [−0.603, 0.151] | 0.567 |
+
+Table 4. Optimizer-sensitive minus fixed, 24 fresh paired seed blocks per row. Eleven blocks favor the alternative on the sources and six on the held-out task. Projected minus ordinary score weighting is −0.000111 on the sources. Permuting the diagonal does not reveal a reliable advantage for the correct alignment. The positive source estimate is concentrated in Pendulum A2C. This is a test of method transfer within simulation. No trained weights transfer.
+
+---
+
+## 13. What varies when search is repeated?
+
+### Why revisit the locked choices?
+
+The primary test estimates the consequence of one selection. This differs from the expected utility of running the entire selection procedure again. For illustration, enumerate all 46,656 ordered resamples of the original six tuning indices, reusing an index vector across the nine cells. The same fixed and dynamic pair recurs in an average of 42.07% of cell resamples. The complete nine-cell selection matches in 1.54%. These frequencies describe an empirical distribution, not future replication probabilities. A different winner can be nearly tied in performance.
+
+### Twelve independent searches
+
+We trained all eight compact arms from scratch on 72 new seed indices split into 12 disjoint panels of six, keeping interactions, tie breaking, optimizers and evaluation size fixed. Within each panel we repeated the four-versus-four search. We first applied those choices to the same archived evaluation data to isolate search variation. Only seven of 108 selected pairs exactly match the original choices. Six panels favor the adaptive family on nominal evaluation and eleven on shifted retraining.
+
+![Figure 6. Each dot is a new six-seed search evaluated on the same archived scores. Shading shows crossed resampling of search panels and evaluation seeds. The dashed line holds the original choices fixed.](tuning_panels.png)
+
+Let Z_ij be the equal-cell contrast for tuning panel i evaluated on seed block j. Independently resample whole rows and columns with replacement and compute the weighted grand mean. For a comparison with the original lock subtract its column-specific contrast before aggregation, preserving the pairing. Fifty thousand draws give descriptive percentile intervals. The twelve row means share evaluation data. Treating the 288 combinations as independent would omit both sources of dependence. The bootstrap is conditional on these tasks, optimizers and candidate sets [10].
+
+On archived evaluations the estimated family effect moves from −0.000287 to −0.000009 under nominal dynamics and from −0.000561 to +0.000256 under shifted dynamics. Both crossed intervals include zero. The negative result for one lock should not be generalized to the selection procedure.
+
+---
+
+## 14. Auditing the evaluation process
+
+### New evaluation cohorts
+
+The twelve choices and the original lock were frozen by file digest before the fresh evaluation runs. We trained all candidates using 24 additional nominal and 24 additional shifted seed blocks. We reused the search panels across the two evaluations. Only the evaluation seeds are new in this part of the design.
+
+| Evaluation | Original lock | Mean of twelve | Crossed 95% interval |
+|---|---:|---:|---:|
+| Archived nominal | −0.287 | −0.009 | [−0.478, 0.466] |
+| Archived shifted | −0.561 | +0.256 | [−0.023, 0.567] |
+| Fresh nominal | −0.509 | +0.390 | [−0.217, 0.938] |
+| Fresh shifted | +0.245 | +0.254 | [−0.126, 0.618] |
+
+Table 5. Per-step differences multiplied by 1,000. Intervals refer to the twelve-search mean. On fresh shifted evaluation, the original lock alone also spans zero [−0.302, 0.792]. The fresh nominal paired change from the original lock to the average search is +0.900 [0.088, 1.800] on this scale. It measures sensitivity to the particular lock. It does not show a positive family effect. The fresh shifted change is +0.009 [−0.589, 0.607].
+
+### A second sensitivity check on the Cart simulator
+
+In the original Cart protocol, post-failure actions leave the state fixed and produce zero reward. A fitted baseline can still give a nonzero residual on those steps. Such terms can enter gradient noise, PPO clipping, Fisher estimation and empirical KL even though actions no longer affect the physical state. Masking reward alone does not remove this effect.
+
+We trained 288 fresh paths. Within each seed and optimizer we applied both locked rules with and without post-failure masking. Pre-action survival determines whether to zero the features, noise and advantages. We keep the last live action and the original 64-slot denominator. This isolates padding under the locked score-based rules. Tests perturbed virtual actions and checked invariant masked updates and nontrivial changes in unmasked ones.
+
+The raw dynamic-minus-fixed difference was −0.000002. With masking it was −0.000016. The paired change is −0.000014 [−0.000039, 0.000007]. The interval does not exclude small effects. This audit addresses the specific locked contrast. It does not establish that every comparison or the ranking of all eight arms is insensitive to post-failure handling.
+
+### Task dependence
+
+Removing Pendulum from the original shifted comparison leaves +0.000006 [−0.000007, 0.000018]. Conversely, Cart at initialization accounts for 56% of the summed one-step simulator advantage. Removing all Cart states and all initial updates still gives +0.000060 [0.000039, 0.000081]. These exclusions were chosen after seeing the original outcomes. Their purpose is to locate dependencies rather than to redefine the primary estimand.
+
+---
+
+## 15. Does better sensitivity prediction pay off?
+
+### An independent test of the radius constraint
+
+Among several exploratory comparisons, constrained weighting exceeded direct projection on the original neural sources by 0.000219 [0.000033, 0.000468], uncorrected p = 0.034. The contribution was largest in Pendulum A2C. We froze the radius and trained all five arms from scratch on 72 new source seed blocks. The single replication contrast, constrained minus direct projection, is −0.000077 [−0.000354, 0.000160], p = 0.590. The constrained rule also trails the locked fixed baseline by 0.000463 on average, with an interval spanning zero. We do not pool the exploratory and replication p values.
+
+![Figure 7. Left, distance from sample weights evaluated at the realized first gradient, by update on a log scale. Right, reward differences for the original neural comparison, its independent repetition and the held-out actuator.](neural_results.png)
+
+### Is the input to the weighting rule itself predictable?
+
+On archived score-weighted neural paths we evaluate the local diagonal metric using the incoming gradient actually observed at updates 2, 16, 64 and 128. We transform it to normalized sample weights after clipping the diagonal, exactly as in training. The diagnostic target reads the current batch. No actor or critic sees it. We compare root mean square discrepancies within folds, then average by seed. This tests a particular local metric. It cannot determine which weights would maximize return.
+
+Full replay reproduced all 480 source actors byte for byte. The average fold RMS discrepancy fell from 0.043901 with ordinary scores to 0.003213 with the forecast, a 92.68% reduction in the ratio of means. The paired difference was −0.040688 [−0.048007, −0.033945]. At update 2 alone the forecast was worse (0.001115 versus 0.000782). The estimator and its target share moment history. This is not a reduction in value MSE or gradient error. In a separate descriptive comparison on the 72-seed repeat, projected minus ordinary score reward was +0.000278 [−0.000303, 0.001044]. A closer match to this local metric is insufficient evidence of better control.
+
+---
+
+## 16. Extension ledger
+
+| Block | New paths | Seed indices | Intended comparison |
+|---|---:|---:|---|
+| Cart mask | 288 | 8100–8123 | Post-failure actions |
+| Neural pilot | 40 | 9100–9101 | Constraint activity |
+| Neural search | 120 | 9200–9205 | Two per family |
+| Neural sources | 480 | 9300–9323 | Frozen choices |
+| Reaction wheel | 240 | 9400–9423 | Method transfer |
+| Compact search | 5,184 | 9500–9571 | Twelve panels |
+| Neural repeat | 1,440 | 9600–9671 | Radius constraint |
+| Fresh nominal | 1,728 | 9800–9823 | Original and new locks |
+| Fresh shifted | 1,728 | 9900–9923 | Original and new locks |
+
+Table 6. Every extension path uses 1,048,576 allocated training slots. The 11,248 additional paths account for 11,794,382,848 slots. These are training workloads. They are not independent replicates of one hypothesis. We exclude all endpoint evaluation, follow-up branches and metric replays. Branches beyond their intervention involve additional simulation and correlated training with common draws. They are analyzed separately.
+
+### Replication map
+
+The files FOLLOWUP.md, persistence/PLAN.md, absorbing/DESIGN.md and reselection/FRESH.md document the sequence of tests. The complete design evolved after the primary test. The analyses are separated by origin and selection history. Scripts include the training arguments, random streams, projection, fold-isolation tests, autograd checks, and weight-based endpoint replay. Search tables identify the chosen arms including ties.
+
+### Reference additions
+
+[9] Kingma and Ba. Adam. A Method for Stochastic Optimization. ICLR, 2015. arXiv 1412.6980.
+
+[10] Agarwal, Schwarzer, Castro, Courville and Bellemare. Deep Reinforcement Learning at the Edge of the Statistical Precipice. NeurIPS, 2021. arXiv 2108.13264.
+
+---
+
+## 17. Interpretation and reproducibility
 
 The strongest observation is conditional. On matched updates, lower empirical prediction loss often accompanies a worse simulated decision. Direct evaluation reduces local selection regret. Its advantage shrinks with smaller panels. A new, budget-matched experiment shows that probing can sacrifice more learning than it returns. These outcomes do not establish the same mechanism in every cell. In particular, Cart saturates and Pendulum dominates several pooled effects.
 
 ### Limits and falsification
 
-Every optimizer uses a shared compact policy class and a fixed actor learning schedule. Search parity covers four baseline configurations per family, not all plausible hyperparameters. There is no direct test of SAC, TD3, recurrent or large neural critics. Sign flips require sign symmetry. Bootstrap bands cover seed variation conditional on selected configurations and these tasks, excluding full tuning-selection uncertainty. The nine tasks-by-algorithms are not nine independent task families. Follow-up analyses share design decisions and are not a single confirmatory family.
+The primary panel uses a shared compact policy class and fixed actor learning schedules. Only PPO and A2C receive neural extensions. Search parity covers four baseline configurations per family, not all plausible hyperparameters. There is no direct test of SAC, TD3, recurrent or large neural critics. Sign flips require sign symmetry. Primary bands condition on chosen configurations. The later crossed analysis adds search variation but still conditions on one task set and candidate space. The nine tasks-by-algorithms are not nine independent task families. Follow-up analyses share design decisions and are not a single confirmatory family.
 
-A useful falsification would lock these rules in advance on a separate suite with neural policies, independently repeat tuning, and compare against spending the same resources on longer training and more precise gradients. A positive result should survive both comparisons. Real hardware is outside the present claim.
+A further test should use an independent multitask suite with deeper policies, repeat tuning and compare against spending the same resources on longer training and more precise gradients. A positive result should survive both comparisons. Real hardware is outside the present claim.
 
 ### Data and software
 
-The study records 6,336 trained paths across development, selection, tests and extensions. Reused checkpoints and matched forks are separately identified. Nominal interaction budgets include paid probes and absorbing slots but exclude endpoint evaluation and replay. Scripts, exact tables, terminal policies, seed ranges and review decisions accompany the manuscript. Local protocol commits document sequencing. This is not external preregistration.
+The study records 6,336 original paths and 11,248 additional paths, totaling 17,584 full training paths. Reused checkpoints and matched forks are separately identified. Nominal interaction budgets include paid probes and absorbing slots but exclude endpoint evaluation and replay. Scripts, exact tables, terminal policies, seed ranges and review decisions accompany the manuscript. Local protocol commits document sequencing. This is not external preregistration.
 
 ### References
 
